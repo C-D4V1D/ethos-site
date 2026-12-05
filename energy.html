@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spain · Energy and grid</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+
+
 <style>
 body{margin:0;background:#F4F4F4}
 a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:underline}
@@ -50,7 +50,7 @@ input[type=range]{width:100%;accent-color:#030303}
 input.num-in{width:84px;font:inherit;font-size:13px;height:30px;border:1px solid #D0D0D0;border-radius:4px;padding:0 8px}
 .clk{cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}.clk:hover{color:#1863DC;text-decoration-color:#1863DC}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+
 <style>
 body{margin:0}
 a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:underline}
@@ -68,33 +68,16 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-</head><body><div id="dc-root"></div>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+</head><body data-country="ES">
+<header class="eh" id="eh"><div class="eh-in"><a class="eh-brand" href="/" aria-label="Ethos market intelligence, home"><svg class="sym" viewBox="0 0 36 36" fill="none"><path d="M35.1697 21.0228C33.7405 29.5124 26.4025 36 17.5858 36C8.76913 36 1.43311 29.5144 0.0019826 21.0228H6.34097C7.66704 26.0366 12.2042 29.7403 17.5839 29.7403C22.9635 29.7403 27.5026 26.0366 28.8267 21.0228H35.1657H35.1697ZM6.34295 14.9772C7.66903 9.96345 12.2062 6.25965 17.5858 6.25965C22.9655 6.25965 27.5046 9.96345 28.8287 14.9772H35.1677C33.7386 6.48764 26.4006 0 17.5839 0C8.76715 0 1.43113 6.48564 0 14.9772H6.33899H6.34295Z" fill="#fff"/></svg><svg class="word" viewBox="0 0 153 35"><path d="M0 .577h22.252v6.294H7.466v7.207h13.687v6.054H7.466v7.207h14.786v6.294H0zm34.803 6.294h-9.475V.577h26.606v6.294h-9.426v26.76h-7.705zm41.235 13.261h-13.4v13.501h-7.706V.577h7.706v13.501h13.4V.577h7.705v33.054h-7.705V20.13zm11.373-3.028C87.411 6.534 94.35 0 103.921 0c9.57 0 16.509 6.534 16.509 17.104s-6.891 17.104-16.509 17.104-16.51-6.534-16.51-17.104m25.123 0c0-6.486-3.206-10.906-8.613-10.906-5.408 0-8.615 4.42-8.615 10.906s3.253 10.906 8.615 10.906c5.361 0 8.613-4.42 8.613-10.906m10.21 5.575 7.945-.817c.526 4.564 3.732 6.631 7.705 6.631 3.493 0 6.03-1.586 6.03-4.18 0-2.162-1.676-3.074-5.025-3.795l-4.306-.913c-7.322-1.538-11.198-4.468-11.198-9.704 0-5.718 5.503-9.897 13.735-9.897s13.496 4.324 14.262 10.185l-8.136.817c-.336-3.362-2.823-5.285-6.222-5.285s-5.311 1.634-5.311 3.699 1.771 2.788 5.694 3.603l4.307.913c6.077 1.298 10.527 3.795 10.527 9.464 0 6.775-6.412 10.81-14.594 10.81s-14.454-3.458-15.409-11.531z" fill="#fff"/></svg><span class="sep"></span><span class="sub">market intelligence</span></a><nav class="eh-nav" aria-label="Main"><a class="on" href="/countries/">Countries</a><span class="later" aria-disabled="true">Accounts <em>later</em></span><span class="later" aria-disabled="true">Competitors <em>later</em></span><span class="later" aria-disabled="true">Sectors <em>later</em></span></nav><span class="eh-sp"></span><div id="eh-ctry"></div></div></header><div id="dc-root"></div>
 <script type="text/x-dc-template" data-name="Page"><div style="font-family:'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif;color:#030303;min-height:100vh;display:flex;flex-direction:column">
-<header style="background:#030303;color:#FFFFFF;display:flex;align-items:center;gap:12px 20px;padding:12px 24px;min-height:60px;box-sizing:border-box;flex-wrap:wrap">
-<div style="font-weight:700;font-size:20px;letter-spacing:.04em">ETHOS <span class="mono" style="font-weight:400;font-size:12px;color:#B8B8BC;letter-spacing:0">/ market intelligence</span></div>
-<nav aria-label="Research type" style="display:flex;gap:4px">
-<a href="#" style="color:#FFFFFF;font-size:14px;padding:6px 10px;border-bottom:2px solid #FFFFFF">Countries</a>
-<a href="#" style="color:#8A8A90;font-size:14px;padding:6px 10px">Accounts</a>
-<a href="#" style="color:#8A8A90;font-size:14px;padding:6px 10px">Competitors</a>
-</nav>
-<div style="flex:1"></div>
-<label style="display:flex;align-items:center;gap:8px;background:#1A1A1C;border:1px solid #3A3A3F;border-radius:4px;padding:0 10px;height:36px;flex:0 1 300px;min-width:180px">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B8B8BC" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
-<input aria-label="Search projects, companies, indicators" placeholder="Search projects, companies, figures" style="background:transparent;border:0;color:#FFFFFF;font:inherit;font-size:13px;flex:1;outline:none">
-</label>
-<button style="height:36px;padding:0 12px;border-radius:4px;border:1px solid #3A3A3F;background:#030303;color:#FFFFFF;font-size:13px">View as of: {{ t4.regDate }} ▾</button>
-<button style="height:36px;padding:0 12px;border-radius:4px;border:1px solid #3A3A3F;background:#030303;color:#FFFFFF;font-size:13px">Compare</button>
-<button style="height:36px;padding:0 12px;border-radius:4px;border:0;background:#FFFFFF;color:#030303;font-size:13px;font-weight:600">Export tab</button>
-</header>
+
 
 <div style="display:flex;flex-wrap:wrap;flex:1">
-<aside style="flex:1 1 220px;max-width:100%;background:#FFFFFF;border-right:1px solid #E2E2E2;padding:20px 14px;box-sizing:border-box">
-<div style="display:flex;align-items:center;gap:10px;border:1px solid #E2E2E2;border-radius:6px;padding:10px">
-<span style="width:28px;height:20px;border-radius:2px;display:flex;flex-direction:column;overflow:hidden" aria-hidden="true"><span style="flex:1;background:#AA151B"></span><span style="flex:2;background:#F1BF00"></span><span style="flex:1;background:#AA151B"></span></span>
-<span><span style="display:block;font-weight:600;font-size:15px">Spain</span><span class="mono" style="font-size:11px;color:#626266">{{ t4.side }}</span></span>
-</div>
-<div class="lbl" style="margin:22px 10px 6px">Summary</div>
-<a class="nav" href="index.html">1 Overview</a>
+<aside style="flex:1 1 220px;max-width:100%;background:#FFFFFF;border-right:1px solid #E2E2E2;padding:20px 14px;box-sizing:border-box"> <div class="lbl" style="margin:22px 10px 6px">Summary</div>
+<a class="nav" href="overview.html">1 Overview</a>
 <div class="lbl" style="margin:16px 10px 6px">Market</div>
 <a class="nav" href="market-size.html">2 Market size</a>
 <a class="nav" href="pipeline.html">3 Project pipeline</a>
@@ -868,7 +851,7 @@ class Component extends DCLogic {
   }
   idCol(tab) { return { Projects: 'ID', Investments: 'Investment ID', Figures: 'Figure ID', MarketSeries: 'Series ID', PolicyRules: 'Rule ID', GridNodes: 'Node ID', Assumptions: 'Assumption ID', Countries: 'Country', Tenders: 'Tender ID', Accounts: 'Account ID', Opportunities: 'Opportunity ID', Risks: 'Risk ID' }[tab]; }
   nameCol(tab) { return { Projects: 'Project', Investments: 'Title', Figures: 'Figure', MarketSeries: 'Series', PolicyRules: 'Rule', GridNodes: 'Node', Assumptions: 'Assumption', Countries: 'Country', Tenders: 'Title', Accounts: 'Company', Opportunities: 'Opportunity ID', Risks: 'Title' }[tab]; }
-  page(tab) { return { Projects: ['pipeline.html', 'Tab 3 Project pipeline'], Investments: ['investment.html', 'Tab 5 Investment'], GridNodes: ['energy.html', 'Tab 4 Energy and grid'], PolicyRules: ['energy.html', 'Tab 4 Energy and grid'], Figures: ['market-size.html', 'Tab 2 / Tab 4'], MarketSeries: ['energy.html', 'Tab 4 Energy and grid'], Assumptions: ['sources.html', 'Tab 16 Assumptions'], Sources: ['sources.html', 'Tab 16 Sources'], Tenders: ['index.html', 'Tab 1 Overview'], Accounts: ['index.html', 'Tab 1 Overview'], Opportunities: ['index.html', 'Tab 1 Overview'], Risks: ['index.html', 'Tab 1 Overview'] }[tab] || ['index.html', 'Tab 1']; }
+  page(tab) { return { Projects: ['pipeline.html', 'Tab 3 Project pipeline'], Investments: ['investment.html', 'Tab 5 Investment'], GridNodes: ['energy.html', 'Tab 4 Energy and grid'], PolicyRules: ['energy.html', 'Tab 4 Energy and grid'], Figures: ['market-size.html', 'Tab 2 / Tab 4'], MarketSeries: ['energy.html', 'Tab 4 Energy and grid'], Assumptions: ['sources.html', 'Tab 16 Assumptions'], Sources: ['sources.html', 'Tab 16 Sources'], Tenders: ['overview.html', 'Tab 1 Overview'], Accounts: ['overview.html', 'Tab 1 Overview'], Opportunities: ['overview.html', 'Tab 1 Overview'], Risks: ['overview.html', 'Tab 1 Overview'] }[tab] || ['overview.html', 'Tab 1']; }
   recs(tab) { const D = this.props.data; return (D && D.rec && D.rec[tab.toLowerCase()]) || []; }
   rec(tab, id) { const c = this.idCol(tab); return this.recs(tab).find(r => r[c] === id); }
   https(u) { return /^https:\/\//.test(String(u || '')) ? String(u) : ''; }

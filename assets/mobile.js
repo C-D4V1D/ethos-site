@@ -32,7 +32,7 @@
   var SHORT = { overview: 'Overview', market: 'Market', pipeline: 'Pipeline', energy: 'Energy', invest: 'Invest', sources: 'Sources' };
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[k] || ICON.other) + '</svg>'; }
   function clean(t) { return (t || '').replace(/\s+/g, ' ').trim().replace(/^\d+\s+/, ''); }
-  var here = (location.pathname.split('/').pop() || 'index.html');
+  var here = (location.pathname.split('/').pop() || 'overview.html');
 
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   function open(v) { document.documentElement.classList.toggle('m-nav-open', v); var b = document.getElementById('m-menu'); if (b) b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
@@ -51,7 +51,7 @@
     var flag = ctryBtn ? ctryBtn.querySelector('span[aria-hidden="true"]') : null;
 
     var bar = el('div', { id: 'm-bar', role: 'banner' });
-    bar.innerHTML = '<a class="mb-brand" href="index.html" aria-label="Ethos market intelligence, overview"><span class="mb-word">ETHOS</span><span class="mb-sub">' + (title || 'market intelligence').replace(/</g, '&lt;') + '</span></a>';
+    bar.innerHTML = '<a class="mb-brand" href="/" aria-label="Ethos market intelligence, home"><span class="mb-word">ETHOS</span><span class="mb-sub">' + (title || 'market intelligence').replace(/</g, '&lt;') + '</span></a>';
     if (ctry) {
       var c = el('button', { class: 'mb-ctry', type: 'button', 'aria-label': 'Country: ' + ctry + '. Open menu' });
       if (flag) { var f = flag.cloneNode(true); f.style.width = '20px'; f.style.height = '14px'; f.style.flex = 'none'; c.appendChild(f); }
@@ -78,7 +78,7 @@
       if (a.querySelector('span[title]')) t.appendChild(el('span', { class: 'dot', title: 'Changed since your last visit' }));
       tabs.appendChild(t);
     });
-    var ov = el('a', { href: 'index.html' }, svg('overview') + '<span>Overview</span>');
+    var ov = el('a', { href: 'overview.html' }, svg('overview') + '<span>Overview</span>');
     if (!seen.overview && active && key(here, '') === 'overview') tabs.insertBefore(ov, tabs.firstChild);
     else if (!seen.overview) tabs.insertBefore(ov, tabs.firstChild);
     while (tabs.children.length > 5) tabs.removeChild(tabs.lastChild);

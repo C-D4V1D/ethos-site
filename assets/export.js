@@ -164,7 +164,7 @@
   }
 
   /* ---------- register data for this tab ---------- */
-  function strip(r, drop) { var o = {}; Object.keys(r).forEach(function (k) { if (k !== '_row' && (!drop || drop.indexOf(k) < 0)) o[k] = r[k]; }); return o; }
+  function strip(r, drop) { var o = {}; Object.keys(r).forEach(function (k) { if (k === '_row' || (drop && drop.indexOf(k) >= 0)) return; var kk = k === '_cert' ? 'Certainty' : (k === '_orig' ? 'Source origin' : k); o[kk] = r[k]; }); return o; }
   function objTable(name, list, opts) {
     list = list.map(function (r) { return strip(r, opts && opts.drop); }); if (!list.length) return null;
     var cols = []; list.forEach(function (r) { Object.keys(r).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); });
@@ -195,8 +195,8 @@
         var chg = rowsOf(ch, 'changes-').filter(inC).sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); });
         reg.push(objTable('Change log (full)', chg));
       }
-      var figT = FIG.length ? { name: 'Figures behind this tab', cols: ['ID', 'Figure', 'Value', 'Unit', 'Scope', 'As of', 'Source', 'Source ID', 'Confidence', 'Last checked'],
-        rows: FIG.map(function (f) { return [f['Figure ID'], f.Figure, f.Value, f.Unit, f.Scope, f['As of'], f.Source, f['Source ID'], f.Confidence, f['Last checked']].map(function (x) { return x == null ? '' : String(x); }); }), reg: true } : null;
+      var figT = FIG.length ? { name: 'Figures behind this tab', cols: ['ID', 'Figure', 'Value', 'Unit', 'Scope', 'As of', 'Source', 'Source ID', 'Certainty', 'Source origin', 'Confidence', 'Last checked'],
+        rows: FIG.map(function (f) { return [f['Figure ID'], f.Figure, f.Value, f.Unit, f.Scope, f['As of'], f.Source, f['Source ID'], f._cert || '', f._orig || '', f.Confidence, f['Last checked']].map(function (x) { return x == null ? '' : String(x); }); }), reg: true } : null;
       /* sources used on this tab */
       var ids = {};
       if (n === 3) P.forEach(function (p) { ids[p.ID] = 1; });
@@ -212,7 +212,7 @@
         return String(s['Cited by (auto)'] || '').split(';').some(function (c) { return ids[norm(c.split('·')[0])]; });
       });
       var tier = function (t) { t = String(t || '').replace(/^T/i, ''); return t ? 'Tier ' + t : ''; };
-      var sources = used.map(function (s) { return { id: s['Source ID'], title: norm(s.Title), publisher: norm(s.Publisher), type: norm(s['Source type']), tier: tier(s.Tier), date: norm(s['Date published']), accessed: norm(s['Date accessed']), status: norm(s['Link status']), url: /^https?:/.test(s.URL || '') ? s.URL : '', used: norm(s['Used by (figure · where)']) }; })
+      var sources = used.map(function (s) { return { id: s['Source ID'], title: norm(s.Title), publisher: norm(s.Publisher), type: norm(s['Source type']), origin: norm(s.Origin || ''), tier: tier(s.Tier), date: norm(s['Date published']), accessed: norm(s['Date accessed']), status: norm(s['Link status']), url: /^https?:/.test(s.URL || '') ? s.URL : '', used: norm(s['Used by (figure · where)']) }; })
         .sort(function (a, b) { return (parseInt(a.id.slice(1), 10) || 0) - (parseInt(b.id.slice(1), 10) || 0); });
       /* charts, computed from the same register */
       var charts = [];
@@ -314,7 +314,7 @@
       }
       tables.forEach(function (t) { if (t && t.rows.length) addTable(t, sheetName(t.name, used)); });
       var S = d.sources;
-      var srcT = { name: 'Sources', cols: ['ID', 'Title', 'Publisher', 'Type', 'Tier', 'Date published', 'Date accessed', 'Link status', 'URL', 'Used by'], rows: S.map(function (s) { return [s.id, s.title, s.publisher, s.type, s.tier, s.date, s.accessed, s.status, s.url, s.used]; }), reg: true };
+      var srcT = { name: 'Sources', cols: ['ID', 'Title', 'Publisher', 'Origin', 'Type', 'Tier', 'Date published', 'Date accessed', 'Link status', 'URL', 'Used by'], rows: S.map(function (s) { return [s.id, s.title, s.publisher, s.origin, s.type, s.tier, s.date, s.accessed, s.status, s.url, s.used]; }), reg: true };
       addTable(srcT, 'Sources', 'FF1863DC');
       /* About sheet */
       about.columns = [{ width: 24 }, { width: 96 }];

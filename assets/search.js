@@ -94,7 +94,7 @@
       var loc = town && prov && fold(town) !== fold(prov) ? town + ', ' + prov : (town || prov);
       var cap = mw ? mw + ' MW' + (basis ? ' ' + basis : '') : '';
       var on = norm(p['Expected online (year)']);
-      var d = { type: 'project', kind: 'Project', title: p.Project || p.ID, country: p.Country || '', tab: 3, url: U('pipeline.html', H({ project: p.ID })),
+      var d = { type: 'project', kind: 'Project', title: p.Project || p.ID, country: p.Country || '', tab: 3, url: U('pipeline.html', H({ project: p.ID })), cert: p._cert || '', orig: p._orig || '',
         meta: [p.ID, loc, p.Developer, on ? 'online ' + on : ''].filter(Boolean), val: cap, badge: p.Stage ? { t: p.Stage, c: 'stage' } : null, pri: 1 };
       d.code = cc(d.country);
       add(d, [F('Project', p.Project, 12), F('ID', p.ID, 10, 1), F('Also known as', p['Also known as'], 9), F('Campus', p['Campus name'], 8), F('Developer', p.Developer, 7), F('Owner', p.Owner, 6), F('Operator', p.Operator, 6), F('End tenant', p['End tenant'], 6),
@@ -116,7 +116,7 @@
       cleanName(v.Investor).forEach(function (n) { co(n, 'Investor', '', v.Title); });
       cleanName(v['Parent company']).forEach(function (n) { co(n, 'Parent company', '', v.Title); });
       var amt = parseFloat(v['Amount (€ m)']);
-      var d = { type: 'deal', kind: 'Investment', title: v.Title, country: v.Country || '', tab: 5, url: U('investment.html', H({ id: v['Investment ID'] })),
+      var d = { type: 'deal', kind: 'Investment', title: v.Title, country: v.Country || '', tab: 5, url: U('investment.html', H({ id: v['Investment ID'] })), cert: v._cert || '', orig: v._orig || '',
         meta: [v.Investor, [v.Kind, v['Investment period']].filter(Boolean).join(' · '), v.Region].filter(Boolean), val: isFinite(amt) ? '€' + amt.toLocaleString('en-GB') + ' m' : '', badge: v.Status ? { t: v.Status, c: 'plain' } : null, pri: 0.95 };
       d.code = cc(d.country);
       add(d, [F('Investment', v.Title, 12), F('ID', v['Investment ID'], 6, 1), F('Investor', v.Investor, 8), F('Parent company', v['Parent company'], 6), F('Covers', v['What it covers'], 3), F('Region', v.Region, 5), F('Municipality', v.Municipality, 5), F('Status', v.Status, 3), F('Kind of deal', v['Kind of deal'], 2),
@@ -149,7 +149,7 @@
     function secOf(sec) { var m = /(\d+\.\d+)/.exec(sec || ''); return m ? m[1] : ''; }
     rowsOf(ch, 'rec-figures').forEach(function (g) {
       var t = tabOf(g['Page section']), pgf = tabPage[t], val = norm(g.Value + ' ' + (g.Unit || ''));
-      var d = { type: 'figure', kind: 'Figure', title: g.Figure, country: g.Country || '', tab: t || 0, url: pgf ? U(pgf, H({ sec: secOf(g['Page section']) })) : U('sources.html'),
+      var d = { type: 'figure', kind: 'Figure', title: g.Figure, country: g.Country || '', tab: t || 0, url: pgf ? U(pgf, H({ sec: secOf(g['Page section']) })) : U('sources.html'), cert: g._cert || '', orig: g._orig || '',
         meta: [g.Scope, g['As of'], g.Topic].filter(Boolean), val: val, badge: g.Confidence ? { t: g.Confidence + ' confidence', c: 'plain' } : null, pri: 0.9 };
       d.code = cc(d.country);
       add(d, [F('Figure', g.Figure, 12), F('ID', g['Figure ID'], 6, 1), F('Topic', g.Topic, 4), F('Scope', g.Scope, 4), F('Value', val, 3), F('As of', g['As of'], 2), F('Source', g.Source, 2), F('Source ID', g['Source ID'], 2, 1), F('Confidence', g.Confidence, 1)]);
@@ -172,7 +172,7 @@
     });
     /* grid nodes and rules */
     rowsOf(ch, 'rec-gridnodes').forEach(function (n) {
-      var d = { type: 'grid', kind: 'Grid node', title: n.Node, country: n.Country || '', tab: 4, url: U('energy.html', H({ find: n.Node, sec: '4.4 Grid connection' })),
+      var d = { type: 'grid', kind: 'Grid node', title: n.Node, country: n.Country || '', tab: 4, url: U('energy.html', H({ find: n.Node, sec: '4.4 Grid connection' })), cert: n._cert || '', orig: n._orig || '',
         meta: [n['Voltage (kV)'] ? n['Voltage (kV)'] + ' kV' : '', n.Operator, n.Region].filter(Boolean), val: '', badge: n.Status ? { t: n.Status, c: 'plain' } : null, pri: 0.9 };
       d.code = cc(d.country);
       add(d, [F('Node', n.Node, 12), F('ID', n['Node ID'], 5, 1), F('Operator', n.Operator, 6), F('Region', n.Region, 5), F('Voltage', n['Voltage (kV)'] ? n['Voltage (kV)'] + ' kV' : '', 3), F('Status', n.Status, 3), F('Note', n.Note, 2)]);
@@ -461,6 +461,7 @@
     var meta = d.meta.map(function (m) { return '<span>' + hl(m) + '</span>'; }).join('<i class="sx-dot">·</i>');
     var ev = cur ? evidence(d) : '';
     var badge = d.badge ? '<span class="sx-pill ' + (d.badge.c === 'stage' ? 'stage s-' + fold(d.badge.t).replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') : 'plain') + '">' + hl(d.badge.t) + '</span>' : '';
+    if ((d.cert || d.orig) && window.Ethos && window.Ethos.intelBadgeHtml) badge += ' ' + window.Ethos.intelBadgeHtml(d.cert, d.orig);
     var where = (d.code ? flagImg(d.code) : '') + (d.tab ? '<span>Tab ' + d.tab + '</span>' : '');
     return '<a class="sx-r" role="option" aria-selected="false" id="sx-o-' + i + '" data-i="' + i + '" href="' + esc(d.url) + '"><span class="sx-ic t-' + d.type + '">' + ico(d.type) + '</span>' +
       '<span class="sx-main"><span class="sx-title">' + hl(d.title) + '<em>' + esc(d.kind === TYPE[d.type].one ? '' : d.kind) + '</em></span><span class="sx-meta">' + meta + '</span>' + ev + '</span>' +

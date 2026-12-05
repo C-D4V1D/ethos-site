@@ -783,13 +783,14 @@ class Component extends DCLogic {
 <div class="lbl">{{ v.field }}</div>
 <div style="font-size:22px;font-weight:700;margin-top:2px;white-space:pre-wrap">{{ v.value }}</div>
 </div>
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><div class="ib-wrap" style="margin-top:10px"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></div></sc-if>
 <div style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;font-weight:600"><span class="dot" style="background:{{ v.tone }}"></span><span>{{ v.status }}</span></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:4px;line-height:1.5">{{ v.statusNote }}</div>
 <sc-if value="{{ v.hasQuote }}" hint-placeholder-val="{{ false }}"><div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>{{ v.quote }}</blockquote></sc-if>
 <sc-if value="{{ v.hasSrc }}" hint-placeholder-val="{{ false }}">
 <div class="lbl" style="margin-top:14px">Source</div>
 <div class="row" style="border-top:0"><button class="lnk" onClick="{{ v.openSrc }}" style="font-weight:600">{{ v.src.id }} · {{ v.src.title }}</button></div>
-<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.tier }} · published {{ v.src.date }}</div>
+<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.originTier }} · published {{ v.src.date }}</div>
 </sc-if>
 <div style="margin-top:12px">
 <sc-for list="{{ v.facts }}" as="f" hint-placeholder-count="3"><div class="row"><span style="color:#626266">{{ f.k }}</span><span style="text-align:right">{{ f.v }}</span></div></sc-for>
@@ -798,6 +799,7 @@ class Component extends DCLogic {
 
 <sc-if value="{{ v.isRecord }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><span class="ib-wrap"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></span></sc-if>
 <span class="mono" style="font-size:11px;padding:3px 7px;border:1px solid #D0D0D0;border-radius:3px">{{ v.coverage }}</span>
 </div>
 <div style="display:flex;gap:10px;margin-top:10px;font-size:11px;color:#626266;flex-wrap:wrap" class="mono">
@@ -873,7 +875,11 @@ class Component extends DCLogic {
   evSrc(tab, id) { const D = this.props.data; const r = D && D.ev && D.ev[tab + '|' + id]; return r && r._src; }
   tone(code) { return { Q: '#12B76A', R: '#1863DC', L: '#1863DC', S: '#8A8A90' }[code] || '#F79009'; }
   code(e) { return e == null ? 'N' : (typeof e === 'string' ? e : e[0]); }
-  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
+  intelStyle(cert) {
+    const m = { Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' }, Illustrative: { bg:'#F4F4F5', fg:'#52525B', bd:'#D4D4D8', bs:'dashed', dot:'#8A8A90' } };
+    return m[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' };
+  }
+  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', origin: s.Origin || '', originTier: [s.Origin, s.Tier].filter(Boolean).join(' · '), date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
   goValue(tab, id, field) { return () => this.push({ kind: 'value', tab, id, field }); }
   goRecord(tab, id) { return () => this.push({ kind: 'record', tab, id }); }
   goSource(id) { return () => this.push({ kind: 'source', id }); }
@@ -886,6 +892,9 @@ class Component extends DCLogic {
     const note = { Q: 'The quote below was checked against the source page before the value was approved.', R: 'Approved, but the exact words were not stored. The research bot re-checks it to add a quote.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; the bot will confirm it with a quote.', N: 'No source or quote is stored for this value yet. It is queued for the research bots; treat it as unverified until it turns green.' }[c];
     const sid = (Array.isArray(e) && e[2]) || (c === 'S' ? this.evSrc(t.tab, t.id) : '') || (t.tab === 'MarketSeries' ? r['Source ID'] : '') || '';
     const src = sid ? this.srcSum(String(sid).split(/[,; ]+/)[0]) : null;
+    const _cert = (Array.isArray(e) && e[10]) || r._cert || (c === 'Q' ? 'Confirmed' : (c === 'N' ? 'Early signal' : 'Reported'));
+    const _orig = (Array.isArray(e) && e[11]) || (src && src.origin) || r._orig || '';
+    const _cs = this.intelStyle(_cert);
     const facts = [];
     if (Array.isArray(e)) {
       if (e[1]) facts.push({ k: 'Review row', v: e[1] });
@@ -903,6 +912,7 @@ class Component extends DCLogic {
     return { kindLabel: 'Proof', title: (r[this.nameCol(t.tab)] || t.id), sub: t.id + ' · ' + t.tab, isValue: true, field: t.field, value: t.shown != null ? String(t.shown) : (r[t.field] || '—'),
       tone: this.tone(c), status, statusNote: note, hasQuote: Array.isArray(e) && !!e[3], quote: Array.isArray(e) ? e[3] || '' : '',
       hasSrc: !!src, src: src || {}, openSrc: src ? this.goSource(src.id) : () => {}, facts, actions,
+      cert: _cert, orig: _orig, hasIntel: !!_cert, hasOrig: !!_orig, certBg: _cs.bg, certFg: _cs.fg, certBd: _cs.bd, certBs: _cs.bs, certDot: _cs.dot,
       buttons: [{ label: 'Whole record', go: this.goRecord(t.tab, t.id) }] };
   }
   recordView(t) {
@@ -927,18 +937,20 @@ class Component extends DCLogic {
     const sids = new Set(); Object.values((D.ev || {})[t.tab + '|' + t.id] || {}).forEach(e => { if (Array.isArray(e) && e[2]) String(e[2]).split(/[,; ]+/).forEach(s => s && sids.add(s)); });
     const rs = this.evSrc(t.tab, t.id); if (rs) String(rs).split(/[,; ]+/).forEach(s => s && sids.add(s));
     (String(r['Source ID'] || r['Source IDs'] || '').match(/S\d{2,3}/g) || []).forEach(s => sids.add(s));
-    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? x.tier : '', open: this.goSource(s) }; });
+    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? (x.originTier || x.tier) : '', open: this.goSource(s) }; });
     const docs = keys.filter(k => /source|url/i.test(k) && this.https(r[k])).map(k => ({ label: k + ' ↗', href: this.https(r[k]), target: '_blank' }));
     const history = (D.changes || []).filter(c => c['Item ID'] === t.id).slice(-8).reverse().map(c => ({ d: c.Date || '', f: c.Field || '', by: (c['Review ID'] || 'no Review ID'), change: (c['Old value'] ? c['Old value'] + ' → ' : '') + (c['New value'] || '') }));
     const pg = this.page(t.tab); const actions = docs.concat([{ label: this.goLabel(t.tab, pg), href: pg[0], target: '_self', go: this.goTo(t.tab, t.id, r) }]);
     const sl = this.sheetLink(t.tab, r._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
+    const _rc = r._cert || ''; const _ro = r._orig || ''; const _rcs = this.intelStyle(_rc);
     return { kindLabel: 'Record', title: r[this.nameCol(t.tab)] || t.id, sub: t.id + ' · ' + t.tab, isRecord: true, coverage: q + ' of ' + n + ' values proven by an exact quote', fields,
+      cert: _rc, orig: _ro, hasIntel: !!_rc, hasOrig: !!_ro, certBg: _rcs.bg, certFg: _rcs.fg, certBd: _rcs.bd, certBs: _rcs.bs, certDot: _rcs.dot,
       hasRelated: related.length > 0, related, hasSources: sources.length > 0, sources, hasHistory: history.length > 0, history, actions, buttons: [] };
   }
   sourceView(t) {
     const D = this.props.data || {}; const s = (D.src || {})[t.id];
     if (!s) return { kindLabel: 'Source', title: t.id, sub: 'Source', isInfo: true, paras: [{ t: t.id + ' is cited in the register but is missing from the Sources tab. It is listed as a problem to fix.' }] };
-    const facts = [['Publisher', s.Publisher], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
+    const facts = [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
     const cited = String(s['Cited by (auto)'] || '').split(';').map(x => x.trim()).filter(x => x && x !== 'not cited by any register value').map(x => {
       const m = x.split(' · '); const id = m[0]; const field = m.slice(1).join(' · '); const tab = this.tabOf(id);
       return { label: x, kind: tab, open: tab ? this.goValue(tab, id, field) : () => {} };
@@ -948,7 +960,7 @@ class Component extends DCLogic {
     const a = this.https(s['Archived URL']); if (a) actions.push({ label: 'Archived copy ↗', href: a, target: '_blank' });
     actions.push({ label: 'Open in Tab 16 Sources', href: 'sources.html', target: '_self', go: { src: t.id } });
     const sl = this.sheetLink('Sources', s._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
-    return { kindLabel: 'Source', title: s.Title || t.id, sub: t.id + ' · ' + (s.Tier || ''), isSource: true, facts,
+    return { kindLabel: 'Source', title: s.Title || t.id, sub: [t.id, s.Origin, s.Tier].filter(Boolean).join(' · '), isSource: true, facts,
       hasQuote: !!(s.quote && s.quote[0]), quote: s.quote ? s.quote[0] : '', quoteFor: s.quote ? ('For ' + s.quote[2] + ' · ' + s.quote[3] + ' (' + s.quote[1] + ')') : '',
       hasCited: cited.length > 0, citedCount: cited.length, cited, hasUsedNote: !!s['Used by (figure · where)'], usedNote: s['Used by (figure · where)'] || '',
       actions: u ? actions : [{ label: 'No link stored yet: queued to find', href: 'sources.html', target: '_self' }].concat(actions), buttons: [] };

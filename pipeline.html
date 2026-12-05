@@ -143,9 +143,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <option value="all">All stages</option><option value="uc">Under construction</option><option value="com">Committed</option><option value="early">In planning / announced</option><option value="st">Stalled</option><option value="un">Unknown</option><option value="op">Operational</option>
 </select></label>
 <span class="chip">Type ▾</span><span class="chip">Region ▾</span><span class="chip">Developer ▾</span><span class="chip">Ethos fit ▾</span><span class="chip">Confidence ▾</span>
-<button class="btn" style="height:34px">Save view</button>
+<button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button>
 <span class="mono" style="font-size:12px;color:#626266;margin-left:auto">{{ shown }}</span>
 </div>
+
+<div style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:10px 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span><span class="lbl" style="display:block;font-size:10px">Headline under construction</span><strong class="num" style="font-size:18px">{{ ucTot }}</strong></span><span style="width:1px;height:26px;background:#E2E2E2"></span><span><span class="lbl" style="display:block;font-size:10px">Headline committed</span><strong class="num" style="font-size:18px">{{ comTot }}</strong></span><span style="font-size:12px;color:#626266">{{ headNote }}</span></div><div class="ib-leg"><span class="ib-cert c-conf"><i></i>Confirmed</span><span class="ib-cert c-rep"><i></i>Reported</span><span class="ib-cert c-sig"><i></i>Early signal</span><span class="ib-cert c-est"><i></i>Estimate</span></div></div>
 
 <sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
 <section aria-label="Project table" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;overflow-x:auto">
@@ -159,7 +161,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <th style="padding:10px 8px;font-weight:600">Online</th>
 <th style="padding:10px 8px;font-weight:600">M&amp;E designer<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Ethos fit<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative in this mockup.</span></details></th>
-<th style="padding:10px 8px;font-weight:600">Confidence<details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
+<th style="padding:10px 8px;font-weight:600">Certainty &amp; source<details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Checked</th>
 </tr></thead>
 <tbody>
@@ -173,7 +175,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <td class="mono" style="padding:9px 8px;font-size:12px;white-space:nowrap">{{ r.on }}</td>
 <td style="padding:9px 8px;white-space:nowrap"><span style="color:{{ r.mec }};font-weight:{{ r.mew }}">{{ r.me }}</span></td>
 <td class="mono" style="padding:9px 8px;letter-spacing:1px;white-space:nowrap">{{ r.fit }}</td>
-<td style="padding:9px 8px;white-space:nowrap"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:{{ r.cc }};margin-right:5px"></span>{{ r.conf }}</td>
+<td style="padding:9px 8px;white-space:nowrap"><span class="ib-wrap"><span class="ib-cert" style="background:{{ r.cbg }};color:{{ r.cfg }};border-color:{{ r.cbd }};border-style:{{ r.cbs }}"><i style="background:{{ r.cdot }}"></i>{{ r.cert }}</span><span class="ib-orig">{{ r.orig }}</span></span></td>
 <td class="mono" style="padding:9px 8px;font-size:12px;white-space:nowrap">{{ r.chk }}</td>
 </tr>
 </sc-for>
@@ -233,7 +235,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span class="chip"><strong>{{ c.mw }}</strong>&#160;{{ c.b }}</span>
 <span class="chip">Online {{ c.on }}</span>
 <span class="chip">Fit {{ c.fit }}</span>
-<span class="chip">{{ c.conf }} confidence</span>
+<span class="ib-wrap"><span class="ib-cert" style="background:{{ c.cbg }};color:{{ c.cfg }};border-color:{{ c.cbd }};border-style:{{ c.cbs }}"><i style="background:{{ c.cdot }}"></i>{{ c.cert }}</span><span class="ib-orig">{{ c.orig }}</span></span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
 <button class="btn">☆ Watch</button><button class="btn">Copy link</button><button class="btn">Propose a correction</button><button class="btn">Export one-pager</button><a class="btn" href="#" style="display:inline-flex;align-items:center">Open full page ↗</a>
@@ -323,7 +325,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16,  view:'all', mode:'table', q:'', stf:'all', card:null, target:null }; this.applyGo('Pipeline'); }
+  constructor(p){ super(p); this.state = { src:null, srcY:16,  view:'all', mode:'table', q:'', stf:'all', showEarly:false, card:null, target:null }; this.applyGo('Pipeline'); }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -800,7 +802,9 @@ class Component extends DCLogic {
     const ST = { uc:['Under construction','#1863DC','#FFFFFF'], cl:['Committed · licence','#7FA7EC','#0B2A5B'], cr:['Committed · regional','#7FA7EC','#0B2A5B'], pl:['In planning','#C9D9F6','#0B2A5B'], an:['Announced','#C9D9F6','#0B2A5B'], st:['Stalled','#8A8A90','#FFFFFF'], un:['Unknown','#E2E2E2','#3A3A3F'], op:['Operational','#030303','#FFFFFF'] };
     const grp = { uc:'uc', cl:'com', cr:'com', pl:'early', an:'early', st:'st', un:'un', op:'op' };
     const all = this.data().map(a => ({ id:a[0], n:a[1], dev:a[2], reg:a[3], town:a[4], type:a[5], s:a[6], mw:a[7], b:a[8], on:a[9], permit:a[10], pd:a[11], ev:a[12], cs:a[13], is:a[14], conf:a[15], note:a[16], me:a[17], fit:a[18], flag:a[19] }));
-    all.forEach((x, i) => { const r = this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); });
+    const IS = cert => ({ Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' } }[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' });
+    const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
+    all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; });
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
     const VW = this.t3Views(all), watch = VW.watch, slip = VW.slip;
     const V = [['all','All projects',all.length,p=>true],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
@@ -813,11 +817,23 @@ class Component extends DCLogic {
     if (S.view==='open') list = list.slice().sort((a,b) => (b.fit-a.fit) || (b.mw-a.mw));
     const fitTxt = f => '●'.repeat(f) + '○'.repeat(5-f);
     const cc = { High:'#12B76A', Medium:'#F79009', Low:'#B42318' };
-    const rows = list.map(p => ({ id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: S.card===p.id ? '#EEF3FD' : '#FFFFFF', bgs: S.card===p.id ? '#EEF3FD' : '#FFFFFF', open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }));
+    const earlyAll = all.filter(p => p.early);
+    const baseUc = Math.round(all.filter(p => p.s==='uc' && !p.early).reduce((a,p) => a + (p.mw||0), 0));
+    const earlyUc = Math.round(all.filter(p => p.s==='uc' && p.early).reduce((a,p) => a + (p.mw||0), 0));
+    const baseCom = Math.round(all.filter(p => (p.s==='cl'||p.s==='cr') && !p.early).reduce((a,p) => a + (p.mw||0), 0));
+    const earlyCom = Math.round(all.filter(p => (p.s==='cl'||p.s==='cr') && p.early).reduce((a,p) => a + (p.mw||0), 0));
+    const ucTot = (S.showEarly ? baseUc + earlyUc : baseUc).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyUc ? ' (+' + earlyUc + ' early)' : '');
+    const comTot = (S.showEarly ? baseCom + earlyCom : baseCom).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyCom ? ' (+' + earlyCom + ' early)' : '');
+    const headNote = S.showEarly ? ('Including ' + earlyAll.length + ' early signal / estimate project' + (earlyAll.length===1?'':'s') + ' (' + (earlyUc + earlyCom) + ' MW in UC/Committed)') : ('Confirmed & Reported only · ' + earlyAll.length + ' early signal / estimate' + (earlyAll.length===1?'':'s') + ' excluded from totals');
+    const rows = list.map(p => { const cs = IS(p.cert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
     const TG = this.t3Gantt(all, ST), gantt = TG.gantt;
     const c = this.t3Card(S.card, all, isOpen, ST, fitTxt);
+    const _ca = all.find(x => x.id === c.id) || {}; const _ccs = IS(_ca.cert || 'Reported');
+    c.cert = _ca.cert || 'Reported'; c.orig = _ca.orig || 'Primary'; c.cbg = _ccs.bg; c.cfg = _ccs.fg; c.cbd = _ccs.bd; c.cbs = _ccs.bs; c.cdot = _ccs.dot;
     const otherNote = S.mode==='map' ? 'Pins coloured by stage and sized by MW, grouped when zoomed out, with a grid-substation layer from Tab 4. Clicking a pin opens the same project card.' : 'One column per stage with a card for each project (MW and basis), read-only. Links to the movements chart in Tab 2.1.';
-    return this.wire({ views, modes, rows, gantt, c, q:S.q, stf:S.stf, shown: list.length + ' of ' + all.length + ' shown',
+    return this.wire({ views, modes, rows, gantt, c, q:S.q, stf:S.stf, showEarly: S.showEarly, earlyN: earlyAll.length,
+      toggleEarly: () => this.setState({ showEarly: !S.showEarly }), ucTot, comTot, headNote,
+      shown: list.length + ' of ' + all.length + ' shown',
       setQ: (e) => this.setState({ q: e.target.value }), setSt: (e) => this.setState({ stf: e.target.value }),
       isTable: S.mode==='table', isTimeline: S.mode==='timeline', isOther: S.mode==='map' || S.mode==='board', modeName: S.mode==='map' ? 'Map' : 'Stage board', otherNote,
       isOpen: S.view==='open', openCount: all.filter(isOpen).length,
@@ -849,13 +865,14 @@ class Component extends DCLogic {
 <div class="lbl">{{ v.field }}</div>
 <div style="font-size:22px;font-weight:700;margin-top:2px;white-space:pre-wrap">{{ v.value }}</div>
 </div>
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><div class="ib-wrap" style="margin-top:10px"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></div></sc-if>
 <div style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;font-weight:600"><span class="dot" style="background:{{ v.tone }}"></span><span>{{ v.status }}</span></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:4px;line-height:1.5">{{ v.statusNote }}</div>
 <sc-if value="{{ v.hasQuote }}" hint-placeholder-val="{{ false }}"><div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>{{ v.quote }}</blockquote></sc-if>
 <sc-if value="{{ v.hasSrc }}" hint-placeholder-val="{{ false }}">
 <div class="lbl" style="margin-top:14px">Source</div>
 <div class="row" style="border-top:0"><button class="lnk" onClick="{{ v.openSrc }}" style="font-weight:600">{{ v.src.id }} · {{ v.src.title }}</button></div>
-<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.tier }} · published {{ v.src.date }}</div>
+<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.originTier }} · published {{ v.src.date }}</div>
 </sc-if>
 <div style="margin-top:12px">
 <sc-for list="{{ v.facts }}" as="f" hint-placeholder-count="3"><div class="row"><span style="color:#626266">{{ f.k }}</span><span style="text-align:right">{{ f.v }}</span></div></sc-for>
@@ -864,6 +881,7 @@ class Component extends DCLogic {
 
 <sc-if value="{{ v.isRecord }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><span class="ib-wrap"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></span></sc-if>
 <span class="mono" style="font-size:11px;padding:3px 7px;border:1px solid #D0D0D0;border-radius:3px">{{ v.coverage }}</span>
 </div>
 <div style="display:flex;gap:10px;margin-top:10px;font-size:11px;color:#626266;flex-wrap:wrap" class="mono">
@@ -939,7 +957,11 @@ class Component extends DCLogic {
   evSrc(tab, id) { const D = this.props.data; const r = D && D.ev && D.ev[tab + '|' + id]; return r && r._src; }
   tone(code) { return { Q: '#12B76A', R: '#1863DC', L: '#1863DC', S: '#8A8A90' }[code] || '#F79009'; }
   code(e) { return e == null ? 'N' : (typeof e === 'string' ? e : e[0]); }
-  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
+  intelStyle(cert) {
+    const m = { Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' }, Illustrative: { bg:'#F4F4F5', fg:'#52525B', bd:'#D4D4D8', bs:'dashed', dot:'#8A8A90' } };
+    return m[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' };
+  }
+  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', origin: s.Origin || '', originTier: [s.Origin, s.Tier].filter(Boolean).join(' · '), date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
   goValue(tab, id, field) { return () => this.push({ kind: 'value', tab, id, field }); }
   goRecord(tab, id) { return () => this.push({ kind: 'record', tab, id }); }
   goSource(id) { return () => this.push({ kind: 'source', id }); }
@@ -952,6 +974,9 @@ class Component extends DCLogic {
     const note = { Q: 'The quote below was checked against the source page before the value was approved.', R: 'Approved, but the exact words were not stored. The research bot re-checks it to add a quote.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; the bot will confirm it with a quote.', N: 'No source or quote is stored for this value yet. It is queued for the research bots; treat it as unverified until it turns green.' }[c];
     const sid = (Array.isArray(e) && e[2]) || (c === 'S' ? this.evSrc(t.tab, t.id) : '') || (t.tab === 'MarketSeries' ? r['Source ID'] : '') || '';
     const src = sid ? this.srcSum(String(sid).split(/[,; ]+/)[0]) : null;
+    const _cert = (Array.isArray(e) && e[10]) || r._cert || (c === 'Q' ? 'Confirmed' : (c === 'N' ? 'Early signal' : 'Reported'));
+    const _orig = (Array.isArray(e) && e[11]) || (src && src.origin) || r._orig || '';
+    const _cs = this.intelStyle(_cert);
     const facts = [];
     if (Array.isArray(e)) {
       if (e[1]) facts.push({ k: 'Review row', v: e[1] });
@@ -969,6 +994,7 @@ class Component extends DCLogic {
     return { kindLabel: 'Proof', title: (r[this.nameCol(t.tab)] || t.id), sub: t.id + ' · ' + t.tab, isValue: true, field: t.field, value: t.shown != null ? String(t.shown) : (r[t.field] || '—'),
       tone: this.tone(c), status, statusNote: note, hasQuote: Array.isArray(e) && !!e[3], quote: Array.isArray(e) ? e[3] || '' : '',
       hasSrc: !!src, src: src || {}, openSrc: src ? this.goSource(src.id) : () => {}, facts, actions,
+      cert: _cert, orig: _orig, hasIntel: !!_cert, hasOrig: !!_orig, certBg: _cs.bg, certFg: _cs.fg, certBd: _cs.bd, certBs: _cs.bs, certDot: _cs.dot,
       buttons: [{ label: 'Whole record', go: this.goRecord(t.tab, t.id) }] };
   }
   recordView(t) {
@@ -993,18 +1019,20 @@ class Component extends DCLogic {
     const sids = new Set(); Object.values((D.ev || {})[t.tab + '|' + t.id] || {}).forEach(e => { if (Array.isArray(e) && e[2]) String(e[2]).split(/[,; ]+/).forEach(s => s && sids.add(s)); });
     const rs = this.evSrc(t.tab, t.id); if (rs) String(rs).split(/[,; ]+/).forEach(s => s && sids.add(s));
     (String(r['Source ID'] || r['Source IDs'] || '').match(/S\d{2,3}/g) || []).forEach(s => sids.add(s));
-    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? x.tier : '', open: this.goSource(s) }; });
+    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? (x.originTier || x.tier) : '', open: this.goSource(s) }; });
     const docs = keys.filter(k => /source|url/i.test(k) && this.https(r[k])).map(k => ({ label: k + ' ↗', href: this.https(r[k]), target: '_blank' }));
     const history = (D.changes || []).filter(c => c['Item ID'] === t.id).slice(-8).reverse().map(c => ({ d: c.Date || '', f: c.Field || '', by: (c['Review ID'] || 'no Review ID'), change: (c['Old value'] ? c['Old value'] + ' → ' : '') + (c['New value'] || '') }));
     const pg = this.page(t.tab); const actions = docs.concat([{ label: this.goLabel(t.tab, pg), href: pg[0], target: '_self', go: this.goTo(t.tab, t.id, r) }]);
     const sl = this.sheetLink(t.tab, r._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
+    const _rc = r._cert || ''; const _ro = r._orig || ''; const _rcs = this.intelStyle(_rc);
     return { kindLabel: 'Record', title: r[this.nameCol(t.tab)] || t.id, sub: t.id + ' · ' + t.tab, isRecord: true, coverage: q + ' of ' + n + ' values proven by an exact quote', fields,
+      cert: _rc, orig: _ro, hasIntel: !!_rc, hasOrig: !!_ro, certBg: _rcs.bg, certFg: _rcs.fg, certBd: _rcs.bd, certBs: _rcs.bs, certDot: _rcs.dot,
       hasRelated: related.length > 0, related, hasSources: sources.length > 0, sources, hasHistory: history.length > 0, history, actions, buttons: [] };
   }
   sourceView(t) {
     const D = this.props.data || {}; const s = (D.src || {})[t.id];
     if (!s) return { kindLabel: 'Source', title: t.id, sub: 'Source', isInfo: true, paras: [{ t: t.id + ' is cited in the register but is missing from the Sources tab. It is listed as a problem to fix.' }] };
-    const facts = [['Publisher', s.Publisher], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
+    const facts = [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
     const cited = String(s['Cited by (auto)'] || '').split(';').map(x => x.trim()).filter(x => x && x !== 'not cited by any register value').map(x => {
       const m = x.split(' · '); const id = m[0]; const field = m.slice(1).join(' · '); const tab = this.tabOf(id);
       return { label: x, kind: tab, open: tab ? this.goValue(tab, id, field) : () => {} };
@@ -1014,7 +1042,7 @@ class Component extends DCLogic {
     const a = this.https(s['Archived URL']); if (a) actions.push({ label: 'Archived copy ↗', href: a, target: '_blank' });
     actions.push({ label: 'Open in Tab 16 Sources', href: 'sources.html', target: '_self', go: { src: t.id } });
     const sl = this.sheetLink('Sources', s._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
-    return { kindLabel: 'Source', title: s.Title || t.id, sub: t.id + ' · ' + (s.Tier || ''), isSource: true, facts,
+    return { kindLabel: 'Source', title: s.Title || t.id, sub: [t.id, s.Origin, s.Tier].filter(Boolean).join(' · '), isSource: true, facts,
       hasQuote: !!(s.quote && s.quote[0]), quote: s.quote ? s.quote[0] : '', quoteFor: s.quote ? ('For ' + s.quote[2] + ' · ' + s.quote[3] + ' (' + s.quote[1] + ')') : '',
       hasCited: cited.length > 0, citedCount: cited.length, cited, hasUsedNote: !!s['Used by (figure · where)'], usedNote: s['Used by (figure · where)'] || '',
       actions: u ? actions : [{ label: 'No link stored yet: queued to find', href: 'sources.html', target: '_self' }].concat(actions), buttons: [] };

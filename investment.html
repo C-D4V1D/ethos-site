@@ -121,7 +121,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 <sc-if value="{{ invOpen }}" hint-placeholder-val="{{ false }}">
 <div class="icard" role="dialog" aria-label="Investment" style="top:{{ ic.y }};left:{{ ic.x }}">
-<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div class="mono" style="font-size:11px;color:#626266">{{ ic.id }} · {{ ic.conf }} confidence</div><button onClick="{{ closeInv }}" aria-label="Close investment card" style="border:0;background:none;font-size:14px;padding:0 2px;line-height:1">✕</button></div>
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="mono" style="font-size:11px;color:#626266">{{ ic.id }}</span><span class="ib-wrap"><span class="ib-cert" style="background:{{ ic.cbg }};color:{{ ic.cfg }};border-color:{{ ic.cbd }};border-style:{{ ic.cbs }}"><i style="background:{{ ic.cdot }}"></i>{{ ic.cert }}</span><span class="ib-orig">{{ ic.orig }}</span></span></div><button onClick="{{ closeInv }}" aria-label="Close investment card" style="border:0;background:none;font-size:14px;padding:0 2px;line-height:1">✕</button></div>
 <div style="font-size:17px;font-weight:700;margin-top:6px;line-height:1.3">{{ ic.t }}</div>
 <div class="clk num" style="font-size:24px;font-weight:700;margin-top:6px" onClick="{{ ic.proof }}">{{ ic.amt }}</div>
 <dl style="display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 10px;margin:10px 0 0;font-size:12px">
@@ -150,9 +150,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="5.1 Investment register" class="card" style="padding:0;overflow-x:auto">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
 <div><div class="lbl">5.1</div><h2 class="sec">Investment register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">One row per investment decision. Every figure here comes from the Investments tab of the register and was approved through the Review tab with a quote from its source. Click an investment to see all its details.</span></details></h2></div>
-<div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap">
-<sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for>
-</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button></div></div>
 <table style="width:100%;min-width:1060px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
 <th style="padding:10px 12px 10px 20px;font-weight:600">Investment</th>
@@ -168,7 +166,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
 <tr style="border-top:1px solid #EDEDED">
-<td style="padding:10px 12px 10px 20px"><button class="rowb" onClick="{{ r.open }}">{{ r.t }}</button><div style="font-size:12px;color:#626266;margin-top:2px">{{ r.inv }} · <span class="mono" style="font-size:11px">{{ r.id }}</span></div></td>
+<td style="padding:10px 12px 10px 20px"><button class="rowb" onClick="{{ r.open }}">{{ r.t }}</button><div style="font-size:12px;color:#626266;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span>{{ r.inv }} · <span class="mono" style="font-size:11px">{{ r.id }}</span></span><span class="ib-wrap"><span class="ib-cert" style="background:{{ r.cbg }};color:{{ r.cfg }};border-color:{{ r.cbd }};border-style:{{ r.cbs }}"><i style="background:{{ r.cdot }}"></i>{{ r.cert }}</span><span class="ib-orig">{{ r.orig }}</span></span></div></td>
 <td style="padding:10px 8px">{{ r.type }}</td>
 <td style="padding:10px 8px;text-align:right" class="num"><strong class="clk" style="" onClick="{{ r.proof }}">{{ r.amt }}</strong></td>
 <td style="padding:10px 8px">{{ r.kind }}</td>
@@ -265,7 +263,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16, inv:null, invY:16, invX:8, sf:'all', target:null }; this.applyGo('Investment'); }
+  constructor(p){ super(p); this.state = { src:null, srcY:16, inv:null, invY:16, invX:8, sf:'all', showEarly:false, target:null }; this.applyGo('Investment'); }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -428,7 +426,11 @@ class Component extends DCLogic {
     const eur = v => '€' + Math.round(v).toLocaleString('en-GB') + ' m';
     const bn = v => '€' + (v/1000).toLocaleString('en-GB', { minimumFractionDigits:1, maximumFractionDigits:1 }) + ' bn';
     const sum = (l, f) => l.reduce((a, x) => a + (f ? f(x) : x.amt), 0);
-    const H = all.filter(x => x.h), B = all.filter(x => x.b);
+    const IS = cert => ({ Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' } }[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' });
+    const IBY = {}; this.recs('investments').forEach(r => { if (r['Investment ID']) IBY[r['Investment ID']] = r; });
+    all.forEach(x => { const r = IBY[x.id] || {}; x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || 'Primary'; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; });
+    const earlyAll = all.filter(x => x.early);
+    const H = all.filter(x => x.h && (S.showEarly || !x.early)), B = all.filter(x => x.b && (S.showEarly || !x.early));
     const calc = (title, value, formula, xs) => this.ivCalc(title, value, formula, xs.map(x => ({ label: x.id + ' · ' + x.t, value: eur(x.amt), tab: 'Investments', id: x.id, field: 'Amount (€ m)' })));
     const proof = (id, field) => this.ivProof('Investments', id, field);
     const headT = sum(H), buildT = sum(B);
@@ -442,7 +444,7 @@ class Component extends DCLogic {
     const SF = [['all','All'],['Committed','Committed'],['Under way','Under way'],['Announced','Announced']];
     const sfilt = SF.map(f => { const on = S.sf===f[0]; return { n:f[1], c: f[0]==='all' ? all.length : all.filter(x => x.st===f[0]).length, bg:on?'#030303':'#FFFFFF', fg:on?'#FFFFFF':'#030303', bd:on?'#030303':'#D0D0D0', pick: () => this.setState({ sf:f[0] }) }; });
     const list = all.filter(x => S.sf==='all' || x.st===S.sf).slice().sort((a,b) => b.amt - a.amt);
-    const rows = list.map(x => ({ id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), kind:x.kind, st:x.st, sbg:STC[x.st][0], sfg:STC[x.st][1], reg:x.reg, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:SR[x.src][3], proof: proof(x.id, 'Amount (€ m)'), os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }) }));
+    const rows = list.map(x => { const cs = IS(x.cert); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), kind:x.kind, st:x.st, sbg:STC[x.st][0], sfg:STC[x.st][1], reg:x.reg, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:SR[x.src][3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }) }; });
     const grp = (keyf, l) => { const m = {}; l.forEach(x => { const k = keyf(x); m[k] = (m[k]||0) + x.amt; }); return Object.keys(m).map(k => [k, m[k]]).sort((a,b) => b[1]-a[1]); };
     const mk = (pairs, tot, pct, kf) => { const mx = Math.max.apply(null, pairs.map(p => p[1]).concat([1])); return pairs.map(p => ({ n:p[0], w: Math.max(1, Math.round(p[1]/mx*100)) + '%', v: eur(p[1]) + (pct ? ' · ' + Math.round(p[1]/tot*100) + '%' : ''), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments in this group.', H.filter(x => kf(x) === p[0])) })); };
     const JN = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
@@ -469,7 +471,7 @@ class Component extends DCLogic {
     const bigX = H.slice().sort((a,b) => b.amt-a.amt)[0], smX = H.slice().sort((a,b) => a.amt-b.amt)[0];
     const ma = this.ivMA(), clim = this.ivClim(all.length), FEE = this.ivFee(buildT, B, eur, bn), fee = FEE.fee, OF = this.ivOpenFirst(), EO = this.ivEthos(OF.names);
     const x = all.find(i => i.id===S.inv) || all[0];
-    const ic = { id:x.id, t:x.t, conf:x.conf, amt: eur(x.amt), proof: proof(x.id, 'Amount (€ m)'), sid:x.src, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src }), y:(S.invY||16)+'px', x:(S.invX||8)+'px',
+    const _ics = IS(x.cert); const ic = { id:x.id, t:x.t, conf:x.conf, cert:x.cert, orig:x.orig, cbg:_ics.bg, cfg:_ics.fg, cbd:_ics.bd, cbs:_ics.bs, cdot:_ics.dot, amt: eur(x.amt), proof: proof(x.id, 'Amount (€ m)'), sid:x.src, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src }), y:(S.invY||16)+'px', x:(S.invX||8)+'px',
       facts: [['Investor', x.inv], ['Parent', x.par], ['Investor type', x.type + ' · ' + x.home], ['What it covers', x.cov], ['Kind of deal', x.kind], ['Status', x.st], ['Date', x.when], ['Where', x.town + ', ' + x.reg], ['MW', x.mw ? x.mw + ' MW · ' + (x.mwb==='?' ? 'basis not stated' : x.mwb) : 'Not stated'], ['Public support', x.sup || 'None recorded'], ['In totals', (x.h?'Headline':'') + (x.h&&x.b?' and ':'') + (x.b?'build value':'') + (x.why ? ' · ' + x.why : '')], ['Projects', x.proj], ['Notes', x.note || 'None']].map(f => ({ k:f[0], v:f[1] })) };
     const ASOF = String(this.reg().asof || '').slice(0, 10), yearAgo = (Number(ASOF.slice(0, 4)) - 1) + ASOF.slice(4);
     const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -482,7 +484,7 @@ class Component extends DCLogic {
     const nDated = all.filter(x => x.first).length;
     const entEmpty = entrants.length ? '' : (nDated ? 'No investor entered in the last 12 months.'
       : 'No entry dates loaded yet. The research bot is finding each investor\u2019s first data-centre investment here (' + all.length + ' investors queued).');
-    return this.wire({ regDate: this.dayTxt(String(this.reg().asof || '').slice(0, 10)), side: this.ivSide(), nrows: all.length, feePct: FEE.pct, openNames: EO.names, ofPre: EO.pre, ofPost: EO.post, openFirstOpen: OF.open,
+    return this.wire({ showEarly: S.showEarly, earlyN: earlyAll.length, toggleEarly: () => this.setState({ showEarly: !S.showEarly }), regDate: this.dayTxt(String(this.reg().asof || '').slice(0, 10)), side: this.ivSide(), nrows: all.length, feePct: FEE.pct, openNames: EO.names, ofPre: EO.pre, ofPost: EO.post, openFirstOpen: OF.open,
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
       h1Open: kpis[0].open, h1: bn(headT) + ' announced across ' + H.length + ' investments', kpis, sfilt, rows, shownTot: Math.round(sum(list)).toLocaleString('en-GB'), shownOpen: calc('Total shown', eur(sum(list)), 'Sum of Amount (€ m) for the investments in the table (current filter).', list), shownN: list.length + ' of ' + all.length + ' investments', bars, top, med: eur(med), mean: eur(headT/n), medOpen: calc('Median', eur(med), 'Middle value of the sorted headline amounts (mean of the two middle ones when the count is even).', H), meanOpen: calc('Mean', eur(headT/n), 'Headline total ÷ number of headline investments (' + n + ').', H), big: bigX.inv + ' · ' + eur(bigX.amt), small: smX.inv + ' · ' + eur(smX.amt), bigOpen: calc('Largest', eur(bigX.amt), 'Largest amount among headline investments.', [bigX]), smallOpen: calc('Smallest', eur(smX.amt), 'Smallest amount among headline investments.', [smX]),
       gap: eur(sum(notStarted)), gapOpen: calc('Investment vs delivery gap', eur(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured (no construction start recorded). Share of headline: ' + Math.round(sum(notStarted)/headT*100) + '%.', notStarted), gapTxt: Math.round(sum(notStarted)/headT*100) + '% of the headline has no construction start recorded.', gapList: notStarted.sort((a,b)=>b.amt-a.amt).map(i => i.inv + ' · ' + eur(i.amt) + ' · ' + i.st), ma, clim, fee,
@@ -508,13 +510,14 @@ class Component extends DCLogic {
 <div class="lbl">{{ v.field }}</div>
 <div style="font-size:22px;font-weight:700;margin-top:2px;white-space:pre-wrap">{{ v.value }}</div>
 </div>
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><div class="ib-wrap" style="margin-top:10px"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></div></sc-if>
 <div style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;font-weight:600"><span class="dot" style="background:{{ v.tone }}"></span><span>{{ v.status }}</span></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:4px;line-height:1.5">{{ v.statusNote }}</div>
 <sc-if value="{{ v.hasQuote }}" hint-placeholder-val="{{ false }}"><div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>{{ v.quote }}</blockquote></sc-if>
 <sc-if value="{{ v.hasSrc }}" hint-placeholder-val="{{ false }}">
 <div class="lbl" style="margin-top:14px">Source</div>
 <div class="row" style="border-top:0"><button class="lnk" onClick="{{ v.openSrc }}" style="font-weight:600">{{ v.src.id }} · {{ v.src.title }}</button></div>
-<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.tier }} · published {{ v.src.date }}</div>
+<div style="font-size:12px;color:#3A3A3F">{{ v.src.pub }} · {{ v.src.originTier }} · published {{ v.src.date }}</div>
 </sc-if>
 <div style="margin-top:12px">
 <sc-for list="{{ v.facts }}" as="f" hint-placeholder-count="3"><div class="row"><span style="color:#626266">{{ f.k }}</span><span style="text-align:right">{{ f.v }}</span></div></sc-for>
@@ -523,6 +526,7 @@ class Component extends DCLogic {
 
 <sc-if value="{{ v.isRecord }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<sc-if value="{{ v.hasIntel }}" hint-placeholder-val="{{ false }}"><span class="ib-wrap"><span class="ib-cert" style="background:{{ v.certBg }};color:{{ v.certFg }};border-color:{{ v.certBd }};border-style:{{ v.certBs }}"><i style="background:{{ v.certDot }}"></i>{{ v.cert }}</span><sc-if value="{{ v.hasOrig }}" hint-placeholder-val="{{ false }}"><span class="ib-orig">{{ v.orig }}</span></sc-if></span></sc-if>
 <span class="mono" style="font-size:11px;padding:3px 7px;border:1px solid #D0D0D0;border-radius:3px">{{ v.coverage }}</span>
 </div>
 <div style="display:flex;gap:10px;margin-top:10px;font-size:11px;color:#626266;flex-wrap:wrap" class="mono">
@@ -598,7 +602,11 @@ class Component extends DCLogic {
   evSrc(tab, id) { const D = this.props.data; const r = D && D.ev && D.ev[tab + '|' + id]; return r && r._src; }
   tone(code) { return { Q: '#12B76A', R: '#1863DC', L: '#1863DC', S: '#8A8A90' }[code] || '#F79009'; }
   code(e) { return e == null ? 'N' : (typeof e === 'string' ? e : e[0]); }
-  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
+  intelStyle(cert) {
+    const m = { Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' }, Illustrative: { bg:'#F4F4F5', fg:'#52525B', bd:'#D4D4D8', bs:'dashed', dot:'#8A8A90' } };
+    return m[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' };
+  }
+  srcSum(id) { const D = this.props.data; const s = D && D.src && D.src[id]; return s ? { id, title: s.Title || '', pub: s.Publisher || '', tier: s.Tier || '', origin: s.Origin || '', originTier: [s.Origin, s.Tier].filter(Boolean).join(' · '), date: s['Date published'] || 'not stated', url: this.https(s.URL || s['Archived URL']), row: s._row } : null; }
   goValue(tab, id, field) { return () => this.push({ kind: 'value', tab, id, field }); }
   goRecord(tab, id) { return () => this.push({ kind: 'record', tab, id }); }
   goSource(id) { return () => this.push({ kind: 'source', id }); }
@@ -611,6 +619,9 @@ class Component extends DCLogic {
     const note = { Q: 'The quote below was checked against the source page before the value was approved.', R: 'Approved, but the exact words were not stored. The research bot re-checks it to add a quote.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; the bot will confirm it with a quote.', N: 'No source or quote is stored for this value yet. It is queued for the research bots; treat it as unverified until it turns green.' }[c];
     const sid = (Array.isArray(e) && e[2]) || (c === 'S' ? this.evSrc(t.tab, t.id) : '') || (t.tab === 'MarketSeries' ? r['Source ID'] : '') || '';
     const src = sid ? this.srcSum(String(sid).split(/[,; ]+/)[0]) : null;
+    const _cert = (Array.isArray(e) && e[10]) || r._cert || (c === 'Q' ? 'Confirmed' : (c === 'N' ? 'Early signal' : 'Reported'));
+    const _orig = (Array.isArray(e) && e[11]) || (src && src.origin) || r._orig || '';
+    const _cs = this.intelStyle(_cert);
     const facts = [];
     if (Array.isArray(e)) {
       if (e[1]) facts.push({ k: 'Review row', v: e[1] });
@@ -628,6 +639,7 @@ class Component extends DCLogic {
     return { kindLabel: 'Proof', title: (r[this.nameCol(t.tab)] || t.id), sub: t.id + ' · ' + t.tab, isValue: true, field: t.field, value: t.shown != null ? String(t.shown) : (r[t.field] || '—'),
       tone: this.tone(c), status, statusNote: note, hasQuote: Array.isArray(e) && !!e[3], quote: Array.isArray(e) ? e[3] || '' : '',
       hasSrc: !!src, src: src || {}, openSrc: src ? this.goSource(src.id) : () => {}, facts, actions,
+      cert: _cert, orig: _orig, hasIntel: !!_cert, hasOrig: !!_orig, certBg: _cs.bg, certFg: _cs.fg, certBd: _cs.bd, certBs: _cs.bs, certDot: _cs.dot,
       buttons: [{ label: 'Whole record', go: this.goRecord(t.tab, t.id) }] };
   }
   recordView(t) {
@@ -652,18 +664,20 @@ class Component extends DCLogic {
     const sids = new Set(); Object.values((D.ev || {})[t.tab + '|' + t.id] || {}).forEach(e => { if (Array.isArray(e) && e[2]) String(e[2]).split(/[,; ]+/).forEach(s => s && sids.add(s)); });
     const rs = this.evSrc(t.tab, t.id); if (rs) String(rs).split(/[,; ]+/).forEach(s => s && sids.add(s));
     (String(r['Source ID'] || r['Source IDs'] || '').match(/S\d{2,3}/g) || []).forEach(s => sids.add(s));
-    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? x.tier : '', open: this.goSource(s) }; });
+    const sources = [...sids].map(s => { const x = this.srcSum(s); return { label: s + ' · ' + (x ? x.title : 'not in Sources'), tier: x ? (x.originTier || x.tier) : '', open: this.goSource(s) }; });
     const docs = keys.filter(k => /source|url/i.test(k) && this.https(r[k])).map(k => ({ label: k + ' ↗', href: this.https(r[k]), target: '_blank' }));
     const history = (D.changes || []).filter(c => c['Item ID'] === t.id).slice(-8).reverse().map(c => ({ d: c.Date || '', f: c.Field || '', by: (c['Review ID'] || 'no Review ID'), change: (c['Old value'] ? c['Old value'] + ' → ' : '') + (c['New value'] || '') }));
     const pg = this.page(t.tab); const actions = docs.concat([{ label: this.goLabel(t.tab, pg), href: pg[0], target: '_self', go: this.goTo(t.tab, t.id, r) }]);
     const sl = this.sheetLink(t.tab, r._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
+    const _rc = r._cert || ''; const _ro = r._orig || ''; const _rcs = this.intelStyle(_rc);
     return { kindLabel: 'Record', title: r[this.nameCol(t.tab)] || t.id, sub: t.id + ' · ' + t.tab, isRecord: true, coverage: q + ' of ' + n + ' values proven by an exact quote', fields,
+      cert: _rc, orig: _ro, hasIntel: !!_rc, hasOrig: !!_ro, certBg: _rcs.bg, certFg: _rcs.fg, certBd: _rcs.bd, certBs: _rcs.bs, certDot: _rcs.dot,
       hasRelated: related.length > 0, related, hasSources: sources.length > 0, sources, hasHistory: history.length > 0, history, actions, buttons: [] };
   }
   sourceView(t) {
     const D = this.props.data || {}; const s = (D.src || {})[t.id];
     if (!s) return { kindLabel: 'Source', title: t.id, sub: 'Source', isInfo: true, paras: [{ t: t.id + ' is cited in the register but is missing from the Sources tab. It is listed as a problem to fix.' }] };
-    const facts = [['Publisher', s.Publisher], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
+    const facts = [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(x => x[1]).map(x => ({ k: x[0], v: x[1] }));
     const cited = String(s['Cited by (auto)'] || '').split(';').map(x => x.trim()).filter(x => x && x !== 'not cited by any register value').map(x => {
       const m = x.split(' · '); const id = m[0]; const field = m.slice(1).join(' · '); const tab = this.tabOf(id);
       return { label: x, kind: tab, open: tab ? this.goValue(tab, id, field) : () => {} };
@@ -673,7 +687,7 @@ class Component extends DCLogic {
     const a = this.https(s['Archived URL']); if (a) actions.push({ label: 'Archived copy ↗', href: a, target: '_blank' });
     actions.push({ label: 'Open in Tab 16 Sources', href: 'sources.html', target: '_self', go: { src: t.id } });
     const sl = this.sheetLink('Sources', s._row); if (sl) actions.push({ label: 'Row in the Sheet ↗', href: sl, target: '_blank' });
-    return { kindLabel: 'Source', title: s.Title || t.id, sub: t.id + ' · ' + (s.Tier || ''), isSource: true, facts,
+    return { kindLabel: 'Source', title: s.Title || t.id, sub: [t.id, s.Origin, s.Tier].filter(Boolean).join(' · '), isSource: true, facts,
       hasQuote: !!(s.quote && s.quote[0]), quote: s.quote ? s.quote[0] : '', quoteFor: s.quote ? ('For ' + s.quote[2] + ' · ' + s.quote[3] + ' (' + s.quote[1] + ')') : '',
       hasCited: cited.length > 0, citedCount: cited.length, cited, hasUsedNote: !!s['Used by (figure · where)'], usedNote: s['Used by (figure · where)'] || '',
       actions: u ? actions : [{ label: 'No link stored yet: queued to find', href: 'sources.html', target: '_self' }].concat(actions), buttons: [] };

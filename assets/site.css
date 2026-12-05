@@ -100,3 +100,23 @@ html.eh-sheet-open #eh-scrim{display:block}
   #m-bar .mb-ctry .eh-flag{width:20px;height:15px}
   #m-bar .mb-ctry .sc{font:11px 'Space Mono',monospace;color:#CBB7F7;font-weight:400}
 }
+
+/* Two-part intelligence badges: Certainty + Source origin */
+.ib-wrap{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;vertical-align:middle}
+.ib-cert{display:inline-flex;align-items:center;gap:4px;font:600 11px/1.2 'Hanken Grotesk',sans-serif;padding:2px 7px;border-radius:99px;white-space:nowrap;border:1px solid #D0D0D4;background:#F4F4F5;color:#3A3A3F}
+.ib-cert i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none}
+.ib-cert.c-conf{background:#ECFDF3;color:#067647;border-color:#A6F4C5}.ib-cert.c-conf i{background:#12B76A}
+.ib-cert.c-rep{background:#EFF8FF;color:#175CD3;border-color:#B2DDFF}.ib-cert.c-rep i{background:#1863DC}
+.ib-cert.c-sig{background:#FFFAEB;color:#B54708;border-color:#FEDF89}.ib-cert.c-sig i{background:#F79009}
+.ib-cert.c-est{background:#F4F3FF;color:#5925DC;border:1px dashed #BDB4FE}.ib-cert.c-est i{background:#7A5AF8}
+.ib-cert.c-ill{background:#F4F4F5;color:#52525B;border:1px dashed #D4D4D8}.ib-cert.c-ill i{background:#8A8A90}
+.ib-orig{display:inline-block;font:10.5px/1.2 'Space Mono',monospace;padding:2px 6px;border-radius:4px;white-space:nowrap;background:#F4F4F5;color:#3A3A3F;border:1px solid #E2E2E2}
+.ib-orig.o-soc{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+.ib-orig.o-der{background:#FAF9FF;color:#5925DC;border:1px dashed #DDD6FE}
+.ib-tog{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:99px;border:1px solid #D0D0D0;background:#FFFFFF;color:#3A3A3F;font:600 12px 'Hanken Grotesk',sans-serif;cursor:pointer;white-space:nowrap}
+.ib-tog[aria-checked="true"]{background:#FFFAEB;color:#92400E;border-color:#F79009}
+.ib-tog .sw{width:26px;height:15px;border-radius:99px;background:#D0D0D4;position:relative;display:inline-block;transition:background .15s}
+.ib-tog .sw:after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#FFFFFF;transition:transform .15s}
+.ib-tog[aria-checked="true"] .sw{background:#F79009}
+.ib-tog[aria-checked="true"] .sw:after{transform:translateX(11px)}
+.ib-leg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#626266}

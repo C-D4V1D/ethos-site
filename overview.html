@@ -17,14 +17,6 @@ button{font:inherit;cursor:pointer}
 .kpi{border:1px solid #E2E2E2;background:#FFFFFF;border-radius:6px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:150px}
 .nav{display:block;padding:7px 10px;border-radius:4px;color:#3A3A3F;font-size:14px}
 .nav:hover{background:#EDEDED;color:#030303;text-decoration:none}
-.tw{position:relative;display:inline-block;font-style:normal;vertical-align:middle;margin-left:.3em;text-transform:none;letter-spacing:0;line-height:0}
-.ti{list-style:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(1.4em,15px);height:min(1.4em,15px);border-radius:50%;border:1px solid #8A8A90;background:#FFFFFF;color:#3A3A3F;font-family:'Space Mono',monospace;font-size:min(.68em,10px);font-weight:700;line-height:1;padding:0;text-align:center;cursor:help}
-.ti:hover,.ti:focus{background:#030303;color:#FFFFFF;border-color:#030303;outline:none}
-.tb{display:none;position:absolute;left:-8px;top:calc(100% + 6px);width:250px;line-height:1.5;background:#030303;color:#FFFFFF;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:4px;z-index:30;text-align:left;white-space:normal;text-transform:none;letter-spacing:0;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.ti::-webkit-details-marker{display:none}
-.ti::marker{content:""}
-.tw[open] .tb,.tw:hover .tb{display:block}
-.tw[open] .ti{background:#030303;color:#FFFFFF;border-color:#030303}
 .upd{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-family:'Space Mono',monospace;font-size:11px;color:#626266;text-transform:none;letter-spacing:0;white-space:nowrap}
 .ud{width:7px;height:7px;border-radius:50%;background:#12B76A;display:inline-block}
 .ud.st{background:#F79009}
@@ -53,9 +45,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261205">
 <script defer src="/assets/site.js"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
@@ -196,7 +188,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="upd"><span class="ud"></span>{{ grid.upd }}</span><button onClick="{{ o_grid }}" style="border:0;background:none;padding:0;font-size:12px;color:#1863DC">Source →</button></span>
 </div>
 <div class="kpi">
-<span class="lbl">DC share of electricity<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How much of all the electricity Spain uses goes to data centres. No official figure exists yet, so this is our estimate; tap Source to see the sum.</span></details></span>
+<span class="lbl">DC share of electricity<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How much of national electricity demand goes to data centres. No official figure exists yet, so this is our estimate; tap Source to see the sum.</span></details></span>
 <span style="display:flex;gap:12px;align-items:center"><span style="display:grid;grid-template-columns:repeat(10,6px);gap:2px" aria-hidden="true"><sc-for list="{{ waffle }}" as="w" hint-placeholder-count="100"><span style="width:6px;height:6px;background:{{ w.c }};display:block"></span></sc-for></span><span class="num" style="font-size:28px;font-weight:700">{{ share.v }}</span></span>
 <span style="font-size:12px;color:#3A3A3F">{{ w.confShare }}</span>
 <span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="upd"><span class="ud"></span>{{ share.upd }}</span><button onClick="{{ o_share }}" style="border:0;background:none;padding:0;font-size:12px;color:#1863DC">Source →</button></span>
@@ -228,12 +220,14 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section class="card" aria-label="Where the pipeline is">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Where the pipeline is · MW by region<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></span><a href="market-size.html" style="font-size:12px">Tab 2.5 map →</a></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px">
+<sc-if value="{{ hasMap }}" hint-placeholder-val="{{ true }}">
 <svg width="300" height="240" style="flex:0 0 auto;max-width:100%" viewBox="-10 -10 320 260" role="img" aria-label="Schematic map of Spain with pipeline MW by region">
 <polygon points="2.4,18.5 31,3.1 102.4,6.2 150,12.3 178.6,12.3 221.4,33.8 257.1,40 297.6,46.2 295.2,61.5 245.2,86.2 228.6,104.6 214.3,132.3 226.2,153.8 207.1,172.3 197.6,190.8 173.8,218.5 116.7,218.5 88.1,240 69,215.4 45.2,203.1 42.9,163.1 54.8,132.3 57.1,110.8 59.5,86.2 73.8,67.7 54.8,58.5 26.2,55.4 9.5,58.5" fill="#F4F4F4" stroke="#B8B8BC" stroke-width="1"></polygon>
 <sc-for list="{{ regions }}" as="r" hint-placeholder-count="9">
 <circle cx="{{ r.x }}" cy="{{ r.y }}" r="{{ r.r }}" fill="#1863DC" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="1.5"></circle>
 </sc-for>
 </svg>
+</sc-if>
 <ol style="list-style:none;margin:0;padding:0;flex:1 1 160px;display:flex;flex-direction:column;gap:5px;font-size:13px">
 <sc-for list="{{ regions }}" as="r" hint-placeholder-count="9">
 <li style="display:flex;justify-content:space-between;border-bottom:1px solid #F0F0F0;padding-bottom:4px"><span>{{ r.name }}</span><span class="num mono">{{ r.mw }}</span></li>
@@ -325,7 +319,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <footer style="font-size:12px;color:#626266;display:flex;gap:16px;flex-wrap:wrap;padding-top:4px">
 <span>Every figure: click for value, basis, as-of date, source and tier, confidence.</span>
-<span>Dashed chip = illustrative value in this mockup.</span>
+<span>Dashed chip = illustrative placeholder.</span>
 <span style="flex:1"></span>
 <span class="mono">Register snapshot {{ regDate }} · {{ projRows }}</span>
 </footer>
@@ -438,7 +432,7 @@ class Component extends DCLogic {
                note: ea.map(p => p.Project + ': ' + (num(p[f]) == null ? 'no MW' : fmt(num(p[f])) + ' MW ' + (it ? 'IT' : bshort(p['Headline basis']))) + ', ' + String(p.Stage).toLowerCase()).join('; ') + '.' }
     };
     const stMw = Math.round(sum(stl, 'Headline MW'));
-    const nb = { stalledMw: fmt(stMw), stalledNames: stl.map(p => p.Project).join(', ') || 'none',
+    const nb = { stalledMw: fmt(stMw), stalledNames: stl.length ? stl.slice(0, 2).map(p => p.Project).join(', ') + (stl.length > 2 ? ' +' + (stl.length - 2) + ' more' : '') : 'none',
                  noMw: plural(P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null).length, 'project'),
                  unknown: plural(unk.length, 'project') };
     const list = (title, value, ps, go) => e => this.openCalc(e, { title, value, formula: 'Rows in the project register.', rows: ps.map(p => ({ label: p.ID + ' · ' + p.Project, value: num(p['Headline MW']) == null ? (p.Stage || 'no MW') : fmt(num(p['Headline MW'])) + ' MW', tab: 'Projects', id: p.ID, field: this.proofField ? this.proofField(p, 'Headline MW') : 'Headline MW' })),
@@ -554,7 +548,8 @@ class Component extends DCLogic {
     const topR = Object.keys(byR).sort((a, b) => byR[b].length - byR[a].length)[0];
     const devs = topR ? [...new Set(byR[topR].map(p => p.Developer).filter(Boolean))].join(' / ') : '';
     const noReg = live.filter(p => !p.Region).length;
-    o.regionNote = 'Bubble = pipeline MW (headline basis), positions approximate' + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
+    o.hasMap = (C.Country || 'Spain') === 'Spain' && o.regions.some(r => r.x > 0);
+    o.regionNote = (o.hasMap ? 'Bubble = pipeline MW (headline basis), positions approximate' : 'Pipeline MW by region (headline basis)') + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
     // what changed: core fields, since the last update
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
     const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 6', 'overview.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
@@ -569,10 +564,11 @@ class Component extends DCLogic {
                url: c['Source URL'] || '#', tab: T[0], th: T[1] }; });
     o.chUpd = 'Updated ' + this.dayTxt(maxDate(ch.map(c => c.Date)) || today);
     // opportunities and risks (register rows, text through templates)
-    const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => num(a['Rank on overview']) - num(b['Rank on overview'])).slice(0, 3);
-    o.opps = OP.map(x => ({ n: String(x['Rank on overview']), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: x['Next step'] || '', owner: x.Owner || '', due: x.Due || '', id: x['Project ID'], open: e => this.openRec(e, x['Project ID']) }));
+    const rk = v => { const n = num(v); return n == null ? 999 : n; };
+    const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
+    o.opps = OP.map((x, i) => ({ n: String(num(x['Rank on overview']) != null ? num(x['Rank on overview']) : (i + 1)), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: x['Next step'] || '', owner: x.Owner || '', due: x.Due || '', id: x['Project ID'], open: e => this.openRec(e, x['Project ID']) }));
     o.oppIll = OP.some(x => /illustrative/i.test(x['Data status'] || '')); o.oppUpd = 'Updated ' + this.dayTxt(maxDate(OP.map(x => x['Last reviewed'])));
-    const RK = this.recs('risks').sort((a, b) => num(a['Rank on overview']) - num(b['Rank on overview'])).slice(0, 3);
+    const RK = this.recs('risks').sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
     const LV = ['', 'Low', 'Medium', 'High'], ORD = ['', 'first', 'second', 'third'];
     const g = (l, i) => Array.from({ length: 9 }, (_, j) => { const rr = 2 - Math.floor(j / 3), cc = j % 3; return { c: (rr === l && cc === i) ? '#030303' : ((rr <= l && cc <= i) ? '#B8B8BC' : '#EDEDED') }; });
     o.risks = RK.map(k => { const L = num(k['Likelihood (1-3)']) || 1, I = num(k['Impact (1-3)']) || 1, tr = String(k.Trend || '');
@@ -736,7 +732,7 @@ class Component extends DCLogic {
       stages, parts, waffle, regions, changes, opps, risks, health, ev,
       qualified: qualified.toLocaleString('en-GB'), qualDelta: LC.qualDelta, nb: LC.nb, projRows: LC.projRows, regDate: T.regDate,
       side: T.side, ident: T.ident, country: T.country, statusUp: T.statusUp, owner: T.owner, nextUpd: T.nextUpd, cadWord: T.cadWord, hlDate: T.hlDate, hl: T.hl,
-      w: T.w, sc: T.sc, grid: T.grid, share: T.share, capex: T.capex, tenders: T.tenders, accounts: T.accounts, regionNote: T.regionNote, chUpd: T.chUpd, chCounts: T.chCounts,
+      w: T.w, sc: T.sc, grid: T.grid, share: T.share, capex: T.capex, tenders: T.tenders, accounts: T.accounts, hasMap: T.hasMap, regionNote: T.regionNote, chUpd: T.chUpd, chCounts: T.chCounts,
       oppUpd: T.oppUpd, oppIll: T.oppIll, riskUpd: T.riskUpd, riskFoot: T.riskFoot, fp: T.fp, dates: T.dates,
       inspOpen: !!this.state.target, target: this.state.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
       s0: st[0][1], s1: st[1][1], s2: st[2][1], s3: st[3][1],
@@ -757,8 +753,8 @@ class Component extends DCLogic {
       grid: { rows:'https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit', title:'Grid access granted to data centres', value:'15 GW', basis:'Grid connection', asof:'20 Nov 2026', source:'Energy minister statement (Figures tab)', url:'https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit', tier:'T1', conf:'Medium: statement; transmission part confirmed by REE', method:'6.3 GW transmission (REE, 1 Oct 2026) + ~9 GW distribution', hist:'1 Oct 6.3 GW (transmission only) → 20 Nov 15 GW', note:'None of the transmission access is in service yet. MW in service is tracked in Tab 4.' },
       share: { rows:'https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-cantabria.pdf', title:'Data centre share of national electricity', value:'~1.3%', basis:'Estimate', asof:'2025 demand, Sep 2026 capacity', source:'REE: 269,753 GWh national demand 2025', url:'https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-cantabria.pdf', tier:'T1 input', conf:'Low: estimate, no official figure published', method:'425 MW IT × PUE 1.3 × 70% average load × 8,760 h ≈ 3.4 TWh ÷ 269.8 TWh', hist:'first estimate', note:'Replace with an official figure when REE or the ministry publishes one. PUE 1.3 is the page-wide assumption set in Tab 2.' },
       capex: { rows:'https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit', title:'Announced capex', value:'€61.5bn', basis:'Announced, not spent', asof:'2 Dec 2026', source:'Investment register (Tab 5), 10 investments', url:'https://www.lamoncloa.gob.es/lang/en/gobierno/news/paginas/2026/20260302-wmc-amazon-investment.aspx', tier:'T1 for AWS', conf:'Medium: each row approved in the Review tab with a quote from its source', method:'Sum of investments counted in the headline total in Tab 5; €24.8bn of it pays for building named campuses', hist:'€38bn+ placeholder → €61.5bn register total (2 Dec)', note:'Includes AWS’s €33.7bn programme to 2035 and the €3bn Mora memorandum. Acquisitions not yet loaded.' },
-      tenders: { rows:'#', title:'Open relevant tenders', value:'6', basis:'Count', asof:'Illustrative', source:'Tab 13 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Open tenders matching M&E design scope', hist:'4 → 6', note:'Placeholder for the mockup.' },
-      accounts: { rows:'#', title:'Active accounts', value:'14', basis:'Count', asof:'Illustrative', source:'Tab 7 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Companies with a live opportunity or contact', hist:'13 → 14', note:'Placeholder for the mockup.' },
+      tenders: { rows:'#', title:'Open relevant tenders', value:'6', basis:'Count', asof:'Illustrative', source:'Tab 13 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Open tenders matching M&E design scope', hist:'4 → 6', note:'Illustrative placeholder until live tender register is wired.' },
+      accounts: { rows:'#', title:'Active accounts', value:'14', basis:'Count', asof:'Illustrative', source:'Tab 7 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Companies with a live opportunity or contact', hist:'13 → 14', note:'Illustrative placeholder until live account register is wired.' },
       score: { rows:'#', title:'Priority score', value:'4.1 / 5 · Focus', basis:'Weighted score', asof:'Illustrative', source:'Tab 15 scoring model', url:'#', tier:'—', conf:'Illustrative', method:'Average of five parts: pipeline 4.5, investment 4.6, grid 3.2, policy 3.6, Ethos fit 4.4', hist:'3.6 → 3.7 → 3.9 → 3.9 → 4.1', note:'Each part will carry its own one-line reason and data link.' },
       help: { rows:'#', title:'How to read this page', value:'60-second read', basis:'—', asof:'—', source:'Glossary', url:'#', tier:'—', conf:'—', method:'Top to bottom: verdict, numbers, where, what changed, what to do, how far to trust it', hist:'—', note:'Click any number to see its source. Dashed chips mark illustrative values. ⓘ explains a term in plain words.' }
     };

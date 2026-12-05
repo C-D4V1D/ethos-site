@@ -18,18 +18,9 @@ button{font:inherit;cursor:pointer}
 .foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:1px solid #EDEDED;font-size:12px;color:#626266}
 .sec{font-size:20px;font-weight:700;margin:2px 0 0}
 input[type=range]{width:100%;accent-color:#030303}
-.tw{position:relative;display:inline-block;font-style:normal;vertical-align:middle;margin-left:.3em;text-transform:none;letter-spacing:0;line-height:0}
-.ti{list-style:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(1.4em,15px);height:min(1.4em,15px);border-radius:50%;border:1px solid #8A8A90;background:#FFFFFF;color:#3A3A3F;font-family:'Space Mono',monospace;font-size:min(.68em,10px);font-weight:700;line-height:1;padding:0;text-align:center;cursor:help}
-.ti:hover,.ti:focus{background:#030303;color:#FFFFFF;border-color:#030303;outline:none}
-.tb{display:none;position:absolute;left:-8px;top:calc(100% + 6px);width:250px;line-height:1.5;background:#030303;color:#FFFFFF;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:4px;z-index:30;text-align:left;white-space:normal;text-transform:none;letter-spacing:0;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.ti::-webkit-details-marker{display:none}
-.ti::marker{content:""}
-.tw[open] .tb,.tw:hover .tb{display:block}
-.tw[open] .ti{background:#030303;color:#FFFFFF;border-color:#030303}
 .upd{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-family:'Space Mono',monospace;font-size:11px;color:#626266;text-transform:none;letter-spacing:0;white-space:nowrap}
 .ud{width:7px;height:7px;border-radius:50%;background:#12B76A;display:inline-block}
 .ud.st{background:#F79009}
-.tw.r .tb{left:auto;right:-8px}
 .btn{border:1px solid #D0D0D0;background:#FFFFFF;color:#030303;border-radius:4px;padding:6px 10px;font-size:12px;text-decoration:none}
 .btn:hover{border-color:#030303;text-decoration:none}
 .srcl{border:0;background:none;padding:0;margin:0;color:#1863DC;font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
@@ -57,9 +48,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261205">
 <script defer src="/assets/site.js"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
@@ -157,11 +148,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <th style="padding:10px 8px;font-weight:600">Developer</th>
 <th style="padding:10px 8px;font-weight:600">Region</th>
 <th style="padding:10px 8px;font-weight:600">Stage</th>
-<th style="padding:10px 8px;font-weight:600;text-align:right">MW<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;text-align:right;white-space:nowrap">MW<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Online</th>
-<th style="padding:10px 8px;font-weight:600">M&amp;E designer<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
-<th style="padding:10px 8px;font-weight:600">Ethos fit<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative in this mockup.</span></details></th>
-<th style="padding:10px 8px;font-weight:600">Certainty &amp; source<details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;white-space:nowrap">M&amp;E designer<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative until Ethos sets weights.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;white-space:nowrap">Certainty &amp; source<details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Checked</th>
 </tr></thead>
 <tbody>
@@ -181,6 +172,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-for>
 </tbody>
 </table>
+<sc-if value="{{ hasMoreRows }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-top:1px solid #EDEDED;display:flex;align-items:center;gap:10px;font-size:12px;color:#626266"><span>{{ rowCapNote }}</span><button type="button" class="mv-more" style="margin-top:0" onClick="{{ toggleRows }}">{{ rowCapBtn }}</button></div></sc-if>
 <div style="display:flex;gap:16px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266">
 <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1863DC;margin-right:5px"></span>changed since your last visit</span><span><span style="color:#B54708">⚠</span> sources disagree</span><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#B54708;margin-right:5px"></span>change awaiting your review</span>
 <span style="flex:1"></span><span>Columns: 10 of {{ ncols }} · <a href="#">Choose columns</a></span>
@@ -204,6 +196,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </sc-for>
 </div>
+<sc-if value="{{ hasMoreGantt }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;display:flex;align-items:center;gap:10px;font-size:12px;color:#626266"><span>{{ ganttCapNote }}</span><button type="button" class="mv-more" style="margin-top:0" onClick="{{ toggleGantt }}">{{ ganttCapBtn }}</button></div></sc-if>
 <div class="foot"><span><span style="display:inline-block;width:10px;height:10px;background:#1863DC;margin-right:4px"></span>Under construction</span><span><span style="display:inline-block;width:10px;height:10px;background:#7FA7EC;margin-right:4px"></span>Committed</span><span><span style="display:inline-block;width:14px;height:8px;border:1px dashed #8A8A90;margin-right:4px"></span>Earlier promised online date</span><span style="color:#B42318">┆ today</span><span style="flex:1"></span><span>{{ ganttFoot }}</span></div>
 </section>
 </sc-if>
@@ -211,7 +204,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
 <section class="card" aria-label="View not built yet" style="text-align:center;padding:48px 20px">
 <div class="lbl">{{ modeName }} view</div>
-<h2 class="sec" style="margin-top:8px">Planned, not drawn in this mockup</h2>
+<h2 class="sec" style="margin-top:8px">Planned, not yet scheduled</h2>
 <p style="font-size:14px;color:#3A3A3F;max-width:520px;margin:10px auto 0">{{ otherNote }}</p>
 </section>
 </sc-if>
@@ -311,7 +304,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 
 <footer style="font-size:12px;color:#626266;display:flex;gap:16px;flex-wrap:wrap">
-<span>Click any row to open its project card.</span><span>Dashed chip = illustrative value in this mockup.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }} · {{ nrows }} rows</span>
+<span>Click any row to open its project card.</span><span>Dashed chip = illustrative placeholder.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }} · {{ nrows }} rows</span>
 </footer>
 </div>
 </main>
@@ -325,7 +318,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16,  view:'all', mode:'table', q:'', stf:'all', showEarly:false, card:null, target:null }; this.applyGo('Pipeline'); }
+  constructor(p){ super(p); this.state = { src:null, srcY:16,  view:'all', mode:'table', q:'', stf:'all', showEarly:false, showAllRows:false, showAllGantt:false, card:null, target:null }; this.applyGo('Pipeline'); }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -417,7 +410,7 @@ class Component extends DCLogic {
                note: ea.map(p => p.Project + ': ' + (num(p[f]) == null ? 'no MW' : fmt(num(p[f])) + ' MW ' + (it ? 'IT' : bshort(p['Headline basis']))) + ', ' + String(p.Stage).toLowerCase()).join('; ') + '.' }
     };
     const stMw = Math.round(sum(stl, 'Headline MW'));
-    const nb = { stalledMw: fmt(stMw), stalledNames: stl.map(p => p.Project).join(', ') || 'none',
+    const nb = { stalledMw: fmt(stMw), stalledNames: stl.length ? stl.slice(0, 2).map(p => p.Project).join(', ') + (stl.length > 2 ? ' +' + (stl.length - 2) + ' more' : '') : 'none',
                  noMw: plural(P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null).length, 'project'),
                  unknown: plural(unk.length, 'project') };
     const list = (title, value, ps, go) => e => this.openCalc(e, { title, value, formula: 'Rows in the project register.', rows: ps.map(p => ({ label: p.ID + ' · ' + p.Project, value: num(p['Headline MW']) == null ? (p.Stage || 'no MW') : fmt(num(p['Headline MW'])) + ' MW', tab: 'Projects', id: p.ID, field: this.proofField ? this.proofField(p, 'Headline MW') : 'Headline MW' })),
@@ -548,10 +541,11 @@ class Component extends DCLogic {
                url: c['Source URL'] || '#', tab: T[0], th: T[1] }; });
     o.chUpd = 'Updated ' + this.dayTxt(maxDate(ch.map(c => c.Date)) || today);
     // opportunities and risks (register rows, text through templates)
-    const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => num(a['Rank on overview']) - num(b['Rank on overview'])).slice(0, 3);
-    o.opps = OP.map(x => ({ n: String(x['Rank on overview']), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: x['Next step'] || '', owner: x.Owner || '', due: x.Due || '', id: x['Project ID'], open: e => this.openRec(e, x['Project ID']) }));
+    const rk = v => { const n = num(v); return n == null ? 999 : n; };
+    const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
+    o.opps = OP.map((x, i) => ({ n: String(num(x['Rank on overview']) != null ? num(x['Rank on overview']) : (i + 1)), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: x['Next step'] || '', owner: x.Owner || '', due: x.Due || '', id: x['Project ID'], open: e => this.openRec(e, x['Project ID']) }));
     o.oppIll = OP.some(x => /illustrative/i.test(x['Data status'] || '')); o.oppUpd = 'Updated ' + this.dayTxt(maxDate(OP.map(x => x['Last reviewed'])));
-    const RK = this.recs('risks').sort((a, b) => num(a['Rank on overview']) - num(b['Rank on overview'])).slice(0, 3);
+    const RK = this.recs('risks').sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
     const LV = ['', 'Low', 'Medium', 'High'], ORD = ['', 'first', 'second', 'third'];
     const g = (l, i) => Array.from({ length: 9 }, (_, j) => { const rr = 2 - Math.floor(j / 3), cc = j % 3; return { c: (rr === l && cc === i) ? '#030303' : ((rr <= l && cc <= i) ? '#B8B8BC' : '#EDEDED') }; });
     o.risks = RK.map(k => { const L = num(k['Likelihood (1-3)']) || 1, I = num(k['Impact (1-3)']) || 1, tr = String(k.Trend || '');
@@ -825,13 +819,18 @@ class Component extends DCLogic {
     const ucTot = (S.showEarly ? baseUc + earlyUc : baseUc).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyUc ? ' (+' + earlyUc + ' early)' : '');
     const comTot = (S.showEarly ? baseCom + earlyCom : baseCom).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyCom ? ' (+' + earlyCom + ' early)' : '');
     const headNote = S.showEarly ? ('Including ' + earlyAll.length + ' early signal / estimate project' + (earlyAll.length===1?'':'s') + ' (' + (earlyUc + earlyCom) + ' MW in UC/Committed)') : ('Confirmed & Reported only · ' + earlyAll.length + ' early signal / estimate' + (earlyAll.length===1?'':'s') + ' excluded from totals');
-    const rows = list.map(p => { const cs = IS(p.cert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
-    const TG = this.t3Gantt(all, ST), gantt = TG.gantt;
+    const ROW_CAP = 50, listVis = S.showAllRows ? list : list.slice(0, ROW_CAP);
+    const hasMoreRows = list.length > ROW_CAP, rowCapNote = 'Showing ' + listVis.length + ' of ' + list.length + ' matching projects', rowCapBtn = S.showAllRows ? 'Show first ' + ROW_CAP : 'Show all ' + list.length;
+    const toggleRows = () => this.setState({ showAllRows: !S.showAllRows });
+    const rows = listVis.map(p => { const cs = IS(p.cert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
+    const TG = this.t3Gantt(all, ST), GANTT_CAP = 40, gantt = S.showAllGantt ? TG.gantt : TG.gantt.slice(0, GANTT_CAP);
+    const hasMoreGantt = TG.gantt.length > GANTT_CAP, ganttCapNote = 'Showing ' + gantt.length + ' of ' + TG.gantt.length + ' scheduled projects', ganttCapBtn = S.showAllGantt ? 'Show first ' + GANTT_CAP : 'Show all ' + TG.gantt.length;
+    const toggleGantt = () => this.setState({ showAllGantt: !S.showAllGantt });
     const c = this.t3Card(S.card, all, isOpen, ST, fitTxt);
     const _ca = all.find(x => x.id === c.id) || {}; const _ccs = IS(_ca.cert || 'Reported');
     c.cert = _ca.cert || 'Reported'; c.orig = _ca.orig || 'Primary'; c.cbg = _ccs.bg; c.cfg = _ccs.fg; c.cbd = _ccs.bd; c.cbs = _ccs.bs; c.cdot = _ccs.dot;
     const otherNote = S.mode==='map' ? 'Pins coloured by stage and sized by MW, grouped when zoomed out, with a grid-substation layer from Tab 4. Clicking a pin opens the same project card.' : 'One column per stage with a card for each project (MW and basis), read-only. Links to the movements chart in Tab 2.1.';
-    return this.wire({ views, modes, rows, gantt, c, q:S.q, stf:S.stf, showEarly: S.showEarly, earlyN: earlyAll.length,
+    return this.wire({ views, modes, rows, gantt, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c, q:S.q, stf:S.stf, showEarly: S.showEarly, earlyN: earlyAll.length,
       toggleEarly: () => this.setState({ showEarly: !S.showEarly }), ucTot, comTot, headNote,
       shown: list.length + ' of ' + all.length + ' shown',
       setQ: (e) => this.setState({ q: e.target.value }), setSt: (e) => this.setState({ stf: e.target.value }),

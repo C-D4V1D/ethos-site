@@ -18,18 +18,9 @@ button{font:inherit;cursor:pointer}
 .foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:10px;border-top:1px solid #EDEDED;font-size:12px;color:#626266}
 .sec{font-size:20px;font-weight:700;margin:2px 0 0}
 input[type=range]{width:100%;accent-color:#030303}
-.tw{position:relative;display:inline-block;font-style:normal;vertical-align:middle;margin-left:.3em;text-transform:none;letter-spacing:0;line-height:0}
-.ti{list-style:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(1.4em,15px);height:min(1.4em,15px);border-radius:50%;border:1px solid #8A8A90;background:#FFFFFF;color:#3A3A3F;font-family:'Space Mono',monospace;font-size:min(.68em,10px);font-weight:700;line-height:1;padding:0;text-align:center;cursor:help}
-.ti:hover,.ti:focus{background:#030303;color:#FFFFFF;border-color:#030303;outline:none}
-.tb{display:none;position:absolute;left:-8px;top:calc(100% + 6px);width:250px;line-height:1.5;background:#030303;color:#FFFFFF;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:4px;z-index:30;text-align:left;white-space:normal;text-transform:none;letter-spacing:0;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.ti::-webkit-details-marker{display:none}
-.ti::marker{content:""}
-.tw[open] .tb,.tw:hover .tb{display:block}
-.tw[open] .ti{background:#030303;color:#FFFFFF;border-color:#030303}
 .upd{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font-family:'Space Mono',monospace;font-size:11px;color:#626266;text-transform:none;letter-spacing:0;white-space:nowrap}
 .ud{width:7px;height:7px;border-radius:50%;background:#12B76A;display:inline-block}
 .ud.st{background:#F79009}
-.tw.r .tb{left:auto;right:-8px}
 .btn{border:1px solid #D0D0D0;background:#FFFFFF;color:#030303;border-radius:4px;padding:6px 10px;font-size:12px;text-decoration:none}
 .btn:hover{border-color:#030303;text-decoration:none}
 .srcl{border:0;background:none;padding:0;margin:0;color:#1863DC;font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
@@ -62,9 +53,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261205">
 <script defer src="/assets/site.js"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
@@ -147,10 +138,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-for>
 </section>
 
-<section aria-label="5.1 Investment register" class="card" style="padding:0;overflow-x:auto">
+<section aria-label="5.1 Investment register" class="card" style="padding:0">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
 <div><div class="lbl">5.1</div><h2 class="sec">Investment register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">One row per investment decision. Every figure here comes from the Investments tab of the register and was approved through the Review tab with a quote from its source. Click an investment to see all its details.</span></details></h2></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button></div></div>
+<div class="tbl-wrap">
 <table style="width:100%;min-width:1060px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
 <th style="padding:10px 12px 10px 20px;font-weight:600">Investment</th>
@@ -159,7 +151,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <th style="padding:10px 8px;font-weight:600">Kind of deal</th>
 <th style="padding:10px 8px;font-weight:600">Status</th>
 <th style="padding:10px 8px;font-weight:600">Region</th>
-<th style="padding:10px 8px;font-weight:600">In totals<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">H = counted in the headline announced total. B = counted in the data-centre build value. A programme figure or a memorandum is counted in H only.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;white-space:nowrap">In totals<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">H = counted in the headline announced total. B = counted in the data-centre build value. A programme figure or a memorandum is counted in H only.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Projects (Tab 3)</th>
 <th style="padding:10px 20px 10px 8px;font-weight:600">Source</th>
 </tr></thead>
@@ -180,6 +172,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </tbody>
 <tfoot><tr style="border-top:2px solid #030303;background:#F7F7F7"><td style="padding:10px 12px 10px 20px;font-weight:700">Total shown</td><td></td><td style="padding:10px 8px;text-align:right" class="num"><strong class="clk" style="" onClick="{{ shownOpen }}">{{ shownTot }}</strong></td><td colspan="6" style="padding:10px 8px;font-size:12px;color:#626266">{{ shownN }}</td></tr></tfoot>
 </table>
+</div>
 </section>
 
 <section aria-label="5.2 Summaries" style="display:flex;flex-direction:column;gap:14px">
@@ -216,7 +209,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <ul style="margin:10px 0 0;padding-left:18px;font-size:12px;color:#626266"><sc-for list="{{ gapList }}" as="g" hint-placeholder-count="5"><li>{{ g }}</li></sc-for></ul>
 </div>
 
-<div class="card"><div class="lbl">New entrants, last 12 months<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Investors whose first data-centre investment in Spain falls in the last 12 months. Calculated from two researched register fields: first investment date in this country, and how they entered.</span></details></div>
+<div class="card"><div class="lbl">New entrants, last 12 months<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Investors whose first data-centre investment in this market falls in the last 12 months. Calculated from two researched register fields: first investment date in this country, and how they entered.</span></details></div>
 <ul style="list-style:none;margin:10px 0 0;padding:0;font-size:13px"><sc-for list="{{ entrants }}" as="e" hint-placeholder-count="3"><li style="border-top:1px solid #EDEDED;padding:7px 0"><strong>{{ e.inv }}</strong> ({{ e.home }}) · entered {{ e.when }} · {{ e.how }} <span class="mono" style="font-size:11px;color:#626266">{{ e.id }}</span></li></sc-for></ul>
 <div style="font-size:12px;color:#626266;margin-top:6px">{{ entEmpty }}</div></div>
 </div>

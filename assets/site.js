@@ -44,7 +44,13 @@
     });
     return by;
   }
-  window.Ethos = { load: load, flag: flag, pill: pill, fmtDate: fmtDate, mapSvg: mapSvg, colourMap: colourMap, esc: esc, PAGES: PAGES };
+  
+  function fillAsof(asof) {
+    var el = document.querySelector('[data-eh-asof]');
+    if (!el) return;
+    el.textContent = fmtDate(String(asof || '').slice(0, 10)) || String(asof || '');
+  }
+  window.Ethos = { load: load, flag: flag, pill: pill, fmtDate: fmtDate, mapSvg: mapSvg, colourMap: colourMap, esc: esc, PAGES: PAGES, fillAsof: fillAsof };
 
   // ---------- country switcher ----------
   var cur = normCode(document.body && document.body.getAttribute('data-country'));
@@ -138,6 +144,7 @@
   }
   load().then(function (d) {
     data = d;
+    fillAsof(d.asof);
     var c = d.countries.filter(function (x) { return x.code === cur; })[0]; if (!c) return;
     var host = document.getElementById('eh-ctry');
     if (host) { var b = document.createElement('button'); b.className = 'eh-csb'; b.innerHTML = btnInner(c); wire(b, c); host.appendChild(b); }

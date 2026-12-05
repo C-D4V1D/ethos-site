@@ -25,21 +25,25 @@
     return norm(c.textContent);
   }
   var BLK = /^(block|flex|grid|list-item|table|table-row)$/;
-  function cellText(el) {
+  function dots(t) { return String(t).replace(/([\u25CF\u25CB\u2022\u25E6]{3,})/g, function (m) { var on = (m.match(/[\u25CF\u2022]/g) || []).length; return on + '/' + m.length; }); }
+  function cellText(el, split) {
     var parts = [''];
     (function walk(n) {
       [].forEach.call(n.childNodes, function (c) {
         if (c.nodeType === 3) { parts[parts.length - 1] += c.textContent; return; }
         if (c.nodeType !== 1) return;
-        if (c.matches('details,[role="tooltip"],.tb,.ti,script,style')) return;
+        if (c.matches('details,[role="tooltip"],.tb,.ti,script,style,svg')) return;
         if (c.classList.contains('chip') && MARK.test(c.textContent)) return;
+        if (/→\s*$/.test(c.textContent) && /^(BUTTON|A)$/.test(c.tagName) && norm(c.textContent).length <= 22) return;
         var blk = c.tagName === 'BR' || BLK.test(getComputedStyle(c).display);
         if (blk) parts.push('');
         walk(c);
         if (blk) parts.push('');
       });
     })(el);
-    return parts.map(norm).filter(Boolean).join(' · ');
+    parts = parts.map(function (x) { return norm(dots(x)); }).filter(Boolean);
+    if (split && parts.length > 1) return parts[0] + '\u0001' + parts.slice(1).join(' · ');
+    return parts.join(' · ');
   }
   function cleanLabel(el) {
     var c = el.cloneNode(true);
@@ -114,8 +118,10 @@
       if (secIll(sec)) { out.omitted++; return; }
       var note = secNote(sec);
       var lis = [].filter.call(sec.querySelectorAll('li'), function (li) { return !li.querySelector('li'); });
-      var items = lis.length ? lis.map(function (li) { return hasIll(li) ? '' : clean(li); }).filter(Boolean)
-        : [].filter.call(sec.children, function (c) { return c !== head && !c.matches('h1') && !c.querySelector('h1'); }).map(function (c) { return hasIll(c) ? '' : clean(c); }).filter(function (t) { return t && t.length > 3; });
+      var items = lis.length ? lis.map(function (li) { return hasIll(li) ? '' : cellText(li); }).filter(Boolean)
+        : [].filter.call(sec.children, function (c) { return c !== head && !c.matches('h1') && !c.querySelector('h1'); }).map(function (c) { return hasIll(c) ? '' : cellText(c); }).filter(function (t) { return t && t.length > 3; });
+      items = items.filter(function (x) { var a = norm(x), tt = norm(title); return !(tt && (tt.indexOf(a) === 0 || (a.indexOf(tt) === 0 && a.length < tt.length + 14))); });
+      if (/illustrat/i.test(note)) items = items.map(function (x) { return x.replace(/\s*·?\s*Next:.*$/, '').replace(/\s*·\s*[A-Z]\.[A-Z]\.\s*·.*$/, ''); });
       var txt = items.join(' ');
       if (!items.length || txt.length < 25) return;
       out.texts.push({ note: note, title: title, label: sec.getAttribute('aria-label') || '', items: items.map(function (t) { return t.length > 420 ? t.slice(0, 417).replace(/\s+\S*$/, '') + '…' : t; }).slice(0, 8), list: !!lis.length });
@@ -135,11 +141,13 @@
       var rows = [];
       [].forEach.call(t.querySelectorAll('tbody tr'), function (tr) {
         if (tr.offsetParent === null && getComputedStyle(tr).display === 'none') return;
-        var r = [].map.call(tr.children, function (td) { if (hasIll(td)) { out.omitted++; return ''; } return cellText(td); });
+        var r = [].map.call(tr.children, function (td, ci) { if (hasIll(td)) { out.omitted++; return ''; } return cellText(td, ci === 0); });
         if (r.some(function (x) { return x; })) rows.push(r);
       });
       if (!rows.length) return;
       var w = Math.max(ths.length, rows[0].length); while (ths.length < w) ths.push('');
+      var keep = ths.map(function (h, ci) { return rows.some(function (r) { return norm(r[ci]) !== ''; }); });
+      if (keep.some(function (k) { return !k; })) { ths = ths.filter(function (h, ci) { return keep[ci]; }); rows = rows.map(function (r) { return r.filter(function (x, ci) { return keep[ci]; }); }); }
       out.tables.push({ name: title || ('Table ' + (out.tables.length + 1)), cols: ths, rows: rows, note: secNote(sec), dom: true });
     });
     return out;
@@ -244,14 +252,14 @@
     return data().then(function (d) {
       var t = d.main || d.page.tables[0] || d.kpiT; if (!t) throw new Error('No table on this tab');
       var q = function (v) { v = String(v == null ? '' : v); return /[",\n\r;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-      var s = '\ufeff' + [t.cols].concat(t.rows).map(function (r) { return r.map(q).join(','); }).join('\r\n') + '\r\n';
+      var s = '\ufeff' + [t.cols].concat(t.rows).map(function (r) { return r.map(function (x) { return q(String(x == null ? '' : x).replace(/\u0001/g, ' · ')); }).join(','); }).join('\r\n') + '\r\n';
       return save(new Blob([s], { type: 'text/csv;charset=utf-8' }), fname(d, 'csv'));
     });
   }
 
   /* ---------- Excel ---------- */
   function typed(v, col) {
-    var s = norm(v); if (s === '' || s === '—' || s === '–' || s === '-') return { v: s === '' ? null : s };
+    var s = norm(String(v == null ? '' : v).replace(/\u0001/g, ' · ')); if (s === '' || s === '—' || s === '–' || s === '-') return { v: s === '' ? null : s };
     if (/^(ID|.* ID|Code|Key|Phone|Article)$/i.test(col)) return { v: s };
     var m;
     if ((m = /^(-?\d{1,3}(?:,\d{3})+|-?\d+)(\.\d+)?$/.exec(s))) { var n = parseFloat(s.replace(/,/g, '')); var year = /year|online|^date|founded/i.test(col) && n >= 1900 && n <= 2100 && !m[2]; return { v: n, f: year ? '0' : m[2] ? '#,##0.0##' : '#,##0' }; }
@@ -281,11 +289,15 @@
         var fmts = {};
         t.rows.forEach(function (row) {
           var rr = ws.addRow(row.map(function (v, i) { return typed(v, t.cols[i]).v; }));
-          row.forEach(function (v, i) { var ty = typed(v, t.cols[i]), cell = rr.getCell(i + 1); if (ty.f) cell.numFmt = ty.f; if (ty.link) cell.font = { color: { argb: 'FF1863DC' }, underline: true, name: 'Arial', size: 10 }; if (widths[i] >= 60 || String(v).length > 60) cell.alignment = { wrapText: true, vertical: 'top' }; else cell.alignment = { vertical: 'top' }; });
+          row.forEach(function (v, i) { var ty = typed(v, t.cols[i]), cell = rr.getCell(i + 1); if (ty.f) cell.numFmt = ty.f; if (typeof ty.v === 'number') cell.alignment = { horizontal: 'right', vertical: 'top', indent: 1 }; if (ty.link) cell.font = { color: { argb: 'FF1863DC' }, underline: true, name: 'Arial', size: 10 }; if (typeof ty.v === 'number') { /* right-aligned above */ } else if (widths[i] >= 60 || String(v).length > 60) cell.alignment = { wrapText: true, vertical: 'top' }; else cell.alignment = { vertical: 'top' }; });
         });
         var h = ws.getRow(1); h.height = 24;
-        h.eachCell(function (c) { c.font = { bold: true, color: { argb: 'FFFFFFFF' }, name: 'Arial', size: 10 }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: INK } }; c.alignment = { vertical: 'middle', wrapText: true }; c.border = { bottom: { style: 'medium', color: { argb: PUR } } }; });
+        var numc = t.cols.map(function (c, i) { var v = t.rows.map(function (r) { return typed(r[i], c).v; }).filter(function (x) { return x != null && x !== '' && !/^[—–-]+$/.test(String(x)); }); return v.length && v.filter(function (x) { return typeof x === 'number'; }).length / v.length > 0.7; });
+        ws.eachRow(function (row, ri) { if (ri > 1) row.eachCell({ includeEmpty: true }, function (c, ci) { if (numc[ci - 1] && typeof c.value !== 'number') c.alignment = { horizontal: 'right', vertical: 'top', indent: 1 }; }); });
+        h.eachCell(function (c, ci) { c.font = { bold: true, color: { argb: 'FFFFFFFF' }, name: 'Arial', size: 10 }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: INK } }; c.alignment = numc[ci - 1] ? { vertical: 'middle', wrapText: true, horizontal: 'right', indent: 1 } : { vertical: 'middle', wrapText: true }; c.border = { bottom: { style: 'medium', color: { argb: PUR } } }; });
         ws.eachRow(function (row, i) { if (i > 1) row.eachCell({ includeEmpty: false }, function (c) { if (!c.font || !c.font.underline) c.font = { name: 'Arial', size: 10 }; if (i % 2 === 0) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8F7FB' } }; c.border = { bottom: { style: 'hair', color: { argb: LINE } } }; }); });
+        ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: t.cols.length > 14 ? Math.min(6, Math.ceil(t.cols.length / 9)) : 1, fitToHeight: 0, printTitlesRow: '1:1', margins: { left: 0.4, right: 0.4, top: 0.7, bottom: 0.7, header: 0.3, footer: 0.3 } };
+        ws.headerFooter = { oddHeader: '&L&B&"Arial"ETHOS&B  ·  market intelligence&R&"Arial"' + d.country + '  ·  Tab ' + d.tab + ' ' + d.tabName.replace(/&/g, '&&'), oddFooter: '&L&"Arial"Register as of ' + d.asofDate + '&C&A&RPage &P of &N' };
         if (t.rows.length) ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: t.cols.length } };
         contents.push([name, t.rows.length + (t.rows.length === 1 ? ' row' : ' rows'), t.reg ? 'Register records' : t === d.kpiT ? 'Key figures shown on the page' : 'Table as shown on the page']);
         return ws;
@@ -296,6 +308,7 @@
       addTable(srcT, 'Sources', 'FF1863DC');
       /* About sheet */
       about.columns = [{ width: 24 }, { width: 96 }];
+      about.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 1 };
       about.mergeCells('A1:B1'); var t1 = about.getCell('A1'); t1.value = 'ETHOS  ·  market intelligence'; t1.font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' }, name: 'Arial' }; t1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: INK } }; about.getRow(1).height = 30; t1.alignment = { vertical: 'middle', indent: 1 };
       about.mergeCells('A2:B2'); about.getCell('A2').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: PUR } }; about.getRow(2).height = 4;
       about.mergeCells('A4:B4'); var t2 = about.getCell('A4'); t2.value = d.country + '  ·  Tab ' + d.tab + ' ' + d.tabName; t2.font = { bold: true, size: 18, name: 'Arial' };
@@ -418,14 +431,22 @@
       if (maxCols && cols.length > maxCols) return;
       if (y + 30 > BOT) { doc.addPage(); y = TOP + 4; }
       sectionHead(kick, t.name, rows.length + (rows.length === 1 ? ' row' : ' rows') + (t.reg ? ' · from the register' : ' · as shown on the page') + (t.note ? ' · page note: ' + t.note : ''));
-      var numCol = cols.map(function (c, i) { var vals = rows.map(function (r) { return r[i]; }).filter(function (v) { return v; }); return vals.length && vals.filter(function (v) { return /^[€~≈]?-?[\d.,]+\s?(%|MW|GW|kV|bn|m)?$/.test(v); }).length / vals.length > 0.7; });
+      var numCol = cols.map(function (c, i) { var vals = rows.map(function (r) { return r[i]; }).filter(function (v) { return v && !/^[—–-]+$/.test(String(v).trim()); }); return vals.length && vals.filter(function (v) { return /^[€~≈]?-?[\d.,]+\s?(%|MW|GW|kV|bn|m)?$/.test(v); }).length / vals.length > 0.7; });
       var fs = cols.length > 8 ? 6.3 : cols.length > 6 ? 6.9 : 7.6;
-      doc.autoTable({ startY: y, head: [cols.map(san)], body: rows.map(function (r) { return r.map(san); }), margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 }, theme: 'plain',
+      doc.autoTable({ startY: y, head: [cols.map(san)], body: rows.map(function (r) { return r.map(function (x) { return san(String(x == null ? '' : x).replace(/\u0001/g, '|NL|')).replace(/\s*\|NL\|\s*/g, '\n'); }); }), margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 }, theme: 'plain',
         styles: { font: 'HG', fontSize: fs, cellPadding: { top: 1.5, bottom: 1.5, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
         headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], fontSize: fs, valign: 'middle', lineWidth: 0 },
         alternateRowStyles: { fillColor: SOFT },
         columnStyles: cols.reduce(function (o, c, i) { o[i] = numCol[i] ? { halign: 'right', font: 'SM', fontSize: fs - 0.4 } : {}; return o; }, {}),
-        didParseCell: function (h) { if (h.section === 'head' && numCol[h.column.index]) h.cell.styles.halign = 'right'; }
+        didParseCell: function (h) {
+          if (h.section === 'head' && numCol[h.column.index]) h.cell.styles.halign = 'right';
+          if (h.section === 'body' && /^(stage|status)$/i.test(cols[h.column.index])) {
+            var tx = (h.cell.text || []).join(' ');
+            var col = /^operational/i.test(tx) ? [3, 3, 3] : /^under construction/i.test(tx) ? [24, 99, 220] : /^committed/i.test(tx) ? [146, 68, 230] : /rejected|stalled|withdrawn/i.test(tx) ? [181, 71, 8] : /^(in planning|announced)/i.test(tx) ? [98, 98, 102] : null;
+            if (col) { h.cell.styles.textColor = col; h.cell.styles.fontStyle = 'bold'; }
+          }
+          if (h.section === 'body' && h.column.index === 0 && (h.cell.text || []).length > 1) h.cell.styles.fontStyle = 'bold';
+        }
       });
       y = doc.lastAutoTable.finalY + 8;
     }
@@ -437,7 +458,7 @@
       sectionHead('Sources', 'Sources behind this ' + (d.tab === 1 ? 'brief' : 'tab'), d.sources.length + ' sources. Tier 1 official or primary · Tier 2 industry or trade press · Tier 3 other.');
       var S = d.sources;
       doc.autoTable({ startY: y, head: [['ID', 'Source', 'Tier', 'Published', 'Link']],
-        body: S.map(function (s) { return [s.id, san(s.title) + (s.publisher ? '\n' + san(s.publisher) + (s.type ? ' · ' + san(s.type) : '') : ''), s.tier, san(s.date), s.url ? san(s.url.replace(/^https?:\/\/(www\.)?/, '')).slice(0, 60) + (s.url.length > 70 ? '…' : '') : '']; }),
+        body: S.map(function (s) { return [s.id, san(s.title) + (s.publisher ? '\n' + san(s.publisher) + (s.type ? ' · ' + san(s.type) : '') : ''), s.tier, san(s.date), s.url ? san(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) : '']; }),
         margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 }, theme: 'plain',
         styles: { font: 'HG', fontSize: 6.8, cellPadding: { top: 1.4, bottom: 1.4, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
         headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], lineWidth: 0 },

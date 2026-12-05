@@ -741,7 +741,7 @@ class Component extends DCLogic {
       itBg: it ? '#030303' : '#FFFFFF', itFg: it ? '#FFFFFF' : '#030303',
       setHead: () => this.setState({ basis: 'head' }), setIt: () => this.setState({ basis: 'it' }),
       evOpen: !!this.state.ev, evTop: (this.state.evY || 16) + 'px', evLeft: (this.state.evX || 8) + 'px', close: () => this.setState({ ev: null }),
-      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: open('help')
+      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second read', paras: ['Top to bottom: the verdict, the numbers, where it is happening, what changed, what to do, and how far to trust it.', 'Click any number to see where it comes from: its source, the exact quote and its history open in this panel.', 'Dashed chips mark illustrative values: placeholders until a source is found.', 'ⓘ explains a term in plain words.'] } }); }
     });
   }
   EV() {

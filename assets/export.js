@@ -101,6 +101,8 @@
       if (note.length > 160) note = note.slice(0, 157).replace(/\s+\S*$/, '') + '…';
       lab = lab.replace(/(Updated|Stale|Live)\b.*$/, '').trim();
       if (/^\d+(\.\d+)?[a-z]?\s/.test(lab) && note && note.length < 60) { lab = note; note = ''; }
+      if (/^[—–-]+\s*%?$/.test(val)) return;
+      if (!lab) lab = secTitle(sec) || 'Figure';
       if (out.kpis.some(function (x) { return x.label === lab && x.value === val; })) return;
       out.kpis.push({ label: lab, value: val, note: note, section: secTitle(sec) });
     });

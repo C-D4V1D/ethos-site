@@ -1,0 +1,29 @@
+{
+ "note": "Daily register snapshots: the last register update of each UTC day. Latest = /register.json.",
+ "snapshots": [
+  {
+   "date": "2026-12-04",
+   "asof": "2026-12-04 23:20 UTC",
+   "file": "/history/register-2026-12-04.json",
+   "from": "mi-platform-data export, last export of the day (9d20afc)",
+   "counts": {
+    "Projects": 33,
+    "Investments": 10,
+    "Figures": 60,
+    "Sources": 150
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "asof": "2026-12-03 23:20 UTC",
+   "file": "/history/register-2026-12-03.json",
+   "from": "mi-platform-data export, last export of the day (785a2c4)",
+   "counts": {
+    "Projects": 33,
+    "Investments": 10,
+    "Figures": 36,
+    "Sources": 141
+   }
+  }
+ ]
+}

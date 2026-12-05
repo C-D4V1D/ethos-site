@@ -511,6 +511,7 @@
   function go(d, newTab) {
     saveRecent(S.q);
     var url = d.url;
+    if (window.ETHOS_ASOF && /^\/(overview|market-size|pipeline|energy|investment|sources)\.html/.test(url)) url = url.replace(/^([^#?]+)(#.*)?$/, function (m, a, h) { return a + '?asof=' + window.ETHOS_ASOF + (h || ''); });
     if (newTab) { window.open(url, '_blank', 'noopener'); return; }
     var u = new URL(url, location.href);
     if (u.pathname === location.pathname || (u.pathname === '/' && location.pathname === '/index.html')) { close(); history.pushState(null, '', u.pathname + u.search + u.hash); resolve(); }

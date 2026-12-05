@@ -376,7 +376,7 @@
     /* meta row */
     y += 6; var cells = [['REGISTER AS OF', asofTxt(d)], ['GENERATED', genTxt(d)], ['PAGE', d.url.replace(/^https?:\/\//, '')]];
     var cw = [56, 58, CW - 56 - 58 - 6]; var cx = M;
-    cells.forEach(function (c, i) { doc.setFillColor.apply(doc, i === 0 && d.past ? TINT : SOFT); doc.roundedRect(cx, y, cw[i], 14, 1.6, 1.6, 'F'); font('SM', 'bold', 6.2, GREY); doc.setCharSpace(0.3); txt(c[0], cx + 3, y + 4.8); doc.setCharSpace(0); font('HG', 'bold', 8.2, INK); var L = lines(c[1], cw[i] - 6); doc.text(L.slice(0, 2), cx + 3, y + 9.4); if (i === 2) doc.link(cx, y, cw[i], 14, { url: d.url }); cx += cw[i] + 3; });
+    cells.forEach(function (c, i) { doc.setFillColor.apply(doc, i === 0 && d.past ? TINT : SOFT); doc.roundedRect(cx, y, cw[i], 14, 1.6, 1.6, 'F'); font('SM', 'bold', 6.2, GREY); doc.setCharSpace(0.3); txt(c[0], cx + 3, y + 4.8); doc.setCharSpace(0); font('HG', 'bold', 8.2, INK); if (i === 2) { var fs = 8.2; while (fs > 5.8 && doc.getTextWidth(c[1]) > cw[i] - 6) { fs -= 0.3; doc.setFontSize(fs); } } var L = lines(c[1], cw[i] - 6); doc.text(L.slice(0, 2), cx + 3, y + 9.4); if (i === 2) doc.link(cx, y, cw[i], 14, { url: d.url }); cx += cw[i] + 3; });
     y += 22;
     if (d.page.headline) { font('HG', 'bold', 15.5, INK); var HL = lines(d.page.headline, CW); doc.text(HL, M, y); y += HL.length * 6.6 + 1; }
     if (d.page.kicker) { font('HG', 'normal', 8.6, GREY); var KL = lines(d.page.kicker.replace(/Updated .*$/, ''), CW); doc.text(KL, M, y); y += KL.length * 3.9 + 2; }

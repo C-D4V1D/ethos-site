@@ -17,6 +17,15 @@
   function rowsOf(ch, p) { return Object.keys(ch || {}).filter(function (k) { return k.indexOf(p) === 0; }).sort().reduce(function (a, k) { return a.concat(Array.isArray(ch[k]) ? ch[k] : []); }, []); }
   function tabsIn(s) { var r = [], m, re = /(?:Tab\s*|\bT)(\d+)/g; while ((m = re.exec(String(s || '')))) r.push(+m[1]); return r; }
   function num(x) { var v = parseFloat(String(x == null ? '' : x).replace(/[,\s~]/g, '')); return isFinite(v) ? v : null; }
+  function tidyNoMw(s) {
+    s = String(s == null ? '' : s);
+    s = s.replace(/\s*[\u2014\u2013\-]\s*no MW\b/gi, 'MW not published');
+    s = s.replace(/\b(\d+)\s+no MW\b/gi, function (_, n) { return n === '0' ? '' : n + ' with MW not published'; });
+    s = s.replace(/\bpublish no (?:IT )?MW\b/gi, 'have MW not published');
+    s = s.replace(/\b(?:with )?no MW published\b/gi, 'with MW not published');
+    s = s.replace(/(^|[\s·,;])no MW\b/gi, '$1MW not published');
+    return s.replace(/\s+·\s*$/, '').replace(/\s{2,}/g, ' ').trim();
+  }
 
   /* ---------- read the page ---------- */
   function clean(el) {
@@ -42,8 +51,8 @@
       });
     })(el);
     parts = parts.map(function (x) { return norm(dots(x)); }).filter(Boolean);
-    if (split && parts.length > 1) return parts[0] + '\u0001' + parts.slice(1).join(' · ');
-    return parts.join(' · ');
+    if (split && parts.length > 1) return tidyNoMw(parts[0]) + '\u0001' + tidyNoMw(parts.slice(1).join(' · '));
+    return tidyNoMw(parts.join(' · '));
   }
   function cleanLabel(el) {
     var c = el.cloneNode(true);
@@ -102,6 +111,7 @@
       picked.push(v);
       if (numIll(v, sec) || (l && hasIll(l)) || (box && box !== sec && dashed(box))) { out.omitted++; return; }
       var sib = v.nextElementSibling, note = sib && !sib.querySelector('.num') ? clean(sib) : pnote;
+      note = tidyNoMw(note);
       if (note.length > 160) note = note.slice(0, 157).replace(/\s+\S*$/, '') + '…';
       lab = lab.replace(/(Updated|Stale|Live)\b.*$/, '').trim();
       if (/^\d+(\.\d+)?[a-z]?\s/.test(lab) && note && note.length < 60) { lab = note; note = ''; }
@@ -128,7 +138,7 @@
     });
     var kSecs = {}; out.kpis.forEach(function (k) { kSecs[k.section] = 1; });
     out.texts = out.texts.filter(function (t) { return !kSecs[t.title] && !/identity/i.test(t.label); });
-    out.texts.forEach(function (t) { t.items = t.items.map(function (x) { return x.replace(/([↗↘→★▲▼])(?=\S)/g, '$1 ').replace(/\s*Tab \d+ →\s*$/, '').replace(/\s+/g, ' ').trim(); }); t.title = t.title.replace(/(Live|Stale)$/, '').trim(); });
+    out.texts.forEach(function (t) { t.items = t.items.map(function (x) { return tidyNoMw(x.replace(/([↗↘→★▲▼])(?=\S)/g, '$1 ').replace(/\s*Tab \d+ →\s*$/, '').replace(/\s+/g, ' ').trim()); }); t.title = t.title.replace(/(Live|Stale)$/, '').trim(); });
     if (FILE === 'overview.html') {
       out.headline = '';
       var hs = out.texts.filter(function (t) { return /^headline$/i.test(t.label); })[0];
@@ -212,8 +222,8 @@
         if (items.length) charts.push({ title: 'Pipeline by stage', unit: 'MW', note: 'Headline MW of ' + P.length + ' projects in the register', items: items });
       }
       if (n === 2 || n === 3) {
-        var byR = {}; P.forEach(function (p) { var r = norm(p.Region) || 'Unknown'; byR[r] = byR[r] || { v: 0, c: 0 }; byR[r].v += num(p['Headline MW']) || 0; byR[r].c++; });
-        var it2 = Object.keys(byR).map(function (k) { return { label: k, value: Math.round(byR[k].v), sub: byR[k].c + (byR[k].c === 1 ? ' project' : ' projects') }; }).sort(function (a, b) { return b.value - a.value; }).slice(0, 10);
+        var byR = {}; P.forEach(function (p) { var r = norm(p.Region); if (!r || /^(unknown|n\/?a|[\u2014\u2013\-])$/i.test(r)) r = 'Region not recorded'; byR[r] = byR[r] || { v: 0, c: 0 }; byR[r].v += num(p['Headline MW']) || 0; byR[r].c++; });
+        var it2 = Object.keys(byR).map(function (k) { return { label: k, value: Math.round(byR[k].v), sub: byR[k].c + (byR[k].c === 1 ? ' project' : ' projects') }; }).filter(function (i) { return i.value > 0 || i.label !== 'Region not recorded'; }).sort(function (a, b) { return b.value - a.value; }).slice(0, 10);
         if (it2.length) charts.push({ title: 'Pipeline by region', unit: 'MW', note: 'Headline MW, all stages', items: it2 });
       }
       if (n === 5) {
@@ -374,7 +384,8 @@
     font('HG', 'bold', 28, INK); txt(d.country, M + (f[6] ? 17.5 : 0), y);
     y += 8; font('HGS', 'normal', 13, DEEP); txt('Tab ' + d.tab + '  ·  ' + d.tabName, M, y);
     /* meta row */
-    y += 6; var cells = [['REGISTER AS OF', asofTxt(d)], ['GENERATED', genTxt(d)], ['PAGE', d.url.replace(/^https?:\/\//, '')]];
+    var pagePath = (function (u) { try { var x = new URL(u); return x.pathname + x.search; } catch (e) { return String(u || '').replace(/^https?:\/\/[^/]+/, '') || u; } })(d.url);
+    y += 6; var cells = [['REGISTER AS OF', asofTxt(d)], ['GENERATED', genTxt(d)], ['PAGE', pagePath]];
     var cw = [56, 58, CW - 56 - 58 - 6]; var cx = M;
     cells.forEach(function (c, i) { doc.setFillColor.apply(doc, i === 0 && d.past ? TINT : SOFT); doc.roundedRect(cx, y, cw[i], 14, 1.6, 1.6, 'F'); font('SM', 'bold', 6.2, GREY); doc.setCharSpace(0.3); txt(c[0], cx + 3, y + 4.8); doc.setCharSpace(0); font('HG', 'bold', 8.2, INK); if (i === 2) { var fs = 8.2; while (fs > 5.8 && doc.getTextWidth(c[1]) > cw[i] - 6) { fs -= 0.3; doc.setFontSize(fs); } } var L = lines(c[1], cw[i] - 6); doc.text(L.slice(0, 2), cx + 3, y + 9.4); if (i === 2) doc.link(cx, y, cw[i], 14, { url: d.url }); cx += cw[i] + 3; });
     y += 22;
@@ -412,7 +423,7 @@
         font('HG', 'normal', 7.8, INK); var L = lines(it.label, LW - 2)[0]; txt(L, M, yy);
         if (it.sub) { font('SM', 'normal', 5.8, GREY); txt(it.sub, M, yy + 2.6); }
         doc.setFillColor(242, 242, 245); doc.rect(M + LW, yy - 3.2, BW, 4.2, 'F');
-        doc.setFillColor.apply(doc, it.color || PUR); doc.rect(M + LW, yy - 3.2, Math.max(0.6, BW * it.value / max), 4.2, 'F');
+        if (it.value > 0) { doc.setFillColor.apply(doc, it.color || PUR); doc.rect(M + LW, yy - 3.2, Math.max(0.6, BW * it.value / max), 4.2, 'F'); }
         font('SM', 'bold', 7.4, INK); txt(it.value.toLocaleString('en-GB') + ' ' + c.unit, M + LW + BW + 2.5, yy);
         y += rowH + (it.sub ? 1 : 0);
       });
@@ -446,6 +457,8 @@
             if (col) { h.cell.styles.textColor = col; h.cell.styles.fontStyle = 'bold'; }
           }
           if (h.section === 'body' && h.column.index === 0 && (h.cell.text || []).length > 1) h.cell.styles.fontStyle = 'bold';
+          var body = (h.cell.text || []).join(' ');
+          if (h.section === 'body' && (/MW not published/i.test(body) || /^[\u2014\u2013\-]$/.test(body))) { h.cell.styles.textColor = GREY; h.cell.styles.fontStyle = 'normal'; }
         }
       });
       y = doc.lastAutoTable.finalY + 8;

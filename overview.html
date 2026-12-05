@@ -537,8 +537,8 @@ class Component extends DCLogic {
     o.capex = { v: '€' + fmt(capT / 1000, 1) + 'bn', aws: '€' + fmt(amt(aws) / 1000, 1) + 'bn' + (endY ? ' to ' + endY[1] : ''), build: '€' + fmt(buildT / 1000, 1) + 'bn', upd: 'Updated ' + this.dayTxt(maxDate(inv.map(r => r['Last checked']))), invH, invB, capT, buildT };
     const TD = this.recs('tenders').filter(t => /^open/i.test(t.Status || '')), lastUpd = this.addDays(today, -cad);
     o.tenders = { n: String(TD.length), d: TD.filter(t => (t['Added on'] || '') > lastUpd).length, soon: TD.filter(t => t.Closes && t.Closes >= today && t.Closes <= this.addDays(today, 30)).length,
-                  ill: TD.some(t => /illustrative/i.test(t['Data status'] || '')), upd: 'Updated ' + this.dayTxt(maxDate(TD.map(t => t['Added on']))) };
-    o.tenders.dTxt = o.tenders.d ? '▲ ' + o.tenders.d : ''; o.tenders.soonTxt = o.tenders.soon + ' close within 30 days';
+                  ill: TD.some(t => /illustrative/i.test(t['Data status'] || '')), upd: 'Updated ' + this.dayTxt(TD.length ? maxDate(TD.map(t => t['Added on'])) : today) };
+    o.tenders.dTxt = o.tenders.d ? '▲ ' + o.tenders.d : ''; o.tenders.soonTxt = TD.length ? o.tenders.soon + ' close within 30 days' : 'Live tender feed pending';
     const AC = this.recs('accounts').filter(a => /^active/i.test(a.Status || '')), newest = AC.slice().sort((a, b) => (a['Added on'] || '') < (b['Added on'] || '') ? 1 : -1)[0] || {};
     const np = newest['Linked project IDs'] ? this.recById('projects', String(newest['Linked project IDs']).split(/[,; ]+/)[0]) : null;
     o.accounts = { n: String(AC.length), d: AC.filter(a => (a['Added on'] || '') > lastUpd).length, newest: (newest.Company || '—') + (np && np['Town / municipality'] ? ' (' + np['Town / municipality'] + ')' : ''),

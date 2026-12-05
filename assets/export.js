@@ -260,7 +260,7 @@
   /* ---------- Excel ---------- */
   function typed(v, col) {
     var s = norm(String(v == null ? '' : v).replace(/\u0001/g, ' · ')); if (s === '' || s === '—' || s === '–' || s === '-') return { v: s === '' ? null : s };
-    if (/^(ID|.* ID|Code|Key|Phone|Article)$/i.test(col)) return { v: s };
+    if (/^(ID|.* ID|Code|Key|Phone|Article|Section|Ref|Reference|Tab|Source|Sources)$/i.test(col)) return { v: s };
     var m;
     if ((m = /^(-?\d{1,3}(?:,\d{3})+|-?\d+)(\.\d+)?$/.exec(s))) { var n = parseFloat(s.replace(/,/g, '')); var year = /year|online|^date|founded/i.test(col) && n >= 1900 && n <= 2100 && !m[2]; return { v: n, f: year ? '0' : m[2] ? '#,##0.0##' : '#,##0' }; }
     if ((m = /^(-?\d+(?:\.\d+)?)\s?%$/.exec(s))) return { v: parseFloat(m[1]) / 100, f: m[1].indexOf('.') >= 0 ? '0.0%' : '0%' };

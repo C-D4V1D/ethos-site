@@ -1,8 +1,16 @@
 /* Tab 15 · Commercial plan and signals (Spain) */
 (function () {
   var T = window.EthosTab, esc = T.esc;
-  var state = { newsScope: 'all', impact: 'all', q: '' };
+  var state = { newsScope: 'all', impact: 'all', emKind: 'all', q: '' };
   var CTX = null;
+
+  var GROUP_CO = [
+    { name: 'Ethos Engineering', role: 'Lead MEP, HV power & cooling', hook: 'RD 1032/2026 PUE ≤ 1.25, waterless/liquid cooling & 80% hourly BESS electrical design.' },
+    { name: 'Hanley Pepper', role: 'Civil & structural engineering', hook: 'Large-span AI halls, seismic/wind resilience & fast-track PIGA/PREMIA civils packs.' },
+    { name: '3DEC', role: 'Digital delivery & BIM', hook: 'Multi-phase hyperscale BIM coordination across Zaragoza, Madrid & Extremadura campuses.' },
+    { name: 'MEPCO', role: 'Commissioning & handover', hook: 'IST, integrated BESS/generator testing & compliance verification before energisation.' },
+    { name: 'SimStudio', role: 'CFD, thermal & energy modelling', hook: 'Dynamic hourly renewable matching, WUE/waterless thermal proof & AI rack CFD.' }
+  ];
 
   function buildHistorySvg(history) {
     if (!history.length) return '';
@@ -31,6 +39,13 @@
     return svg;
   }
 
+  function kindBadge(kind) {
+    var l = String(kind || '').toLowerCase();
+    if (l === 'event') return '<span class="chip brand">Event</span>';
+    if (l === 'association') return '<span class="chip srcd">Association</span>';
+    return '<span class="chip info">' + esc(kind || 'Trade media') + '</span>';
+  }
+
   function render() {
     var root = document.getElementById('tab-app');
     var spainScores = CTX.scores.filter(function (s) { return !s.Country || s.Country === 'Spain'; });
@@ -45,6 +60,17 @@
     var nextTenders = CTX.tenders.slice().sort(function (a, b) {
       return String(a.Closes || '9999').localeCompare(String(b.Closes || '9999'));
     }).slice(0, 4);
+
+    var emAll = (CTX.eventsmedia || []).filter(function (e) { return !e.Country || e.Country === 'Spain'; });
+    var filteredEm = emAll.filter(function (e) {
+      if (state.emKind !== 'all' && (e.Kind || '') !== state.emKind) return false;
+      return true;
+    });
+
+    var sectorDc = T.getPageText('T15-SECTOR-DC', CTX, 'Target hyperscalers, colocation builders and infrastructure funds across Madrid and Aragón where grid capacity is secured but M&E design teams remain open.');
+    var sectorEn = T.getPageText('T15-SECTOR-ENERGY', CTX, 'Target DC operators, IPPs and grid-constrained campuses with on-site BESS for 80% hourly renewable matching, private substation design and flexible-access readiness.');
+    var campPlan = T.getPageText('T15-CAMPAIGN-PLAN', CTX, 'Lead outreach around RD 1032/2026 May 2027 compliance readiness and waterless AI cooling briefs, paired with direct calls to open-M&E developers from Tab 7.');
+    var groupAngle = T.getPageText('T15-GROUP-ANGLE', CTX, 'Position one Ethos Group team in Spain: Ethos Engineering for M&E and power, Hanley Pepper for civil and structural, 3DEC for digital BIM, MEPCO for commissioning and SimStudio for thermal CFD.');
 
     var news = CTX.news.slice().sort(function (a, b) {
       var ip = (b.Impact === 'High' ? 1 : 0) - (a.Impact === 'High' ? 1 : 0);
@@ -68,7 +94,7 @@
       '<div class="pg-kicker"><span class="lbl">Tab 15 · Spain</span><span class="chip brand">Priority score ' + esc(latestOverall.Score) + ' / 5 (Focus)</span>' +
       '<span class="upd"><i class="ud"></i>Updated ' + esc(T.fmtDate(CTX.asof)) + '</span></div>' +
       '<h1>Commercial plan &amp; signals</h1>' +
-      '<p class="pg-sub">Spain\'s weighted market attractiveness scorecard, immediate BD pursuit &amp; tender priorities, and live EMEA/Spain market signals — built to decide who Ethos calls this week.</p>' +
+      '<p class="pg-sub">Spain\'s weighted market attractiveness scorecard, immediate BD pursuit &amp; tender priorities, sector &amp; Ethos Group cross-sell plan, verified Spain events &amp; trade media, and live market signals.</p>' +
       '</div><div class="pg-acts">' +
       '<button type="button" class="sbtn" onclick="ethosCopyViewLink(event)">Copy view link</button>' +
       '<button type="button" class="sbtn pri" id="btn-csv">Download CSV</button>' +
@@ -104,7 +130,7 @@
     /* 15.2 Priority Commercial Action Board */
     h += '<div class="sec"><div class="sec-hd"><h2>15.2 Commercial action board — who to call &amp; what to bid</h2><p>Live synthesis of open M&amp;E pursuits, imminent public tenders, and engineering hooks</p></div>' +
       '<div class="cards-2">' +
-      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="lbl">Top 5 project pursuits</div><a href="opportunities.html" style="font-size:12.5px">All 10 in Tab 13 →</a></div>' +
+      '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="lbl">Top 5 project pursuits</div><a href="opportunities.html" style="font-size:12.5px">All ' + CTX.opps.length + ' in Tab 13 →</a></div>' +
         topOpps.map(function (o, idx) {
           var p = CTX.byProj[o['Project ID']] || {};
           var mw = T.num(p['Headline MW']) || T.num(p['IT MW']) || T.num(p['Grid MW']);
@@ -118,9 +144,10 @@
         '<div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Imminent public tenders</div><a href="opportunities.html" style="font-size:12.5px">All ' + CTX.tenders.length + ' in Tab 13 →</a></div>' +
         nextTenders.map(function (t) {
           var d = T.daysUntil(t.Closes, CTX.asof);
+          var valFmt = T.fmtEur(t['Value (€)']);
           return '<div style="padding:8px 10px;border:1px solid var(--line);border-radius:5px;display:flex;justify-content:space-between;gap:8px;align-items:center">' +
             '<div><div style="font-weight:600;font-size:13.5px">' + esc(t.Title) + '</div>' +
-            '<div style="font-size:12px;color:var(--mute)">' + esc(t.Buyer) + '</div></div>' +
+            '<div style="font-size:12px;color:var(--mute)">' + esc(t.Buyer) + (valFmt !== '—' ? ' · ' + esc(valFmt) : '') + (t['Bid / no-bid'] ? ' · ' + esc(t['Bid / no-bid']) : '') + '</div></div>' +
             '<span class="chip ' + (d != null && d <= 10 ? 'err' : 'warn') + '">' + (d != null && d >= 0 ? d + 'd left' : T.fmtDate(t.Closes)) + '</span></div>';
         }).join('') +
         '<div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line)">' +
@@ -131,8 +158,64 @@
             '<a class="chip lnk" href="clients.html">Open M&amp;E developers (Tab 7) →</a>' +
           '</div></div></div></div></div>';
 
-    /* 15.3 Live Spain & EMEA Market Signals (from register.json news-*) */
-    h += '<div class="sec"><div class="sec-hd"><div><h2>15.3 Live EMEA &amp; Spain market signals</h2><p>Fed automatically from the daily EMEA News pipeline — click any signal for Quick Read or Teams copy</p></div>' +
+    /* 15.3 Sector & Campaign Plan (backed by PageText T15-SECTOR-DC, T15-SECTOR-ENERGY, T15-CAMPAIGN-PLAN) */
+    h += '<div class="sec"><div class="sec-hd"><h2>15.3 Sector &amp; campaign plan</h2><p>Go-to-market positioning for Spain across data centres, energy/grid infrastructure, and quarterly BD outreach</p></div>' +
+      '<div class="cards-3">' +
+      '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Sector 1 · Data centres</span><span class="chip brand">Core focus</span></div>' +
+        '<h3>Hyperscale &amp; AI campuses</h3><p>' + esc(sectorDc) + '</p>' +
+        '<div class="tcard-foot"><a href="clients.html">Target accounts (Tab 7) →</a></div></div>' +
+      '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Sector 2 · Energy &amp; grid</span><span class="chip srcd">Growth angle</span></div>' +
+        '<h3>BESS, substations &amp; hourly matching</h3><p>' + esc(sectorEn) + '</p>' +
+        '<div class="tcard-foot"><a href="energy.html">Grid &amp; nodes (Tab 4) →</a></div></div>' +
+      '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Campaign execution</span><span class="chip info">Quarterly</span></div>' +
+        '<h3>Compliance &amp; cooling outreach</h3><p>' + esc(campPlan) + '</p>' +
+        '<div class="tcard-foot"><a href="policy.html">Statutory hooks (Tab 6) →</a></div></div>' +
+      '</div></div>';
+
+    /* 15.4 Ethos Group Cross-Sell Angle (backed by PageText T15-GROUP-ANGLE) */
+    h += '<div class="sec"><div class="sec-hd"><h2>15.4 Ethos Group cross-sell angle</h2><p>How the wider Ethos Group disciplines bundle together on complex Spanish hyperscale and energy projects</p></div>' +
+      '<div class="spot" style="margin-bottom:0"><h3>One integrated group team for Spain</h3>' +
+      '<p>' + esc(groupAngle) + '</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px">' +
+      GROUP_CO.map(function (g) {
+        return '<div class="tcard" style="padding:12px"><div class="lbl">' + esc(g.name) + '</div>' +
+          '<div style="font-weight:700;font-size:13px;margin:2px 0 4px">' + esc(g.role) + '</div>' +
+          '<p style="font-size:12px;margin:0">' + esc(g.hook) + '</p></div>';
+      }).join('') +
+      '</div></div></div>';
+
+    /* 15.5 Spain Events, Associations & Trade Media (backed by EventsMedia register tab) */
+    var evCnt = emAll.filter(function (e) { return e.Kind === 'Event'; }).length;
+    var asCnt = emAll.filter(function (e) { return e.Kind === 'Association'; }).length;
+    var tmCnt = emAll.filter(function (e) { return e.Kind === 'Trade media'; }).length;
+    h += '<div class="sec"><div class="sec-hd"><h2>15.5 Spain events, associations &amp; trade media</h2><p>Verified Spain industry calendar, trade bodies and specialist press — checked quarterly (90-day cadence)</p></div>' +
+      '<div class="toolbar">' +
+      '<button type="button" class="fchip' + (state.emKind === 'all' ? ' on' : '') + '" data-em="all">All (' + emAll.length + ')</button>' +
+      '<button type="button" class="fchip brand' + (state.emKind === 'Event' ? ' on' : '') + '" data-em="Event">Events (' + evCnt + ')</button>' +
+      '<button type="button" class="fchip' + (state.emKind === 'Association' ? ' on' : '') + '" data-em="Association">Associations (' + asCnt + ')</button>' +
+      '<button type="button" class="fchip' + (state.emKind === 'Trade media' ? ' on' : '') + '" data-em="Trade media">Trade media (' + tmCnt + ')</button>' +
+      '<span class="tb-cnt">Showing ' + filteredEm.length + ' of ' + emAll.length + ' verified items</span></div>';
+
+    if (!filteredEm.length) {
+      h += '<div class="empty">No Spain events or trade media items match that filter.</div>';
+    } else {
+      h += '<div class="cards-3">' + filteredEm.map(function (e) {
+        return '<div class="tcard">' +
+          '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">' +
+          '<div style="display:flex;gap:6px;align-items:center">' + kindBadge(e.Kind) + '<span class="mono" style="font-size:11px;color:var(--mute)">' + esc(e['Item ID']) + '</span></div>' +
+          '<span class="mono" style="font-size:11.5px;color:var(--ink2)">' + esc(e['Dates / Cadence'] || '') + '</span></div>' +
+          '<h3>' + esc(e.Name) + '</h3>' +
+          '<div style="font-size:12px;color:var(--mute);margin-top:-4px">' + esc([e['Organiser / Publisher'], e['City / Scope']].filter(Boolean).join(' · ')) + '</div>' +
+          '<p>' + esc(e['Why it matters for Ethos'] || '') + '</p>' +
+          '<div class="tcard-foot"><span style="font-size:11.5px;color:var(--mute)">Checked ' + esc(T.fmtDate(e['Last checked'])) + '</span>' +
+          (/^https?:/.test(e.URL || '') ? '<a class="sbtn" href="' + esc(e.URL) + '" target="_blank" rel="noopener">Visit ↗</a>' : '') +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+
+    /* 15.6 Live Spain & EMEA Market Signals (from register.json news-*) */
+    h += '<div class="sec"><div class="sec-hd"><div><h2>15.6 Live EMEA &amp; Spain market signals</h2><p>Fed automatically from the daily EMEA News pipeline — click any signal for Quick Read or Teams copy</p></div>' +
       '<a href="/news.html" class="sbtn">Full EMEA News archive →</a></div>' +
       '<div class="toolbar">' +
       '<input type="search" class="tb-in" id="f-q" placeholder="Filter market signals (e.g. Spain, AWS, grid, AI, liquid cooling)..." value="' + esc(state.q) + '">' +
@@ -166,7 +249,7 @@
     h += '</div>';
 
     root.innerHTML = h;
-    bindEvents(latestParts, filteredNews);
+    bindEvents(latestParts, filteredEm, filteredNews);
   }
 
   function openNewsModal(nid) {
@@ -194,11 +277,14 @@
     });
   }
 
-  function bindEvents(latestParts, filteredNews) {
+  function bindEvents(latestParts, filteredEm, filteredNews) {
     var qEl = document.getElementById('f-q');
     if (qEl) qEl.addEventListener('input', function () {
       state.q = qEl.value; render();
       var q2 = document.getElementById('f-q'); if (q2) { q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
+    });
+    [].forEach.call(document.querySelectorAll('[data-em]'), function (b) {
+      b.addEventListener('click', function () { state.emKind = b.getAttribute('data-em'); render(); });
     });
     [].forEach.call(document.querySelectorAll('[data-ns]'), function (b) {
       b.addEventListener('click', function () { state.newsScope = b.getAttribute('data-ns'); render(); });
@@ -207,7 +293,7 @@
       b.addEventListener('click', function () { state.impact = b.getAttribute('data-imp'); render(); });
     });
     var rst = document.getElementById('btn-reset');
-    if (rst) rst.addEventListener('click', function () { state = { newsScope: 'all', impact: 'all', q: '' }; render(); });
+    if (rst) rst.addEventListener('click', function () { state.newsScope = 'all'; state.impact = 'all'; state.q = ''; render(); });
     [].forEach.call(document.querySelectorAll('[data-open-nws]'), function (b) {
       b.addEventListener('click', function () { openNewsModal(b.getAttribute('data-open-nws')); });
     });
@@ -221,8 +307,9 @@
     if (csvBtn) csvBtn.addEventListener('click', function () {
       var rows = [];
       latestParts.forEach(function (p) { rows.push(['Score', p.Part, p.Score, p.Date, p.Reason, p['Data status'], '']); });
+      filteredEm.forEach(function (e) { rows.push([e.Kind || 'Event', e.Name, e['City / Scope'] || '', e['Dates / Cadence'] || '', e['Why it matters for Ethos'] || '', e.Status || 'Verified', e.URL || '']); });
       filteredNews.forEach(function (n) { rows.push(['Signal', n['News ID'], n.Impact, n.Date, n.Headline + ' — ' + (n['Why it matters'] || ''), n.Country, n['Source URL']]); });
-      T.downloadCsv('ethos-spain-commercial-plan.csv', ['Type','Item','Score / Impact','Date','Detail','Status / Country','URL'], rows);
+      T.downloadCsv('ethos-spain-commercial-plan.csv', ['Type','Item','Score / Scope / Impact','Date / Cadence','Detail','Status / Country','URL'], rows);
     });
   }
 

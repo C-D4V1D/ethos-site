@@ -102,7 +102,7 @@
   /* ---------- Export ---------- */
   var EX = null;
   function loadExport() {
-    if (!EX) EX = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/assets/export.js?v=1'; s.onload = function () { window.EthosExport ? res(window.EthosExport) : rej(new Error('export')); }; s.onerror = function () { EX = null; rej(new Error('Could not load the exporter')); }; document.head.appendChild(s); });
+    if (!EX) EX = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/assets/export.js?v=20261206f'; s.onload = function () { window.EthosExport ? res(window.EthosExport) : rej(new Error('export')); }; s.onerror = function () { EX = null; rej(new Error('Could not load the exporter')); }; document.head.appendChild(s); });
     return EX;
   }
   var isBrief = FILE === 'overview.html';

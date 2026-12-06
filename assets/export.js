@@ -99,7 +99,7 @@
     var out = { headline: clean(main.querySelector('h1')), kicker: '', kpis: [], tables: [], omitted: 0 };
     var k = main.querySelector('section .lbl'); out.kicker = clean(k);
     var picked = [];
-    [].forEach.call(main.querySelectorAll('.num'), function (v) {
+    [].forEach.call(main.querySelectorAll('.num, .kpi-val'), function (v) {
       if (parseFloat(getComputedStyle(v).fontSize) < 19 || v.closest('table,svg')) return;
       var val = clean(v); if (!val || val.length > 32) return;
       if (picked.some(function (p) { return p.contains(v) || v.contains(p); })) return;
@@ -184,12 +184,31 @@
       var GN = rowsOf(ch, 'rec-gridnodes').filter(inC), PR = rowsOf(ch, 'rec-policyrules').filter(inC);
       var SER = rowsOf(ch, 'rec-marketseries').filter(inC).filter(function (r) { return !/Placeholder from the page mockup/i.test(r.Notes || '') && !/illustrat/i.test(r['Data status'] || ''); });
       var SRC = rowsOf(ch, 'src-').filter(function (s) { return s['Source ID'] && s.Title; });
+      var ACC = rowsOf(ch, 'rec-accounts').filter(inC);
+      var RSK = rowsOf(ch, 'rec-risks').filter(inC);
+      var TND = rowsOf(ch, 'rec-tenders').filter(inC);
+      var OPP = rowsOf(ch, 'rec-opportunities').filter(inC);
+      var SCO = rowsOf(ch, 'rec-scores').filter(inC);
+      var EM = rowsOf(ch, 'rec-eventsmedia').filter(inC);
+      var NWS = rowsOf(ch, 'news-');
+      var PT = rowsOf(ch, 'pagetext-').filter(inC);
       var reg = [];
       if (n === 3) reg.push(objTable('Projects (all fields)', P));
       if (n === 5) reg.push(objTable('Investments (all fields)', INV));
       if (n === 4) { reg.push(objTable('Grid nodes', GN)); reg.push(objTable('Grid and connection rules', PR)); }
       if (n === 2) reg.push(objTable('Market data series', SER.filter(function (r) { return tabsIn(r['Page section']).indexOf(2) >= 0; }), { drop: ['Country'] }));
       if (n === 4) reg.push(objTable('Energy data series', SER.filter(function (r) { return tabsIn(r['Page section']).indexOf(4) >= 0; }), { drop: ['Country'] }));
+      if (n === 6) reg.push(objTable('Policy and planning rules', PR));
+      if (n === 7) { reg.push(objTable('Priority accounts', ACC)); reg.push(objTable('Linked Spain investments', INV)); }
+      if (n === 12) reg.push(objTable('Spain risk register', RSK));
+      if (n === 13) { reg.push(objTable('Open public tenders', TND)); reg.push(objTable('Priority project pursuits', OPP)); }
+      if (n === 15) {
+        reg.push(objTable('Country attractiveness scores', SCO));
+        if (EM.length) reg.push(objTable('Spain events, associations & trade media', EM));
+        var t15Pt = PT.filter(function (x) { return /^T15-/.test(x['Text ID'] || ''); });
+        if (t15Pt.length) reg.push(objTable('Commercial & Ethos Group plan', t15Pt.map(function (x) { return { Slot: x['Text ID'], Text: x['Current text'] || '' }; })));
+        if (NWS.length) reg.push(objTable('EMEA & Spain market signals', NWS.slice(0, 40)));
+      }
       if (n === 16) {
         reg.push(objTable('Assumptions', rowsOf(ch, 'rec-assumptions').filter(inC)));
         var chg = rowsOf(ch, 'changes-').filter(inC).sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); });
@@ -204,8 +223,29 @@
       if (n === 4) { GN.forEach(function (g) { ids[g['Node ID']] = 1; }); PR.forEach(function (g) { ids[g['Rule ID']] = 1; }); }
       FIG.forEach(function (f) { ids[f['Figure ID']] = 1; });
       var want = {}; FIG.forEach(function (f) { String(f['Source ID'] || '').split(/[;,\s]+/).forEach(function (s) { if (s) want[s] = 1; }); });
-      if (n === 4) GN.concat(PR).forEach(function (g) { String(g['Source ID'] || '').split(/[;,\s]+/).forEach(function (s) { if (s) want[s] = 1; }); });
-      if (n === 5) INV.forEach(function (g) { String(g['Source IDs'] || '').split(/[;,\s]+/).forEach(function (s) { if (/^S\d+/.test(s)) want[s] = 1; }); });
+      if (n === 4 || n === 6) (n === 4 ? GN.concat(PR) : PR).forEach(function (g) { if (g['Rule ID']) ids[g['Rule ID']] = 1; String(g['Source ID'] || '').split(/[;,\s]+/).forEach(function (s) { if (s) want[s] = 1; }); });
+      if (n === 5 || n === 7) INV.forEach(function (g) { if (g['Investment ID']) ids[g['Investment ID']] = 1; String(g['Source IDs'] || '').split(/[;,\s]+/).forEach(function (s) { if (/^S\d+/.test(s)) want[s] = 1; }); });
+      if (n === 7) ACC.forEach(function (a) { if (a['Account ID']) ids[a['Account ID']] = 1; });
+      if (n === 12) {
+        var allFig = rowsOf(ch, 'rec-figures').filter(inC);
+        RSK.forEach(function (r) {
+          if (r['Risk ID']) ids[r['Risk ID']] = 1;
+          String(r['Linked IDs'] || '').split(/[;,\s]+/).forEach(function (id) {
+            if (!id) return;
+            ids[id] = 1;
+            if (/^S\d+/.test(id)) want[id] = 1;
+            PR.forEach(function (pr) { if (pr['Rule ID'] === id && pr['Source ID']) want[pr['Source ID']] = 1; });
+            allFig.forEach(function (fg) { if (fg['Figure ID'] === id && fg['Source ID']) want[fg['Source ID']] = 1; });
+          });
+        });
+      }
+      if (n === 13) {
+        TND.forEach(function (t) { if (t['Tender ID']) ids[t['Tender ID']] = 1; });
+        OPP.forEach(function (o) { if (o['Opportunity ID']) ids[o['Opportunity ID']] = 1; if (o['Project ID']) ids[o['Project ID']] = 1; });
+      }
+      if (n === 15) {
+        SCO.forEach(function (sc) { if (sc.Part) ids[sc.Part] = 1; });
+      }
       var used = SRC.filter(function (s) {
         if (n === 16 || want[s['Source ID']]) return true;
         if (tabsIn(s['Used by (figure · where)']).indexOf(n) >= 0) return true;
@@ -242,7 +282,7 @@
       var pg = page();
       if (n === 16) pg.tables = [];   /* the register tables below are the complete versions of these page tables */
       var kpiT = pg.kpis.length ? { name: 'Key figures', cols: ['Figure', 'Value', 'Detail', 'Section'], rows: pg.kpis.map(function (k) { return [k.label, k.value, k.note, k.section]; }) } : null;
-      var main = n === 3 ? reg[0] : n === 5 ? reg[0] : n === 4 ? reg[0] : n === 16 ? objTable('Sources', used) : n === 2 ? (pg.tables.filter(function (t) { return /location/i.test(t.name); })[0] || pg.tables[0]) : kpiT;
+      var main = (n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 12 || n === 13 || n === 15) ? (reg[0] || pg.tables[0] || kpiT) : n === 16 ? objTable('Sources', used) : n === 2 ? (pg.tables.filter(function (t) { return /location/i.test(t.name); })[0] || pg.tables[0]) : kpiT;
       var asof = meta.asof || '';
       return { country: country, code: code, tab: n, tabName: T[1], slug: T[2], asof: asof, asofDate: asof.slice(0, 10), past: !!window.ETHOS_ASOF && !window.ETHOS_ASOF_MISSING,
         generated: new Date(), url: location.origin + location.pathname, view: (window.Ethos && Ethos.tools && Ethos.tools.viewLink) ? Ethos.tools.viewLink() : location.href,
@@ -464,6 +504,23 @@
       y = doc.lastAutoTable.finalY + 8;
     }
     d.page.tables.forEach(function (t) { table(t, 'Table'); });
+    if (!d.page.tables.length && (d.tab === 12 || d.tab === 13 || d.tab === 15)) {
+      var pick = {
+        'Spain risk register': ['Risk ID', 'Category', 'Title', 'Likelihood (1-3)', 'Impact (1-3)', 'Escalate?'],
+        'Open public tenders': ['Tender ID', 'Title', 'Portal', 'Value (€)', 'Closes', 'Bid / no-bid'],
+        'Priority project pursuits': ['Opportunity ID', 'Project ID', 'Title on page', 'Next step', 'Data status'],
+        'Country attractiveness scores': ['Date', 'Part', 'Score', 'Reason', 'Data status'],
+        'Spain events, associations & trade media': ['Item ID', 'Kind', 'Name', 'City / Scope', 'Dates / Cadence'],
+        'Commercial & Ethos Group plan': ['Slot', 'Text']
+      };
+      d.regTables.forEach(function (rt) {
+        var wantCols = pick[rt.name];
+        if (!wantCols) return;
+        var idxs = wantCols.map(function (c) { return rt.cols.indexOf(c); }).filter(function (i) { return i >= 0; });
+        if (!idxs.length) return;
+        table({ name: rt.name, cols: idxs.map(function (i) { return rt.cols[i]; }), rows: rt.rows.map(function (r) { return idxs.map(function (i) { return r[i]; }); }), reg: true }, 'Register');
+      });
+    }
     if (d.figT) table(d.figT, 'Register', 12);
     /* ---- sources ---- */
     if (d.sources.length) {

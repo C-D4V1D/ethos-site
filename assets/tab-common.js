@@ -40,6 +40,23 @@
     if (x == null) return '—';
     return (x >= 100 || Math.abs(x - Math.round(x)) < 0.05 ? Math.round(x).toLocaleString('en-GB') : x.toFixed(1)) + ' MW';
   }
+  function fmtEurM(v) {
+    var x = num(v);
+    if (x == null || x <= 0) return '—';
+    if (x >= 1000) {
+      var bn = x / 1000;
+      return '€' + (bn >= 10 ? bn.toFixed(1) : bn.toFixed(2)).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'bn';
+    }
+    return '€' + Math.round(x).toLocaleString('en-GB') + 'm';
+  }
+  function fmtEur(v) {
+    var x = num(v);
+    if (x == null || x <= 0) return '—';
+    if (x >= 1e9) return '€' + (x / 1e9).toFixed(2).replace(/\.00$/, '') + 'bn';
+    if (x >= 1e6) return '€' + (x / 1e6).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'm';
+    if (x >= 1e3) return '€' + Math.round(x / 1e3).toLocaleString('en-GB') + 'k';
+    return '€' + Math.round(x).toLocaleString('en-GB');
+  }
 
   /* Load register.json and build lookup maps */
   var _regP = null;
@@ -51,6 +68,7 @@
       }).then(function (d) {
         var ch = d.chunks || {};
         var projects = rowsOf(ch, 'rec-projects');
+        var investments = rowsOf(ch, 'rec-investments');
         var figures = rowsOf(ch, 'rec-figures');
         var rules = rowsOf(ch, 'rec-policyrules');
         var accounts = rowsOf(ch, 'rec-accounts');
@@ -58,24 +76,26 @@
         var tenders = rowsOf(ch, 'rec-tenders');
         var opps = rowsOf(ch, 'rec-opportunities');
         var scores = rowsOf(ch, 'rec-scores');
+        var eventsmedia = rowsOf(ch, 'rec-eventsmedia');
         var sources = rowsOf(ch, 'src-');
         var news = rowsOf(ch, 'news-');
         var pagetext = rowsOf(ch, 'pagetext-');
 
-        var byProj = {}, byFig = {}, byRule = {}, bySrc = {};
+        var byProj = {}, byFig = {}, byRule = {}, bySrc = {}, byPageText = {};
         projects.forEach(function (p) { if (p.ID) byProj[p.ID] = p; });
         figures.forEach(function (f) { if (f['Figure ID']) byFig[f['Figure ID']] = f; });
         rules.forEach(function (r) { if (r['Rule ID']) byRule[r['Rule ID']] = r; });
         sources.forEach(function (s) { if (s['Source ID']) bySrc[s['Source ID']] = s; });
+        pagetext.forEach(function (pt) { if (pt['Text ID']) byPageText[pt['Text ID']] = pt; });
 
         var ctx = {
           meta: d.meta || {},
           asof: (d.meta && d.meta.asof) || '',
           sheetUrl: (d.meta && d.meta.sheetUrl) || '',
-          projects: projects, figures: figures, rules: rules, accounts: accounts,
-          risks: risks, tenders: tenders, opps: opps, scores: scores,
-          sources: sources, news: news, pagetext: pagetext,
-          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc
+          projects: projects, investments: investments, figures: figures, rules: rules,
+          accounts: accounts, risks: risks, tenders: tenders, opps: opps,
+          scores: scores, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
+          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText
         };
         if (window.Ethos && Ethos.fillAsof) Ethos.fillAsof(ctx.asof);
         return ctx;
@@ -119,6 +139,13 @@
       if (fmt === 'pct') return s.indexOf('%') >= 0 ? s : s + '%';
       return s;
     });
+  }
+
+  function getPageText(id, ctx, fallback) {
+    var rec = ctx && ctx.byPageText && ctx.byPageText[id];
+    var txt = rec && String(rec['Current text'] || '').trim();
+    if (!txt || /^Stored in/i.test(txt)) return fallback || '';
+    return resolveTokens(txt, ctx);
   }
 
   /* Modal drawer (z-index 82, clamped top >= 76px) */
@@ -259,7 +286,8 @@
 
   window.EthosTab = {
     esc: esc, fmtDate: fmtDate, fmtDM: fmtDM, daysUntil: daysUntil,
-    num: num, fmtMw: fmtMw, loadReg: loadReg, resolveTokens: resolveTokens,
+    num: num, fmtMw: fmtMw, fmtEurM: fmtEurM, fmtEur: fmtEur,
+    loadReg: loadReg, resolveTokens: resolveTokens, getPageText: getPageText,
     openModal: openModal, closeModal: closeModal, openSourceModal: openSourceModal,
     downloadCsv: downloadCsv, copyText: copyText, getDeepFind: getDeepFind
   };

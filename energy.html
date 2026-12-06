@@ -619,12 +619,13 @@ class Component extends DCLogic {
       { left: px(wind), col: '#1863DC', bd: '2px dashed #030303', lab: 'Wind ~' + fmt(wind), open: calc('Wind PPA price (derived)', '~' + fmt(wind), 'Hybrid PPA price ÷ (1 − hybrid discount to wind, FIG-ES-045); hybrid = solar PPA (FIG-ES-025) × (1 + FIG-ES-026).', [frow('FIG-ES-025'), frow('FIG-ES-026'), frow('FIG-ES-045')]) }];
     o.ppaT = { q: f25['As of'], prem: f26.Value, disc: f45.Value };
     // ---- 4.2 hourly renewable share (typical day, MarketSeries SER-ES-RENHR-00..23)
-    const RH = SERS.filter(r => r.Series === 'Renewable share by hour, typical day' && num(r.Value) != null).sort((a, b) => String(a.Key || '').localeCompare(String(b.Key || '')));
+    const rhHr = r => parseInt(String((r && r.Key) || '0').split(':')[0], 10) || 0;
+    const RH = SERS.filter(r => r.Series === 'Renewable share by hour, typical day' && num(r.Value) != null).sort((a, b) => rhHr(a) - rhHr(b));
     const rhIll = RH.length < 24 || RH.some(stat);
     const rhFallback = [43,43,44,44,43,42,42,46,53,62,70,76,79,80,78,73,66,58,52,49,48,47,46,44];
     const rhPts = (RH.length >= 24 ? RH : rhFallback.map((v, i) => ({ Key: String(i).padStart(2, '0') + ':00', Value: v, 'Series ID': '' }))).map((r, i) => {
-      const v = num(r.Value), x = 36 + i * (512 / 23), y = 174 - v * 1.62;
-      return { h: r.Key, v, t: fmt(v, 1) + '%', x: x.toFixed(1), y: y.toFixed(1), rx: (x - 9).toFixed(1), sh: Math.max(0, y - 44.4).toFixed(1), open: r['Series ID'] ? ps(r['Series ID']) : (() => {}) };
+      const v = num(r.Value), hh = String(rhHr(r)).padStart(2, '0') + ':00', x = 36 + i * (512 / 23), y = 174 - v * 1.62;
+      return { h: hh, v, t: fmt(v, 1) + '%', x: x.toFixed(1), y: y.toFixed(1), rx: (x - 9).toFixed(1), sh: Math.max(0, y - 44.4).toFixed(1), open: r['Series ID'] ? ps(r['Series ID']) : (() => {}) };
     });
     const rhMin = rhPts.reduce((a, b) => b.v < a.v ? b : a, rhPts[0]), rhMax = rhPts.reduce((a, b) => b.v > a.v ? b : a, rhPts[0]);
     const rhAbove = rhPts.filter(p => p.v >= 80).length, rhYr = (RH[0] && RH[0]['As of']) || '2025';

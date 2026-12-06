@@ -179,10 +179,41 @@
       add(d, [F('Node', n.Node, 12), F('ID', n['Node ID'], 5, 1), F('Operator', n.Operator, 6), F('Region', n.Region, 5), F('Voltage', n['Voltage (kV)'] ? n['Voltage (kV)'] + ' kV' : '', 3), F('Status', n.Status, 3), F('Note', n.Note, 2)]);
     });
     rowsOf(ch, 'rec-policyrules').forEach(function (r) {
-      var d = { type: 'grid', kind: 'Rule', title: r.Rule, country: r.Country || '', tab: 4, url: U('energy.html', H({ find: r.Rule, sec: 'Connection policy' })),
+      var d = { type: 'grid', kind: 'Rule', title: r.Rule, country: r.Country || '', tab: 6, url: U('policy.html', H({ find: r.Rule })),
         meta: [r.Article, r['Deadline / date'] && r['Deadline / date'] !== '—' ? fmtDate(r['Deadline / date']) : '', r['Applies to']].filter(Boolean), val: '', badge: r.Status ? { t: r.Status, c: 'plain' } : null, pri: 0.9 };
       d.code = cc(d.country);
       add(d, [F('Rule', r.Rule, 12), F('ID', r['Rule ID'], 5, 1), F('Article', r.Article, 5), F('Applies to', r['Applies to'], 4), F('Status', r.Status, 3), F('Value', r.Value, 2)]);
+    });
+    /* accounts, risks, tenders, opportunities, scores (Tabs 7, 12, 13, 15) */
+    rowsOf(ch, 'rec-accounts').forEach(function (a) {
+      if (!a.Company || String(a['Data status'] || '').toLowerCase() === 'illustrative') return;
+      var d = { type: 'project', kind: 'Account', title: a.Company, country: a.Country || '', tab: 7, url: U('clients.html', H({ find: a.Company })),
+        meta: [a['Account ID'], 'Sourced account', 'Tab 7'], val: '', badge: { t: 'Account', c: 'ok' }, pri: 0.92 };
+      d.code = cc(d.country);
+      add(d, [F('Company', a.Company, 12), F('ID', a['Account ID'], 6, 1), F('Notes', a.Notes, 4)]);
+    });
+    rowsOf(ch, 'rec-risks').forEach(function (r) {
+      if (!r.Title) return;
+      var sc = (parseInt(r['Likelihood (1-3)'], 10) || 1) * (parseInt(r['Impact (1-3)'], 10) || 1);
+      var d = { type: 'grid', kind: 'Risk', title: r.Title, country: r.Country || '', tab: 12, url: U('risks.html', H({ find: r.Title })),
+        meta: [r['Risk ID'], 'Score ' + sc + '/9', r.Trend, r['Linked IDs']].filter(Boolean), val: '', badge: sc >= 9 ? { t: 'Critical', c: 'warn' } : { t: 'Risk', c: 'plain' }, pri: 0.94 };
+      d.code = cc(d.country);
+      add(d, [F('Risk', r.Title, 12), F('ID', r['Risk ID'], 6, 1), F('Why', r.Why, 5), F('Linked', r['Linked IDs'], 4), F('Notes', r.Notes, 3)]);
+    });
+    rowsOf(ch, 'rec-tenders').forEach(function (t) {
+      if (!t.Title) return;
+      var d = { type: 'project', kind: 'Tender', title: t.Title, country: t.Country || '', tab: 13, url: U('opportunities.html', H({ find: t.Title })), ext: /^https?:/.test(t['Source URL'] || '') ? t['Source URL'] : '',
+        meta: [t['Tender ID'], t.Buyer, t.Closes ? 'closes ' + fmtDate(t.Closes) : ''].filter(Boolean), val: '', badge: { t: 'Open tender', c: 'ok' }, pri: 1.02 };
+      d.code = cc(d.country);
+      add(d, [F('Title', t.Title, 12), F('ID', t['Tender ID'], 6, 1), F('Buyer', t.Buyer, 8), F('Scope', t.Scope, 5), F('Notes', t.Notes, 3)]);
+    });
+    rowsOf(ch, 'rec-opportunities').forEach(function (o) {
+      if (!o['Title on page']) return;
+      var cleanTitle = String(o['Title on page']).replace(/\{[^{}]+\}/g, '').replace(/\s+·\s*$/, '').trim();
+      var d = { type: 'project', kind: 'Opportunity', title: cleanTitle, country: o.Country || '', tab: 13, url: U('opportunities.html', H({ find: o['Project ID'] || cleanTitle })),
+        meta: [o['Opportunity ID'], o['Project ID'], o['Rank on overview'] ? 'Overview #' + o['Rank on overview'] : ''].filter(Boolean), val: '', badge: { t: 'Pursuit', c: 'ok' }, pri: 0.96 };
+      d.code = cc(d.country);
+      add(d, [F('Opportunity', cleanTitle, 12), F('ID', o['Opportunity ID'], 6, 1), F('Project', o['Project ID'], 6, 1), F('Why now', o['Why now'], 5), F('Next step', o['Next step'], 3)]);
     });
     /* news */
     rowsOf(ch, 'news-').forEach(function (n) {

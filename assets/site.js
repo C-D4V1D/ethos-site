@@ -493,7 +493,7 @@
         a.classList.add('nav-soon');
         a.setAttribute('aria-disabled', 'true');
         a.setAttribute('data-tip-title', txt);
-        a.setAttribute('data-tip', 'Planned intelligence module — not published yet. Currently live: Tabs 1–5 and Tab 16 (Sources).');
+        a.setAttribute('data-tip', 'Planned intelligence module — not published yet. Currently live: Tabs 1–7, 12–13, 15 and Tab 16 (Sources).');
         if (!a.querySelector('.nav-tag')) {
           var sp = document.createElement('span');
           sp.className = 'nav-tag';

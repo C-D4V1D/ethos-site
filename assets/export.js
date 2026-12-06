@@ -4,7 +4,7 @@
 (function () {
   var FILE = (location.pathname.split('/').pop() || 'overview.html');
   var TABS = { 'overview.html': [1, 'Overview', 'Overview'], 'market-size.html': [2, 'Market size', 'MarketSize'], 'pipeline.html': [3, 'Project pipeline', 'Pipeline'],
-    'energy.html': [4, 'Energy and grid', 'Energy'], 'investment.html': [5, 'Investment', 'Investment'], 'sources.html': [16, 'Sources, gaps and change log', 'Sources'] };
+    'energy.html': [4, 'Energy and grid', 'Energy'], 'investment.html': [5, 'Investment', 'Investment'], 'policy.html': [6, 'Policy and planning', 'Policy'], 'clients.html': [7, 'Clients and prospects', 'Clients'], 'risks.html': [12, 'Risks', 'Risks'], 'opportunities.html': [13, 'Opportunities and tenders', 'Opportunities'], 'commercial.html': [15, 'Commercial plan and signals', 'Commercial'], 'sources.html': [16, 'Sources, gaps and change log', 'Sources'] };
   var T = TABS[FILE] || [0, document.title, 'Page'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var ILL = /illustrat|to confirm|values to add|placeholder/i, MARK = /^\s*(illustrative|placeholder)/i;

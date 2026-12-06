@@ -59,10 +59,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261206">
-<script defer src="/assets/site.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206b">
+<script defer src="/assets/site.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/search.css">
-<script defer src="/assets/search.js"></script>
+<script defer src="/assets/search.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/tools.css">
 <script defer src="/assets/tools.js"></script>
 </head><body data-country="ES">
@@ -120,7 +120,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div class="ncard" role="dialog" aria-label="Grid node" style="top:{{ nd.y }};left:{{ nd.x }}">
 <div style="display:flex;justify-content:space-between;gap:8px"><div class="mono" style="font-size:11px;color:#626266">{{ nd.kv }} kV · {{ nd.op }} · {{ nd.reg }}</div><button onClick="{{ closeNode }}" aria-label="Close" style="border:0;background:none;font-size:14px;padding:0 2px;line-height:1">✕</button></div>
 <div class="clk" style="font-size:16px;font-weight:700;margin-top:6px" onClick="{{ nd.proof }}">{{ nd.name }}</div>
-<div style="margin-top:8px"><span class="chip" style="background:{{ nd.col }};border-color:{{ nd.col }};color:#FFFFFF">{{ nd.stLabel }}</span></div>
+<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="chip" style="background:{{ nd.col }};border-color:{{ nd.col }};color:#FFFFFF">{{ nd.stLabel }}</span><a class="xref-chip" href="{{ nd.regHref }}">View {{ nd.reg }} in Pipeline →</a></div>
 <div class="kv"><span style="color:#626266">Data-centre request</span><span>{{ nd.mw }} MW</span><span style="color:#626266">What we know</span><span>{{ nd.note }}</span><span style="color:#626266">Source</span><span><button class="srcl" onClick="{{ nd.os }}">{{ nd.sid }}</button></span><span style="color:#626266">Checked</span><span class="mono" style="font-size:12px">{{ nd.chk }}</span></div>
 <sc-if value="{{ nd.hasP }}" hint-placeholder-val="{{ false }}"><a class="sbtn" href="pipeline.html" style="margin-top:12px">Open the project in Tab 3 →</a></sc-if>
 </div>
@@ -324,10 +324,12 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </svg>
 <div style="flex:1 1 380px;min-width:0">
 <div style="line-height:2"><span class="leg"><span class="sw" style="background:#F79009;border-radius:50%"></span>Reserved for tender</span><span class="leg"><span class="sw" style="background:#B42318;border-radius:50%"></span>Suspended or refused</span><span class="leg"><span class="sw" style="background:#12B76A;border-radius:50%"></span>Granted to a data centre</span></div>
-<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">
+<div class="tbl-sticky" style="max-height:420px;border:1px solid #E2E2E2;border-radius:6px;margin-top:6px">
+<table style="width:100%;border-collapse:collapse;font-size:12px">
 <thead><tr style="text-align:left;background:#F7F7F7"><th style="padding:6px">Node</th><th style="padding:6px">kV</th><th style="padding:6px">Region</th><th style="padding:6px">Status</th><th style="padding:6px;text-align:right">MW asked</th></tr></thead>
-<tbody><sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><tr onClick="{{ n.pick }}" style="border-top:1px solid #EDEDED;cursor:pointer;opacity:{{ n.op }}" data-tip-title="{{ n.name }}" data-tip-meta="{{ n.kv }} kV · {{ n.mw }} MW · {{ n.stLabel }}" data-tip="{{ n.tip }}" data-tip-action="Click for substation details"><td style="padding:5px 6px;font-weight:600">{{ n.name }}</td><td class="mono" style="padding:5px 6px">{{ n.kv }}</td><td style="padding:5px 6px">{{ n.reg }}</td><td style="padding:5px 6px"><span style="color:{{ n.col }};font-weight:600">● {{ n.stLabel }}</span></td><td class="mono" style="padding:5px 6px;text-align:right">{{ n.mw }}</td></tr></sc-for></tbody>
+<tbody><sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><tr onClick="{{ n.pick }}" style="border-top:1px solid #EDEDED;cursor:pointer;opacity:{{ n.op }}" data-tip-title="{{ n.name }}" data-tip-meta="{{ n.kv }} kV · {{ n.mw }} MW · {{ n.stLabel }}" data-tip="{{ n.tip }}" data-tip-action="Click for substation details"><td style="padding:5px 6px;font-weight:600">{{ n.name }}</td><td class="mono" style="padding:5px 6px">{{ n.kv }}</td><td style="padding:5px 6px"><a class="xref-chip sub" href="{{ n.regHref }}" onClick="{{ n.stop }}" title="Open {{ n.reg }} projects in Pipeline">{{ n.reg }} →</a></td><td style="padding:5px 6px"><span style="color:{{ n.col }};font-weight:600">● {{ n.stLabel }}</span></td><td class="mono" style="padding:5px 6px;text-align:right">{{ n.mw }}</td></tr></sc-for></tbody>
 </table>
+</div>
 <div style="font-size:12px;margin-top:10px;background:#FEF3F2;border-radius:4px;padding:10px">{{ t4.px.ZERO.a }}<strong class="clk" style="" onClick="{{ t4.pf.F046 }}">{{ t4.nodesPct.z }}% of transmission nodes</strong>{{ t4.px.ZERO.b }}<button class="srcl" onClick="{{ sr.S42 }}">CNMC</button>{{ t4.px.ZERO.c }}<span class="clk" style="" onClick="{{ t4.pf.F047 }}">{{ t4.nodesPct.f }}%</span>{{ t4.px.ZERO.d }}{{ t4.nodesPct.when }}{{ t4.px.ZERO.e }}<button class="srcl" onClick="{{ sr.S39 }}">REE</button>{{ t4.px.ZERO.f }}</div>
 <div style="font-size:12px;color:#626266;margin-top:6px">{{ t4.px.TENDER.a }}<button class="srcl" onClick="{{ sr.S45 }}">REE list</button>{{ t4.px.TENDER.b }}<span class="clk" style="" onClick="{{ t4.pf.F031 }}">{{ t4.tnd.mw }} MW</span>{{ t4.px.TENDER.c }}<span class="clk" style="" onClick="{{ t4.pf.F048 }}">{{ t4.tnd.nodes }} nodes</span>{{ t4.px.TENDER.d }}<button class="srcl" onClick="{{ sr.S44 }}">MITECO</button>{{ t4.px.TENDER.e }}<button class="srcl" onClick="{{ sr.S43 }}">Open the CNMC capacity map</button>{{ t4.px.TENDER.f }}<a href="{{ t4.sheetGrid }}" target="_blank" rel="noopener">GridNodes tab ↗</a>{{ t4.px.TENDER.g }}</div>
 </div></div>
@@ -727,9 +729,9 @@ class Component extends DCLogic {
     const L = [['all','All'],['tender','Tender'],['blocked','Blocked'],['granted','Granted']];
     const layers = L.map(l => Object.assign({ name:l[1], n: l[0]==='all' ? N.length : N.filter(n => grp[n[4]]===l[0]).length, pick: () => this.setState({ layer:l[0] }) }, tg(S.layer,l[0])));
     const LBL = { 'Villanueva de Gállego':'V. Gállego','Badajoz (Nostrum Evergreen)':'Badajoz','Calera y Chozas':'Calera','Zona Franca':'Z. Franca' };
-    const nodes = N.map((n,i) => { const on = S.layer==='all' || grp[n[4]]===S.layer; const tip = n[2] + (n[6] ? ' — ' + String(n[6]).slice(0, 120) : ''); return { name:n[0], short: LBL[n[0]] || n[0], kv:n[1], reg:n[2], stLabel:ST[n[4]][0], col:ST[n[4]][1], mw:n[5], tip, x:n[9], y:n[10], lx:n[9]+12, ly:n[10]+4, op: on ? 1 : 0.15, pick: (e) => this.pop(e, '.ncard', 'nodeY', 'nodeX', { node:i }) }; });
+    const nodes = N.map((n,i) => { const on = S.layer==='all' || grp[n[4]]===S.layer; const tip = n[2] + (n[6] ? ' — ' + String(n[6]).slice(0, 120) : ''); return { name:n[0], short: LBL[n[0]] || n[0], kv:n[1], reg:n[2], regHref: 'pipeline.html?region=' + encodeURIComponent(n[2]), stop: e => { if (e && e.stopPropagation) e.stopPropagation(); }, stLabel:ST[n[4]][0], col:ST[n[4]][1], mw:n[5], tip, x:n[9], y:n[10], lx:n[9]+12, ly:n[10]+4, op: on ? 1 : 0.15, pick: (e) => this.pop(e, '.ncard', 'nodeY', 'nodeX', { node:i }) }; });
     const nn = (S.node===null ? N[0] : N[S.node]) || N[0];
-    const nd = { name:nn[0], kv:nn[1], reg:nn[2], op:nn[3], stLabel:ST[nn[4]][0], col:ST[nn[4]][1], mw:nn[5], note:nn[6], sid:nn[7], chk:this.dayTxt(nn[12]), proof: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind:'record', tab:'GridNodes', id:nn[11] } }); }, hasP: !!nn[8], y:(S.nodeY||76)+'px', x:(S.nodeX||24)+'px' };
+    const nd = { name:nn[0], kv:nn[1], reg:nn[2], regHref: 'pipeline.html?region=' + encodeURIComponent(nn[2]), op:nn[3], stLabel:ST[nn[4]][0], col:ST[nn[4]][1], mw:nn[5], note:nn[6], sid:nn[7], chk:this.dayTxt(nn[12]), proof: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind:'record', tab:'GridNodes', id:nn[11] } }); }, hasP: !!nn[8], y:(S.nodeY||76)+'px', x:(S.nodeX||24)+'px' };
     const num = (e) => parseFloat(e && e.target ? e.target.value : e);
     const rc = T.rc, inScope = S.mw >= (this.num(rc.scope) || 0), tPue = this.num(rc.pue), tWue = this.num(rc.wue), tRen = this.num(rc.ren), tHr = S.srap ? this.num(rc.flexP1) : this.num(rc.hr);
     const res = [

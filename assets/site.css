@@ -271,3 +271,81 @@ a.nav.nav-soon .nav-tag{font:9.5px 'Space Mono',monospace;border:1px solid #E2E2
   background:#FFFFFF;color:#030303;border:1px solid #030303;border-radius:10px;
   box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;
 }
+
+
+/* === Recommendations Upgrade (2026-12-06) === */
+/* 1. Sticky table headers inside scrollable wrappers */
+.tbl-sticky{max-height:min(70vh,680px);overflow:auto;-webkit-overflow-scrolling:touch;position:relative;width:100%}
+.tbl-sticky table{border-collapse:separate;border-spacing:0}
+.tbl-sticky thead th{position:sticky;top:0;z-index:4;background:#F7F7F7 !important;box-shadow:inset 0 -1px 0 #D8D8DC}
+.tbl-sticky thead th.col-pin{z-index:6 !important;left:0 !important}
+.tbl-sticky tbody td.col-pin{z-index:2 !important}
+.tbl-sticky tbody td{border-top:1px solid #EDEDED}
+.tbl-sticky tbody tr:first-child td{border-top:0}
+
+/* 2. Top-bar global search shortcut hint */
+.eh-kbd{
+  font:10.5px/1 'Space Mono',monospace;color:#B8B8BC;
+  border:1px solid #4A4A50;background:#111113;border-radius:3px;
+  padding:3px 5px;white-space:nowrap;flex:none;letter-spacing:.02em;
+}
+.eh-tools label:hover{border-color:#6A6A72 !important}
+
+/* 3. Cross-link clickable badges between tabs */
+.xref-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:99px;border:1px solid #D0D7E6;
+  background:#F4F7FE;color:#0B3C8C !important;font-size:11.5px;font-weight:600;
+  text-decoration:none !important;line-height:1.35;white-space:nowrap;
+  transition:all .12s ease;
+}
+.xref-chip:hover{background:#1863DC;border-color:#1863DC;color:#FFFFFF !important;text-decoration:none !important}
+.xref-chip.sub{background:#F7F7F8;border-color:#DCDCE0;color:#2E2E33 !important;font-weight:500}
+.xref-chip.sub:hover{background:#030303;border-color:#030303;color:#FFFFFF !important}
+.xref-list{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+/* 4. Toggleable Executive Brief strip on Overview */
+.exec-brief{
+  background:#FFFFFF;border:1px solid #D6DEEE;border-left:4px solid #1863DC;
+  border-radius:6px;padding:12px 16px;
+}
+.exec-brief-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exec-brief-list{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.exec-brief-item{
+  background:#F8FAFF;border:1px solid #E4EAF7;border-radius:5px;
+  padding:9px 11px;font-size:13px;line-height:1.45;color:#1A1A1E;
+}
+.exec-brief-item .eb-tag{
+  display:block;font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;
+  text-transform:uppercase;color:#1863DC;margin-bottom:4px;
+}
+.exec-brief-item a{font-weight:600;white-space:nowrap}
+.exec-brief-btn{
+  border:1px solid #D0D0D4;background:#FFFFFF;color:#3A3A3F;border-radius:4px;
+  padding:4px 9px;font:600 11.5px 'Hanken Grotesk',sans-serif;cursor:pointer;
+}
+.exec-brief-btn:hover{border-color:#030303;color:#030303;background:#F4F4F5}
+
+/* 5. Consistent Active Filters summary strip + Copy View Link button */
+.af-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  background:#F7F9FD;border:1px solid #DCE5F6;border-radius:6px;
+  padding:7px 12px;font-size:12px;color:#3A3A3F;
+}
+.af-lbl{font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:#52525B;margin-right:2px}
+.af-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#FFFFFF;border:1px solid #C5D3EE;color:#0B3C8C;
+  border-radius:99px;padding:2px 8px;font:600 11.5px/1.3 'Hanken Grotesk',sans-serif;
+  cursor:pointer;
+}
+.af-pill:hover{background:#EFF4FF;border-color:#1863DC}
+.af-pill b{font-weight:700;opacity:.75}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;
+  border:1px solid #D0D0D4;background:#FFFFFF;color:#030303;border-radius:4px;
+  font:600 12px 'Hanken Grotesk',sans-serif;cursor:pointer;white-space:nowrap;
+  transition:all .12s;
+}
+.copy-btn:hover{border-color:#030303;background:#F7F7F8}
+.copy-btn.ok{border-color:#12B76A;background:#ECFDF3;color:#067647}

@@ -50,10 +50,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261206">
-<script defer src="/assets/site.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206b">
+<script defer src="/assets/site.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/search.css">
-<script defer src="/assets/search.js"></script>
+<script defer src="/assets/search.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/tools.css">
 <script defer src="/assets/tools.js"></script>
 </head><body data-country="ES">
@@ -141,15 +141,23 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="flt-reset" onClick="{{ resetFilters }}">Reset filters</button></sc-if>
 <button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button>
 <span class="mono" style="font-size:12px;color:#626266;margin-left:auto">{{ shown }}</span>
+<button type="button" class="copy-btn" onClick="{{ copyViewLink }}" title="Copy a direct link to this filtered view">Copy view link</button>
 </div>
+<sc-if value="{{ hasAf }}" hint-placeholder-val="{{ false }}">
+<div class="af-bar" aria-label="Active filters">
+<span class="af-lbl">Active filters</span>
+<sc-for list="{{ afChips }}" as="a" hint-placeholder-count="3"><button type="button" class="af-pill" onClick="{{ a.clear }}"><span>{{ a.label }}</span><b>✕</b></button></sc-for>
+<button type="button" class="flt-reset" onClick="{{ resetFilters }}" style="margin-left:auto">Reset all</button>
+</div>
+</sc-if>
 
 <div style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:10px 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span><span class="lbl" style="display:block;font-size:10px">Headline under construction</span><strong class="num" style="font-size:18px">{{ ucTot }}</strong></span><span style="width:1px;height:26px;background:#E2E2E2"></span><span><span class="lbl" style="display:block;font-size:10px">Headline committed</span><strong class="num" style="font-size:18px">{{ comTot }}</strong></span><span style="font-size:12px;color:#626266">{{ headNote }}</span></div><div class="ib-leg"><span class="ib-cert c-conf"><i></i>Confirmed</span><span class="ib-cert c-rep"><i></i>Reported</span><span class="ib-cert c-sig"><i></i>Early signal</span><span class="ib-cert c-est"><i></i>Estimate</span></div></div>
 
 <sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
-<section aria-label="Project table" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;overflow-x:auto">
+<section aria-label="Project table" class="tbl-sticky" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px">
 <table style="width:100%;min-width:1080px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
-<th class="th-sort {{ sCls.n }}" onClick="{{ sortBy.n }}" style="padding:10px 12px;position:sticky;left:0;background:#F7F7F7;font-weight:600">Project<span class="sa">{{ sArr.n }}</span></th>
+<th class="th-sort col-pin {{ sCls.n }}" onClick="{{ sortBy.n }}" style="padding:10px 12px;position:sticky;left:0;background:#F7F7F7;font-weight:600">Project<span class="sa">{{ sArr.n }}</span></th>
 <th class="th-sort {{ sCls.dev }}" onClick="{{ sortBy.dev }}" style="padding:10px 8px;font-weight:600">Developer<span class="sa">{{ sArr.dev }}</span></th>
 <th class="th-sort {{ sCls.reg }}" onClick="{{ sortBy.reg }}" style="padding:10px 8px;font-weight:600">Region<span class="sa">{{ sArr.reg }}</span></th>
 <th class="th-sort {{ sCls.s }}" onClick="{{ sortBy.s }}" style="padding:10px 8px;font-weight:600">Stage<span class="sa">{{ sArr.s }}</span></th>
@@ -163,9 +171,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
 <tr onClick="{{ r.open }}" style="border-top:1px solid #EDEDED;cursor:pointer;background:{{ r.bg }}">
-<td style="padding:9px 12px;position:sticky;left:0;background:{{ r.bgs }};min-width:250px"><span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.dot }};flex:0 0 auto"></span><span style="font-weight:600">{{ r.n }}</span><span style="color:#B54708;font-size:12px">{{ r.warn }}</span></span><span class="mono" style="display:block;font-size:11px;color:#626266;padding-left:13px">{{ r.id }} · {{ r.town }}</span></td>
-<td style="padding:9px 8px">{{ r.dev }}</td>
-<td style="padding:9px 8px">{{ r.reg }}</td>
+<td class="col-pin" style="padding:9px 12px;position:sticky;left:0;background:{{ r.bgs }};min-width:250px"><span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.dot }};flex:0 0 auto"></span><span style="font-weight:600">{{ r.n }}</span><span style="color:#B54708;font-size:12px">{{ r.warn }}</span></span><span class="mono" style="display:block;font-size:11px;color:#626266;padding-left:13px">{{ r.id }} · {{ r.town }}</span></td>
+<td style="padding:9px 8px"><button type="button" class="xref-chip sub" onClick="{{ r.pickDev }}" title="Filter Pipeline by this developer">{{ r.dev }}</button></td>
+<td style="padding:9px 8px"><button type="button" class="xref-chip sub" onClick="{{ r.pickReg }}" title="Filter Pipeline by this region">{{ r.reg }}</button></td>
 <td style="padding:9px 8px"><span style="display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:{{ r.sbg }};color:{{ r.sfg }};white-space:nowrap">{{ r.stage }}</span></td>
 <td class="num" style="padding:9px 8px;text-align:right;white-space:nowrap"><strong>{{ r.mw }}</strong> <span class="mono" style="font-size:10px;border:1px solid #D0D0D0;border-radius:2px;padding:0 3px;color:#3A3A3F">{{ r.b }}</span></td>
 <td class="mono" style="padding:9px 8px;font-size:12px;white-space:nowrap">{{ r.on }}</td>
@@ -386,10 +394,18 @@ class Component extends DCLogic {
     this.applyGo('Pipeline');
     try {
       const sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('view')) this.state.view = sp.get('view');
+      if (sp.get('mode')) this.state.mode = sp.get('mode');
       if (sp.get('region')) this.state.regf = sp.get('region');
       if (sp.get('stage')) this.state.stf = sp.get('stage');
       if (sp.get('type')) this.state.typf = sp.get('type');
+      if (sp.get('dev')) this.state.devf = sp.get('dev');
+      if (sp.get('fit')) this.state.fitf = sp.get('fit');
+      if (sp.get('conf')) this.state.conff = sp.get('conf');
+      if (sp.get('early') === '1') this.state.showEarly = true;
       if (sp.get('q')) this.state.q = sp.get('q');
+      if (sp.get('sort')) this.state.sortKey = sp.get('sort');
+      if (sp.get('dir')) this.state.sortDir = sp.get('dir');
       if (sp.get('card')) { this.state.card = sp.get('card'); this.state.cardY = 80; this.state.cardX = Math.max(12, (window.innerWidth || 1440) - 560); }
     } catch (x) {}
   }
@@ -878,9 +894,10 @@ class Component extends DCLogic {
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
     const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip;
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
-    const V = [['all','All projects',all.length,p=>true],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
+    const isPrio = p => (p.fit || 0) >= 4 && isOpen(p) && !p.early && p.s !== 'st' && p.s !== 'op';
+    const V = [['all','All projects',all.length,p=>true],['priority','★ Ethos Priority',all.filter(isPrio).length,isPrio],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
     const cur = V.find(v => v[0]===S.view) || V[0];
-    const views = V.map(v => { const on = v[0]===S.view; return { name:v[1], n:v[2], bg: on?'#030303':'#FFFFFF', fg: on?'#FFFFFF':'#030303', bd: on?'#030303':'#D0D0D0', pick: () => this.setState({ view:v[0], card:null }) }; });
+    const views = V.map(v => { const on = v[0]===S.view; const pri = v[0]==='priority'; return { name:v[1], n:v[2], bg: on?(pri?'#1863DC':'#030303'):(pri?'#F4F7FE':'#FFFFFF'), fg: on?'#FFFFFF':(pri?'#0B3C8C':'#030303'), bd: on?(pri?'#1863DC':'#030303'):(pri?'#9DBBF0':'#D0D0D0'), pick: () => this.setState({ view:v[0], card:null }) }; });
     const M = [['table','Table'],['map','Map'],['timeline','Timeline'],['board','Stage board']];
     const modes = M.map(m => ({ name:m[1], bg: S.mode===m[0]?'#030303':'#FFFFFF', fg: S.mode===m[0]?'#FFFFFF':'#030303', pick: () => this.setState({ mode:m[0] }) }));
     const q = (S.q || '').toLowerCase();
@@ -898,7 +915,7 @@ class Component extends DCLogic {
     const hasFilters = !!(q || S.stf!=='all' || S.typf!=='all' || S.regf!=='all' || S.devf!=='all' || S.fitf!=='all' || S.conff!=='all');
     const stOrd = { uc:1, cl:2, cr:3, pl:4, an:5, op:6, st:7, un:8 };
     const cfOrd = { High:3, Medium:2, Low:1 };
-    const skey = S.sortKey || (S.view==='open' ? 'fit' : 'mw'), sdir = S.sortDir === 'asc' ? 1 : -1;
+    const skey = S.sortKey || ((S.view==='open' || S.view==='priority') ? 'fit' : 'mw'), sdir = S.sortDir === 'asc' ? 1 : -1;
     list = list.slice().sort((a, b) => {
       let va, vb;
       if (skey === 'mw') { va = a.mw || 0; vb = b.mw || 0; }
@@ -926,7 +943,7 @@ class Component extends DCLogic {
     const ROW_CAP = 50, listVis = S.showAllRows ? list : list.slice(0, ROW_CAP);
     const hasMoreRows = list.length > ROW_CAP, rowCapNote = 'Showing ' + listVis.length + ' of ' + list.length + ' matching projects', rowCapBtn = S.showAllRows ? 'Show first ' + ROW_CAP : 'Show all ' + list.length;
     const toggleRows = () => this.setState({ showAllRows: !S.showAllRows });
-    const rows = listVis.map(p => { const cs = IS(p.cert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
+    const rows = listVis.map(p => { const cs = IS(p.cert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', on:p.on, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, pickDev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ devf: S.devf === p.dev ? 'all' : p.dev }); }, pickReg: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ regf: S.regf === p.reg ? 'all' : p.reg }); }, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
     const TG = this.t3Gantt(all, ST), GANTT_CAP = 40, gantt = S.showAllGantt ? TG.gantt : TG.gantt.slice(0, GANTT_CAP);
     const hasMoreGantt = TG.gantt.length > GANTT_CAP, ganttCapNote = 'Showing ' + gantt.length + ' of ' + TG.gantt.length + ' scheduled projects', ganttCapBtn = S.showAllGantt ? 'Show first ' + GANTT_CAP : 'Show all ' + TG.gantt.length;
     const toggleGantt = () => this.setState({ showAllGantt: !S.showAllGantt });
@@ -963,13 +980,34 @@ class Component extends DCLogic {
       try { const u = location.origin + location.pathname + '?card=' + encodeURIComponent(c.id); if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {}
       this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600);
     };
-    return this.wire({ views, modes, rows, gantt, boardCols, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c,
+    const ST_LBL = { uc:'Under construction', com:'Committed', early:'In planning / announced', st:'Stalled', un:'Unknown', op:'Operational' };
+    const afChips = [];
+    if (S.view !== 'all') afChips.push({ label: 'View: ' + cur[1], clear: () => this.setState({ view:'all' }) });
+    if (S.q) afChips.push({ label: 'Search: "' + S.q + '"', clear: () => this.setState({ q:'' }) });
+    if (S.stf !== 'all') afChips.push({ label: 'Stage: ' + (ST_LBL[S.stf] || S.stf), clear: () => this.setState({ stf:'all' }) });
+    if (S.typf !== 'all') afChips.push({ label: 'Type: ' + S.typf, clear: () => this.setState({ typf:'all' }) });
+    if (S.regf !== 'all') afChips.push({ label: 'Region: ' + S.regf, clear: () => this.setState({ regf:'all' }) });
+    if (S.devf !== 'all') afChips.push({ label: 'Developer: ' + S.devf, clear: () => this.setState({ devf:'all' }) });
+    if (S.fitf !== 'all') afChips.push({ label: 'Fit: ' + (S.fitf==='2' ? '≤2/5' : S.fitf + '+/5'), clear: () => this.setState({ fitf:'all' }) });
+    if (S.conff !== 'all') afChips.push({ label: 'Confidence: ' + S.conff, clear: () => this.setState({ conff:'all' }) });
+    if (S.showEarly) afChips.push({ label: 'Includes early signals', clear: () => this.setState({ showEarly:false }) });
+    if (window.ethosSyncUrl) window.ethosSyncUrl({
+      view: S.view !== 'all' ? S.view : '', mode: S.mode !== 'table' ? S.mode : '',
+      region: S.regf !== 'all' ? S.regf : '', stage: S.stf !== 'all' ? S.stf : '',
+      type: S.typf !== 'all' ? S.typf : '', dev: S.devf !== 'all' ? S.devf : '',
+      fit: S.fitf !== 'all' ? S.fitf : '', conf: S.conff !== 'all' ? S.conff : '',
+      early: S.showEarly ? '1' : '', q: S.q || '',
+      sort: S.sortKey && S.sortKey !== 'mw' ? S.sortKey : '', dir: S.sortDir && S.sortDir !== 'desc' ? S.sortDir : '',
+      card: S.card || ''
+    });
+    const copyViewLink = (e) => { if (window.ethosCopyViewLink) window.ethosCopyViewLink(e); };
+    return this.wire({ afChips, hasAf: afChips.length > 0, copyViewLink, views, modes, rows, gantt, boardCols, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c,
       q:S.q, stf:S.stf, typf:S.typf, regf:S.regf, devf:S.devf, fitf:S.fitf, conff:S.conff,
       typOpts, regOpts, devOpts, hasFilters,
       typCls: S.typf!=='all' ? 'act' : '', regCls: S.regf!=='all' ? 'act' : '', devCls: S.devf!=='all' ? 'act' : '', fitCls: S.fitf!=='all' ? 'act' : '', confCls: S.conff!=='all' ? 'act' : '',
       setTyp: (e) => this.setState({ typf: e.target.value }), setReg: (e) => this.setState({ regf: e.target.value }), setDev: (e) => this.setState({ devf: e.target.value }),
       setFit: (e) => this.setState({ fitf: e.target.value }), setConf: (e) => this.setState({ conff: e.target.value }),
-      resetFilters: () => this.setState({ q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', view:'all' }),
+      resetFilters: () => this.setState({ q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', view:'all', showEarly:false }),
       sortBy, sArr, sCls,
       cmpBtnTxt: 'Compare (' + cmpItems.length + ')', cmpOpen: !!S.cmpOpen, cmpCount: cmpItems.length, hasCmp: cmpItems.length > 0, noCmp: cmpItems.length === 0, cmpItems,
       openCmp: () => this.setState({ cmpOpen: true }), closeCmp: () => this.setState({ cmpOpen: false }), clearCmp: () => this.setState({ cmp: [] }),

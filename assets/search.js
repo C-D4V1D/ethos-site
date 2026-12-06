@@ -209,6 +209,10 @@
       var d = { type: 'page', kind: 'Glossary', title: term, country: 'Spain', tab: g.tab, url: U(g.page, H({ sec: g.term })), meta: [g.def.length > 150 ? g.def.slice(0, 147).replace(/\s+\S*$/, '') + '…' : g.def], val: '', badge: null, pri: 0.85 };
       d.code = cc(d.country); add(d, [F('Term', term, 10), F('Meaning', g.def, 3)]);
     });
+    (window.ETHOS_GLOSSARY || []).forEach(function (g) {
+      var d = { type: 'page', kind: 'Glossary', title: g.t, country: '', tab: 0, url: '#glossary=' + encodeURIComponent(g.t), glossaryTerm: g.t, meta: [g.d.length > 150 ? g.d.slice(0, 147).replace(/\s+\S*$/, '') + '…' : g.d], val: '', badge: { t: 'Plain English', c: 'plain' }, pri: 0.92 };
+      add(d, [F('Term', g.t, 12), F('Meaning', g.d, 4)]);
+    });
     Object.keys(pg.static || {}).forEach(function (u) {
       var label = u === '/' ? 'Home' : 'Countries page';
       pg.static[u].forEach(function (it) {
@@ -511,6 +515,7 @@
   }
   function go(d, newTab) {
     saveRecent(S.q);
+    if (d.glossaryTerm && window.ethosOpenGlossary) { close(); window.ethosOpenGlossary(d.glossaryTerm); return; }
     var url = d.url;
     if (window.ETHOS_ASOF && /^\/(overview|market-size|pipeline|energy|investment|sources)\.html/.test(url)) url = url.replace(/^([^#?]+)(#.*)?$/, function (m, a, h) { return a + '?asof=' + window.ETHOS_ASOF + (h || ''); });
     if (newTab) { window.open(url, '_blank', 'noopener'); return; }

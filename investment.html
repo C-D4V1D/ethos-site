@@ -55,10 +55,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261206">
-<script defer src="/assets/site.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206b">
+<script defer src="/assets/site.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/search.css">
-<script defer src="/assets/search.js"></script>
+<script defer src="/assets/search.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/tools.css">
 <script defer src="/assets/tools.js"></script>
 </head><body data-country="ES">
@@ -141,8 +141,15 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="5.1 Investment register" class="card" style="padding:0">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
 <div><div class="lbl">5.1</div><h2 class="sec">Investment register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">One row per investment decision. Every figure here comes from the Investments tab of the register and was approved through the Review tab with a quote from its source. Click an investment to see all its details.</span></details></h2></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input aria-label="Search investments" placeholder="Search investor, deal, region..." value="{{ q }}" onInput="{{ setQ }}" style="border:1px solid #D0D0D0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;min-width:190px"><sc-if value="{{ hasFilt }}" hint-placeholder-val="{{ false }}"><button class="flt-reset" onClick="{{ resetFilt }}">Reset</button></sc-if><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button></div></div>
-<div class="tbl-wrap">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input aria-label="Search investments" placeholder="Search investor, deal, region..." value="{{ q }}" onInput="{{ setQ }}" style="border:1px solid #D0D0D0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;min-width:190px"><sc-if value="{{ hasFilt }}" hint-placeholder-val="{{ false }}"><button class="flt-reset" onClick="{{ resetFilt }}">Reset</button></sc-if><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button><button type="button" class="copy-btn" onClick="{{ copyViewLink }}" title="Copy a direct link to this filtered view">Copy view link</button></div></div>
+<sc-if value="{{ hasAf }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px 10px"><div class="af-bar" aria-label="Active filters">
+<span class="af-lbl">Active filters</span>
+<sc-for list="{{ afChips }}" as="a" hint-placeholder-count="3"><button type="button" class="af-pill" onClick="{{ a.clear }}"><span>{{ a.label }}</span><b>✕</b></button></sc-for>
+<button type="button" class="flt-reset" onClick="{{ resetFilt }}" style="margin-left:auto">Reset all</button>
+</div></div>
+</sc-if>
+<div class="tbl-wrap tbl-sticky">
 <table style="width:100%;min-width:1060px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
 <th style="padding:10px 12px 10px 20px;font-weight:600"><button class="th-sort" onClick="{{ sort.t }}">Investment <span class="sa">{{ sa.t }}</span></button></th>
@@ -163,9 +170,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <td style="padding:10px 8px;text-align:right" class="num"><strong class="clk" style="" onClick="{{ r.proof }}">{{ r.amt }}</strong></td>
 <td style="padding:10px 8px">{{ r.kind }}</td>
 <td style="padding:10px 8px"><span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;background:{{ r.sbg }};color:{{ r.sfg }}">{{ r.st }}</span></td>
-<td style="padding:10px 8px">{{ r.reg }}</td>
+<td style="padding:10px 8px"><sc-if value="{{ r.hasRegLink }}" hint-placeholder-val="{{ true }}"><a class="xref-chip sub" href="{{ r.regHref }}" onClick="{{ r.stop }}" title="Open this region in Pipeline">{{ r.reg }} →</a></sc-if><sc-if value="{{ r.noRegLink }}" hint-placeholder-val="{{ false }}">{{ r.reg }}</sc-if></td>
 <td style="padding:10px 8px" class="mono"><span style="color:{{ r.hc }}">{{ r.ht }}</span> <span style="color:{{ r.bc }}">{{ r.bt }}</span></td>
-<td style="padding:10px 8px;font-size:12px"><a href="pipeline.html">{{ r.proj }}</a></td>
+<td style="padding:10px 8px;font-size:12px"><a class="xref-chip" href="{{ r.projHref }}" onClick="{{ r.stop }}" title="Open linked projects in Pipeline">{{ r.proj }} →</a></td>
 <td style="padding:10px 20px 10px 8px"><button class="srcl mono" onClick="{{ r.os }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px">{{ r.sid }} · {{ r.tier }}</button></td>
 </tr>
 </sc-for>
@@ -192,7 +199,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px">
 <div class="card"><div class="lbl">Top investors<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Ranked by amount in the register. A company with several rows is added up.</span></details></div>
 <ol style="margin:10px 0 0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{ top }}" as="t" hint-placeholder-count="5"><li><span style="display:flex;justify-content:space-between;gap:10px"><span>{{ t.n }} <span style="color:#626266">· {{ t.k }}</span></span><span class="clk num mono" style="font-size:12px" onClick="{{ t.open }}">{{ t.v }}</span></span></li></sc-for>
+<sc-for list="{{ top }}" as="t" hint-placeholder-count="5"><li><span style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span><a class="xref-chip sub" href="{{ t.pipeHref }}" title="View investor projects in Pipeline">{{ t.n }} →</a> <span style="color:#626266">· {{ t.k }}</span></span><span class="clk num mono" style="font-size:12px" onClick="{{ t.open }}">{{ t.v }}</span></span></li></sc-for>
 </ol></div>
 
 <div class="card"><div class="lbl">Average deal size<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Median is the middle row when all amounts are sorted, so one very large programme does not distort it. The mean is shown for comparison.</span></details></div>
@@ -256,7 +263,17 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:76, inv:null, invY:76, invX:24, sf:'all', q:'', sortBy:'amt', sortDir:'desc', showEarly:false, target:null }; this.applyGo('Investment'); }
+  constructor(p){ super(p); this.state = { src:null, srcY:76, inv:null, invY:76, invX:24, sf:'all', regf:'all', q:'', sortBy:'amt', sortDir:'desc', showEarly:false, target:null }; this.applyGo('Investment');
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('status')) this.state.sf = sp.get('status');
+      if (sp.get('region')) this.state.regf = sp.get('region');
+      if (sp.get('q')) this.state.q = sp.get('q');
+      if (sp.get('early') === '1') this.state.showEarly = true;
+      if (sp.get('sort')) this.state.sortBy = sp.get('sort');
+      if (sp.get('dir')) this.state.sortDir = sp.get('dir');
+    } catch (x) {}
+  }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -438,8 +455,8 @@ class Component extends DCLogic {
       { l:'Not started yet', v: bn(sum(notStarted)), open: calc('Not started yet', bn(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured.', notStarted), s: notStarted.length + ' announced or committed', tip:'Counted in the headline but with no construction start recorded. See the delivery gap in 5.2.' } ];
     const SF = [['all','All'],['Committed','Committed'],['Under way','Under way'],['Announced','Announced']];
     const sfilt = SF.map(f => { const on = S.sf===f[0]; return { n:f[1], c: f[0]==='all' ? all.length : all.filter(x => x.st===f[0]).length, bg:on?'#030303':'#FFFFFF', fg:on?'#FFFFFF':'#030303', bd:on?'#030303':'#D0D0D0', pick: () => this.setState({ sf:f[0] }) }; });
-    const q = String(S.q || '').trim().toLowerCase(); const list = all.filter(x => S.sf==='all' || x.st===S.sf).filter(x => !q || (x.t+' '+x.inv+' '+x.type+' '+x.kind+' '+x.st+' '+x.reg+' '+(x.town||'')+' '+(x.proj||'')).toLowerCase().indexOf(q) >= 0).slice().sort((a,b) => { const d = S.sortDir==='asc' ? 1 : -1; const k = S.sortBy || 'amt'; if (k==='amt') return ((a.amt||0) - (b.amt||0)) * d; return String(a[k]||'').localeCompare(String(b[k]||'')) * d; }); const mkSort = k => () => this.setState({ sortBy: k, sortDir: (S.sortBy===k && S.sortDir==='asc') ? 'desc' : (S.sortBy===k ? 'asc' : (k==='amt' ? 'desc' : 'asc')) }); const sort = { t:mkSort('t'), type:mkSort('type'), amt:mkSort('amt'), kind:mkSort('kind'), st:mkSort('st'), reg:mkSort('reg') }; const sa = {}; ['t','type','amt','kind','st','reg'].forEach(k => { sa[k] = S.sortBy===k ? (S.sortDir==='asc' ? '↑' : '↓') : '↕'; });
-    const rows = list.map(x => { const cs = IS(x.cert); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), kind:x.kind, st:x.st, sbg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[0], sfg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[1], reg:x.reg, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:(SR[x.src]||['','','',''])[3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }) }; });
+    const q = String(S.q || '').trim().toLowerCase(); const list = all.filter(x => S.sf==='all' || x.st===S.sf).filter(x => S.regf==='all' || x.reg===S.regf).filter(x => !q || (x.t+' '+x.inv+' '+x.type+' '+x.kind+' '+x.st+' '+x.reg+' '+(x.town||'')+' '+(x.proj||'')).toLowerCase().indexOf(q) >= 0).slice().sort((a,b) => { const d = S.sortDir==='asc' ? 1 : -1; const k = S.sortBy || 'amt'; if (k==='amt') return ((a.amt||0) - (b.amt||0)) * d; return String(a[k]||'').localeCompare(String(b[k]||'')) * d; }); const mkSort = k => () => this.setState({ sortBy: k, sortDir: (S.sortBy===k && S.sortDir==='asc') ? 'desc' : (S.sortBy===k ? 'asc' : (k==='amt' ? 'desc' : 'asc')) }); const sort = { t:mkSort('t'), type:mkSort('type'), amt:mkSort('amt'), kind:mkSort('kind'), st:mkSort('st'), reg:mkSort('reg') }; const sa = {}; ['t','type','amt','kind','st','reg'].forEach(k => { sa[k] = S.sortBy===k ? (S.sortDir==='asc' ? '↑' : '↓') : '↕'; });
+    const rows = list.map(x => { const cs = IS(x.cert); const isMultiReg = !x.reg || /^(all spain|multiple|national|spain|—|-)$/i.test(String(x.reg).trim()); const firstId = (/ES-\d+/i.exec(String(x.proj || '')) || [])[0]; const projHref = firstId ? ('pipeline.html?card=' + encodeURIComponent(firstId)) : ('pipeline.html?q=' + encodeURIComponent(x.inv || x.t)); const regHref = isMultiReg ? 'pipeline.html' : ('pipeline.html?region=' + encodeURIComponent(x.reg)); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), kind:x.kind, st:x.st, sbg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[0], sfg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[1], reg:x.reg, hasRegLink:!isMultiReg, noRegLink:isMultiReg, regHref, projHref, stop: e => { if (e && e.stopPropagation) e.stopPropagation(); }, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:(SR[x.src]||['','','',''])[3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }) }; });
     const grp = (keyf, l) => { const m = {}; l.forEach(x => { const k = keyf(x); m[k] = (m[k]||0) + x.amt; }); return Object.keys(m).map(k => [k, m[k]]).sort((a,b) => b[1]-a[1]); };
     const mk = (pairs, tot, pct, kf) => { const mx = Math.max.apply(null, pairs.map(p => p[1]).concat([1])); return pairs.map(p => ({ n:p[0], w: Math.max(1, Math.round(p[1]/mx*100)) + '%', v: eur(p[1]) + (pct ? ' · ' + Math.round(p[1]/tot*100) + '%' : ''), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments in this group.', H.filter(x => kf(x) === p[0])) })); };
     const JN = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
@@ -460,7 +477,7 @@ class Component extends DCLogic {
       { l:'By investor type', tip:'Headline amounts by kind of investor, with share of the total.', items: mk(grp(x => x.type, H), headT, true, x => x.type), foot: this.ivPT('T5-FOOT-TYPE', 'Hyperscalers are ' + K.hyperNames + '.', K) },
       { l:'By year', tip:'Year of the latest decision or announcement for each investment, last five years.', items: yrs.map(p => ({ n:p[0], w: Math.max(p[1]?1:0, Math.round(p[1]/Math.max.apply(null, yrs.map(q=>q[1]))*100)) + '%', v: p[1] ? eur(p[1]) : '—', open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments of this year.', H.filter(x => String(x.yr)===p[0])) })), foot: lead ? this.ivPT('T5-FOOT-YEAR', K.emptyYears + ': no investments loaded yet; older decisions are still to be added.', K) : '' },
       { l:'By region', tip:'Headline amounts by region. A map view would show the same with pins.', items: mk(grp(x => x.reg, H), headT, true, x => x.reg), foot: this.ivPT('T5-FOOT-REGION', K.topRegion + ' holds most of the money, led by ' + K.topNames + '.', K) } ];
-    const top = grp(x => x.inv, H).slice(0,5).map(p => { const r = H.filter(x => x.inv===p[0]); return { n:p[0], k: r[0].type + ' · ' + r.length + (r.length>1?' rows':' row'), v: eur(p[1]), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) of this investor\u2019s headline rows.', r) }; });
+    const top = grp(x => x.inv, H).slice(0,5).map(p => { const r = H.filter(x => x.inv===p[0]); return { n:p[0], pipeHref: 'pipeline.html?q=' + encodeURIComponent(p[0]), k: r[0].type + ' · ' + r.length + (r.length>1?' rows':' row'), v: eur(p[1]), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) of this investor\u2019s headline rows.', r) }; });
     const amts = H.map(x => x.amt).sort((a,b) => a-b), n = amts.length;
     const med = n ? (n%2 ? amts[(n-1)/2] : (amts[n/2-1]+amts[n/2])/2) : 0;
     const bigX = H.slice().sort((a,b) => b.amt-a.amt)[0], smX = H.slice().sort((a,b) => a.amt-b.amt)[0];
@@ -483,7 +500,16 @@ class Component extends DCLogic {
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
       h1Open: kpis[0].open, h1: bn(headT) + ' announced across ' + H.length + ' investments', kpis, sfilt, rows, shownTot: Math.round(sum(list)).toLocaleString('en-GB'), shownOpen: calc('Total shown', eur(sum(list)), 'Sum of Amount (€ m) for the investments in the table (current filter).', list), shownN: list.length + ' of ' + all.length + ' investments', bars, top, med: eur(med), mean: eur(headT/n), medOpen: calc('Median', eur(med), 'Middle value of the sorted headline amounts (mean of the two middle ones when the count is even).', H), meanOpen: calc('Mean', eur(headT/n), 'Headline total ÷ number of headline investments (' + n + ').', H), big: bigX.inv + ' · ' + eur(bigX.amt), small: smX.inv + ' · ' + eur(smX.amt), bigOpen: calc('Largest', eur(bigX.amt), 'Largest amount among headline investments.', [bigX]), smallOpen: calc('Smallest', eur(smX.amt), 'Smallest amount among headline investments.', [smX]),
       gap: eur(sum(notStarted)), gapOpen: calc('Investment vs delivery gap', eur(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured (no construction start recorded). Share of headline: ' + Math.round(sum(notStarted)/headT*100) + '%.', notStarted), gapTxt: Math.round(sum(notStarted)/headT*100) + '% of the headline has no construction start recorded.', gapList: notStarted.sort((a,b)=>b.amt-a.amt).map(i => i.inv + ' · ' + eur(i.amt) + ' · ' + i.st), ma, clim, fee,
-      invOpen: !!S.inv, ic, entrants, entEmpty, closeInv: () => this.setState({ inv:null }), q: S.q || '', setQ: e => this.setState({ q: e && e.target ? e.target.value : '' }), hasFilt: S.sf !== 'all' || !!String(S.q||'').trim(), resetFilt: () => this.setState({ sf:'all', q:'' }), sort, sa, dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); } });
+      invOpen: !!S.inv, ic, entrants, entEmpty, closeInv: () => this.setState({ inv:null }), q: S.q || '', setQ: e => this.setState({ q: e && e.target ? e.target.value : '' }), hasFilt: S.sf !== 'all' || S.regf !== 'all' || !!String(S.q||'').trim() || !!S.showEarly, resetFilt: () => this.setState({ sf:'all', regf:'all', q:'', showEarly:false }),
+      ...(() => {
+        const afChips = [];
+        if (S.sf !== 'all') afChips.push({ label: 'Status: ' + S.sf, clear: () => this.setState({ sf:'all' }) });
+        if (S.regf !== 'all') afChips.push({ label: 'Region: ' + S.regf, clear: () => this.setState({ regf:'all' }) });
+        if (String(S.q || '').trim()) afChips.push({ label: 'Search: "' + S.q + '"', clear: () => this.setState({ q:'' }) });
+        if (S.showEarly) afChips.push({ label: 'Includes early signals', clear: () => this.setState({ showEarly:false }) });
+        if (window.ethosSyncUrl) window.ethosSyncUrl({ status: S.sf !== 'all' ? S.sf : '', region: S.regf !== 'all' ? S.regf : '', q: S.q || '', early: S.showEarly ? '1' : '', sort: S.sortBy && S.sortBy !== 'amt' ? S.sortBy : '', dir: S.sortDir && S.sortDir !== 'desc' ? S.sortDir : '' });
+        return { afChips, hasAf: afChips.length > 0, copyViewLink: e => { if (window.ethosCopyViewLink) window.ethosCopyViewLink(e); } };
+      })(), sort, sa, dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); } });
   }
 }</script>
 <script type="text/x-dc-template" data-name="Inspector"><div class="ip" role="dialog" aria-label="Proof and record panel">

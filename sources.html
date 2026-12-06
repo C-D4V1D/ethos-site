@@ -29,10 +29,10 @@ input[type=range]{width:100%;accent-color:#030303}
 </style>
 <script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261206">
-<script defer src="/assets/site.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206b">
+<script defer src="/assets/site.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/search.css">
-<script defer src="/assets/search.js"></script>
+<script defer src="/assets/search.js?v=20261206b"></script>
 <link rel="stylesheet" href="/assets/tools.css">
 <script defer src="/assets/tools.js"></script>
 </head><body data-country="ES">
@@ -105,7 +105,15 @@ input[type=range]{width:100%;accent-color:#030303}
 <input aria-label="Search sources" placeholder="Search ID, title, publisher, project (e.g. S12, Meta, ES-033)" value="{{ q }}" onInput="{{ setQ }}" style="border:0;outline:none;font:inherit;font-size:13px;flex:1">
 </label>
 <span class="mono" style="font-size:12px;color:#626266;margin-left:auto">{{ shown }}</span>
+<button type="button" class="copy-btn" onClick="{{ copyViewLink }}" title="Copy a direct link to this filtered view">Copy view link</button>
 </div>
+<sc-if value="{{ hasAf }}" hint-placeholder-val="{{ false }}">
+<div class="af-bar" style="margin-top:10px" aria-label="Active filters">
+<span class="af-lbl">Active filters</span>
+<sc-for list="{{ afChips }}" as="a" hint-placeholder-count="3"><button type="button" class="af-pill" onClick="{{ a.clear }}"><span>{{ a.label }}</span><b>✕</b></button></sc-for>
+<button type="button" class="flt-reset" onClick="{{ resetAll }}" style="margin-left:auto">Reset all</button>
+</div>
+</sc-if>
 
 <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
 <div aria-label="Selected source" style="margin-top:12px;border:1px solid #030303;border-radius:6px;padding:16px;background:#FAFAFA">
@@ -126,7 +134,7 @@ input[type=range]{width:100%;accent-color:#030303}
 </div>
 </sc-if>
 
-<div class="tbl-wrap" style="margin-top:12px;border:1px solid #E2E2E2;border-radius:6px">
+<div class="tbl-wrap tbl-sticky" style="margin-top:12px;border:1px solid #E2E2E2;border-radius:6px">
 <table style="width:100%;min-width:1000px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
 <th style="padding:10px 12px;font-weight:600"><button class="th-sort" onClick="{{ sort.id }}">ID <span class="sa">{{ sa.id }}</span></button></th>
@@ -236,7 +244,18 @@ input[type=range]{width:100%;accent-color:#030303}
 </div></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { tier:'all', orig:'all', q:'', sel:null, onlyUnchecked:false, sortBy:'id', sortDir:'asc' }; this.applyGo('Sources'); }
+  constructor(p){ super(p); this.state = { tier:'all', orig:'all', q:'', sel:null, onlyUnchecked:false, sortBy:'id', sortDir:'asc' }; this.applyGo('Sources');
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('tier')) this.state.tier = sp.get('tier');
+      if (sp.get('origin')) this.state.orig = sp.get('origin');
+      if (sp.get('q')) this.state.q = sp.get('q');
+      if (sp.get('check') === '1') this.state.onlyUnchecked = true;
+      if (sp.get('sort')) this.state.sortBy = sp.get('sort');
+      if (sp.get('dir')) this.state.sortDir = sp.get('dir');
+      if (sp.get('sel')) this.state.sel = sp.get('sel');
+    } catch (x) {}
+  }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -359,7 +378,13 @@ class Component extends DCLogic {
     const gaps = (this.t16Gaps() || [["Global Switch Madrid 2 · ES-006", "Permit, permit date", "Madrid city licence for Calle Yécora 4-6 not found.", "Searches in Spanish and English; Madrid licence dataset blocked (403); company site and releases have no permit details.", "Download the Madrid licence dataset in a desktop browser and filter Yécora 4/6; check BOCM."], ["Global Switch Madrid 2 · ES-006", "Grid, capex, design team", "No grid agreement, capex or announcement date; only the contractor (EIGO) is known.", "Company pages and LinkedIn, Invest in Spain, DCD, trackers, trade press: none states grid, capex or designers.", "Check i-DE/REE access lists, the Global Switch annual report and LinkedIn design-team posts."], ["Ferrovial MAD01 · ES-019", "Company page, licence, design team", "No Ferrovial project page; building licence and designers unknown.", "Ferrovial newsroom search; regional press note link dead; Alcobendas licence portal and BOCM not yet searched in detail.", "Check Ferrovial results deck, Alcobendas licence register, BOCM."], ["Meta Talavera · ES-027", "Grid permit, building licence, design team", "No formal REE access permit or MW; no licence application; no designers.", "Environmental statement read in full (240 MVA demand only); regional notes and press read.", "Check Talavera council minutes, the REE access capacity map and DOCM."]]).map(g => ({ p:g[0], f:g[1], what:g[2], tried:g[3], next:g[4] }));
     const rev = (this.t16Rev() || [["ES-019 Ferrovial MAD01", 9, "IT MW, MW note, online year, grid access, permit, announced date, stage evidence, sources, notes", "3 of these are already settled: IT 45 MW and online 2028 were confirmed on 1 Dec.", "Grok Researcher"], ["ES-006 Global Switch Madrid 2", 5, "Company source, MW basis, stage evidence, independent source, notes", "", "Grok Researcher"], ["ES-027 Meta Talavera", 4, "Permit, stage evidence, grid access, notes", "Notes proposal is partly superseded: 152 MW IT and 229 MW facility were set on 1 Dec.", "Grok Researcher"]]).map(r => ({ p:r[0], n:r[1], fields:r[2], warn:r[3], bot:r[4] }));
     const log = (this.t16Log() || [["2 Dec", "Figures", "Day-ahead price, quarterly 2025", "Q1, Q2, Q4 only", "Q3 €66.56/MWh added", "S67"], ["2 Dec", "Figures", "Grid access to data centres (transmission)", "Two rows: 6,329 MW (no link) and 6,328 MW", "Duplicate removed; 6,328 MW kept", "S40"], ["2 Dec", "Register", "Empty tabs", "Sheet1, Market figures, Proposed changes", "Deleted", ""], ["2 Dec", "Register", "PageMap tab", "", "82 rows: every figure on Tabs 1–4 and 16 mapped to the Sheet", ""], ["2 Dec", "Register", "Investments tab", "", "New tab; INV-ES-001 to 010 added through Review (Claude-approved with quotes)", "S70"], ["2 Dec", "Register", "Sources tab", "", "S70–S81 added for Tab 5", "S70"], ["2 Dec", "Register", "Projects capex", "blank", "Capex (€ m) filled for ES-005, 018, 019, 022, 023, 027, 033", "S71"], ["2 Dec", "Register", "Figures tab", "", "FIG-ES-035 corporate tax 25%", "S81"], ["2 Dec", "Register", "Sources tab", "", "S66–S69 added (S69 = Real Decreto 986/2024)", "S69"], ["2 Dec", "Register", "Figures tab", "", "26 energy and grid figures for Tab 4, with source IDs", ""], ["2 Dec", "Register", "GridNodes tab", "", "12 grid nodes with status and sources", "S45"], ["2 Dec", "Register", "PolicyRules tab", "", "Decree 1032/2026 rules R01–R11", "S34"], ["2 Dec", "Register", "Sources tab", "", "S34–S65 added for Tab 4", ""], ["2 Dec", "Register", "Assumptions tab", "", "6 assumptions registered (A01–A06)", ""], ["2 Dec", "Register", "Sources tab", "", "33 sources registered (S01–S33)", ""], ["2 Dec", "All projects", "Country column", "", "Spain for all 33 rows", ""], ["2 Dec", "All projects", "Town / province split", "e.g. Arasur (Álava)", "Town, Province and Address in separate columns", ""], ["2 Dec", "All projects", "Columns", "25 columns", "93 columns (68 added for the blueprint)", ""], ["2 Dec", "ES-033", "New project", "", "IREN Badajoz: Committed (regional), 300 MW grid", "S07"], ["1 Dec", "ES-019", "Company / independent source", "DC Blueprint", "MarketBeat call summary / elEconomista", "S19"], ["1 Dec", "ES-019", "Expected online", "–", "2028", "S20"], ["1 Dec", "ES-027", "Company source", "PSI approval press note", "Approved PSI package (IV)", "S12"], ["1 Dec", "ES-027", "Expected online", "2030", "2031", "S13"], ["1 Dec", "ES-019", "Conflicts and notes", "DC Blueprint still lists it as Permitted", "Older figures recorded", "S19"], ["1 Dec", "ES-019", "MW note", "DC Blueprint figures", "IT from Ferrovial CEO, results call 29 Jul 2026", "S19"], ["1 Dec", "ES-019", "IT MW", "46.2", "45", "S19"], ["1 Dec", "ES-027", "Conflicts and notes", "DC Blueprint says Permitted", "248 MW is rejected Alternative 1; online-year conflict 2030 vs 2031", "S12"], ["1 Dec", "ES-027", "MW note", "Only 240 MVA maximum demand published", "IT from PSI project report; facility = chosen design; 240 MVA not converted", "S12"], ["1 Dec", "ES-027", "Facility MW", "–", "229", "S12"], ["1 Dec", "ES-027", "IT MW", "–", "152", "S12"]]).map(l => ({ d:l[0], i:l[1], f:l[2], o:l[3] || '–', n:l[4], sid:l[5], hasS:!!l[5], noS:!l[5], pick: () => this.setState({ sel:l[5], tier:'all', q:'' }) }));
-    return { tiers, origins, origTxt, rows, sel, hasSel: !!S.sel, clearSel: () => this.setState({ sel:null }), q:S.q, setQ: e => this.setState({ q:e.target.value }), shown: list.length + ' of ' + all.length + ' shown', sort, sa, dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); }, chkLabel: S.onlyUnchecked ? ('Showing ' + needChkN + ' needing check · Show all') : ('Links needing check (' + needChkN + ')'), chkBg: S.onlyUnchecked ? '#1863DC' : '#030303', chkFg: '#FFFFFF', toggleCheck: () => { const next = !S.onlyUnchecked; this.setState({ onlyUnchecked: next }); if (next) setTimeout(() => { const el = document.getElementById('s161'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60); }, ass, gaps, rev, log, ...this.t16Head(all) };
+    const afChips = [];
+    if (S.tier !== 'all') afChips.push({ label: 'Tier: ' + (S.tier === 'nourl' ? 'No link' : S.tier), clear: () => this.setState({ tier:'all' }) });
+    if (S.orig !== 'all') afChips.push({ label: 'Origin: ' + S.orig, clear: () => this.setState({ orig:'all' }) });
+    if (S.onlyUnchecked) afChips.push({ label: 'Links needing check', clear: () => this.setState({ onlyUnchecked:false }) });
+    if (String(S.q || '').trim()) afChips.push({ label: 'Search: "' + S.q + '"', clear: () => this.setState({ q:'' }) });
+    if (window.ethosSyncUrl) window.ethosSyncUrl({ tier: S.tier !== 'all' ? S.tier : '', origin: S.orig !== 'all' ? S.orig : '', q: S.q || '', check: S.onlyUnchecked ? '1' : '', sort: S.sortBy && S.sortBy !== 'id' ? S.sortBy : '', dir: S.sortDir && S.sortDir !== 'asc' ? S.sortDir : '', sel: S.sel || '' });
+    return { afChips, hasAf: afChips.length > 0, resetAll: () => this.setState({ tier:'all', orig:'all', q:'', onlyUnchecked:false }), copyViewLink: e => { if (window.ethosCopyViewLink) window.ethosCopyViewLink(e); }, tiers, origins, origTxt, rows, sel, hasSel: !!S.sel, clearSel: () => this.setState({ sel:null }), q:S.q, setQ: e => this.setState({ q:e.target.value }), shown: list.length + ' of ' + all.length + ' shown', sort, sa, dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); }, chkLabel: S.onlyUnchecked ? ('Showing ' + needChkN + ' needing check · Show all') : ('Links needing check (' + needChkN + ')'), chkBg: S.onlyUnchecked ? '#1863DC' : '#030303', chkFg: '#FFFFFF', toggleCheck: () => { const next = !S.onlyUnchecked; this.setState({ onlyUnchecked: next }); if (next) setTimeout(() => { const el = document.getElementById('s161'); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60); }, ass, gaps, rev, log, ...this.t16Head(all) };
   }
 }</script>
 <script type="module" src="assets/dc-lite.js"></script></body></html>

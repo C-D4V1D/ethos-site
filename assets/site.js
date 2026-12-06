@@ -400,19 +400,80 @@
     document.body.appendChild(glScrim);
     document.body.appendChild(glBox);
   }
+  window.ETHOS_GLOSSARY = GLOSSARY;
   function openGlossary(e) {
-    if (e && e.preventDefault) e.preventDefault();
+    var initQ = '';
+    if (typeof e === 'string') initQ = e;
+    else if (e && e.preventDefault) e.preventDefault();
     buildGlossary();
     glScrim.classList.add('open');
     glBox.classList.add('open');
     var inp = glBox.querySelector('.gl-q');
-    if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); setTimeout(function () { inp.focus(); }, 30); }
+    if (inp) { inp.value = initQ; inp.dispatchEvent(new Event('input')); setTimeout(function () { inp.focus(); }, 30); }
   }
   function closeGlossary() {
     if (glScrim) glScrim.classList.remove('open');
     if (glBox) glBox.classList.remove('open');
   }
   window.ethosOpenGlossary = openGlossary;
+
+  /* 7. Top-bar global search shortcut hint + URL sync + Copy View Link helpers */
+  function polishSearchHint() {
+    var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    var inps = document.querySelectorAll('.eh-tools input[aria-label^="Search projects"]');
+    for (var i = 0; i < inps.length; i++) {
+      var lbl = inps[i].parentElement;
+      if (!lbl || lbl.querySelector('.eh-kbd')) continue;
+      var kbd = document.createElement('span');
+      kbd.className = 'eh-kbd mono';
+      kbd.setAttribute('aria-hidden', 'true');
+      kbd.textContent = isMac ? '⌘ K' : 'Ctrl K';
+      lbl.appendChild(kbd);
+    }
+  }
+  window.ethosSyncUrl = function (params) {
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      var asof = sp.get('asof');
+      var next = new URLSearchParams();
+      if (asof) next.set('asof', asof);
+      Object.keys(params || {}).forEach(function (k) {
+        var v = params[k];
+        if (v !== null && v !== undefined && String(v).trim() !== '') next.set(k, String(v));
+      });
+      var qs = next.toString();
+      var target = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+      var cur = window.location.pathname + (window.location.search || '') + (window.location.hash || '');
+      if (target !== cur) window.history.replaceState(null, '', target);
+    } catch (err) {}
+  };
+  window.ethosCopyViewLink = function (e) {
+    var btn = e && e.currentTarget ? e.currentTarget : (e && e.target ? e.target.closest('button') : null);
+    var url = window.location.href;
+    function flashOk() {
+      if (!btn) return;
+      var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+      btn.setAttribute('data-orig-label', orig);
+      btn.classList.add('ok');
+      btn.textContent = '✓ Link copied';
+      clearTimeout(btn.__cpT);
+      btn.__cpT = setTimeout(function () {
+        btn.classList.remove('ok');
+        btn.textContent = orig;
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(flashOk).catch(function () {
+        var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} document.body.removeChild(ta);
+        flashOk();
+      });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} document.body.removeChild(ta);
+      flashOk();
+    }
+  };
 
   /* 5. Polish unbuilt sidebar links & wire Glossary everywhere */
   function polishSidebar() {
@@ -450,17 +511,19 @@
       return window.EthosExport.csv();
     }
     var s = document.createElement('script');
-    s.src = '/assets/export.js?v=20261206';
+    s.src = '/assets/export.js?v=20261206b';
     s.onload = function () { if (window.EthosExport) window.EthosExport.csv(); };
     document.head.appendChild(s);
   };
 
   function boot() {
     polishSidebar();
+    polishSearchHint();
     clampAll();
     var root = document.getElementById('dc-root') || document.body;
     var mo = new MutationObserver(function () {
       polishSidebar();
+      polishSearchHint();
       scheduleClamp();
     });
     mo.observe(root, { childList: true, subtree: true });

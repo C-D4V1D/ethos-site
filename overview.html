@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}
 .sbtn:hover{text-decoration:none;border-color:#030303;color:#030303}
 .sbtn.pri{background:#030303;color:#FFFFFF;border-color:#030303}
 .sbtn.pri:hover{color:#FFFFFF}
-.scard{position:fixed;top:0;right:24px;width:380px;max-height:min(440px,calc(100vh - 16px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:50}
+.scard{position:fixed;top:76px;right:24px;width:380px;max-height:calc(100vh - 92px);overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:80}
 .clk{cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}.clk:hover{color:#1863DC;text-decoration-color:#1863DC}
 </style>
 
@@ -45,10 +45,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261205">
-<script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206">
+<script defer src="/assets/site.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
 <link rel="stylesheet" href="/assets/tools.css">
@@ -61,7 +61,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <div style="display:flex;flex-wrap:wrap;flex:1">
 <aside style="flex:1 1 220px;max-width:100%;background:#FFFFFF;border-right:1px solid #E2E2E2;padding:20px 14px;box-sizing:border-box"> <div class="lbl" style="margin:22px 10px 6px">Summary</div>
-<a class="nav" href="#" style="background:#030303;color:#FFFFFF">1 Overview</a>
+<a class="nav on" href="overview.html" style="background:#030303;color:#FFFFFF">1 Overview</a>
 <div class="lbl" style="margin:16px 10px 6px">Market</div>
 <a class="nav" href="market-size.html">2 Market size</a>
 <a class="nav" href="pipeline.html">3 Project pipeline <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1863DC;margin-left:6px" title="Changed since your last visit"></span></a>
@@ -121,7 +121,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.2 Headline · analyst view<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Our analyst's reading of the numbers in three lines. It is an opinion based on the data below, not a figure, and it is rewritten at every update.</span></details></span><span class="chip">Written {{ hlDate }} · judgement, not data</span></div>
 <ol style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px">
 <li style="display:flex;gap:12px"><span class="mono" style="flex:0 0 92px;font-size:11px;color:#626266;padding-top:4px">MARKET ↗</span><span style="font-size:17px;line-height:1.45"><sc-for list="{{ hl.market }}" as="s" hint-placeholder-count="5"><sc-if value="{{ s.isT }}" hint-placeholder-val="{{ true }}"><span>{{ s.t }}</span></sc-if><sc-if value="{{ s.isB }}" hint-placeholder-val="{{ false }}"><strong class="num">{{ s.t }}</strong></sc-if><sc-if value="{{ s.isL }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" onClick="{{ s.open }}">{{ s.t }}</a></sc-if></sc-for> <a href="pipeline.html">Tab 3 →</a></span></li>
-<li style="display:flex;gap:12px"><span class="mono" style="flex:0 0 92px;font-size:11px;color:#626266;padding-top:4px">OPPORTUNITY ★</span><span style="font-size:17px;line-height:1.45"><sc-for list="{{ hl.opp }}" as="s" hint-placeholder-count="5"><sc-if value="{{ s.isT }}" hint-placeholder-val="{{ true }}"><span>{{ s.t }}</span></sc-if><sc-if value="{{ s.isB }}" hint-placeholder-val="{{ false }}"><strong class="num">{{ s.t }}</strong></sc-if><sc-if value="{{ s.isL }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" onClick="{{ s.open }}">{{ s.t }}</a></sc-if></sc-for> <a href="#">Tab 13 →</a></span></li>
+<li style="display:flex;gap:12px"><span class="mono" style="flex:0 0 92px;font-size:11px;color:#626266;padding-top:4px">OPPORTUNITY ★</span><span style="font-size:17px;line-height:1.45"><sc-for list="{{ hl.opp }}" as="s" hint-placeholder-count="5"><sc-if value="{{ s.isT }}" hint-placeholder-val="{{ true }}"><span>{{ s.t }}</span></sc-if><sc-if value="{{ s.isB }}" hint-placeholder-val="{{ false }}"><strong class="num">{{ s.t }}</strong></sc-if><sc-if value="{{ s.isL }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" onClick="{{ s.open }}">{{ s.t }}</a></sc-if></sc-for> <a href="pipeline.html">See live pipeline (Tab 3) →</a></span></li>
 <li style="display:flex;gap:12px"><span class="mono" style="flex:0 0 92px;font-size:11px;color:#626266;padding-top:4px">RISK ⚠</span><span style="font-size:17px;line-height:1.45"><sc-for list="{{ hl.risk }}" as="s" hint-placeholder-count="5"><sc-if value="{{ s.isT }}" hint-placeholder-val="{{ true }}"><span>{{ s.t }}</span></sc-if><sc-if value="{{ s.isB }}" hint-placeholder-val="{{ false }}"><strong class="num">{{ s.t }}</strong></sc-if><sc-if value="{{ s.isL }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" onClick="{{ s.open }}">{{ s.t }}</a></sc-if></sc-for> <a href="energy.html">Tab 4 →</a></span></li>
 </ol>
 </section>
@@ -132,14 +132,14 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <svg width="100%" height="26" viewBox="0 0 300 26" preserveAspectRatio="none" role="img" aria-label="{{ sc.aria }}"><polyline points="{{ sc.pts }}" fill="none" stroke="#030303" stroke-width="2"></polyline></svg>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
 <sc-for list="{{ parts }}" as="p" hint-placeholder-count="5">
-<button onClick="{{ p.open }}" style="border:0;background:none;padding:0;text-align:left;display:grid;grid-template-columns:88px minmax(0,1fr) 28px;gap:8px;align-items:center">
+<button onClick="{{ p.open }}" data-tip-title="{{ p.name }}" data-tip-meta="{{ p.v }} / 5" data-tip="{{ p.tip }}" data-tip-action="Click for scoring breakdown" style="border:0;background:none;padding:2px 0;text-align:left;display:grid;grid-template-columns:88px minmax(0,1fr) 28px;gap:8px;align-items:center;cursor:pointer">
 <span style="font-size:13px">{{ p.name }}</span>
 <span style="height:8px;background:#EDEDED;border-radius:2px;overflow:hidden;display:block"><span style="display:block;height:8px;background:#030303;width:{{ p.pct }}"></span></span>
 <span class="num mono" style="font-size:12px;text-align:right">{{ p.v }}</span>
 </button>
 </sc-for>
 </div>
-<div style="font-size:12px;color:#626266;margin-top:10px">Tap a bar for its reason · <a href="#">how the score works</a></div>
+<div style="font-size:12px;color:#626266;margin-top:10px">Hover or click a bar for its reason · <button type="button" onClick="{{ o_score }}" style="border:0;background:none;padding:0;font:inherit;color:#1863DC;cursor:pointer;text-decoration:underline;text-underline-offset:2px">how the score works</button></div>
 </section>
 </div>
 
@@ -151,17 +151,17 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <button onClick="{{ setHead }}" style="border:0;padding:6px 12px;font-size:12px;background:{{ headBg }};color:{{ headFg }}">Headline MW</button>
 <button onClick="{{ setIt }}" style="border:0;padding:6px 12px;font-size:12px;background:{{ itBg }};color:{{ itFg }}">IT load only</button>
 </div><details class="tw"><summary class="ti" aria-label="Headline MW or IT load?">i</summary><span class="tb" role="tooltip">Projects publish different kinds of MW. Headline uses the best figure each project gives, which can mix server power with grid connection size. IT load only counts power for the servers themselves, so every project is measured the same way.</span></details>
-<span class="mono" style="font-size:12px;color:#626266">Compare with: last update ▾</span>
+<span class="mono" style="font-size:12px;color:#626266;cursor:help" data-tip-title="Comparison baseline" data-tip="Change arrows compare today’s live register with the previous snapshot. Use “View as of” in the top bar to switch dates.">vs previous snapshot</span>
 </div>
 <div style="display:flex;align-items:baseline;gap:14px;margin-top:12px;flex-wrap:wrap">
 <span class="num" style="font-size:34px;font-weight:700">{{ qualified }} MW</span>
 <span style="font-size:14px;color:#3A3A3F">qualified pipeline (under construction + committed)<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The capacity most likely to really happen: projects being built now plus projects that already have their approvals. Early announcements are left out because many are never built.</span></details> · <span class="mono">{{ qualDelta }}</span></span>
 </div>
 <div style="display:flex;height:44px;margin-top:14px;gap:2px" role="img" aria-label="{{ barLabel }}">
-<div style="flex:{{ s0 }} 1 0;background:#030303;border-radius:3px 0 0 3px"></div>
-<div style="flex:{{ s1 }} 1 0;background:#1863DC"></div>
-<div style="flex:{{ s2 }} 1 0;background:#7FA7EC"></div>
-<div style="flex:{{ s3 }} 1 0;background:#C9D9F6;border-radius:0 3px 3px 0"></div>
+<div onClick="{{ stBar.op.open }}" data-tip-title="Operational" data-tip-meta="{{ stBar.op.mw }} MW" data-tip="{{ stBar.op.tip }}" data-tip-action="Click for source & details" style="flex:{{ s0 }} 1 0;background:#030303;border-radius:3px 0 0 3px;cursor:pointer"></div>
+<div onClick="{{ stBar.uc.open }}" data-tip-title="Under construction" data-tip-meta="{{ stBar.uc.mw }} MW" data-tip="{{ stBar.uc.tip }}" data-tip-action="Click to inspect projects" style="flex:{{ s1 }} 1 0;background:#1863DC;cursor:pointer"></div>
+<div onClick="{{ stBar.com.open }}" data-tip-title="Committed" data-tip-meta="{{ stBar.com.mw }} MW" data-tip="{{ stBar.com.tip }}" data-tip-action="Click to inspect projects" style="flex:{{ s2 }} 1 0;background:#7FA7EC;cursor:pointer"></div>
+<div onClick="{{ stBar.early.open }}" data-tip-title="Early stage" data-tip-meta="{{ stBar.early.mw }} MW" data-tip="{{ stBar.early.tip }}" data-tip-action="Click to inspect projects" style="flex:{{ s3 }} 1 0;background:#C9D9F6;border-radius:0 3px 3px 0;cursor:pointer"></div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px">
 <sc-for list="{{ stages }}" as="s" hint-placeholder-count="4">
@@ -189,7 +189,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 <div class="kpi">
 <span class="lbl">DC share of electricity<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How much of national electricity demand goes to data centres. No official figure exists yet, so this is our estimate; tap Source to see the sum.</span></details></span>
-<span style="display:flex;gap:12px;align-items:center"><span style="display:grid;grid-template-columns:repeat(10,6px);gap:2px" aria-hidden="true"><sc-for list="{{ waffle }}" as="w" hint-placeholder-count="100"><span style="width:6px;height:6px;background:{{ w.c }};display:block"></span></sc-for></span><span class="num" style="font-size:28px;font-weight:700">{{ share.v }}</span></span>
+<span style="display:flex;gap:12px;align-items:center" data-tip-title="National electricity share" data-tip-meta="{{ share.v }}" data-tip="Each of the 100 tiny squares equals 1% of national electricity demand. Coloured squares show the estimated share used by operating data centres."><span style="display:grid;grid-template-columns:repeat(10,6px);gap:2px" aria-hidden="true"><sc-for list="{{ waffle }}" as="w" hint-placeholder-count="100"><span style="width:6px;height:6px;background:{{ w.c }};display:block"></span></sc-for></span><span class="num" style="font-size:28px;font-weight:700">{{ share.v }}</span></span>
 <span style="font-size:12px;color:#3A3A3F">{{ w.confShare }}</span>
 <span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="upd"><span class="ud"></span>{{ share.upd }}</span><button onClick="{{ o_share }}" style="border:0;background:none;padding:0;font-size:12px;color:#1863DC">Source →</button></span>
 </div>
@@ -218,29 +218,44 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
 <section class="card" aria-label="Where the pipeline is">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Where the pipeline is · MW by region<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></span><a href="market-size.html" style="font-size:12px">Tab 2.5 map →</a></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl">Where the pipeline is · MW by region<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Active pipeline capacity (under construction, committed and early stage) grouped by region. Hover any bubble or row for a plain-English summary; click to inspect its projects or jump straight to the filtered Pipeline.</span></details><span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></span><a href="market-size.html#s25" style="font-size:12px">Tab 2.5 map →</a></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px">
 <sc-if value="{{ hasMap }}" hint-placeholder-val="{{ true }}">
-<svg width="300" height="240" style="flex:0 0 auto;max-width:100%" viewBox="-10 -10 320 260" role="img" aria-label="Schematic map of Spain with pipeline MW by region">
+<svg width="300" height="240" style="flex:0 0 auto;max-width:100%" viewBox="-10 -10 320 260" role="img" aria-label="Interactive schematic map of Spain with pipeline MW by region">
 <polygon points="2.4,18.5 31,3.1 102.4,6.2 150,12.3 178.6,12.3 221.4,33.8 257.1,40 297.6,46.2 295.2,61.5 245.2,86.2 228.6,104.6 214.3,132.3 226.2,153.8 207.1,172.3 197.6,190.8 173.8,218.5 116.7,218.5 88.1,240 69,215.4 45.2,203.1 42.9,163.1 54.8,132.3 57.1,110.8 59.5,86.2 73.8,67.7 54.8,58.5 26.2,55.4 9.5,58.5" fill="#F4F4F4" stroke="#B8B8BC" stroke-width="1"></polygon>
 <sc-for list="{{ regions }}" as="r" hint-placeholder-count="9">
-<circle cx="{{ r.x }}" cy="{{ r.y }}" r="{{ r.r }}" fill="#1863DC" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<circle class="ov-reg-b" cx="{{ r.x }}" cy="{{ r.y }}" r="{{ r.r }}" fill="{{ r.fill }}" fill-opacity="{{ r.op }}" stroke="{{ r.stroke }}" stroke-width="{{ r.sw }}" onClick="{{ r.pick }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" data-tip-title="{{ r.full }}" data-tip-meta="{{ r.mw }} · {{ r.share }}" data-tip="{{ r.tip }}" data-tip-action="Click to inspect region projects"></circle>
 </sc-for>
 </svg>
 </sc-if>
-<ol style="list-style:none;margin:0;padding:0;flex:1 1 160px;display:flex;flex-direction:column;gap:5px;font-size:13px">
+<ol style="list-style:none;margin:0;padding:0;flex:1 1 160px;display:flex;flex-direction:column;gap:2px;font-size:13px">
 <sc-for list="{{ regions }}" as="r" hint-placeholder-count="9">
-<li style="display:flex;justify-content:space-between;border-bottom:1px solid #F0F0F0;padding-bottom:4px"><span>{{ r.name }}</span><span class="num mono">{{ r.mw }}</span></li>
+<li class="ov-reg-row {{ r.rowCls }}" onClick="{{ r.pick }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ r.leave }}" data-tip-title="{{ r.full }}" data-tip-meta="{{ r.mw }} · {{ r.share }}" data-tip="{{ r.tip }}" data-tip-action="Click to inspect region projects"><span>{{ r.name }}</span><span style="display:flex;align-items:baseline;gap:8px"><span class="mono" style="font-size:11px;color:#626266">{{ r.share }}</span><span class="num mono">{{ r.mw }}</span></span></li>
 </sc-for>
 </ol>
 </div>
-<div style="font-size:12px;color:#626266;margin-top:6px">{{ regionNote }}</div>
+<sc-if value="{{ hasSelReg }}" hint-placeholder-val="{{ false }}">
+<div class="ov-reg-detail">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+<strong>{{ selRegInfo.full }} · {{ selRegInfo.mw }} ({{ selRegInfo.share }})</strong>
+<button type="button" onClick="{{ clearSelReg }}" style="border:0;background:none;padding:0;font-size:12px;color:#626266;cursor:pointer">Clear ✕</button>
+</div>
+<div style="margin-top:4px;color:#3A3A3F">{{ selRegInfo.summary }}</div>
+<div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<a href="{{ selRegInfo.pipeHref }}" style="font-weight:600;color:#1863DC">View {{ selRegInfo.full }} projects in Pipeline →</a>
+<a href="market-size.html#s25" style="color:#3A3A3F">Compare on full map →</a>
+</div>
+</div>
+</sc-if>
+<div style="font-size:12px;color:#626266;margin-top:8px">{{ regionNote }} · Hover or click any bubble or region row to inspect.</div>
 </section>
 
 <section class="card" aria-label="What changed">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.5 What changed since last update<span class="upd"><span class="ud"></span>{{ chUpd }}</span></span><a href="sources.html" style="font-size:12px">Full change log →</a></div>
-<div style="display:flex;gap:6px;margin:12px 0 4px">
-<span class="chip" style="background:#030303;color:#FFFFFF;border-color:#030303">All {{ chCounts.all }}</span><span class="chip">Projects {{ chCounts.proj }}</span><span class="chip">Figures {{ chCounts.fig }}</span><span class="chip">Policy {{ chCounts.pol }}</span>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl">1.5 What changed since last update<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Meaningful changes recorded in the register since the previous update. Click any category chip below to filter by projects, market figures, investments or policy rules.</span></details><span class="upd"><span class="ud"></span>{{ chUpd }}</span></span><a href="sources.html" style="font-size:12px">Full change log →</a></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px" role="tablist" aria-label="Filter changes by category">
+<sc-for list="{{ chChips }}" as="f" hint-placeholder-count="5">
+<button type="button" class="chip-btn {{ f.cls }}" onClick="{{ f.pick }}">{{ f.label }} <span class="mono" style="font-size:10.5px;opacity:.8">{{ f.n }}</span></button>
+</sc-for>
 </div>
 <ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ changes }}" as="c" hint-placeholder-count="5">
@@ -252,6 +267,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </li>
 </sc-for>
 </ol>
+<sc-if value="{{ chEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#626266;padding:14px 0">No substantive changes in this category since the last update.</div></sc-if>
+<sc-if value="{{ chHasMore }}" hint-placeholder-val="{{ false }}"><button type="button" class="mv-more" onClick="{{ toggleChAll }}">{{ chMoreTxt }}</button></sc-if>
 </section>
 </div>
 
@@ -271,11 +288,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 
 <section class="card" aria-label="Top risks">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><a href="#" style="font-size:12px">Tab 12 →</a></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><span class="mono" style="font-size:11px;color:#8A8A90;cursor:help" data-tip-title="Tab 12 (planned)" data-tip="The full Risk Register module is planned for a future release. Top active risks are tracked right here in the meantime.">Tab 12 later</span></div>
 <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ risks }}" as="k" hint-placeholder-count="3">
 <li style="display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:12px;align-items:center;border:1px solid #E2E2E2;border-radius:6px;padding:12px">
-<span style="display:grid;grid-template-columns:repeat(3,10px);gap:2px" role="img" aria-label="{{ k.sevLabel }}">
+<span style="display:grid;grid-template-columns:repeat(3,10px);gap:2px;cursor:help" role="img" aria-label="{{ k.sevLabel }}" data-tip-title="Risk severity" data-tip-meta="{{ k.trend }}" data-tip="{{ k.sevTip }}">
 <sc-for list="{{ k.grid }}" as="g" hint-placeholder-count="9"><span style="width:10px;height:10px;background:{{ g.c }};display:block"></span></sc-for>
 </span>
 <span><span style="display:block;font-size:15px;font-weight:600">{{ k.t }}</span><span style="display:block;font-size:13px;color:#3A3A3F;margin-top:3px">{{ k.why }}</span></span>
@@ -302,7 +319,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.9 Data health<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How far you can trust this page. Tier 1 means the figure comes from an official body or the company itself; Tier 2 is a market report or the press. Gaps are things we know we are missing.</span></details><span class="upd"><span class="ud"></span>{{ w.healthBadge }}</span></span><a href="sources.html" style="font-size:12px">Gaps →</a></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
 <sc-for list="{{ health }}" as="h" hint-placeholder-count="4">
-<div><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ h.name }}</span><span class="num mono">{{ h.v }}</span></div>
+<div style="cursor:help" data-tip-title="{{ h.name }}" data-tip-meta="{{ h.v }}" data-tip="{{ h.tip }}"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ h.name }}</span><span class="num mono">{{ h.v }}</span></div>
 <div style="height:6px;background:#EDEDED;border-radius:2px;margin-top:4px;position:relative"><div style="height:6px;border-radius:2px;background:{{ h.c }};width:{{ h.pct }}"></div><div style="position:absolute;top:-3px;width:2px;height:12px;background:#030303;left:{{ h.target }}"></div></div></div>
 </sc-for>
 </div>
@@ -326,7 +343,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 
 <sc-if value="{{ evOpen }}" hint-placeholder-val="{{ false }}">
-<aside aria-label="Evidence" style="position:fixed;top:{{ evTop }};left:{{ evLeft }};width:380px;background:#FFFFFF;border:1px solid #030303;border-radius:6px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:5;max-height:min(520px,calc(100vh - 16px));overflow-y:auto;box-sizing:border-box">
+<aside aria-label="Evidence" style="position:fixed;top:{{ evTop }};left:{{ evLeft }};width:380px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;padding:20px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:75;max-height:calc(100vh - 92px);overflow-y:auto;box-sizing:border-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Evidence</span><button onClick="{{ close }}" aria-label="Close evidence" style="border:1px solid #D0D0D0;background:#FFFFFF;border-radius:4px;width:32px;height:32px">✕</button></div>
 <h2 style="margin:10px 0 4px;font-size:18px">{{ ev.title }}</h2>
 <div class="num" style="font-size:30px;font-weight:700">{{ ev.value }}</div>
@@ -352,7 +369,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16,  basis: 'head', ev: null, target: null }; }
+  constructor(p){ super(p); this.state = { src:null, srcY:76, srcX:24, basis: 'head', ev: null, evY:76, evX:24, target: null, chTab: 'all', chAll: false, selReg: null, hoverReg: null }; }
   SRC(){ return this.liveSRC() || this.SRC0(); }
   SRC0(){ return {"S01": ["Spain Data Centre Snapshot, Q2 2026", "Colliers", "Market report", "T2", "https://go.colliers.com/rs/427-KXE-423/images/Colliers_SP_DataCenter_2026_Q2_Snapshot_EN.pdf", "2026 (data Apr–Sep 2026)", "Not yet checked", [["Operational capacity 425 MW IT", "Tab 1, Tab 2"], ["Vacancy: Madrid 19%, Barcelona 14%", "Tab 2.7"], ["Operational by region", "Tab 2.5"]], ""], "S02": ["EMEA Data Centre MarketBeat H1 2026", "Cushman and Wakefield", "Market report", "T2", "https://www.galivel.com/media/files/emea_data_centre_marketbeat_h1_2026_avec_compression.pdf", "Jun 2026", "Not yet checked", [["Madrid 261 MW live, 219 occupied", "Tab 2.7"]], "Hosted on a third-party site, not Cushman and Wakefield’s own"], "S03": ["Data centres in Spain (tracker page)", "DC Blueprint", "Tracker", "T3", "https://dcblueprint.com/data-centres/spain", "Nov 2026", "Not yet checked", [["Cross-check: 383 MW under construction, 2,137 MW pipeline", "Tab 2 cross-check"]], "Tracker: lead only, never proof of stage"], "S04": ["Iberian data centre market has 4.5 GW executable IT potential (press release)", "CBRE", "Press release", "T2", "https://www.cbre.es/press-releases/mercado-iberico-data-centers-tiene-potencial-ejecutable-4-5-gw-it", "Jul 2026", "Not yet checked", [["Cross-check: Madrid + Barcelona 276 MW under construction", "Tab 2 cross-check"]], ""], "S05": ["The Spanish electricity system in 2025 (press release)", "Red Eléctrica (REE)", "Grid operator release", "T1", "https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-cantabria.pdf", "2026", "Not yet checked", [["National demand 269,753 GWh (input to DC share estimate)", "Tab 1"]], "Regional edition of the release; national figure quoted inside"], "S06": ["Government welcomes Amazon’s €33.7bn investment in Spain", "La Moncloa (Spanish Government)", "Government release", "T1", "https://www.lamoncloa.gob.es/lang/en/gobierno/news/paginas/2026/20260302-wmc-amazon-investment.aspx", "2026-03-02", "Not yet checked", [["AWS €33.7bn to 2035", "Tab 1, Tab 2.6"]], ""], "S07": ["Decreto 151/2025: IREN (Data Riocaya) declared a project of regional interest (PREMIA)", "DOE (Diario Oficial de Extremadura)", "Official gazette", "T1", "https://doe.juntaex.es/pdfs/doe/2025/2210o/25040259.pdf", "2025-11-17", "Working (opened 1–2 Dec 2026)", [["ES-033 stage: Committed (regional)", "Tab 3"], ["ES-033 300 MW grid access", "Tab 3"]], ""], "S08": ["Authorisation of the electrical installations for Data Center Nostrum Evergreen (DC Badajoz)", "DOE (Diario Oficial de Extremadura)", "Official gazette", "T1", "https://doe.juntaex.es/pdfs/doe/2026/1730o/26062239.pdf", "2026-09-07", "Working (opened 1–2 Dec 2026)", [["ES-033 substation 6 × 110/150 MVA", "Tab 3"]], ""], "S09": ["BOE-B-2026-29930: public consultation, 400 kV connection for Data Center Nostrum Evergreen", "BOE (Boletín Oficial del Estado)", "Official gazette", "T1", "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-29930", "2026-09-15", "Working (opened 1–2 Dec 2026)", [["ES-033 REE access permit, 31 May 2023", "Tab 3"]], ""], "S10": ["IREN reports Q1 FY27 results", "IREN", "Company release", "T1", "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results", "2026-11-05", "Working (opened 1–2 Dec 2026)", [["ES-033 civil-works licence secured, 300 MW", "Tab 3"]], ""], "S11": ["Junta formalises sale of four plots for a data centre in Badajoz", "Junta de Extremadura", "Government release", "T1", "https://www.juntaex.es/w/junta-extremadura-formaliza-venta-parcelas-para-centro-procesamiento-datos-badajoz", "2026-11-14", "Working (opened 1–2 Dec 2026)", [["ES-033 land bought 6 Nov 2026; earthworks to follow", "Tab 3"]], ""], "S12": ["Meta Data Center Campus PSI: IV Technical projects (environmental study, project report)", "Castilla-La Mancha, Urbanism", "Official planning file", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/Meta/ivproyectostecnicosbasicos.zip", "2024-10-22 (approved package)", "Working (opened 1–2 Dec 2026)", [["ES-027 IT load 152 MW", "Tab 3"], ["ES-027 facility power 229 MW (chosen design)", "Tab 3, Tab 1"]], "2.7 GB zip; key pages: environmental study p.98 and p.137"], "S13": ["Meta Data Center Campus PSI: II Planning (annexes incl. B2 socio-economic impact, A4 company deed)", "Castilla-La Mancha, Urbanism", "Official planning file", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/Meta/iipsiplaneamiento.zip", "2024-10-22 (approved package)", "Working (opened 1–2 Dec 2026)", [["ES-027 online 2031, full 2036", "Tab 3, Tab 1"], ["ES-027 developer Zarza Networks", "Tab 3"]], "660 MB zip"], "S14": ["Environmental impact statement (DIA) for Meta Data Center Campus, DOCM 59", "DOCM (Diario Oficial de Castilla-La Mancha)", "Official gazette", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/2026-02/4_dia__docm%20%281%29.pdf", "2024-03-22", "Not yet checked", [["ES-027 substation 240 MVA, 4 × 120 MVA", "Tab 3"], ["ES-027 on-site generation", "Tab 3"]], ""], "S15": ["Final approval of the Meta PSI, DOCM 205", "DOCM (Diario Oficial de Castilla-La Mancha)", "Official gazette", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/2026-02/acuerdo_aprob._definitiva_meta.pdf", "2024-10-22", "Not yet checked", [["ES-027 regional approval 14 Oct 2024", "Tab 3"], ["ES-027 works start rule (12 months)", "Tab 3"]], ""], "S16": ["Final approval of the Meta re-plotting project, DOCM 160", "DOCM (Diario Oficial de Castilla-La Mancha)", "Official gazette", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/2026-08/2026_6037.pdf", "2026-08-21", "Not yet checked", [["ES-027 stage: land plan approved 7 Aug 2026", "Tab 3"]], ""], "S17": ["Declaration of regional interest (DIR) for Meta, DOCM 116", "DOCM (Diario Oficial de Castilla-La Mancha)", "Official gazette", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/2024-12/2022_5856.pdf", "2022-06-20", "Not yet checked", [["ES-027 milestone: regional interest declared", "Tab 3"]], ""], "S18": ["Meta DIR technical file (2022 report, plans and annexes)", "Castilla-La Mancha, Urbanism", "Official planning file", "T1", "https://urbanismo.castillalamancha.es/sites/default/files/Meta/docum._tecnico_memoria_planos_y_anexos.zip", "2022-03", "Working (opened 1–2 Dec 2026)", [["ES-027 capex ~€1bn (promoter estimate)", "Tab 3"], ["ES-027 first promised online date 2026 (slippage)", "Tab 3"]], "Superseded by the 2024 approved package for dates"], "S19": ["Ferrovial Q2 earnings call highlights", "MarketBeat", "Summary of company call", "T2", "https://www.marketbeat.com/instant-alerts/ferrovial-q2-earnings-call-highlights-2026-07-29/", "2026-07-29", "Working (opened 1–2 Dec 2026)", [["ES-019 45 MW IT (CEO on the call)", "Tab 3, Tab 1"]], "Full transcript paywalled"], "S20": ["Ferrovial debuts as data centre developer with a €1bn campus in Madrid", "elEconomista", "Trade press", "T2", "https://www.eleconomista.es/infraestructuras-servicios/noticias/13997446/07/26/ferrovial-se-estrena-como-promotor-de-centros-de-datos-y-levantara-un-campus-de-1000-millones-en-madrid.html", "Jul 2026", "Not yet checked", [["ES-019 first phase ready in 2028", "Tab 3"]], ""], "S21": ["Panattoni obtains building licence for its 42 MW data centre in Barcelona", "Panattoni", "Company release", "T1", "https://panattonieurope.com/es-es/noticias/panattoni-obtiene-licencia-de-obra-para-el-desarrollo-de-su-data-center-de-42-mw-de-potencia-en-barcelona", "2025", "Not yet checked", [["ES-024 building licence 28 Jan 2025", "Tab 3"]], ""], "S22": ["Panattoni secures licence for its data centre in Barcelona", "DCD (DatacenterDynamics)", "Trade press", "T2", "https://www.datacenterdynamics.com/es/noticias/panattoni-logra-licencia-para-desarrollo-de-su-data-center-en-barcelona/", "2025", "Not yet checked", [["ES-024 independent check", "Tab 3"]], ""], "S23": ["Panattoni data centre dossier, 2 Mar 2026", "Panattoni", "Company document", "T1", "https://panattonieurope.com/media/8440/download/dossier%20PP%20Data%20Center%202.03.2026%20WEB.pdf", "2026-03-02", "Not yet checked", [["ES-024 42 MW grid; ES-025 46 MW grid", "Tab 3"]], ""], "S24": ["DOG notice: Galicia Green Data Center (PIE approval)", "DOG (Diario Oficial de Galicia)", "Official gazette", "T1", "https://www.xunta.gal/dog/Publicados/2026/20260216/AnuncioG0763-060226-0025_es.html", "2026-02-16", "Not yet checked", [["ES-026 regional approval", "Tab 3"]], ""], "S25": ["Box2Bit cedes 150 MW to Blackstone and leaves Épila", "DCD (DatacenterDynamics)", "Trade press", "T2", "https://www.datacenterdynamics.com/es/noticias/box2bit-cede-150-mw-a-blackstone-y-deja-%C3%A9pila-la-red-manda-en-arag%C3%B3n/", "2026-11-04", "Not yet checked", [["ES-032 stalled, reason grid", "Tab 3, Tab 2"]], ""], "S26": ["EMEA data centre build costs (research article)", "Savills", "Market research", "T2", "https://www.savills.co.uk/research_articles/166316/382369-0", "2026", "Not yet checked", [["Build cost $7.3–13.3m per MW IT (assumption A02)", "Tab 2.6, Tab 2.9"]], ""], "S27": ["Building design and construction fees", "Designing Buildings Wiki", "Reference wiki", "T3", "https://www.designingbuildings.co.uk/wiki/Building_design_and_construction_fees", "not stated", "Not yet checked", [["Services engineer fee ~1% above £50m (assumption A03)", "Tab 2.9"]], "Indicative only; no official fee scale exists"], "S28": ["Ethos Engineering Ltd (company directory entry)", "Enterprise Ireland", "Agency directory", "T2", "https://directory.enterprise-ireland.com/vendor/construction-services/ethos-engineering-ltd", "not stated", "Not yet checked", [["Ethos: 19 EMEA countries delivered", "Tab 1"]], ""], "S29": ["Global Switch data centres (Madrid 2 listing)", "Global Switch", "Company page", "T1", "https://www.globalswitch.com/data-centres/", "undated", "Not yet checked", [["ES-006 56 MW, basis not stated", "Tab 3"]], "Proposed by the Grok bot, awaiting review"], "S30": ["Energy minister statement on grid access granted to data centres", "Ministry for the Ecological Transition", "Ministerial statement", "T1", "", "2026-11-20", "No URL stored yet", [["15 GW grid access across all networks", "Tab 1, Tab 4"]], "URL to find"], "S31": ["Grid access granted to data centres on the transmission network", "Red Eléctrica (REE)", "Grid operator data", "T1", "", "2026-10-01", "No URL stored yet", [["6,329 MW transmission access, none in service", "Tab 1, Tab 4"]], "URL to find"], "S32": ["Data centre sector report (439 MW commercial IT, end 2025)", "SpainDC", "Industry association", "T2", "", "2026", "No URL stored yet", [["Cross-check: 439 MW operational IT", "Tab 2 cross-check"]], "URL to find"], "S33": ["Meta has paid the guarantee for the Talavera data centre: these are the timelines now", "elDiario.es", "Press", "T2", "https://www.eldiario.es/castilla-la-mancha/social/meta-pagado-fianza-centro-datos-talavera-reina-plazos-hay-ahora_1_13492066.html", "2026-09-07", "Not yet checked", [["ES-027 older online year 2030 (superseded)", "Tab 3"]], ""]}; }
   // ===== register wiring (Capacity by stage card) =====
@@ -542,26 +559,57 @@ class Component extends DCLogic {
     const SHORT = { 'Comunidad Valenciana': 'C. Valenciana' };
     const POS = [['arag', 197.6, 67.7], ['extremadura', 55.5, 151.4], ['madrid', 133.3, 104.6], ['catalu', 271.4, 73.8], ['la mancha', 107.1, 118.2], ['vasco', 157.1, 29.2], ['andaluc', 135.7, 203.1], ['valencia', 212, 133.2], ['galicia', 31, 21.5], ['león', 100, 62], ['navarra', 185, 36], ['murcia', 190, 178], ['asturias', 72, 14], ['cantabria', 118, 16], ['rioja', 165, 48]];
     const live = P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0);
-    const rm = {}; live.forEach(p => { if (p.Region && num(p['Headline MW']) != null) rm[p.Region] = (rm[p.Region] || 0) + num(p['Headline MW']); });
-    o.regions = Object.keys(rm).sort((a, b) => rm[b] - rm[a]).map(r => { const m = POS.find(x => r.toLowerCase().indexOf(x[0]) >= 0); return { name: SHORT[r] || r, mw: fmt(rm[r]) + ' MW', x: m ? m[1] : -50, y: m ? m[2] : -50, r: Math.max(3, Math.round(1.4 * Math.sqrt(rm[r]) * 10) / 10) }; });
+    const rm = {}, rList = {}; live.forEach(p => { if (!p.Region) return; (rList[p.Region] = rList[p.Region] || []).push(p); if (num(p['Headline MW']) != null) rm[p.Region] = (rm[p.Region] || 0) + num(p['Headline MW']); });
+    const totRegMw = Object.values(rm).reduce((a, b) => a + b, 0) || 1;
+    o.regions = Object.keys(rm).sort((a, b) => rm[b] - rm[a]).map(r => {
+      const m = POS.find(x => r.toLowerCase().indexOf(x[0]) >= 0);
+      const ps = rList[r] || [], ucP = ps.filter(x => sk(x.Stage) === 'uc'), comP = ps.filter(x => sk(x.Stage) === 'com'), earP = ps.filter(x => sk(x.Stage) === 'early'), noP = ps.filter(x => num(x['Headline MW']) == null);
+      const sharePct = Math.round(rm[r] / totRegMw * 1000) / 10;
+      const topProj = ps.filter(x => num(x['Headline MW']) != null).sort((a, b) => (num(b['Headline MW']) || 0) - (num(a['Headline MW']) || 0)).slice(0, 3).map(x => x.Project + ' (' + fmt(num(x['Headline MW'])) + ' MW)').join(', ');
+      const bits = [];
+      if (ucP.length) bits.push(plural(ucP.length, 'project') + ' under construction');
+      if (comP.length) bits.push(plural(comP.length, 'committed project'));
+      if (earP.length) bits.push(plural(earP.length, 'early-stage project'));
+      if (noP.length) bits.push(plural(noP.length, 'site') + ' with no MW published');
+      const tip = bits.join(' · ') + (topProj ? '. Largest: ' + topProj + '.' : '.');
+      const summary = bits.join(' · ') + (topProj ? '. Key sites: ' + topProj + '.' : '');
+      return {
+        full: r, name: SHORT[r] || r, mw: fmt(rm[r]) + ' MW', share: sharePct >= 1 ? Math.round(sharePct) + '%' : sharePct + '%',
+        x: m ? m[1] : -50, y: m ? m[2] : -50, r: Math.max(4, Math.round(1.4 * Math.sqrt(rm[r]) * 10) / 10),
+        tip, summary, pipeHref: 'pipeline.html?region=' + encodeURIComponent(r)
+      };
+    });
     const noMw = live.filter(p => p.Region && num(p['Headline MW']) == null), byR = {}; noMw.forEach(p => { (byR[p.Region] = byR[p.Region] || []).push(p); });
     const topR = Object.keys(byR).sort((a, b) => byR[b].length - byR[a].length)[0];
     const devs = topR ? [...new Set(byR[topR].map(p => p.Developer).filter(Boolean))].join(' / ') : '';
     const noReg = live.filter(p => !p.Region).length;
     o.hasMap = (C.Country || 'Spain') === 'Spain' && o.regions.some(r => r.x > 0);
     o.regionNote = (o.hasMap ? 'Bubble = pipeline MW (headline basis), positions approximate' : 'Pipeline MW by region (headline basis)') + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
-    // what changed: core fields, since the last update
+    // what changed: core fields, since the last update (strip no-op from===to & duplicate rows)
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
-    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 6', 'overview.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
-    const ch = (R.changes || []).filter(c => TABS[c.Tab] && CORE.indexOf(c.Field) >= 0 && (c.Date || '') > lastUpd).sort((a, b) => a.Date < b.Date ? 1 : -1);
+    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 4.5', 'energy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
+    const normVal = v => { const x = String(v == null ? '' : v).trim(); return (!x || x === '—' || x === '-' || /^not recorded$/i.test(x)) ? '' : x; };
+    const seenCh = {};
+    const ch = (R.changes || []).filter(c => {
+      if (!TABS[c.Tab] || CORE.indexOf(c.Field) < 0 || !((c.Date || '') > lastUpd)) return false;
+      if (c.Field !== 'New record') {
+        const ov = normVal(c['Old value']), nv = normVal(c['New value']);
+        if (ov === nv) return false;
+      }
+      const key = [c.Date, c.Tab, c['Item ID'], c.Field, normVal(c['Old value']), normVal(c['New value'])].join('|');
+      if (seenCh[key]) return false;
+      seenCh[key] = 1;
+      return true;
+    }).sort((a, b) => a.Date < b.Date ? 1 : -1);
     const srcByUrl = {}; Object.values(R.src || {}).forEach(s => { if (s.URL) srcByUrl[s.URL] = s; });
-    o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };
-    o.changes = ch.slice(0, 5).map(c => { const T = TABS[c.Tab], r = this.recById(T[2], c['Item ID']) || {}, s = srcByUrl[c['Source URL']];
+    o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures').length, inv: ch.filter(c => c.Tab === 'Investments').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };
+    o.allChanges = ch.map(c => { const T = TABS[c.Tab], r = this.recById(T[2], c['Item ID']) || {}, s = srcByUrl[c['Source URL']];
       const isNew = c.Field === 'New record';
-      return { d: this.dayTxt(c.Date, false), t: (isNew ? 'New: ' : '') + (r[T[3]] || c['Item ID']) + (isNew ? '' : ' · ' + c.Field),
-               from: isNew ? 'not tracked' : (c['Old value'] || 'not recorded'), to: isNew ? (c.Tab === 'Investments' ? '€' + fmt(amt(r)) + ' m' : 'added') : String(c['New value'] || ''),
+      return { cat: c.Tab, d: this.dayTxt(c.Date, false), t: (isNew ? 'New: ' : '') + (r[T[3]] || c['Item ID']) + (isNew ? '' : ' · ' + c.Field),
+               from: isNew ? 'not tracked' : (normVal(c['Old value']) || 'not recorded'), to: isNew ? (c.Tab === 'Investments' ? '€' + fmt(amt(r)) + ' m' : 'added') : (normVal(c['New value']) || 'cleared'),
                src: s ? (s.Title || '').slice(0, 60) + ' · ' + (s.Tier || '') : (c['Source URL'] ? String(c['Source URL']).replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'source not recorded'),
                url: c['Source URL'] || '#', tab: T[0], th: T[1] }; });
+    o.changes = o.allChanges.slice(0, 5);
     o.chUpd = 'Updated ' + this.dayTxt(maxDate(ch.map(c => c.Date)) || today);
     // opportunities and risks (register rows, text through templates)
     const rk = v => { const n = num(v); return n == null ? 999 : n; };
@@ -572,7 +620,7 @@ class Component extends DCLogic {
     const LV = ['', 'Low', 'Medium', 'High'], ORD = ['', 'first', 'second', 'third'];
     const g = (l, i) => Array.from({ length: 9 }, (_, j) => { const rr = 2 - Math.floor(j / 3), cc = j % 3; return { c: (rr === l && cc === i) ? '#030303' : ((rr <= l && cc <= i) ? '#B8B8BC' : '#EDEDED') }; });
     o.risks = RK.map(k => { const L = num(k['Likelihood (1-3)']) || 1, I = num(k['Impact (1-3)']) || 1, tr = String(k.Trend || '');
-      return { t: k.Title, why: this.plain(k.Why), grid: g(L - 1, I - 1), sevLabel: LV[L] + ' likelihood, ' + LV[I].toLowerCase() + ' impact', trend: tr, tc: tr.indexOf('↑') === 0 ? '#B42318' : (tr.indexOf('↓') === 0 ? '#067647' : '#626266'), since: k.Since || '' }; });
+      return { t: k.Title, why: this.plain(k.Why), grid: g(L - 1, I - 1), sevLabel: LV[L] + ' likelihood, ' + LV[I].toLowerCase() + ' impact', sevTip: LV[L] + ' likelihood × ' + LV[I].toLowerCase() + ' business impact. The darker square sits further up-right for more serious risks.', trend: tr, tc: tr.indexOf('↑') === 0 ? '#B42318' : (tr.indexOf('↓') === 0 ? '#067647' : '#626266'), since: k.Since || '' }; });
     const illR = RK.map((k, i) => /illustrative/i.test(k['Data status'] || '') ? ORD[i + 1] : '').filter(Boolean);
     o.riskFoot = 'Grid square = likelihood × impact (darker = more severe)' + (illR.length ? ' · ' + illR.join(' and ') + ' risk illustrative' : '');
     o.riskUpd = 'Updated ' + this.dayTxt(maxDate(RK.map(k => k['Last reviewed'])));
@@ -589,10 +637,10 @@ class Component extends DCLogic {
     const S = k => num(this.setting(k, '')) || 0;
     const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
     o.health = [
-      { name: 'Figures with a Tier 1 source', v: pc(t1, FG.length) + '%', pct: pc(t1, FG.length) + '%', target: S('health.tier1.target') + '%', c: pc(t1, FG.length) >= S('health.tier1.target') ? '#067647' : '#B54708' },
-      { name: 'Updated in the last 90 days', v: pc(fresh, checked.length) + '%', pct: pc(fresh, checked.length) + '%', target: S('health.fresh.target') + '%', c: pc(fresh, checked.length) >= S('health.fresh.target') ? '#067647' : '#B54708' },
-      { name: 'Open gaps', v: gaps == null ? '—' : fmt(gaps), pct: Math.min(100, pc(gaps || 0, S('health.gaps.scale'))) + '%', target: pc(S('health.gaps.target'), S('health.gaps.scale')) + '%', c: (gaps || 0) <= S('health.gaps.target') ? '#067647' : '#B42318' },
-      { name: 'Items awaiting review', v: pend == null ? '—' : fmt(pend), pct: Math.min(100, pc(pend || 0, S('health.review.scale'))) + '%', target: pc(S('health.review.target'), S('health.review.scale')) + '%', c: (pend || 0) <= S('health.review.target') ? '#067647' : '#B42318' }];
+      { name: 'Figures with a Tier 1 source', v: pc(t1, FG.length) + '%', pct: pc(t1, FG.length) + '%', target: S('health.tier1.target') + '%', c: pc(t1, FG.length) >= S('health.tier1.target') ? '#067647' : '#B54708', tip: 'Share of headline figures backed by an official government, grid operator, or company document (target: ' + S('health.tier1.target') + '%+).' },
+      { name: 'Updated in the last 90 days', v: pc(fresh, checked.length) + '%', pct: pc(fresh, checked.length) + '%', target: S('health.fresh.target') + '%', c: pc(fresh, checked.length) >= S('health.fresh.target') ? '#067647' : '#B54708', tip: 'Share of tracked records re-checked within the past 90 days so numbers stay current (target: ' + S('health.fresh.target') + '%+).' },
+      { name: 'Open gaps', v: gaps == null ? '—' : fmt(gaps), pct: Math.min(100, pc(gaps || 0, S('health.gaps.scale'))) + '%', target: pc(S('health.gaps.target'), S('health.gaps.scale')) + '%', c: (gaps || 0) <= S('health.gaps.target') ? '#067647' : '#B42318', tip: 'Known missing facts we are actively hunting down — fewer is better (target: ≤ ' + S('health.gaps.target') + ').' },
+      { name: 'Items awaiting review', v: pend == null ? '—' : fmt(pend), pct: Math.min(100, pc(pend || 0, S('health.review.scale'))) + '%', target: pc(S('health.review.target'), S('health.review.scale')) + '%', c: (pend || 0) <= S('health.review.target') ? '#067647' : '#B42318', tip: 'Newly captured updates waiting for human sign-off before entering headline numbers (target: ≤ ' + S('health.review.target') + ').' }];
     // next 3 dates
     const ND = [{ d: this.addDays(today, cad), t: 'Next scheduled update of this page', ill: false }];
     this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || '') }));
@@ -678,17 +726,17 @@ class Component extends DCLogic {
   // ===== end rest-of-Tab-1 wiring =====
   anchor(e){ try { const ev = (e && e.nativeEvent) || e; let el = ev && (ev.target || ev.currentTarget); if (el && el.nodeType === 3) el = el.parentElement; return (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null; } catch (x) { return null; } }
   pop(e, sel, yk, xk, extra){
-    const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900;
+    const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900, TOP = 76;
     const st = Object.assign({}, extra);
-    st[yk] = r ? Math.round(Math.max(8, Math.min(r.bottom + 6, vh - 80))) : 16;
-    st[xk] = r ? Math.round(Math.max(8, Math.min(r.left, vw - 400))) : Math.max(8, vw - 420);
+    st[yk] = r ? Math.round(Math.max(TOP, Math.min(r.bottom + 6, vh - 120))) : TOP;
+    st[xk] = r ? Math.round(Math.max(12, Math.min(r.left, vw - 400))) : Math.max(12, vw - 420);
     this.setState(st);
     if (!r) return;
     setTimeout(() => { try {
       const c = document.querySelector(sel); if (!c) return;
       const h = c.offsetHeight, w = c.offsetWidth;
-      const top = (r.bottom + 6 + h <= vh - 8) ? r.bottom + 6 : ((r.top - 6 - h >= 8) ? r.top - 6 - h : Math.max(8, vh - 8 - h));
-      const left = Math.max(8, Math.min(r.left, vw - w - 8));
+      const top = (r.bottom + 6 + h <= vh - 12) ? Math.max(TOP, r.bottom + 6) : ((r.top - 6 - h >= TOP) ? r.top - 6 - h : Math.max(TOP, vh - 12 - h));
+      const left = Math.max(12, Math.min(r.left, vw - w - 12));
       const s = {}; s[yk] = Math.round(top); s[xk] = Math.round(left); this.setState(s);
     } catch (x) {} }, 40);
   }
@@ -717,10 +765,45 @@ class Component extends DCLogic {
     const TIPS = { op:'Data centres already built and running. This figure comes from a market report, not from our own project list.', uc:'Building work has started on site, including digging and ground works.', com:'Approved but not yet being built: it has a building licence or a regional government approval.', early:'Only announced or applied for. Many of these are never built, so treat them as possible, not likely.' };
     const stages = st.map((s,i) => ({ name: s[0], mw: s[1].toLocaleString('en-GB'), sub: s[2], col: cols[i], tip: TIPS[s[3]], open: open(s[3]) }));
     stages.forEach((x, i) => { const rr = this.rowsFor(st[i][3], T, LC, it); x.rows = e => { if (e && e.stopPropagation) e.stopPropagation(); if (rr) this.openCalc(e, rr); }; });
-    const parts = T.parts.map(p => Object.assign(p, { open: open('score') }));
+    const stBar = { op: stages[0], uc: stages[1], com: stages[2], early: stages[3] };
+    const parts = T.parts.map(p => Object.assign({}, p, { tip: p.reason || ('Score for ' + p.name + ' out of 5.'), open: open('score') }));
     const waffle = T.waffle;
-    const regions = T.regions;
-    const changes = T.changes;
+    const selR = this.state.selReg, hovR = this.state.hoverReg;
+    const regions = T.regions.map(r => {
+      const isSel = selR === r.full, isHov = hovR === r.full;
+      return Object.assign({}, r, {
+        fill: isSel ? '#0B3C8C' : '#1863DC',
+        op: isSel ? '0.94' : (isHov ? '0.92' : (selR ? '0.45' : '0.78')),
+        stroke: (isSel || isHov) ? '#030303' : '#FFFFFF',
+        sw: (isSel || isHov) ? '2.2' : '1.5',
+        rowCls: isSel ? 'sel' : (isHov ? 'hi' : ''),
+        pick: () => this.setState({ selReg: selR === r.full ? null : r.full }),
+        enter: () => { if (this.state.hoverReg !== r.full) this.setState({ hoverReg: r.full }); },
+        leave: () => { if (this.state.hoverReg === r.full) this.setState({ hoverReg: null }); }
+      });
+    });
+    const selRegInfo = regions.find(r => r.full === selR) || { full: '', mw: '', share: '', summary: '', pipeHref: 'pipeline.html' };
+    const hasSelReg = !!selR && !!regions.find(r => r.full === selR);
+    const clearSelReg = () => this.setState({ selReg: null });
+    const chTab = this.state.chTab || 'all';
+    const chFiltered = chTab === 'all' ? T.allChanges : T.allChanges.filter(c => c.cat === chTab);
+    const chLimit = this.state.chAll ? chFiltered.length : 5;
+    const changes = chFiltered.slice(0, chLimit);
+    const chHasMore = chFiltered.length > 5;
+    const chMoreTxt = this.state.chAll ? 'Show fewer' : ('Show all ' + chFiltered.length + ' changes');
+    const toggleChAll = () => this.setState({ chAll: !this.state.chAll });
+    const chEmpty = changes.length === 0;
+    const chDefs = [
+      ['all', 'All', T.chCounts.all],
+      ['Projects', 'Projects', T.chCounts.proj],
+      ['Figures', 'Figures', T.chCounts.fig],
+      ['Investments', 'Investments', T.chCounts.inv],
+      ['PolicyRules', 'Policy', T.chCounts.pol]
+    ];
+    const chChips = chDefs.map(d => ({
+      label: d[1], n: d[2], cls: chTab === d[0] ? 'on' : '',
+      pick: () => this.setState({ chTab: d[0], chAll: false })
+    }));
     const opps = T.opps;
     const g = (l,i) => Array.from({length:9}, (_,j) => { const r = 2 - Math.floor(j/3), c = j%3; return { c: (r===l && c===i) ? '#030303' : ((r<=l && c<=i) ? '#B8B8BC' : '#EDEDED') }; });
     const risks = T.risks;
@@ -729,7 +812,7 @@ class Component extends DCLogic {
     const ev = Object.assign({}, this.state.ev ? E[this.state.ev] : E.op);
     const evRows = this.rowsFor(this.state.ev || 'op', T, LC, it); ev.openRows = e => { if (evRows) this.openCalc(e, evRows); };
     return this.wire({
-      stages, parts, waffle, regions, changes, opps, risks, health, ev,
+      stages, stBar, parts, waffle, regions, hasSelReg, selRegInfo, clearSelReg, changes, chChips, chEmpty, chHasMore, chMoreTxt, toggleChAll, opps, risks, health, ev,
       qualified: qualified.toLocaleString('en-GB'), qualDelta: LC.qualDelta, nb: LC.nb, projRows: LC.projRows, regDate: T.regDate,
       side: T.side, ident: T.ident, country: T.country, statusUp: T.statusUp, owner: T.owner, nextUpd: T.nextUpd, cadWord: T.cadWord, hlDate: T.hlDate, hl: T.hl,
       w: T.w, sc: T.sc, grid: T.grid, share: T.share, capex: T.capex, tenders: T.tenders, accounts: T.accounts, hasMap: T.hasMap, regionNote: T.regionNote, chUpd: T.chUpd, chCounts: T.chCounts,
@@ -740,7 +823,7 @@ class Component extends DCLogic {
       headBg: it ? '#FFFFFF' : '#030303', headFg: it ? '#030303' : '#FFFFFF',
       itBg: it ? '#030303' : '#FFFFFF', itFg: it ? '#FFFFFF' : '#030303',
       setHead: () => this.setState({ basis: 'head' }), setIt: () => this.setState({ basis: 'it' }),
-      evOpen: !!this.state.ev, evTop: (this.state.evY || 16) + 'px', evLeft: (this.state.evX || 8) + 'px', close: () => this.setState({ ev: null }),
+      evOpen: !!this.state.ev, evTop: (this.state.evY || 76) + 'px', evLeft: (this.state.evX || 24) + 'px', close: () => this.setState({ ev: null }), o_score: open('score'),
       o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second read', paras: ['Top to bottom: the verdict, the numbers, where it is happening, what changed, what to do, and how far to trust it.', 'Click any number to see where it comes from: its source, the exact quote and its history open in this panel.', 'Dashed chips mark illustrative values: placeholders until a source is found.', 'ⓘ explains a term in plain words.'] } }); }
     });
   }

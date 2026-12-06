@@ -29,7 +29,7 @@ input[type=range]{width:100%;accent-color:#030303}
 .sbtn:hover{text-decoration:none;border-color:#030303;color:#030303}
 .sbtn.pri{background:#030303;color:#FFFFFF;border-color:#030303}
 .sbtn.pri:hover{color:#FFFFFF}
-.scard{position:fixed;top:0;right:24px;width:380px;max-height:min(440px,calc(100vh - 16px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:50}
+.scard{position:fixed;top:76px;right:24px;width:380px;max-height:calc(100vh - 92px);overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:80}
 .clk{cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}.clk:hover{color:#1863DC;text-decoration-color:#1863DC}
 </style>
 
@@ -48,10 +48,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261205">
-<script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206">
+<script defer src="/assets/site.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
 <link rel="stylesheet" href="/assets/tools.css">
@@ -111,7 +111,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="Tab header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
 <div><div class="lbl">Tab 3 · Project pipeline · the register every total is built from<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
 <h1 style="margin:6px 0 0;font-size:34px;font-weight:700;letter-spacing:-.01em">{{ title }}</h1></div>
-<div style="display:flex;gap:8px"><button class="btn">Compare (0)</button><button class="btn">Download CSV</button><button class="btn" style="background:#030303;color:#FFFFFF;border-color:#030303">+ Propose a project</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{ openCmp }}" data-tip-title="Side-by-side comparison" data-tip="Compare up to 4 projects side by side. Open any project card and click + Compare to add it.">{{ cmpBtnTxt }}</button><button type="button" class="btn" onClick="{{ dlCsv }}">Download CSV</button><a class="btn" href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center" data-tip-title="Add to Register" data-tip="Opens the master Ethos Register spreadsheet in a new tab to submit a new project row.">+ Propose a project ↗</a></div>
 </section>
 
 <nav aria-label="Saved views" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -133,7 +133,12 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <select aria-label="Filter by stage" value="{{ stf }}" onChange="{{ setSt }}" style="font:inherit;font-size:13px;height:34px;border:1px solid #D0D0D0;border-radius:4px;padding:0 8px;background:#FFFFFF">
 <option value="all">All stages</option><option value="uc">Under construction</option><option value="com">Committed</option><option value="early">In planning / announced</option><option value="st">Stalled</option><option value="un">Unknown</option><option value="op">Operational</option>
 </select></label>
-<span class="chip">Type ▾</span><span class="chip">Region ▾</span><span class="chip">Developer ▾</span><span class="chip">Ethos fit ▾</span><span class="chip">Confidence ▾</span>
+<label><span class="sr-only">Filter by type</span><select class="flt-sel {{ typCls }}" value="{{ typf }}" onChange="{{ setTyp }}" aria-label="Filter by type"><option value="all">Type: all</option><sc-for list="{{ typOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label><span class="sr-only">Filter by region</span><select class="flt-sel {{ regCls }}" value="{{ regf }}" onChange="{{ setReg }}" aria-label="Filter by region"><option value="all">Region: all</option><sc-for list="{{ regOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label><span class="sr-only">Filter by developer</span><select class="flt-sel {{ devCls }}" value="{{ devf }}" onChange="{{ setDev }}" aria-label="Filter by developer"><option value="all">Developer: all</option><sc-for list="{{ devOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label><span class="sr-only">Filter by Ethos fit</span><select class="flt-sel {{ fitCls }}" value="{{ fitf }}" onChange="{{ setFit }}" aria-label="Filter by Ethos fit"><option value="all">Ethos fit: all</option><option value="5">Fit: 5 / 5</option><option value="4">Fit: 4+ / 5</option><option value="3">Fit: 3+ / 5</option><option value="2">Fit: ≤ 2 / 5</option></select></label>
+<label><span class="sr-only">Filter by confidence</span><select class="flt-sel {{ confCls }}" value="{{ conff }}" onChange="{{ setConf }}" aria-label="Filter by confidence"><option value="all">Confidence: all</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="flt-reset" onClick="{{ resetFilters }}">Reset filters</button></sc-if>
 <button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button>
 <span class="mono" style="font-size:12px;color:#626266;margin-left:auto">{{ shown }}</span>
 </div>
@@ -144,16 +149,16 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="Project table" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;overflow-x:auto">
 <table style="width:100%;min-width:1080px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
-<th style="padding:10px 12px;position:sticky;left:0;background:#F7F7F7;font-weight:600">Project</th>
-<th style="padding:10px 8px;font-weight:600">Developer</th>
-<th style="padding:10px 8px;font-weight:600">Region</th>
-<th style="padding:10px 8px;font-weight:600">Stage</th>
-<th style="padding:10px 8px;font-weight:600;text-align:right;white-space:nowrap">MW<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
-<th style="padding:10px 8px;font-weight:600">Online</th>
+<th class="th-sort {{ sCls.n }}" onClick="{{ sortBy.n }}" style="padding:10px 12px;position:sticky;left:0;background:#F7F7F7;font-weight:600">Project<span class="sa">{{ sArr.n }}</span></th>
+<th class="th-sort {{ sCls.dev }}" onClick="{{ sortBy.dev }}" style="padding:10px 8px;font-weight:600">Developer<span class="sa">{{ sArr.dev }}</span></th>
+<th class="th-sort {{ sCls.reg }}" onClick="{{ sortBy.reg }}" style="padding:10px 8px;font-weight:600">Region<span class="sa">{{ sArr.reg }}</span></th>
+<th class="th-sort {{ sCls.s }}" onClick="{{ sortBy.s }}" style="padding:10px 8px;font-weight:600">Stage<span class="sa">{{ sArr.s }}</span></th>
+<th class="th-sort {{ sCls.mw }}" onClick="{{ sortBy.mw }}" style="padding:10px 8px;font-weight:600;text-align:right;white-space:nowrap">MW<span class="sa">{{ sArr.mw }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
+<th class="th-sort {{ sCls.on }}" onClick="{{ sortBy.on }}" style="padding:10px 8px;font-weight:600">Online<span class="sa">{{ sArr.on }}</span></th>
 <th style="padding:10px 8px;font-weight:600;white-space:nowrap">M&amp;E designer<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
-<th style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative until Ethos sets weights.</span></details></th>
-<th style="padding:10px 8px;font-weight:600;white-space:nowrap">Certainty &amp; source<details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
-<th style="padding:10px 8px;font-weight:600">Checked</th>
+<th class="th-sort {{ sCls.fit }}" onClick="{{ sortBy.fit }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<span class="sa">{{ sArr.fit }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative until Ethos sets weights.</span></details></th>
+<th class="th-sort {{ sCls.conf }}" onClick="{{ sortBy.conf }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Certainty &amp; source<span class="sa">{{ sArr.conf }}</span><details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
+<th class="th-sort {{ sCls.chk }}" onClick="{{ sortBy.chk }}" style="padding:10px 8px;font-weight:600">Checked<span class="sa">{{ sArr.chk }}</span></th>
 </tr></thead>
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
@@ -175,7 +180,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <sc-if value="{{ hasMoreRows }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;border-top:1px solid #EDEDED;display:flex;align-items:center;gap:10px;font-size:12px;color:#626266"><span>{{ rowCapNote }}</span><button type="button" class="mv-more" style="margin-top:0" onClick="{{ toggleRows }}">{{ rowCapBtn }}</button></div></sc-if>
 <div style="display:flex;gap:16px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266">
 <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1863DC;margin-right:5px"></span>changed since your last visit</span><span><span style="color:#B54708">⚠</span> sources disagree</span><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#B54708;margin-right:5px"></span>change awaiting your review</span>
-<span style="flex:1"></span><span>Columns: 10 of {{ ncols }} · <a href="#">Choose columns</a></span>
+<span style="flex:1"></span><span>Showing 10 key columns of {{ ncols }} in register · click any project row for all fields</span>
 </div>
 </section>
 </sc-if>
@@ -187,8 +192,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div></div>
 <div class="mono" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));color:#626266;border-bottom:1px solid #030303;padding-bottom:4px"><span>{{ ax0 }}</span><span>{{ ax1 }}</span><span>{{ ax2 }}</span><span>{{ ax3 }}</span><span>{{ ax4 }}</span><span>{{ ax5 }}</span><span>{{ ax6 }}</span><span>{{ ax7 }}</span></div>
 <sc-for list="{{ gantt }}" as="g" hint-placeholder-count="14">
-<div style="padding:6px 8px 6px 0;border-bottom:1px solid #F0F0F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.n }}</div>
-<div style="position:relative;height:28px;border-bottom:1px solid #F0F0F0">
+<div onClick="{{ g.open }}" style="padding:6px 8px 6px 0;border-bottom:1px solid #F0F0F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-weight:500" data-tip-title="{{ g.full }}" data-tip-meta="{{ g.mw }}" data-tip="{{ g.tip }}" data-tip-action="Click to open project card">{{ g.n }}</div>
+<div onClick="{{ g.open }}" style="position:relative;height:28px;border-bottom:1px solid #F0F0F0;cursor:pointer" data-tip-title="{{ g.full }}" data-tip-meta="{{ g.mw }}" data-tip="{{ g.tip }}" data-tip-action="Click to open project card">
 <div style="position:absolute;top:0;bottom:0;left:{{ todayPct }};border-left:1px dashed #B42318"></div>
 <sc-if value="{{ g.slip }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:9px;height:10px;border:1px dashed #8A8A90;box-sizing:border-box;left:{{ g.gl }};width:{{ g.gw }}"></div></sc-if>
 <div style="position:absolute;top:7px;height:14px;border-radius:2px;background:{{ g.c }};left:{{ g.l }};width:{{ g.w }}"></div>
@@ -201,11 +206,37 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 </sc-if>
 
-<sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
-<section class="card" aria-label="View not built yet" style="text-align:center;padding:48px 20px">
-<div class="lbl">{{ modeName }} view</div>
-<h2 class="sec" style="margin-top:8px">Planned, not yet scheduled</h2>
-<p style="font-size:14px;color:#3A3A3F;max-width:520px;margin:10px auto 0">{{ otherNote }}</p>
+<sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Stage board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start">
+<sc-for list="{{ boardCols }}" as="col" hint-placeholder-count="4">
+<div class="card" style="padding:12px;background:#FAFAFB">
+<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px solid {{ col.col }};margin-bottom:10px">
+<strong style="font-size:13.5px">{{ col.name }}</strong>
+<span class="mono" style="font-size:11px;color:#626266">{{ col.n }} · {{ col.mw }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ col.items }}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{ p.open }}" data-tip-title="{{ p.n }}" data-tip-meta="{{ p.mw }}" data-tip="{{ p.dev }} · {{ p.reg }} · Fit {{ p.fit }} · Online {{ p.on }}" data-tip-action="Click to open project card" style="text-align:left;background:#FFFFFF;border:1px solid #E2E2E6;border-radius:6px;padding:9px 10px;cursor:pointer;width:100%">
+<div style="font-size:13px;font-weight:600;color:#030303;line-height:1.3">{{ p.n }}</div>
+<div style="font-size:11.5px;color:#626266;margin-top:3px">{{ p.dev }} · {{ p.reg }}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px" class="mono"><strong>{{ p.mw }}</strong><span style="color:#626266">{{ p.on }}</span></div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-label="Map views" style="padding:24px">
+<div class="lbl">Pipeline map views</div>
+<h2 class="sec" style="margin-top:4px">Explore projects on the interactive maps</h2>
+<p style="font-size:13.5px;color:#3A3A3F;max-width:620px;margin:8px 0 14px">Interactive region bubbles, individual project pins, and high-voltage grid substations are live on Market Size (Tab 2.5) and Energy &amp; Grid (Tab 4.4).</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn" href="market-size.html#s25" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none">Open Regions &amp; Project Pins Map (Tab 2.5) →</a>
+<a class="btn" href="energy.html#s44" style="text-decoration:none">Open Grid Substation Map (Tab 4.4) →</a>
+</div>
 </section>
 </sc-if>
 
@@ -217,7 +248,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 
 <sc-if value="{{ cardOpen }}" hint-placeholder-val="{{ false }}">
-<aside aria-label="Project card" style="position:fixed;top:{{ cardTop }};left:{{ cardLeft }};width:520px;max-width:calc(100% - 32px);background:#FFFFFF;border:1px solid #030303;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.2);z-index:20;max-height:min(600px,calc(100vh - 16px));overflow-y:auto">
+<aside aria-label="Project card" style="position:fixed;top:{{ cardTop }};left:{{ cardLeft }};width:520px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #030303;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:75;max-height:calc(100vh - 92px);overflow-y:auto">
 <div style="padding:18px 20px;border-bottom:1px solid #EDEDED">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
 <div><div class="mono" style="font-size:11px;color:#626266">{{ c.id }} · {{ c.town }}, {{ c.reg }}</div><h2 style="margin:4px 0 0;font-size:22px;font-weight:700">{{ c.n }}</h2></div>
@@ -231,7 +262,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span class="ib-wrap"><span class="ib-cert" style="background:{{ c.cbg }};color:{{ c.cfg }};border-color:{{ c.cbd }};border-style:{{ c.cbs }}"><i style="background:{{ c.cdot }}"></i>{{ c.cert }}</span><span class="ib-orig">{{ c.orig }}</span></span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-<button class="btn">☆ Watch</button><button class="btn">Copy link</button><button class="btn">Propose a correction</button><button class="btn">Export one-pager</button><a class="btn" href="#" style="display:inline-flex;align-items:center">Open full page ↗</a>
+<button type="button" class="btn" onClick="{{ toggleWatch }}">{{ watchBtnTxt }}</button><button type="button" class="btn" onClick="{{ toggleCmpCard }}">{{ cmpCardTxt }}</button><button type="button" class="btn" onClick="{{ copyCardLink }}">{{ copyTxt }}</button><a class="btn" href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Propose correction ↗</a><button type="button" class="btn" onClick="{{ openFullProof }}" style="background:#030303;color:#FFFFFF;border-color:#030303">Full proof &amp; quotes →</button>
 </div>
 </div>
 
@@ -307,6 +338,37 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span>Click any row to open its project card.</span><span>Dashed chip = illustrative placeholder.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }} · {{ nrows }} rows</span>
 </footer>
 </div>
+<sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
+<div class="eh-modal-scrim" onClick="{{ closeCmp }}"></div>
+<div class="eh-modal" role="dialog" aria-modal="true" aria-label="Compare projects">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #E2E2E2;background:#FAFAFB">
+<div><div class="lbl">Side-by-side comparison</div><h2 style="margin:2px 0 0;font-size:18px;font-weight:700">Comparing {{ cmpCount }} projects</h2></div>
+<div style="display:flex;gap:8px;align-items:center"><sc-if value="{{ hasCmp }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{ clearCmp }}">Clear all</button></sc-if><button type="button" aria-label="Close comparison" onClick="{{ closeCmp }}" style="border:1px solid #D0D0D4;background:#FFFFFF;border-radius:4px;width:32px;height:32px;cursor:pointer">✕</button></div>
+</div>
+<div style="padding:16px 18px;overflow:auto">
+<sc-if value="{{ noCmp }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13.5px;color:#3A3A3F">No projects selected yet. Click any project in the table to open its card, then click <strong>+ Compare</strong> to add up to 4 projects side by side.</p></sc-if>
+<sc-if value="{{ hasCmp }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<sc-for list="{{ cmpItems }}" as="p" hint-placeholder-count="2">
+<div style="border:1px solid #E2E2E6;border-radius:6px;padding:12px;font-size:12.5px">
+<div style="display:flex;justify-content:space-between;gap:6px"><strong style="font-size:14px">{{ p.n }}</strong><button type="button" onClick="{{ p.rm }}" aria-label="Remove" style="border:0;background:none;color:#626266;cursor:pointer">✕</button></div>
+<div class="mono" style="font-size:11px;color:#626266;margin-top:2px">{{ p.id }} · {{ p.reg }}</div>
+<dl style="display:grid;grid-template-columns:68px 1fr;gap:4px 8px;margin:10px 0 0">
+<dt style="color:#626266">Developer</dt><dd style="margin:0">{{ p.dev }}</dd>
+<dt style="color:#626266">Stage</dt><dd style="margin:0">{{ p.stage }}</dd>
+<dt style="color:#626266">Capacity</dt><dd style="margin:0" class="mono"><strong>{{ p.mw }}</strong> {{ p.b }}</dd>
+<dt style="color:#626266">Online</dt><dd style="margin:0" class="mono">{{ p.on }}</dd>
+<dt style="color:#626266">M&amp;E</dt><dd style="margin:0">{{ p.me }}</dd>
+<dt style="color:#626266">Ethos fit</dt><dd style="margin:0">{{ p.fit }}</dd>
+<dt style="color:#626266">Certainty</dt><dd style="margin:0">{{ p.cert }}</dd>
+</dl>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
 </main>
 
 </div>
@@ -318,7 +380,19 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16,  view:'all', mode:'table', q:'', stf:'all', showEarly:false, showAllRows:false, showAllGantt:false, card:null, target:null }; this.applyGo('Pipeline'); }
+  constructor(p){ super(p);
+    let savedW = []; try { savedW = JSON.parse(window.localStorage.getItem('mi_watch') || '[]'); if (!Array.isArray(savedW)) savedW = []; } catch (x) {}
+    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, target:null };
+    this.applyGo('Pipeline');
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('region')) this.state.regf = sp.get('region');
+      if (sp.get('stage')) this.state.stf = sp.get('stage');
+      if (sp.get('type')) this.state.typf = sp.get('type');
+      if (sp.get('q')) this.state.q = sp.get('q');
+      if (sp.get('card')) { this.state.card = sp.get('card'); this.state.cardY = 80; this.state.cardX = Math.max(12, (window.innerWidth || 1440) - 560); }
+    } catch (x) {}
+  }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -697,9 +771,11 @@ class Component extends DCLogic {
       let isEst = false; if (!s0) { s0 = Math.max(Y0, y - 2); est++; isEst = true; }
       const f = this.t3Year(p['First announced online year']), slipped = f && f < y;
       const name = String(a.n).replace(/\s*\(.*?\)/g, '');
-      return { n: name.length > 28 ? name.slice(0, 27) + '…' : name, s0, e: y + 0.9, c: (a.s === 'uc' ? '#1863DC' : '#7FA7EC') + (isEst ? '55' : ''), t: String(y) + (slipped ? ' ← ' + f : ''), f: slipped ? f : null, open: a.open }; })
+      const mwTxt = a.mw ? a.mw.toLocaleString('en-GB') + ' MW' + (a.b ? ' ' + a.b : '') : 'MW not published';
+      const tipTxt = (a.dev ? a.dev + ' · ' : '') + (a.reg || '') + ' · ' + (ST[a.s] ? ST[a.s][0] : '') + ' · online ' + y + (slipped ? ' (slipped from ' + f + ')' : '') + (isEst ? ' · start date estimated' : '') + '.';
+      return { id: a.id, n: name.length > 28 ? name.slice(0, 27) + '…' : name, full: a.n, mw: mwTxt, tip: tipTxt, s0, e: y + 0.9, c: (a.s === 'uc' ? '#1863DC' : '#7FA7EC') + (isEst ? '55' : ''), t: String(y) + (slipped ? ' ← ' + f : ''), f: slipped ? f : null }; })
       .sort((x, y) => x.s0 - y.s0);
-    const gantt = rows.map(g => ({ n: g.n, l: pct(g.s0), w: (Math.max(0.3, g.e - Math.max(Y0, g.s0)) / NY * 100) + '%', tl: pct(g.e), t: g.t, c: g.c, slip: !!g.f, gl: g.f ? pct(g.s0) : '0%', gw: g.f ? (Math.max(0, g.f + 0.9 - Math.max(Y0, g.s0)) / NY * 100) + '%' : '0%' }));
+    const gantt = rows.map(g => ({ id: g.id, n: g.n, full: g.full, mw: g.mw, tip: g.tip, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card: g.id }), l: pct(g.s0), w: (Math.max(0.3, g.e - Math.max(Y0, g.s0)) / NY * 100) + '%', tl: pct(g.e), t: g.t, c: g.c, slip: !!g.f, gl: g.f ? pct(g.s0) : '0%', gw: g.f ? (Math.max(0, g.f + 0.9 - Math.max(Y0, g.s0)) / NY * 100) + '%' : '0%' }));
     const ax = [0, 1, 2, 3, 4, 5, 6, 7].map(i => String(Y0 + Math.floor(i * NY / 8)));
     const notShown = all.filter(a => a.s !== 'op' && !(['uc', 'cl', 'cr'].indexOf(a.s) >= 0 && this.t3Year(a.on))).length;
     return { gantt, ax, todayPct: pct(now), ganttFoot: notShown + ' projects not shown (no online year, or not yet committed)', ganttIll: est > 0, ganttUpd: 'Updated ' + this.dayTxt(M.today) };
@@ -763,17 +839,17 @@ class Component extends DCLogic {
   // ===== end Tab 3 wiring =====
   anchor(e){ try { const ev = (e && e.nativeEvent) || e; let el = ev && (ev.target || ev.currentTarget); if (el && el.nodeType === 3) el = el.parentElement; return (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null; } catch (x) { return null; } }
   pop(e, sel, yk, xk, extra){
-    const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900;
+    const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900, TOP = 76;
     const st = Object.assign({}, extra);
-    st[yk] = r ? Math.round(Math.max(8, Math.min(r.bottom + 6, vh - 80))) : 16;
-    st[xk] = r ? Math.round(Math.max(8, Math.min(r.left, vw - 400))) : Math.max(8, vw - 420);
+    st[yk] = r ? Math.round(Math.max(TOP, Math.min(r.bottom + 6, vh - 120))) : TOP;
+    st[xk] = r ? Math.round(Math.max(12, Math.min(r.left, vw - 400))) : Math.max(12, vw - 420);
     this.setState(st);
     if (!r) return;
     setTimeout(() => { try {
       const c = document.querySelector(sel); if (!c) return;
       const h = c.offsetHeight, w = c.offsetWidth;
-      const top = (r.bottom + 6 + h <= vh - 8) ? r.bottom + 6 : ((r.top - 6 - h >= 8) ? r.top - 6 - h : Math.max(8, vh - 8 - h));
-      const left = Math.max(8, Math.min(r.left, vw - w - 8));
+      const top = (r.bottom + 6 + h <= vh - 12) ? Math.max(TOP, r.bottom + 6) : ((r.top - 6 - h >= TOP) ? r.top - 6 - h : Math.max(TOP, vh - 12 - h));
+      const left = Math.max(12, Math.min(r.left, vw - w - 12));
       const s = {}; s[yk] = Math.round(top); s[xk] = Math.round(left); this.setState(s);
     } catch (x) {} }, 40);
   }
@@ -800,15 +876,43 @@ class Component extends DCLogic {
     const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
     all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; });
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
-    const VW = this.t3Views(all), watch = VW.watch, slip = VW.slip;
+    const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))], slip = VW.slip;
+    const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const V = [['all','All projects',all.length,p=>true],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
-    const cur = V.find(v => v[0]===S.view);
+    const cur = V.find(v => v[0]===S.view) || V[0];
     const views = V.map(v => { const on = v[0]===S.view; return { name:v[1], n:v[2], bg: on?'#030303':'#FFFFFF', fg: on?'#FFFFFF':'#030303', bd: on?'#030303':'#D0D0D0', pick: () => this.setState({ view:v[0], card:null }) }; });
     const M = [['table','Table'],['map','Map'],['timeline','Timeline'],['board','Stage board']];
     const modes = M.map(m => ({ name:m[1], bg: S.mode===m[0]?'#030303':'#FFFFFF', fg: S.mode===m[0]?'#FFFFFF':'#030303', pick: () => this.setState({ mode:m[0] }) }));
-    const q = S.q.toLowerCase();
-    let list = all.filter(cur[3]).filter(p => S.stf==='all' || grp[p.s]===S.stf).filter(p => !q || (p.n+' '+p.dev+' '+p.town+' '+p.reg).toLowerCase().indexOf(q) >= 0);
-    if (S.view==='open') list = list.slice().sort((a,b) => (b.fit-a.fit) || (b.mw-a.mw));
+    const q = (S.q || '').toLowerCase();
+    const typOpts = [...new Set(all.map(p => normT(p.type)).filter(Boolean))].sort().map(v => ({ v, l: v }));
+    const regOpts = [...new Set(all.map(p => p.reg).filter(Boolean))].sort().map(v => ({ v, l: v }));
+    const devOpts = [...new Set(all.map(p => p.dev).filter(Boolean))].sort().map(v => ({ v, l: v }));
+    let list = all.filter(cur[3])
+      .filter(p => S.stf==='all' || grp[p.s]===S.stf)
+      .filter(p => S.typf==='all' || normT(p.type)===S.typf)
+      .filter(p => S.regf==='all' || p.reg===S.regf)
+      .filter(p => S.devf==='all' || p.dev===S.devf)
+      .filter(p => S.fitf==='all' || (S.fitf==='2' ? (p.fit||0) <= 2 : (p.fit||0) >= Number(S.fitf)))
+      .filter(p => S.conff==='all' || p.conf===S.conff)
+      .filter(p => !q || (p.n+' '+p.dev+' '+p.town+' '+p.reg+' '+p.id).toLowerCase().indexOf(q) >= 0);
+    const hasFilters = !!(q || S.stf!=='all' || S.typf!=='all' || S.regf!=='all' || S.devf!=='all' || S.fitf!=='all' || S.conff!=='all');
+    const stOrd = { uc:1, cl:2, cr:3, pl:4, an:5, op:6, st:7, un:8 };
+    const cfOrd = { High:3, Medium:2, Low:1 };
+    const skey = S.sortKey || (S.view==='open' ? 'fit' : 'mw'), sdir = S.sortDir === 'asc' ? 1 : -1;
+    list = list.slice().sort((a, b) => {
+      let va, vb;
+      if (skey === 'mw') { va = a.mw || 0; vb = b.mw || 0; }
+      else if (skey === 'fit') { va = a.fit || 0; vb = b.fit || 0; }
+      else if (skey === 'on') { va = parseInt(a.on, 10) || 9999; vb = parseInt(b.on, 10) || 9999; }
+      else if (skey === 's') { va = stOrd[a.s] || 9; vb = stOrd[b.s] || 9; }
+      else if (skey === 'conf') { va = cfOrd[a.conf] || 0; vb = cfOrd[b.conf] || 0; }
+      else { va = String(a[skey] || '').toLowerCase(); vb = String(b[skey] || '').toLowerCase(); }
+      if (va < vb) return -1 * sdir; if (va > vb) return 1 * sdir;
+      return (b.mw || 0) - (a.mw || 0);
+    });
+    const mkSort = k => () => this.setState({ sortKey: k, sortDir: (S.sortKey === k && S.sortDir === 'desc') ? 'asc' : 'desc' });
+    const sKeys = ['n','dev','reg','s','mw','on','fit','conf','chk'], sortBy = {}, sArr = {}, sCls = {};
+    sKeys.forEach(k => { sortBy[k] = mkSort(k); sArr[k] = skey === k ? (S.sortDir === 'asc' ? '↑' : '↓') : '↕'; sCls[k] = skey === k ? 'act' : ''; });
     const fitTxt = f => '●'.repeat(f) + '○'.repeat(5-f);
     const cc = { High:'#12B76A', Medium:'#F79009', Low:'#B42318' };
     const earlyAll = all.filter(p => p.early);
@@ -830,11 +934,54 @@ class Component extends DCLogic {
     const _ca = all.find(x => x.id === c.id) || {}; const _ccs = IS(_ca.cert || 'Reported');
     c.cert = _ca.cert || 'Reported'; c.orig = _ca.orig || 'Primary'; c.cbg = _ccs.bg; c.cfg = _ccs.fg; c.cbd = _ccs.bd; c.cbs = _ccs.bs; c.cdot = _ccs.dot;
     const otherNote = S.mode==='map' ? 'Pins coloured by stage and sized by MW, grouped when zoomed out, with a grid-substation layer from Tab 4. Clicking a pin opens the same project card.' : 'One column per stage with a card for each project (MW and basis), read-only. Links to the movements chart in Tab 2.1.';
-    return this.wire({ views, modes, rows, gantt, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c, q:S.q, stf:S.stf, showEarly: S.showEarly, earlyN: earlyAll.length,
+    const bDefs = [['uc','Under construction','#1863DC'],['com','Committed','#7FA7EC'],['early','Early stage','#94B4EC'],['st','Stalled','#8A8A90']];
+    const boardCols = bDefs.map(d => {
+      const ps = list.filter(p => grp[p.s] === d[0]);
+      const mwSum = Math.round(ps.reduce((a, p) => a + (p.mw || 0), 0));
+      return { name: d[1], col: d[2], n: ps.length, mw: mwSum.toLocaleString('en-GB') + ' MW',
+        items: ps.slice(0, 20).map(p => ({ n: p.n, dev: p.dev || '—', reg: p.reg || '—', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : 'no MW', on: p.on || '—', fit: p.fit + '/5', open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card: p.id }) })) };
+    });
+    const cmpIds = S.cmp || [];
+    const cmpItems = cmpIds.map(id => {
+      const p = all.find(x => x.id === id); if (!p) return null;
+      return { id: p.id, n: p.n, dev: p.dev || '—', reg: p.reg || '—', stage: ST[p.s] ? ST[p.s][0] : '', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : '—', b: p.mw ? (p.b || '') : '', on: p.on || '—', me: p.me || 'Unknown', fit: fitTxt(p.fit), cert: p.cert, rm: () => this.setState({ cmp: cmpIds.filter(x => x !== id) }) };
+    }).filter(Boolean);
+    const inWatch = watch.indexOf(c.id) >= 0, inCmp = cmpIds.indexOf(c.id) >= 0;
+    const toggleWatch = () => {
+      const curW = (this.state.watchUser || []).slice();
+      const next = curW.indexOf(c.id) >= 0 ? curW.filter(x => x !== c.id) : curW.concat([c.id]);
+      try { window.localStorage.setItem('mi_watch', JSON.stringify(next)); } catch (x) {}
+      this.setState({ watchUser: next });
+    };
+    const toggleCmpCard = () => {
+      const curC = (this.state.cmp || []).slice();
+      const next = curC.indexOf(c.id) >= 0 ? curC.filter(x => x !== c.id) : curC.concat([c.id]).slice(-4);
+      this.setState({ cmp: next });
+    };
+    const copyCardLink = () => {
+      try { const u = location.origin + location.pathname + '?card=' + encodeURIComponent(c.id); if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (x) {}
+      this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1600);
+    };
+    return this.wire({ views, modes, rows, gantt, boardCols, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c,
+      q:S.q, stf:S.stf, typf:S.typf, regf:S.regf, devf:S.devf, fitf:S.fitf, conff:S.conff,
+      typOpts, regOpts, devOpts, hasFilters,
+      typCls: S.typf!=='all' ? 'act' : '', regCls: S.regf!=='all' ? 'act' : '', devCls: S.devf!=='all' ? 'act' : '', fitCls: S.fitf!=='all' ? 'act' : '', confCls: S.conff!=='all' ? 'act' : '',
+      setTyp: (e) => this.setState({ typf: e.target.value }), setReg: (e) => this.setState({ regf: e.target.value }), setDev: (e) => this.setState({ devf: e.target.value }),
+      setFit: (e) => this.setState({ fitf: e.target.value }), setConf: (e) => this.setState({ conff: e.target.value }),
+      resetFilters: () => this.setState({ q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', view:'all' }),
+      sortBy, sArr, sCls,
+      cmpBtnTxt: 'Compare (' + cmpItems.length + ')', cmpOpen: !!S.cmpOpen, cmpCount: cmpItems.length, hasCmp: cmpItems.length > 0, noCmp: cmpItems.length === 0, cmpItems,
+      openCmp: () => this.setState({ cmpOpen: true }), closeCmp: () => this.setState({ cmpOpen: false }), clearCmp: () => this.setState({ cmp: [] }),
+      dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); },
+      watchBtnTxt: inWatch ? '★ Watching' : '☆ Watch', toggleWatch,
+      cmpCardTxt: inCmp ? '✓ Comparing' : '+ Compare', toggleCmpCard,
+      copyTxt: S.copied ? 'Copied ✓' : 'Copy link', copyCardLink,
+      openFullProof: (e) => { this.setState({ card: null }); this.openRec(e, c.id); },
+      showEarly: S.showEarly, earlyN: earlyAll.length,
       toggleEarly: () => this.setState({ showEarly: !S.showEarly }), ucTot, comTot, headNote,
       shown: list.length + ' of ' + all.length + ' shown',
       setQ: (e) => this.setState({ q: e.target.value }), setSt: (e) => this.setState({ stf: e.target.value }),
-      isTable: S.mode==='table', isTimeline: S.mode==='timeline', isOther: S.mode==='map' || S.mode==='board', modeName: S.mode==='map' ? 'Map' : 'Stage board', otherNote,
+      isTable: S.mode==='table', isTimeline: S.mode==='timeline', isBoard: S.mode==='board', isMap: S.mode==='map',
       isOpen: S.view==='open', openCount: all.filter(isOpen).length,
       side: this.T1(false, { ucHead: 0, comHead: 0 }).side,
       title: all.length + ' projects in ' + ((this.recs('countries')[0] || {}).Country || 'Spain'), regDate: this.dayTxt(String(this.reg().asof || '').slice(0, 10)), nrows: all.length,
@@ -842,7 +989,7 @@ class Component extends DCLogic {
       ax0: TG.ax[0], ax1: TG.ax[1], ax2: TG.ax[2], ax3: TG.ax[3], ax4: TG.ax[4], ax5: TG.ax[5], ax6: TG.ax[6], ax7: TG.ax[7],
       todayPct: TG.todayPct, ganttFoot: TG.ganttFoot, ganttIll: TG.ganttIll, ganttUpd: TG.ganttUpd,
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
-      cardOpen: !!S.card, cardTop: (S.cardY || 16) + 'px', cardLeft: (S.cardX || 8) + 'px', closeCard: () => this.setState({ card:null }) });
+      cardOpen: !!S.card, cardTop: (S.cardY || 76) + 'px', cardLeft: (S.cardX || 24) + 'px', closeCard: () => this.setState({ card:null }) });
   }
 }</script>
 <script type="text/x-dc-template" data-name="Inspector"><div class="ip" role="dialog" aria-label="Proof and record panel">

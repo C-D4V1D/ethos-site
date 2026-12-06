@@ -175,3 +175,296 @@
     }
   }).catch(function (e) { console.warn('Ethos: country data unavailable', e); });
 })();
+/* === UX/UI Upgrade: Modal safety guard, Escape/outside-close, cursor layman tooltip, Glossary & sidebar polish === */
+(function () {
+  var TOP_MIN = 76;
+  var MODAL_SEL = 'aside[aria-label="Evidence"],aside[aria-label="Project card"],.scard,.ncard,.icard';
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* 1. Modal viewport & header-clearance guard */
+  function clampOne(el) {
+    if (!el || window.innerWidth < 1100) return;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var top = r.top, left = r.left, changed = false;
+    if (top < TOP_MIN) { top = TOP_MIN; changed = true; }
+    if (top + r.height > vh - 12) {
+      top = Math.max(TOP_MIN, vh - 12 - r.height);
+      changed = true;
+    }
+    if (left < 12) { left = 12; changed = true; }
+    if (left + r.width > vw - 12) {
+      left = Math.max(12, vw - 12 - r.width);
+      changed = true;
+    }
+    if (changed) {
+      el.style.top = Math.round(top) + 'px';
+      el.style.left = Math.round(left) + 'px';
+      el.style.right = 'auto';
+    }
+  }
+  function clampAll() {
+    var list = document.querySelectorAll(MODAL_SEL);
+    for (var i = 0; i < list.length; i++) clampOne(list[i]);
+  }
+  window.ethosClampModals = clampAll;
+
+  var clampRaf = 0;
+  function scheduleClamp() {
+    if (clampRaf) return;
+    clampRaf = requestAnimationFrame(function () {
+      clampRaf = 0;
+      clampAll();
+      setTimeout(clampAll, 50);
+    });
+  }
+
+  /* 2. Global Escape & outside-click close for floating modals */
+  function closeTopModal() {
+    var gl = document.getElementById('eh-gloss');
+    if (gl && gl.classList.contains('open')) { closeGlossary(); return true; }
+    var order = ['.scard', 'aside[aria-label="Evidence"]', 'aside[aria-label="Project card"]', '.ncard', '.icard', '.ip'];
+    for (var i = 0; i < order.length; i++) {
+      var el = document.querySelector(order[i]);
+      if (!el) continue;
+      var btn = el.querySelector('button[aria-label^="Close"]');
+      if (btn) { btn.click(); return true; }
+    }
+    return false;
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeTopModal();
+  });
+
+  document.addEventListener('mousedown', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest(MODAL_SEL) || t.closest('.ip') || t.closest('#eh-gloss') || t.closest('#eh-panel') || t.closest('.et-pop') || t.closest('#sx-root')) return;
+    /* Ignore clicks on triggers that are about to open a modal */
+    if (t.closest('button, a, .clk, .srcl, .rowb, .ov-reg-row, .ov-reg-b, circle, rect, summary')) return;
+    var list = document.querySelectorAll(MODAL_SEL);
+    for (var i = 0; i < list.length; i++) {
+      var btn = list[i].querySelector('button[aria-label^="Close"]');
+      if (btn) btn.click();
+    }
+  });
+
+  window.addEventListener('resize', scheduleClamp);
+
+  /* 3. Cursor-following layman tooltip engine (#eh-htip) */
+  var tipEl = null, activeTarget = null, lastX = 0, lastY = 0;
+  function ensureTip() {
+    if (tipEl) return tipEl;
+    tipEl = document.createElement('div');
+    tipEl.id = 'eh-htip';
+    tipEl.setAttribute('role', 'tooltip');
+    tipEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tipEl);
+    return tipEl;
+  }
+  function positionTip(x, y) {
+    if (!tipEl || !tipEl.classList.contains('on')) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var r = tipEl.getBoundingClientRect();
+    var w = r.width || 260, h = r.height || 64;
+    var px = x + 16, py = y + 16;
+    if (px + w > vw - 12) px = Math.max(12, x - w - 14);
+    if (py + h > vh - 12) py = Math.max(TOP_MIN, y - h - 14);
+    if (py < TOP_MIN) py = TOP_MIN;
+    tipEl.style.left = Math.round(px) + 'px';
+    tipEl.style.top = Math.round(py) + 'px';
+  }
+  function showTip(el, x, y) {
+    var text = el.getAttribute('data-tip');
+    if (!text) return hideTip();
+    var title = el.getAttribute('data-tip-title') || '';
+    var meta = el.getAttribute('data-tip-meta') || '';
+    var act = el.getAttribute('data-tip-action') || '';
+    var t = ensureTip();
+    var html = '';
+    if (title || meta) {
+      html += '<div class="ht-h">' +
+        (title ? '<span class="ht-t">' + escHtml(title) + '</span>' : '<span></span>') +
+        (meta ? '<span class="ht-m">' + escHtml(meta) + '</span>' : '') +
+        '</div>';
+    }
+    html += '<div class="ht-b">' + escHtml(text) + '</div>';
+    if (act) html += '<div class="ht-a">' + escHtml(act) + '</div>';
+    t.innerHTML = html;
+    t.classList.add('on');
+    t.setAttribute('aria-hidden', 'false');
+    activeTarget = el;
+    positionTip(x, y);
+  }
+  function hideTip() {
+    activeTarget = null;
+    if (tipEl) {
+      tipEl.classList.remove('on');
+      tipEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'touch') return;
+    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!el) return;
+    lastX = e.clientX; lastY = e.clientY;
+    showTip(el, lastX, lastY);
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    lastX = e.clientX; lastY = e.clientY;
+    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el) {
+      if (el !== activeTarget) showTip(el, lastX, lastY);
+      else positionTip(lastX, lastY);
+    } else if (activeTarget) {
+      hideTip();
+    }
+  });
+  document.addEventListener('pointerout', function (e) {
+    if (!activeTarget) return;
+    var rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('[data-tip]') : null;
+    if (rel !== activeTarget) hideTip();
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    showTip(el, r.left + r.width / 2, r.bottom);
+  });
+  document.addEventListener('focusout', function () { hideTip(); });
+  window.addEventListener('scroll', hideTip, true);
+
+  /* 4. Plain-English Glossary Modal + Sidebar unbuilt-link polish */
+  var GLOSSARY = [
+    { t: 'IT load (MW IT)', d: 'The electricity that actually powers the servers and racks inside the data centre. This is the cleanest like-for-like way to compare project sizes.' },
+    { t: 'Grid connection (MW grid)', d: 'The total power reserved from the electricity grid for the whole site — servers plus cooling, lighting and power losses. Usually ~30% larger than IT load.' },
+    { t: 'Facility power (MW fac)', d: 'Total electrical capacity of the building including cooling and backup overheads, before dividing by PUE to get server power.' },
+    { t: 'Headline MW', d: 'The main power figure we display for a project: IT load when published, otherwise grid connection or total facility power (always tagged so you can tell which).' },
+    { t: 'PUE (Power Usage Effectiveness)', d: 'Total site electricity divided by server electricity. A PUE of 1.3 means 30% extra power goes to cooling and building systems. Lower is more efficient.' },
+    { t: 'Stage: Under construction', d: 'Groundworks or building work have started on site. Design teams are usually already appointed.' },
+    { t: 'Stage: Committed', d: 'Firm land, permit or major government approval is in place, or a firm developer commitment has been announced — often the prime window for M&E design bids.' },
+    { t: 'Stage: Early stage (In planning / Announced)', d: 'Early permit filings or public announcements without full approval yet. Good for early relationship building, but higher drop-out risk.' },
+    { t: 'Stage: Stalled', d: 'Projects paused, abandoned or facing funding/permit roadblocks. Kept separate from active pipeline totals so numbers are not inflated.' },
+    { t: 'Hyperscale vs Wholesale vs Retail colocation', d: 'Hyperscale = huge campuses built for one cloud/AI giant (AWS, Microsoft, Meta). Wholesale = multi-MW halls leased to big tenants. Retail = smaller racks/cages for many companies.' },
+    { t: 'M&E design (Mechanical & Electrical)', d: 'The specialist engineering design for cooling, power distribution, generators, switchgear and efficiency — Ethos Engineering’s core service.' },
+    { t: 'Grid access granted vs In service', d: 'Permission from the grid operator to connect future power is not the same as live electricity on site. Substations and cables often take years to build.' },
+    { t: 'Transmission vs Distribution grid', d: 'Transmission is the high-voltage national backbone (220–400 kV, run by REE in Spain) needed for large campuses; distribution is lower-voltage local lines.' },
+    { t: 'Source tiers (T1 / T2 / T3)', d: 'T1 = official government, grid operator or company announcement. T2 = market reports and reputable trade press. T3 = third-party trackers and directories.' },
+    { t: 'Certainty badges', d: 'Confirmed = official or company document verified. Reported = credible single report or press. Early signal = rumour, listing or early filing. Estimate = derived by model.' },
+    { t: 'Capex per MW', d: 'Estimated construction cost for each megawatt of server capacity (typically €6.7m–€12.2m per MW IT across EMEA, depending on cooling and AI density).' },
+    { t: 'PPA (Power Purchase Agreement)', d: 'A long-term contract (often 10–15 years) where a data centre buys clean solar or wind power directly from a generator at an agreed price.' },
+    { t: 'Addressable fee pool', d: 'Estimated total M&E engineering fees available on projects not yet designed — a planning model controlled by the sliders on Tab 2.9, not a hard market fact.' }
+  ];
+
+  var glScrim = null, glBox = null;
+  function buildGlossary() {
+    if (glBox) return;
+    glScrim = document.createElement('div');
+    glScrim.id = 'eh-gloss-scrim';
+    glScrim.addEventListener('click', closeGlossary);
+    glBox = document.createElement('div');
+    glBox.id = 'eh-gloss';
+    glBox.setAttribute('role', 'dialog');
+    glBox.setAttribute('aria-modal', 'true');
+    glBox.setAttribute('aria-label', 'Plain-English glossary');
+    glBox.innerHTML =
+      '<div class="gl-hd"><div><div style="font:11px \'Space Mono\',monospace;text-transform:uppercase;letter-spacing:.06em;color:#626266">Reference · Plain English</div><h2 style="margin:2px 0 0;font-size:20px;font-weight:700">Data centre &amp; market glossary</h2></div>' +
+      '<button type="button" aria-label="Close glossary" style="border:1px solid #D0D0D4;background:#FFFFFF;border-radius:4px;width:32px;height:32px;font-size:15px;cursor:pointer">✕</button></div>' +
+      '<input type="search" class="gl-q" placeholder="Filter terms (e.g. PUE, MW, grid, T1, hyperscale)..." aria-label="Filter glossary terms">' +
+      '<div class="gl-bd"></div>';
+    glBox.querySelector('button[aria-label="Close glossary"]').addEventListener('click', closeGlossary);
+    var inp = glBox.querySelector('.gl-q');
+    var bd = glBox.querySelector('.gl-bd');
+    function render(q) {
+      q = String(q || '').trim().toLowerCase();
+      var items = GLOSSARY.filter(function (g) {
+        return !q || g.t.toLowerCase().indexOf(q) >= 0 || g.d.toLowerCase().indexOf(q) >= 0;
+      });
+      bd.innerHTML = items.length ? items.map(function (g) {
+        return '<div class="gl-it"><b>' + escHtml(g.t) + '</b><p>' + escHtml(g.d) + '</p></div>';
+      }).join('') : '<div style="grid-column:1/-1;color:#626266;font-size:13px;padding:12px 0">No matching terms found.</div>';
+    }
+    inp.addEventListener('input', function () { render(inp.value); });
+    render('');
+    document.body.appendChild(glScrim);
+    document.body.appendChild(glBox);
+  }
+  function openGlossary(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    buildGlossary();
+    glScrim.classList.add('open');
+    glBox.classList.add('open');
+    var inp = glBox.querySelector('.gl-q');
+    if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); setTimeout(function () { inp.focus(); }, 30); }
+  }
+  function closeGlossary() {
+    if (glScrim) glScrim.classList.remove('open');
+    if (glBox) glBox.classList.remove('open');
+  }
+  window.ethosOpenGlossary = openGlossary;
+
+  /* 5. Polish unbuilt sidebar links & wire Glossary everywhere */
+  function polishSidebar() {
+    var navs = document.querySelectorAll('#dc-root aside a.nav[href="#"]');
+    for (var i = 0; i < navs.length; i++) {
+      var a = navs[i];
+      if (a.getAttribute('data-eh-wired')) continue;
+      var txt = (a.textContent || '').trim();
+      a.setAttribute('data-eh-wired', '1');
+      if (/^glossary$/i.test(txt)) {
+        a.setAttribute('data-tip-title', 'Plain-English Glossary');
+        a.setAttribute('data-tip', 'Quick guide to every data-centre, power, and confidence term used across Ethos.');
+        a.addEventListener('click', openGlossary);
+      } else if (a.classList.contains('on')) {
+        a.addEventListener('click', function (e) { e.preventDefault(); });
+      } else {
+        a.classList.add('nav-soon');
+        a.setAttribute('aria-disabled', 'true');
+        a.setAttribute('data-tip-title', txt);
+        a.setAttribute('data-tip', 'Planned intelligence module — not published yet. Currently live: Tabs 1–5 and Tab 16 (Sources).');
+        if (!a.querySelector('.nav-tag')) {
+          var sp = document.createElement('span');
+          sp.className = 'nav-tag';
+          sp.textContent = 'later';
+          a.appendChild(sp);
+        }
+        a.addEventListener('click', function (e) { e.preventDefault(); });
+      }
+    }
+  }
+
+  /* 6. Helper for instant CSV export from any page button */
+  window.ethosDownloadCsv = function () {
+    if (window.EthosExport && typeof window.EthosExport.csv === 'function') {
+      return window.EthosExport.csv();
+    }
+    var s = document.createElement('script');
+    s.src = '/assets/export.js?v=20261206';
+    s.onload = function () { if (window.EthosExport) window.EthosExport.csv(); };
+    document.head.appendChild(s);
+  };
+
+  function boot() {
+    polishSidebar();
+    clampAll();
+    var root = document.getElementById('dc-root') || document.body;
+    var mo = new MutationObserver(function () {
+      polishSidebar();
+      scheduleClamp();
+    });
+    mo.observe(root, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

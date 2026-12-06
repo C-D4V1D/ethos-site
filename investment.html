@@ -29,10 +29,10 @@ input[type=range]{width:100%;accent-color:#030303}
 .sbtn:hover{text-decoration:none;border-color:#030303;color:#030303}
 .sbtn.pri{background:#030303;color:#FFFFFF;border-color:#030303}
 .sbtn.pri:hover{color:#FFFFFF}
-.scard{position:fixed;top:0;right:24px;width:380px;max-height:min(440px,calc(100vh - 16px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:50}
+.scard{position:fixed;top:76px;right:24px;width:380px;max-height:min(440px,calc(100vh - 92px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:80}
 .bar{height:10px;border-radius:2px;background:#030303}
 .bart{background:#EDEDED;border-radius:2px;flex:1;min-width:0}
-.icard{position:fixed;width:420px;max-height:min(560px,calc(100vh - 16px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:45}
+.icard{position:fixed;top:76px;width:420px;max-height:min(560px,calc(100vh - 92px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:75}
 .rowb{border:0;background:none;padding:0;font:inherit;text-align:left;color:#030303;font-weight:600;cursor:pointer}
 .rowb:hover{color:#1863DC;text-decoration:underline}
 .clk{cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}.clk:hover{color:#1863DC;text-decoration-color:#1863DC}
@@ -53,10 +53,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261205">
-<script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206">
+<script defer src="/assets/site.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
 <link rel="stylesheet" href="/assets/tools.css">
@@ -127,7 +127,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="Tab header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
 <div><div class="lbl">Tab 5 · Investment · who is putting money into data centres, how much and when<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
 <h1 style="margin:6px 0 0;font-size:34px;font-weight:700;letter-spacing:-.01em;cursor:pointer" onClick="{{ h1Open }}">{{ h1 }}</h1></div>
-<div style="display:flex;gap:8px"><button class="btn">Download CSV</button><button class="btn" style="background:#030303;color:#FFFFFF;border-color:#030303">+ Propose an investment</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onClick="{{ dlCsv }}">Download CSV</button><a class="btn" href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener" style="background:#030303;color:#FFFFFF;border-color:#030303">+ Propose an investment ↗</a></div>
 </section>
 
 <section aria-label="Key figures" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
@@ -141,16 +141,16 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="5.1 Investment register" class="card" style="padding:0">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
 <div><div class="lbl">5.1</div><h2 class="sec">Investment register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">One row per investment decision. Every figure here comes from the Investments tab of the register and was approved through the Review tab with a quote from its source. Click an investment to see all its details.</span></details></h2></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input aria-label="Search investments" placeholder="Search investor, deal, region..." value="{{ q }}" onInput="{{ setQ }}" style="border:1px solid #D0D0D0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;min-width:190px"><sc-if value="{{ hasFilt }}" hint-placeholder-val="{{ false }}"><button class="flt-reset" onClick="{{ resetFilt }}">Reset</button></sc-if><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button></div></div>
 <div class="tbl-wrap">
 <table style="width:100%;min-width:1060px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
-<th style="padding:10px 12px 10px 20px;font-weight:600">Investment</th>
-<th style="padding:10px 8px;font-weight:600">Investor type</th>
-<th style="padding:10px 8px;font-weight:600;text-align:right">Amount (€ m)</th>
-<th style="padding:10px 8px;font-weight:600">Kind of deal</th>
-<th style="padding:10px 8px;font-weight:600">Status</th>
-<th style="padding:10px 8px;font-weight:600">Region</th>
+<th style="padding:10px 12px 10px 20px;font-weight:600"><button class="th-sort" onClick="{{ sort.t }}">Investment <span class="sa">{{ sa.t }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.type }}">Investor type <span class="sa">{{ sa.type }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600;text-align:right"><button class="th-sort" onClick="{{ sort.amt }}" style="margin-left:auto">Amount (€ m) <span class="sa">{{ sa.amt }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.kind }}">Kind of deal <span class="sa">{{ sa.kind }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.st }}">Status <span class="sa">{{ sa.st }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.reg }}">Region <span class="sa">{{ sa.reg }}</span></button></th>
 <th style="padding:10px 8px;font-weight:600;white-space:nowrap">In totals<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">H = counted in the headline announced total. B = counted in the data-centre build value. A programme figure or a memorandum is counted in H only.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Projects (Tab 3)</th>
 <th style="padding:10px 20px 10px 8px;font-weight:600">Source</th>
@@ -182,7 +182,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div class="card"><div class="lbl">{{ b.l }}<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">{{ b.tip }}</span></details></div>
 <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
 <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
-<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13px"><span>{{ i.n }}</span><span class="bart" style="display:block"><span class="bar" style="display:block;width:{{ i.w }}"></span></span><span class="clk num mono" style="font-size:12px;text-align:right" onClick="{{ i.open }}">{{ i.v }}</span></div>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13px;cursor:pointer" onClick="{{ i.open }}" data-tip-title="{{ i.n }}" data-tip-meta="{{ i.v }}" data-tip="{{ b.l }} · Calculated from the investment register above." data-tip-action="Click to inspect the matching deals"><span>{{ i.n }}</span><span class="bart" style="display:block"><span class="bar" style="display:block;width:{{ i.w }}"></span></span><span class="clk num mono" style="font-size:12px;text-align:right">{{ i.v }}</span></div>
 </sc-for></div>
 <div class="foot" style="margin-top:12px"><span>{{ b.foot }}</span></div>
 </div>
@@ -250,13 +250,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </div>
 <sc-if value="{{ inspOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex">
+<div style="position:fixed;top:0;right:0;bottom:0;z-index:85;display:flex">
 <dc-import name="Inspector" target="{{ target }}" data="{{ inspD }}" on-close="{{ closeInsp }}" hint-size="440px,100%"></dc-import>
 </div>
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { src:null, srcY:16, inv:null, invY:16, invX:8, sf:'all', showEarly:false, target:null }; this.applyGo('Investment'); }
+  constructor(p){ super(p); this.state = { src:null, srcY:76, inv:null, invY:76, invX:24, sf:'all', q:'', sortBy:'amt', sortDir:'desc', showEarly:false, target:null }; this.applyGo('Investment'); }
   goRead(page){ let g = null; try { g = JSON.parse(window.localStorage.getItem('mi_go') || 'null'); } catch (x) {}
     if (!g || g.page !== page || Date.now() - (g.t || 0) > 120000) g = null; else { try { window.localStorage.removeItem('mi_go'); } catch (x) {} }
     if (!g && page === 'Sources') { try { const s = window.localStorage.getItem('mi_src'); if (s) { window.localStorage.removeItem('mi_src'); g = { page, src: s }; } } catch (x) {} }
@@ -385,16 +385,18 @@ class Component extends DCLogic {
   anchor(e){ try { const ev = (e && e.nativeEvent) || e; let el = ev && (ev.target || ev.currentTarget); if (el && el.nodeType === 3) el = el.parentElement; return (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null; } catch (x) { return null; } }
   pop(e, sel, yk, xk, extra){
     const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900;
+    const TOP = vw >= 1100 ? 76 : 12;
     const st = Object.assign({}, extra);
-    st[yk] = r ? Math.round(Math.max(8, Math.min(r.bottom + 6, vh - 80))) : 16;
-    st[xk] = r ? Math.round(Math.max(8, Math.min(r.left, vw - 400))) : Math.max(8, vw - 480);
+    st[yk] = r ? Math.round(Math.max(TOP, Math.min(r.bottom + 6, vh - 80))) : TOP;
+    st[xk] = r ? Math.round(Math.max(12, Math.min(r.left, vw - 400))) : Math.max(12, vw - 480);
     this.setState(st);
     if (!r) return;
     setTimeout(() => { try {
       const c = document.querySelector(sel); if (!c) return;
       const h = c.offsetHeight, w = c.offsetWidth;
-      const top = (r.bottom + 6 + h <= vh - 8) ? r.bottom + 6 : ((r.top - 6 - h >= 8) ? r.top - 6 - h : Math.max(8, vh - 8 - h));
-      const left = Math.max(8, Math.min(r.left, vw - w - 8));
+      let top = (r.bottom + 6 + h <= vh - 12) ? r.bottom + 6 : ((r.top - 6 - h >= TOP) ? r.top - 6 - h : Math.max(TOP, vh - 12 - h));
+      if (top < TOP) top = TOP;
+      const left = Math.max(12, Math.min(r.left, vw - w - 12));
       const s = {}; s[yk] = Math.round(top); s[xk] = Math.round(left); this.setState(s);
     } catch (x) {} }, 40);
   }
@@ -409,7 +411,7 @@ class Component extends DCLogic {
     const k = this.state.src, x = k ? SR[k] : SR[Object.keys(SR)[0]];
     const lc = x[6].indexOf('Working')===0 ? '#12B76A' : (x[6].indexOf('No URL')===0 ? '#B42318' : '#D0D0D0');
     o.sr = sr; o.srcOpen = !!k; o.closeSrc = () => this.setState({ src:null }); o.goSrc = () => { try { window.localStorage.setItem('mi_src', k || ''); } catch (x) {} };
-    o.scard = { id:k || Object.keys(SR)[0], title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 16) + 'px', x:(this.state.srcX || 8) + 'px' };
+    o.scard = { id:k || Object.keys(SR)[0], title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 76) + 'px', x:(this.state.srcX || 24) + 'px' };
     return o;
   }
   renderVals() {
@@ -436,7 +438,7 @@ class Component extends DCLogic {
       { l:'Not started yet', v: bn(sum(notStarted)), open: calc('Not started yet', bn(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured.', notStarted), s: notStarted.length + ' announced or committed', tip:'Counted in the headline but with no construction start recorded. See the delivery gap in 5.2.' } ];
     const SF = [['all','All'],['Committed','Committed'],['Under way','Under way'],['Announced','Announced']];
     const sfilt = SF.map(f => { const on = S.sf===f[0]; return { n:f[1], c: f[0]==='all' ? all.length : all.filter(x => x.st===f[0]).length, bg:on?'#030303':'#FFFFFF', fg:on?'#FFFFFF':'#030303', bd:on?'#030303':'#D0D0D0', pick: () => this.setState({ sf:f[0] }) }; });
-    const list = all.filter(x => S.sf==='all' || x.st===S.sf).slice().sort((a,b) => b.amt - a.amt);
+    const q = String(S.q || '').trim().toLowerCase(); const list = all.filter(x => S.sf==='all' || x.st===S.sf).filter(x => !q || (x.t+' '+x.inv+' '+x.type+' '+x.kind+' '+x.st+' '+x.reg+' '+(x.town||'')+' '+(x.proj||'')).toLowerCase().indexOf(q) >= 0).slice().sort((a,b) => { const d = S.sortDir==='asc' ? 1 : -1; const k = S.sortBy || 'amt'; if (k==='amt') return ((a.amt||0) - (b.amt||0)) * d; return String(a[k]||'').localeCompare(String(b[k]||'')) * d; }); const mkSort = k => () => this.setState({ sortBy: k, sortDir: (S.sortBy===k && S.sortDir==='asc') ? 'desc' : (S.sortBy===k ? 'asc' : (k==='amt' ? 'desc' : 'asc')) }); const sort = { t:mkSort('t'), type:mkSort('type'), amt:mkSort('amt'), kind:mkSort('kind'), st:mkSort('st'), reg:mkSort('reg') }; const sa = {}; ['t','type','amt','kind','st','reg'].forEach(k => { sa[k] = S.sortBy===k ? (S.sortDir==='asc' ? '↑' : '↓') : '↕'; });
     const rows = list.map(x => { const cs = IS(x.cert); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), kind:x.kind, st:x.st, sbg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[0], sfg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[1], reg:x.reg, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:(SR[x.src]||['','','',''])[3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }) }; });
     const grp = (keyf, l) => { const m = {}; l.forEach(x => { const k = keyf(x); m[k] = (m[k]||0) + x.amt; }); return Object.keys(m).map(k => [k, m[k]]).sort((a,b) => b[1]-a[1]); };
     const mk = (pairs, tot, pct, kf) => { const mx = Math.max.apply(null, pairs.map(p => p[1]).concat([1])); return pairs.map(p => ({ n:p[0], w: Math.max(1, Math.round(p[1]/mx*100)) + '%', v: eur(p[1]) + (pct ? ' · ' + Math.round(p[1]/tot*100) + '%' : ''), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments in this group.', H.filter(x => kf(x) === p[0])) })); };
@@ -464,7 +466,7 @@ class Component extends DCLogic {
     const bigX = H.slice().sort((a,b) => b.amt-a.amt)[0], smX = H.slice().sort((a,b) => a.amt-b.amt)[0];
     const ma = this.ivMA(), clim = this.ivClim(all.length), FEE = this.ivFee(buildT, B, eur, bn), fee = FEE.fee, OF = this.ivOpenFirst(), EO = this.ivEthos(OF.names);
     const x = all.find(i => i.id===S.inv) || all[0];
-    const _ics = IS(x.cert); const ic = { id:x.id, t:x.t, conf:x.conf, cert:x.cert, orig:x.orig, cbg:_ics.bg, cfg:_ics.fg, cbd:_ics.bd, cbs:_ics.bs, cdot:_ics.dot, amt: eur(x.amt), proof: proof(x.id, 'Amount (€ m)'), sid:x.src, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src }), y:(S.invY||16)+'px', x:(S.invX||8)+'px',
+    const _ics = IS(x.cert); const ic = { id:x.id, t:x.t, conf:x.conf, cert:x.cert, orig:x.orig, cbg:_ics.bg, cfg:_ics.fg, cbd:_ics.bd, cbs:_ics.bs, cdot:_ics.dot, amt: eur(x.amt), proof: proof(x.id, 'Amount (€ m)'), sid:x.src, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src }), y:(S.invY||76)+'px', x:(S.invX||24)+'px',
       facts: [['Investor', x.inv], ['Parent', x.par], ['Investor type', x.type + ' · ' + x.home], ['What it covers', x.cov], ['Kind of deal', x.kind], ['Status', x.st], ['Date', x.when], ['Where', x.town + ', ' + x.reg], ['MW', x.mw ? x.mw + ' MW · ' + (x.mwb==='?' ? 'basis not stated' : x.mwb) : 'Not stated'], ['Public support', x.sup || 'None recorded'], ['In totals', (x.h?'Headline':'') + (x.h&&x.b?' and ':'') + (x.b?'build value':'') + (x.why ? ' · ' + x.why : '')], ['Projects', x.proj], ['Notes', x.note || 'None']].map(f => ({ k:f[0], v:f[1] })) };
     const ASOF = String(this.reg().asof || '').slice(0, 10), yearAgo = (Number(ASOF.slice(0, 4)) - 1) + ASOF.slice(4);
     const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -481,7 +483,7 @@ class Component extends DCLogic {
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
       h1Open: kpis[0].open, h1: bn(headT) + ' announced across ' + H.length + ' investments', kpis, sfilt, rows, shownTot: Math.round(sum(list)).toLocaleString('en-GB'), shownOpen: calc('Total shown', eur(sum(list)), 'Sum of Amount (€ m) for the investments in the table (current filter).', list), shownN: list.length + ' of ' + all.length + ' investments', bars, top, med: eur(med), mean: eur(headT/n), medOpen: calc('Median', eur(med), 'Middle value of the sorted headline amounts (mean of the two middle ones when the count is even).', H), meanOpen: calc('Mean', eur(headT/n), 'Headline total ÷ number of headline investments (' + n + ').', H), big: bigX.inv + ' · ' + eur(bigX.amt), small: smX.inv + ' · ' + eur(smX.amt), bigOpen: calc('Largest', eur(bigX.amt), 'Largest amount among headline investments.', [bigX]), smallOpen: calc('Smallest', eur(smX.amt), 'Smallest amount among headline investments.', [smX]),
       gap: eur(sum(notStarted)), gapOpen: calc('Investment vs delivery gap', eur(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured (no construction start recorded). Share of headline: ' + Math.round(sum(notStarted)/headT*100) + '%.', notStarted), gapTxt: Math.round(sum(notStarted)/headT*100) + '% of the headline has no construction start recorded.', gapList: notStarted.sort((a,b)=>b.amt-a.amt).map(i => i.inv + ' · ' + eur(i.amt) + ' · ' + i.st), ma, clim, fee,
-      invOpen: !!S.inv, ic, entrants, entEmpty, closeInv: () => this.setState({ inv:null }) });
+      invOpen: !!S.inv, ic, entrants, entEmpty, closeInv: () => this.setState({ inv:null }), q: S.q || '', setQ: e => this.setState({ q: e && e.target ? e.target.value : '' }), hasFilt: S.sf !== 'all' || !!String(S.q||'').trim(), resetFilt: () => this.setState({ sf:'all', q:'' }), sort, sa, dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); } });
   }
 }</script>
 <script type="text/x-dc-template" data-name="Inspector"><div class="ip" role="dialog" aria-label="Proof and record panel">

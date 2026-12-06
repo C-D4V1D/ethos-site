@@ -29,8 +29,8 @@ input[type=range]{width:100%;accent-color:#030303}
 .sbtn:hover{text-decoration:none;border-color:#030303;color:#030303}
 .sbtn.pri{background:#030303;color:#FFFFFF;border-color:#030303}
 .sbtn.pri:hover{color:#FFFFFF}
-.scard{position:fixed;top:0;right:24px;width:380px;max-height:min(440px,calc(100vh - 16px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:50}
-.ncard{position:fixed;top:0;left:0;width:340px;max-height:min(440px,calc(100vh - 16px));overflow-y:auto;background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:45}
+.scard{position:fixed;top:76px;right:24px;width:380px;max-height:min(440px,calc(100vh - 92px));overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:80}
+.ncard{position:fixed;top:76px;left:24px;width:340px;max-height:min(440px,calc(100vh - 92px));overflow-y:auto;background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:75}
 .sx{scroll-margin-top:12px}
 .leg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#3A3A3F;margin-right:12px}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -57,10 +57,10 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
-<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261205" id="m-css">')</script>
+<script>if(matchMedia('(max-width:1099px)').matches)document.write('<link rel="stylesheet" href="assets/mobile.css?v=20261206" id="m-css">')</script>
 <script defer src="assets/mobile.js"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261205">
-<script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261206">
+<script defer src="/assets/site.js?v=20261206"></script>
 <link rel="stylesheet" href="/assets/search.css">
 <script defer src="/assets/search.js"></script>
 <link rel="stylesheet" href="/assets/tools.css">
@@ -162,7 +162,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div>
 <div class="lbl" style="margin-top:2px">Data-centre consumption<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Electricity used by data centres in a year. No official figure is published for Spain, so we show two estimates and say how each was made.</span></details></div>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px">
-<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(20,9px);gap:2px"><sc-for list="{{ t4.dc.sq }}" as="q" hint-placeholder-count="100"><span style="width:9px;height:9px;border-radius:1px;background:{{ q.bg }}"></span></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(20,9px);gap:2px;cursor:help" data-tip-title="Data-centre share of electricity" data-tip-meta="{{ t4.dc.range }} of national demand" data-tip="Each small square represents 1% of Spain’s total electricity demand. Blue squares show the data-centre share." data-tip-action="Click the figure beside it for the source"><sc-for list="{{ t4.dc.sq }}" as="q" hint-placeholder-count="100"><span style="width:9px;height:9px;border-radius:1px;background:{{ q.bg }}"></span></sc-for></div>
 <div style="flex:1 1 200px"><div class="clk num" style="font-size:24px;font-weight:700" onClick="{{ t4.pc.dcOurs }}">{{ t4.dc.range }} <span style="font-size:13px;font-weight:400;color:#626266">of national demand</span></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:4px">Our estimate <span class="clk" style="" onClick="{{ t4.pc.dcOurs }}">~{{ t4.dc.ours }}%</span> (<span class="clk" style="" onClick="{{ t4.pf.F001 }}">{{ t4.dc.it }} MW IT</span> × PUE {{ t4.dc.pue }} × {{ t4.dc.load }} load, assumption A04) · Published estimate <span class="clk" style="" onClick="{{ t4.pf.F013 }}">~{{ t4.dc.pub }} TWh</span> ≈ <span class="clk" style="" onClick="{{ t4.pc.dcPub }}">{{ t4.dc.pubSh }}%</span> <button class="srcl" onClick="{{ sr.S50 }}">BBVA</button></div>
 <span class="chip" style="color:#B42318;border-color:#B42318;margin-top:6px">{{ t4.dc.conf }}</span></div>
@@ -180,7 +180,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 <div>
 <div class="lbl" style="margin-top:2px">Peak demand<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The busiest hour of the year. Data centres run day and night, so they add to the peak almost in full.</span></details></div>
-<div style="display:flex;height:22px;border-radius:3px;overflow:hidden;margin-top:8px;background:#EDEDED"><div style="width:{{ t4.pk.rest }}%;background:#8A8A90"></div><div style="width:{{ t4.pk.dc }}%;background:#1863DC"></div></div>
+<div style="display:flex;height:22px;border-radius:3px;overflow:hidden;margin-top:8px;background:#EDEDED"><div style="width:{{ t4.pk.rest }}%;background:#8A8A90;cursor:help" data-tip-title="Rest of national peak load" data-tip="Electricity demand from homes, industry and services during Spain’s busiest hour of the year."></div><div style="width:{{ t4.pk.dc }}%;background:#1863DC;cursor:help" data-tip-title="Data centres at peak hour" data-tip-meta="Estimated share of peak load" data-tip="Data centres draw steady power 24/7, including during winter and summer grid peaks."></div></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:6px"><strong class="clk" style="" onClick="{{ t4.pf.F012 }}">{{ t4.pk.mw }}</strong> on <span class="clk" style="" onClick="{{ t4.pf.F041 }}">{{ t4.pk.when }}</span> ({{ t4.pk.where }}) <button class="srcl" onClick="{{ sr.S38 }}">REE</button> · data centres ≈ <span class="clk" style="" onClick="{{ t4.pc.pk }}">{{ t4.pk.dc }}%</span> ({{ t4.pk.it }} MW IT × PUE {{ t4.pk.pue }}) <span class="chip ill">Estimate</span></div>
 </div>
 </div></div>
@@ -198,13 +198,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;flex-direction:column;gap:16px">
 <div>
 <div class="lbl" style="margin-top:2px">Renewable share vs 2030 target<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How far Spain is towards its target of {{ t4.c2.tgt }} renewable electricity by {{ t4.c2.tgtYr }}.</span></details></div>
-<div style="position:relative;height:22px;background:#EDEDED;border-radius:3px;margin-top:10px"><div style="width:{{ t4.mixRen }};height:100%;background:#12B76A;border-radius:3px 0 0 3px"></div><div style="position:absolute;left:{{ t4.c2.tgt }};top:-6px;bottom:-6px;border-left:2px dashed #030303"></div></div>
+<div style="position:relative;height:22px;background:#EDEDED;border-radius:3px;margin-top:10px;cursor:help" data-tip-title="Renewable electricity progress" data-tip-meta="{{ t4.mixRen }} today vs {{ t4.c2.tgt }} target" data-tip="Green shows the share of electricity already generated from renewables. The dashed line marks Spain’s 2030 national target."><div style="width:{{ t4.mixRen }};height:100%;background:#12B76A;border-radius:3px 0 0 3px"></div><div style="position:absolute;left:{{ t4.c2.tgt }};top:-6px;bottom:-6px;border-left:2px dashed #030303"></div></div>
 <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span><strong class="clk" style="" onClick="{{ t4.pf.F015 }}">{{ t4.mixRen }}</strong> in {{ t4.mixYr }} <button class="srcl" onClick="{{ sr.S38 }}">REE</button></span><span>Target <strong class="clk" style="" onClick="{{ t4.pf.F037 }}">{{ t4.c2.tgt }}</strong> by {{ t4.c2.tgtYr }} <button class="srcl" onClick="{{ sr.S69 }}">PNIEC</button></span></div>
 </div>
 <div>
 <div class="lbl" style="margin-top:2px">Installed capacity, end 2025<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Total size of power plants, in gigawatts. Self-consumption (rooftop) included.</span></details></div>
 <div style="display:flex;height:22px;border-radius:3px;overflow:hidden;margin-top:8px">
-<sc-for list="{{ t4.inst }}" as="i" hint-placeholder-count="5"><div class="clk" title="{{ i.t }}" style="width:{{ i.w }};background:{{ i.c }}" onClick="{{ i.open }}"></div></sc-for></div>
+<sc-for list="{{ t4.inst }}" as="i" hint-placeholder-count="5"><div class="clk" style="width:{{ i.w }};background:{{ i.c }}" onClick="{{ i.open }}" data-tip-title="{{ i.k }}" data-tip-meta="{{ i.t }}" data-tip="Share of Spain’s total installed power-plant capacity." data-tip-action="Click for source proof"></div></sc-for></div>
 <div style="margin-top:6px;line-height:1.9"><sc-for list="{{ t4.inst }}" as="i" hint-placeholder-count="5"><span class="leg"><span class="sw" style="background:{{ i.c }}"></span><span class="clk" style="" onClick="{{ i.open }}">{{ i.leg }}</span></span></sc-for></div>
 <div style="font-size:12px;color:#3A3A3F"><strong class="clk" style="" onClick="{{ t4.pf.F038 }}">{{ t4.instT.incl }}</strong> (<span class="clk" style="" onClick="{{ t4.pf.F017 }}">{{ t4.instT.excl }}</span> without self-consumption) · storage <span class="clk" style="" onClick="{{ t4.pf.F018 }}">{{ t4.instT.stor }}</span> · +<span class="clk" style="" onClick="{{ t4.pf.F040 }}">{{ t4.instT.add }}</span> of wind and solar in {{ t4.instT.yr }} <button class="srcl" onClick="{{ sr.S38 }}">REE</button></div>
 </div>
@@ -235,7 +235,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="lbl" style="margin-top:2px">Day-ahead (wholesale) price, €/MWh<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The price on the daily power market. Data centres usually pay this plus network charges and taxes, unless they hedge with a PPA.</span></details></div>
 <div class="tog" role="group" aria-label="Price view"><sc-for list="{{ pviews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.pick }}" style="background:{{ v.bg }};color:{{ v.fg }}">{{ v.name }}</button></sc-for></div></div>
 <div style="display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:12px;border-bottom:1px solid #D0D0D0;padding:0 4px">
-<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span class="clk mono num" style="font-size:11px;margin-bottom:3px" onClick="{{ b.open }}">{{ b.v }}</span><div title="{{ b.t }}" style="width:70%;height:{{ b.h }};background:{{ b.c }};border:{{ b.bd }};box-sizing:border-box;border-radius:2px 2px 0 0"></div></div></sc-for>
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span class="clk mono num" style="font-size:11px;margin-bottom:3px" onClick="{{ b.open }}">{{ b.v }}</span><div class="clk" onClick="{{ b.open }}" style="width:70%;height:{{ b.h }};background:{{ b.c }};border:{{ b.bd }};box-sizing:border-box;border-radius:2px 2px 0 0" data-tip-title="{{ b.l }} wholesale power price" data-tip-meta="€{{ b.v }} / MWh" data-tip="Average day-ahead market electricity price in Spain before grid fees and taxes." data-tip-action="Click for source proof"></div></div></sc-for>
 </div>
 <div style="display:flex;gap:10px;padding:4px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><span class="mono" style="flex:1;text-align:center;font-size:11px;color:#626266">{{ b.l }}</span></sc-for></div>
 <div style="font-size:12px;color:#626266;margin-top:4px">{{ pnote }}</div>
@@ -247,13 +247,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div class="lbl" style="margin-top:2px">Corporate PPA prices, €/MWh<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Long-term contract prices offered by wind and solar farms. Solar is cheapest but only produces in daylight; adding batteries (hybrid) costs more but covers more hours.</span></details></div>
 <div style="position:relative;height:70px;margin-top:10px">
 <div style="position:absolute;left:0;right:0;top:34px;border-top:1px solid #D0D0D0"></div>
-<sc-for list="{{ t4.ppa }}" as="p" hint-placeholder-count="3"><div style="position:absolute;left:{{ p.left }};top:24px;text-align:center;transform:translateX(-50%)"><div style="width:18px;height:18px;border-radius:50%;background:{{ p.col }};margin:0 auto;border:{{ p.bd }};box-sizing:border-box"></div><div class="clk mono" style="font-size:11px" onClick="{{ p.open }}">{{ p.lab }}</div></div></sc-for>
+<sc-for list="{{ t4.ppa }}" as="p" hint-placeholder-count="3"><div style="position:absolute;left:{{ p.left }};top:24px;text-align:center;transform:translateX(-50%)"><div class="clk" onClick="{{ p.open }}" style="width:18px;height:18px;border-radius:50%;background:{{ p.col }};margin:0 auto;border:{{ p.bd }};box-sizing:border-box" data-tip-title="Corporate PPA · {{ p.lab }}" data-tip="Long-term clean-power contract price offered to large buyers in Spain." data-tip-action="Click for source proof"></div><div class="clk mono" style="font-size:11px" onClick="{{ p.open }}">{{ p.lab }}</div></div></sc-for>
 </div>
 <div style="font-size:12px;color:#626266">Solar: Spain, {{ t4.ppaT.q }} <button class="srcl" onClick="{{ sr.S48 }}">LevelTen</button> · Hybrid and wind derived from the European premiums (+{{ t4.ppaT.prem }}% over solar, −{{ t4.ppaT.disc }}% under wind) <button class="srcl" onClick="{{ sr.S49 }}">LevelTen</button> <span class="chip ill">Derived</span></div>
 </div>
 <div>
 <div class="lbl" style="margin-top:2px">Spain vs neighbours, 2025 average<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Day-ahead price averages for 2025. Lower power prices are one reason operators look at Spain.</span></details></div>
-<sc-for list="{{ t4.cty }}" as="c" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px"><span style="width:70px">{{ c.n }}</span><div style="flex:1;background:#F4F4F4;height:14px"><div style="width:{{ c.w }};height:100%;background:{{ c.c }}"></div></div><span class="clk mono num" style="width:50px;text-align:right" onClick="{{ c.open }}">{{ c.t }}</span></div></sc-for>
+<sc-for list="{{ t4.cty }}" as="c" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px"><span style="width:70px">{{ c.n }}</span><div style="flex:1;background:#F4F4F4;height:14px;cursor:pointer" onClick="{{ c.open }}" data-tip-title="{{ c.n }} wholesale power price" data-tip-meta="{{ c.t }} / MWh (2025 avg)" data-tip="Comparison of average wholesale electricity cost across neighbouring European markets." data-tip-action="Click for source proof"><div style="width:{{ c.w }};height:100%;background:{{ c.c }}"></div></div><span class="clk mono num" style="width:50px;text-align:right" onClick="{{ c.open }}">{{ c.t }}</span></div></sc-for>
 <div style="font-size:12px;color:#626266;margin-top:4px">€/MWh · <button class="srcl" onClick="{{ sr.S46 }}">CNMC</button> · {{ t4.pxf.PRICEADD }}</div>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -294,7 +294,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="lbl" style="margin-top:2px">Connection queue: from permit to power<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How much demand has asked for, been granted and is actually connected to the high-voltage grid.</span></details></div>
 <div class="tog" role="group" aria-label="Queue view"><sc-for list="{{ fviews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.pick }}" style="background:{{ v.bg }};color:{{ v.fg }}">{{ v.name }}</button></sc-for></div></div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-<sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px"><span>{{ f.n }}</span><div style="background:#F4F4F4;height:22px;border-radius:2px"><div style="width:{{ f.w }};height:100%;background:{{ f.c }};border-radius:2px;border:{{ f.bd }};box-sizing:border-box"></div></div><span class="clk mono num" style="text-align:right;font-weight:700" onClick="{{ f.open }}">{{ f.v }}</span></div></sc-for>
+<sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px"><span>{{ f.n }}</span><div style="background:#F4F4F4;height:22px;border-radius:2px;cursor:pointer" onClick="{{ f.open }}" data-tip-title="{{ f.n }}" data-tip-meta="{{ f.v }}" data-tip="Step in Spain’s high-voltage grid connection funnel from initial request to live power." data-tip-action="Click for source proof"><div style="width:{{ f.w }};height:100%;background:{{ f.c }};border-radius:2px;border:{{ f.bd }};box-sizing:border-box"></div></div><span class="clk mono num" style="text-align:right;font-weight:700" onClick="{{ f.open }}">{{ f.v }}</span></div></sc-for>
 </div>
 <div style="font-size:12px;color:#626266;margin-top:8px">{{ fnote }}</div>
 <div style="font-size:12px;color:#626266;margin-top:2px"><button class="srcl" onClick="{{ sr.S40 }}">REE data</button> · <button class="srcl" onClick="{{ sr.S39 }}">REE Feb 2026</button> · <button class="srcl" onClick="{{ sr.S37 }}">Grid plan split</button> · <button class="srcl" onClick="{{ sr.S52 }}">REE chair</button></div>
@@ -319,14 +319,14 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;align-items:flex-start">
 <svg viewBox="-12 -12 500 410" width="480" style="max-width:100%;flex:0 0 auto" role="img" aria-label="Map of grid nodes">
 <polygon points="3.8,29.6 49.6,5.0 163.8,9.9 240.0,19.7 285.8,19.7 354.2,54.1 411.4,64.0 476.2,73.9 472.3,98.4 392.3,137.9 365.8,167.4 342.9,211.7 361.9,246.1 331.4,275.7 316.2,305.3 278.1,349.6 186.7,349.6 141.0,384.0 110.4,344.6 72.3,325.0 68.6,261.0 87.7,211.7 91.4,177.3 95.2,137.9 118.1,108.3 87.7,93.6 41.9,88.6 15.2,93.6" fill="#F7F7F7" stroke="#B8B8BC"/>
-<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><g onClick="{{ n.pick }}" style="cursor:pointer;opacity:{{ n.op }}"><circle cx="{{ n.x }}" cy="{{ n.y }}" r="9" fill="{{ n.col }}" stroke="#FFFFFF" stroke-width="2"></circle></g></sc-for>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><g onClick="{{ n.pick }}" style="cursor:pointer;opacity:{{ n.op }}" data-tip-title="{{ n.name }}" data-tip-meta="{{ n.kv }} kV · {{ n.mw }} MW · {{ n.stLabel }}" data-tip="{{ n.tip }}" data-tip-action="Click for substation details"><circle cx="{{ n.x }}" cy="{{ n.y }}" r="9" fill="{{ n.col }}" stroke="#FFFFFF" stroke-width="2"></circle></g></sc-for>
 <text x="243" y="79" font-size="11" fill="#3A3A3F" pointer-events="none">V. Gállego</text><text x="443" y="125" font-size="11" fill="#3A3A3F" pointer-events="none">Z. Franca</text><text x="398" y="114" font-size="11" fill="#3A3A3F" pointer-events="none">Francolí</text><text x="318" y="154" font-size="11" fill="#3A3A3F" pointer-events="none">Vandellós</text><text x="239" y="168" font-size="11" fill="#3A3A3F" pointer-events="none">Anchuelo</text><text x="197" y="334" font-size="11" fill="#3A3A3F" pointer-events="none">Archidona</text><text x="51" y="330" font-size="11" fill="#3A3A3F" pointer-events="none">Santiponce</text><text x="71" y="206" font-size="11" fill="#3A3A3F" pointer-events="none">Trujillo</text><text x="268" y="115" font-size="11" fill="#3A3A3F" pointer-events="none">Peñaflor</text><text x="131" y="155" font-size="11" fill="#3A3A3F" pointer-events="none">Sanchinarro</text><text x="175" y="197" font-size="11" fill="#3A3A3F" pointer-events="none">Calera</text><text x="100" y="246" font-size="11" fill="#3A3A3F" pointer-events="none">Badajoz</text>
 </svg>
 <div style="flex:1 1 380px;min-width:0">
 <div style="line-height:2"><span class="leg"><span class="sw" style="background:#F79009;border-radius:50%"></span>Reserved for tender</span><span class="leg"><span class="sw" style="background:#B42318;border-radius:50%"></span>Suspended or refused</span><span class="leg"><span class="sw" style="background:#12B76A;border-radius:50%"></span>Granted to a data centre</span></div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px">
 <thead><tr style="text-align:left;background:#F7F7F7"><th style="padding:6px">Node</th><th style="padding:6px">kV</th><th style="padding:6px">Region</th><th style="padding:6px">Status</th><th style="padding:6px;text-align:right">MW asked</th></tr></thead>
-<tbody><sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><tr onClick="{{ n.pick }}" style="border-top:1px solid #EDEDED;cursor:pointer;opacity:{{ n.op }}"><td style="padding:5px 6px;font-weight:600">{{ n.name }}</td><td class="mono" style="padding:5px 6px">{{ n.kv }}</td><td style="padding:5px 6px">{{ n.reg }}</td><td style="padding:5px 6px"><span style="color:{{ n.col }};font-weight:600">● {{ n.stLabel }}</span></td><td class="mono" style="padding:5px 6px;text-align:right">{{ n.mw }}</td></tr></sc-for></tbody>
+<tbody><sc-for list="{{ nodes }}" as="n" hint-placeholder-count="12"><tr onClick="{{ n.pick }}" style="border-top:1px solid #EDEDED;cursor:pointer;opacity:{{ n.op }}" data-tip-title="{{ n.name }}" data-tip-meta="{{ n.kv }} kV · {{ n.mw }} MW · {{ n.stLabel }}" data-tip="{{ n.tip }}" data-tip-action="Click for substation details"><td style="padding:5px 6px;font-weight:600">{{ n.name }}</td><td class="mono" style="padding:5px 6px">{{ n.kv }}</td><td style="padding:5px 6px">{{ n.reg }}</td><td style="padding:5px 6px"><span style="color:{{ n.col }};font-weight:600">● {{ n.stLabel }}</span></td><td class="mono" style="padding:5px 6px;text-align:right">{{ n.mw }}</td></tr></sc-for></tbody>
 </table>
 <div style="font-size:12px;margin-top:10px;background:#FEF3F2;border-radius:4px;padding:10px">{{ t4.px.ZERO.a }}<strong class="clk" style="" onClick="{{ t4.pf.F046 }}">{{ t4.nodesPct.z }}% of transmission nodes</strong>{{ t4.px.ZERO.b }}<button class="srcl" onClick="{{ sr.S42 }}">CNMC</button>{{ t4.px.ZERO.c }}<span class="clk" style="" onClick="{{ t4.pf.F047 }}">{{ t4.nodesPct.f }}%</span>{{ t4.px.ZERO.d }}{{ t4.nodesPct.when }}{{ t4.px.ZERO.e }}<button class="srcl" onClick="{{ sr.S39 }}">REE</button>{{ t4.px.ZERO.f }}</div>
 <div style="font-size:12px;color:#626266;margin-top:6px">{{ t4.px.TENDER.a }}<button class="srcl" onClick="{{ sr.S45 }}">REE list</button>{{ t4.px.TENDER.b }}<span class="clk" style="" onClick="{{ t4.pf.F031 }}">{{ t4.tnd.mw }} MW</span>{{ t4.px.TENDER.c }}<span class="clk" style="" onClick="{{ t4.pf.F048 }}">{{ t4.tnd.nodes }} nodes</span>{{ t4.px.TENDER.d }}<button class="srcl" onClick="{{ sr.S44 }}">MITECO</button>{{ t4.px.TENDER.e }}<button class="srcl" onClick="{{ sr.S43 }}">Open the CNMC capacity map</button>{{ t4.px.TENDER.f }}<a href="{{ t4.sheetGrid }}" target="_blank" rel="noopener">GridNodes tab ↗</a>{{ t4.px.TENDER.g }}</div>
@@ -340,7 +340,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div><div class="clk num" style="font-size:22px;font-weight:700" onClick="{{ t4.pf.F033 }}">{{ t4.gp.served }}</div><div class="mono" style="font-size:11px;color:#626266">new demand served · <span class="clk" style="" onClick="{{ t4.pf.F052 }}">{{ t4.gp.pct }}</span> of what was requested <button class="srcl" onClick="{{ sr.S37 }}">EE</button></div></div>
 <div><div class="clk num" style="font-size:22px;font-weight:700" onClick="{{ t4.pf.F050 }}">{{ t4.gp.km }}</div><div class="mono" style="font-size:11px;color:#626266">new lines · <span class="clk" style="" onClick="{{ t4.pf.F051 }}">{{ t4.gp.bays }}</span> <button class="srcl" onClick="{{ sr.S64 }}">Moncloa</button></div></div>
 </div>
-<div style="display:flex;border-radius:3px;overflow:hidden"><sc-for list="{{ t4.gp.bar }}" as="g" hint-placeholder-count="7"><div class="clk" title="{{ g.t }}" style="width:{{ g.w }};background:{{ g.c }};height:28px;{{ g.ol }}" onClick="{{ g.open }}"></div></sc-for></div><div style="margin-top:8px;line-height:1.9"><sc-for list="{{ t4.gp.bar }}" as="g" hint-placeholder-count="7"><span class="leg"><span class="sw" style="background:{{ g.c }}"></span>{{ g.k }} <span class="clk mono" style="" onClick="{{ g.open }}">{{ g.v }}</span></span></sc-for></div>
+<div style="display:flex;border-radius:3px;overflow:hidden"><sc-for list="{{ t4.gp.bar }}" as="g" hint-placeholder-count="7"><div class="clk" style="width:{{ g.w }};background:{{ g.c }};height:28px;{{ g.ol }}" onClick="{{ g.open }}" data-tip-title="2030 grid plan · {{ g.k }}" data-tip-meta="{{ g.v }}" data-tip="New transmission grid capacity earmarked for this sector under Spain’s 2030 plan." data-tip-action="Click for source proof"></div></sc-for></div><div style="margin-top:8px;line-height:1.9"><sc-for list="{{ t4.gp.bar }}" as="g" hint-placeholder-count="7"><span class="leg"><span class="sw" style="background:{{ g.c }}"></span>{{ g.k }} <span class="clk mono" style="" onClick="{{ g.open }}">{{ g.v }}</span></span></sc-for></div>
 <div style="font-size:12px;color:#626266">GW of new demand by use <button class="srcl" onClick="{{ sr.S37 }}">Energía Estratégica</button> · plan text <button class="srcl" onClick="{{ sr.S35 }}">BOE</button></div>
 </div>
 
@@ -406,7 +406,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section id="s47" class="card sx" aria-label="What this means for Ethos" style="background:#030303;color:#FFFFFF;border-color:#030303">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 class="sec" style="color:#FFFFFF">What this means for Ethos</h2><span class="mono" style="font-size:11px;color:#B8B8BC">Judgement, not data · {{ t4.ethos.day }}</span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px">
-<div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH1.a }}{{ t4.rc.pue }}{{ t4.px.ETH1.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH1.c }}</div><a href="#" style="color:#7FA7EC;font-size:12px">Opportunities in Tab 13 →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH2.a }}{{ t4.rc.wue }}{{ t4.px.ETH2.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH2.c }}</div><a href="#" style="color:#7FA7EC;font-size:12px">Opportunities in Tab 13 →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH3.a }}{{ t4.rc.hr }}{{ t4.px.ETH3.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH3.c }}</div><a href="#" style="color:#7FA7EC;font-size:12px">Opportunities in Tab 13 →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH4.a }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH4.b }}</div><a href="#" style="color:#7FA7EC;font-size:12px">Opportunities in Tab 13 →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH5.a }}{{ t4.ren.r08 }}{{ t4.px.ETH5.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH5.c }}{{ t4.ethos.gw }}{{ t4.px.ETH5.d }}</div><a href="#" style="color:#7FA7EC;font-size:12px">Opportunities in Tab 13 →</a></div>
+<div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH1.a }}{{ t4.rc.pue }}{{ t4.px.ETH1.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH1.c }}</div><a href="pipeline.html" style="color:#7FA7EC;font-size:12px">See relevant projects in Pipeline →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH2.a }}{{ t4.rc.wue }}{{ t4.px.ETH2.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH2.c }}</div><a href="pipeline.html" style="color:#7FA7EC;font-size:12px">See relevant projects in Pipeline →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH3.a }}{{ t4.rc.hr }}{{ t4.px.ETH3.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH3.c }}</div><a href="pipeline.html" style="color:#7FA7EC;font-size:12px">See relevant projects in Pipeline →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH4.a }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH4.b }}</div><a href="pipeline.html" style="color:#7FA7EC;font-size:12px">See relevant projects in Pipeline →</a></div><div style="border:1px solid #3A3A3F;border-radius:6px;padding:12px"><div class="mono" style="font-size:11px;color:#B8B8BC">{{ t4.px.ETH5.a }}{{ t4.ren.r08 }}{{ t4.px.ETH5.b }}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{ t4.px.ETH5.c }}{{ t4.ethos.gw }}{{ t4.px.ETH5.d }}</div><a href="pipeline.html" style="color:#7FA7EC;font-size:12px">See relevant projects in Pipeline →</a></div>
 </div>
 </section>
 
@@ -419,7 +419,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </div>
 <sc-if value="{{ inspOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex">
+<div style="position:fixed;top:0;right:0;bottom:0;z-index:85;display:flex">
 <dc-import name="Inspector" target="{{ target }}" data="{{ inspD }}" on-close="{{ closeInsp }}" hint-size="440px,100%"></dc-import>
 </div>
 </sc-if></script>
@@ -678,16 +678,18 @@ class Component extends DCLogic {
   anchor(e){ try { const ev = (e && e.nativeEvent) || e; let el = ev && (ev.target || ev.currentTarget); if (el && el.nodeType === 3) el = el.parentElement; return (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null; } catch (x) { return null; } }
   pop(e, sel, yk, xk, extra){
     const r = this.anchor(e), vw = window.innerWidth || 1440, vh = window.innerHeight || 900;
+    const TOP = vw >= 1100 ? 76 : 12;
     const st = Object.assign({}, extra);
-    st[yk] = r ? Math.round(Math.max(8, Math.min(r.bottom + 6, vh - 80))) : 16;
-    st[xk] = r ? Math.round(Math.max(8, Math.min(r.left, vw - 400))) : Math.max(8, vw - 480);
+    st[yk] = r ? Math.round(Math.max(TOP, Math.min(r.bottom + 6, vh - 80))) : TOP;
+    st[xk] = r ? Math.round(Math.max(12, Math.min(r.left, vw - 400))) : Math.max(12, vw - 480);
     this.setState(st);
     if (!r) return;
     setTimeout(() => { try {
       const c = document.querySelector(sel); if (!c) return;
       const h = c.offsetHeight, w = c.offsetWidth;
-      const top = (r.bottom + 6 + h <= vh - 8) ? r.bottom + 6 : ((r.top - 6 - h >= 8) ? r.top - 6 - h : Math.max(8, vh - 8 - h));
-      const left = Math.max(8, Math.min(r.left, vw - w - 8));
+      let top = (r.bottom + 6 + h <= vh - 12) ? r.bottom + 6 : ((r.top - 6 - h >= TOP) ? r.top - 6 - h : Math.max(TOP, vh - 12 - h));
+      if (top < TOP) top = TOP;
+      const left = Math.max(12, Math.min(r.left, vw - w - 12));
       const s = {}; s[yk] = Math.round(top); s[xk] = Math.round(left); this.setState(s);
     } catch (x) {} }, 40);
   }
@@ -702,7 +704,7 @@ class Component extends DCLogic {
     const k = this.state.src, x = k ? SR[k] : SR.S01;
     const lc = x[6].indexOf('Working')===0 ? '#12B76A' : (x[6].indexOf('No URL')===0 ? '#B42318' : '#D0D0D0');
     o.sr = sr; o.srcOpen = !!k; o.closeSrc = () => this.setState({ src:null }); o.goSrc = () => { try { window.localStorage.setItem('mi_src', k || ''); } catch (x) {} };
-    o.scard = { id:k || 'S01', title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 16) + 'px', x:(this.state.srcX || 8) + 'px' };
+    o.scard = { id:k || 'S01', title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 76) + 'px', x:(this.state.srcX || 24) + 'px' };
     return o;
   }
   renderVals() {
@@ -725,9 +727,9 @@ class Component extends DCLogic {
     const L = [['all','All'],['tender','Tender'],['blocked','Blocked'],['granted','Granted']];
     const layers = L.map(l => Object.assign({ name:l[1], n: l[0]==='all' ? N.length : N.filter(n => grp[n[4]]===l[0]).length, pick: () => this.setState({ layer:l[0] }) }, tg(S.layer,l[0])));
     const LBL = { 'Villanueva de Gállego':'V. Gállego','Badajoz (Nostrum Evergreen)':'Badajoz','Calera y Chozas':'Calera','Zona Franca':'Z. Franca' };
-    const nodes = N.map((n,i) => { const on = S.layer==='all' || grp[n[4]]===S.layer; return { name:n[0], short: LBL[n[0]] || n[0], kv:n[1], reg:n[2], stLabel:ST[n[4]][0], col:ST[n[4]][1], mw:n[5], x:n[9], y:n[10], lx:n[9]+12, ly:n[10]+4, op: on ? 1 : 0.15, pick: (e) => this.pop(e, '.ncard', 'nodeY', 'nodeX', { node:i }) }; });
+    const nodes = N.map((n,i) => { const on = S.layer==='all' || grp[n[4]]===S.layer; const tip = n[2] + (n[6] ? ' — ' + String(n[6]).slice(0, 120) : ''); return { name:n[0], short: LBL[n[0]] || n[0], kv:n[1], reg:n[2], stLabel:ST[n[4]][0], col:ST[n[4]][1], mw:n[5], tip, x:n[9], y:n[10], lx:n[9]+12, ly:n[10]+4, op: on ? 1 : 0.15, pick: (e) => this.pop(e, '.ncard', 'nodeY', 'nodeX', { node:i }) }; });
     const nn = (S.node===null ? N[0] : N[S.node]) || N[0];
-    const nd = { name:nn[0], kv:nn[1], reg:nn[2], op:nn[3], stLabel:ST[nn[4]][0], col:ST[nn[4]][1], mw:nn[5], note:nn[6], sid:nn[7], chk:this.dayTxt(nn[12]), proof: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind:'record', tab:'GridNodes', id:nn[11] } }); }, hasP: !!nn[8], y:(S.nodeY||16)+'px', x:(S.nodeX||8)+'px' };
+    const nd = { name:nn[0], kv:nn[1], reg:nn[2], op:nn[3], stLabel:ST[nn[4]][0], col:ST[nn[4]][1], mw:nn[5], note:nn[6], sid:nn[7], chk:this.dayTxt(nn[12]), proof: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind:'record', tab:'GridNodes', id:nn[11] } }); }, hasP: !!nn[8], y:(S.nodeY||76)+'px', x:(S.nodeX||24)+'px' };
     const num = (e) => parseFloat(e && e.target ? e.target.value : e);
     const rc = T.rc, inScope = S.mw >= (this.num(rc.scope) || 0), tPue = this.num(rc.pue), tWue = this.num(rc.wue), tRen = this.num(rc.ren), tHr = S.srap ? this.num(rc.flexP1) : this.num(rc.hr);
     const res = [

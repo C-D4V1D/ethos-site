@@ -381,8 +381,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
   constructor(p){ super(p);
-    let savedW = []; try { savedW = JSON.parse(window.localStorage.getItem('mi_watch') || '[]'); if (!Array.isArray(savedW)) savedW = []; } catch (x) {}
-    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, target:null };
+    let savedW = [], savedH = []; try { savedW = JSON.parse(window.localStorage.getItem('mi_watch') || '[]'); if (!Array.isArray(savedW)) savedW = []; } catch (x) {} try { savedH = JSON.parse(window.localStorage.getItem('mi_watch_hide') || '[]'); if (!Array.isArray(savedH)) savedH = []; } catch (x) {}
+    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, watchHide:savedH, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, target:null };
     this.applyGo('Pipeline');
     try {
       const sp = new URLSearchParams(window.location.search || '');
@@ -864,7 +864,7 @@ class Component extends DCLogic {
     const k = this.state.src, x = k ? SR[k] : SR.S01;
     const lc = x[6].indexOf('Working')===0 ? '#12B76A' : (x[6].indexOf('No URL')===0 ? '#B42318' : '#D0D0D0');
     o.sr = sr; o.srcOpen = !!k; o.closeSrc = () => this.setState({ src:null }); o.goSrc = () => { try { window.localStorage.setItem('mi_src', k || ''); } catch (x) {} };
-    o.scard = { id:k || 'S01', title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 16) + 'px', x:(this.state.srcX || 8) + 'px' };
+    o.scard = { id:k || 'S01', title:x[0], pub:x[1], type:x[2], tier:x[3], url:x[4], hasU:!!x[4], noU:!x[4], date:x[5], ls:x[6], lc, used:x[7].map(u => ({ f:u[0], w:u[1] })), note:x[8], hasNote:!!x[8], y:(this.state.srcY || 76) + 'px', x:(this.state.srcX || 24) + 'px' };
     return o;
   }
   renderVals() {
@@ -876,7 +876,7 @@ class Component extends DCLogic {
     const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
     all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; });
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
-    const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))], slip = VW.slip;
+    const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip;
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const V = [['all','All projects',all.length,p=>true],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
     const cur = V.find(v => v[0]===S.view) || V[0];
@@ -948,10 +948,11 @@ class Component extends DCLogic {
     }).filter(Boolean);
     const inWatch = watch.indexOf(c.id) >= 0, inCmp = cmpIds.indexOf(c.id) >= 0;
     const toggleWatch = () => {
-      const curW = (this.state.watchUser || []).slice();
-      const next = curW.indexOf(c.id) >= 0 ? curW.filter(x => x !== c.id) : curW.concat([c.id]);
-      try { window.localStorage.setItem('mi_watch', JSON.stringify(next)); } catch (x) {}
-      this.setState({ watchUser: next });
+      let curW = (this.state.watchUser || []).slice(), curH = (this.state.watchHide || []).slice();
+      if (inWatch) { curW = curW.filter(x => x !== c.id); if (VW.watch.indexOf(c.id) >= 0 && curH.indexOf(c.id) < 0) curH.push(c.id); }
+      else { if (curW.indexOf(c.id) < 0) curW.push(c.id); curH = curH.filter(x => x !== c.id); }
+      try { window.localStorage.setItem('mi_watch', JSON.stringify(curW)); window.localStorage.setItem('mi_watch_hide', JSON.stringify(curH)); } catch (x) {}
+      this.setState({ watchUser: curW, watchHide: curH });
     };
     const toggleCmpCard = () => {
       const curC = (this.state.cmp || []).slice();

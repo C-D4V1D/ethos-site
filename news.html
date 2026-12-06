@@ -64,10 +64,10 @@ nav.rt a em{font:10px 'Space Mono',monospace;color:#6E6E74;border:1px solid #303
 .day-hd::after{content:"";flex:1;height:1px;background:#DCDCE0}
 
 .ncards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ncard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;position:relative}
-.ncard:hover{border-color:#C6B0EE;box-shadow:0 4px 16px rgba(15,15,20,.05)}
-.ncard.pinned{border-color:var(--brand);box-shadow:0 2px 12px rgba(146,68,230,.10)}
-.ncard.flash{outline:2px solid var(--brand);box-shadow:0 0 0 4px rgba(146,68,230,.2)}
+.news-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;position:relative}
+.news-card:hover{border-color:#C6B0EE;box-shadow:0 4px 16px rgba(15,15,20,.05)}
+.news-card.pinned{border-color:var(--brand);box-shadow:0 2px 12px rgba(146,68,230,.10)}
+.news-card.flash{outline:2px solid var(--brand);box-shadow:0 0 0 4px rgba(146,68,230,.2)}
 .ntag-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .imp{font:700 10.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
 .imp.high{background:var(--brand);color:#fff}
@@ -75,8 +75,8 @@ nav.rt a em{font:10px 'Space Mono',monospace;color:#6E6E74;border:1px solid #303
 .pin-b{font:700 10px 'Space Mono',monospace;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:#030303;color:#fff}
 .meta-pill{font:500 11.5px inherit;padding:2px 8px;border-radius:99px;border:1px solid #E2E2E6;background:#FAFAFC;color:var(--ink2);cursor:pointer}
 .meta-pill:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--tint)}
-.ncard h3{margin:0;font-size:18px;line-height:1.28;letter-spacing:-.015em;color:var(--ink)}
-.ncard .sum{margin:0;font-size:14.2px;line-height:1.55;color:#2E2E34}
+.news-card h3{margin:0;font-size:18px;line-height:1.28;letter-spacing:-.015em;color:var(--ink)}
+.news-card .sum{margin:0;font-size:14.2px;line-height:1.55;color:#2E2E34}
 .why-box{background:#F8F5FF;border-left:3px solid var(--brand);border-radius:0 6px 6px 0;padding:9px 12px;font-size:13.5px;line-height:1.45;color:#231438}
 .why-box b{font:700 10.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-ink);display:block;margin-bottom:2px}
 .srv-row{display:flex;gap:5px;flex-wrap:wrap}
@@ -336,7 +336,7 @@ footer.nf{margin:40px 0 32px;padding-top:18px;border-top:1px solid #DCDCE0;displ
           var isHi = (it.Impact || '') === 'High';
           var isPin = String(it.Status || '').toLowerCase() === 'pinned';
           var srvs = String(it['Ethos service'] || '').split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean);
-          html += '<article class="ncard' + (isPin ? ' pinned' : '') + (S.id && S.id === it['News ID'] ? ' flash' : '') + '" id="' + esc(it['News ID']) + '">' +
+          html += '<article class="news-card' + (isPin ? ' pinned' : '') + (S.id && S.id === it['News ID'] ? ' flash' : '') + '" id="' + esc(it['News ID']) + '">' +
             '<div class="ntag-row">' +
               (isPin ? '<span class="pin-b">Pinned</span>' : '') +
               '<span class="imp ' + (isHi ? 'high' : 'med') + '">' + esc(it.Impact || 'High') + '</span>' +

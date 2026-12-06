@@ -1,6 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethos · Market intelligence · Home</title>
-<link rel="icon" href="/assets/ethos-symbol.svg" type="image/svg+xml">
+<title>Ethos MI · Market Intelligence</title>
+<meta name="theme-color" content="#030303">
+<link rel="icon" href="/assets/favicon.svg?v=20261206c" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=20261206c" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
 @font-face{font-family:'Hanken Grotesk';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
 @font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
@@ -25,7 +28,7 @@ header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
 .rt a{white-space:nowrap;display:flex;align-items:center;gap:7px;padding:3px 16px 0;color:#B8B8BC;font-size:14.5px;font-weight:500;border-bottom:3px solid transparent}
 .rt a:hover{color:#fff}.rt a.later{color:#6E6E74;cursor:default}
 .rt em{font:normal 9.5px 'Space Mono',monospace;border:1px solid #3A3A3F;border-radius:99px;padding:1px 7px;color:#8A8A90}
-.mrt{display:none;background:#0C0C0D;border-top:1px solid #222;grid-template-columns:repeat(4,1fr)}
+.mrt{display:none;background:#0C0C0D;border-top:1px solid #222;grid-template-columns:repeat(5,1fr)}
 .mrt a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 2px 9px;font-size:13px;font-weight:500;color:#B8B8BC}
 .mrt a.later{color:#6E6E74}.mrt a em{font:normal 9px 'Space Mono',monospace;color:#8A8A90}
 /* hero */
@@ -189,12 +192,101 @@ footer{margin-top:40px;padding:18px 0 40px;border-top:1px solid var(--line);colo
  .rules{grid-template-columns:1fr 1fr;gap:8px}.ru{padding:14px}
  .endcta{padding:22px 18px;margin-top:48px}.endcta .btn{width:100%}
 }
+
+/* live EMEA news ticker */
+.ticker-bar{background:#0B0B0D;border-top:1px solid #1E1E24;border-bottom:1px solid #24242A;color:#E4E4E8;font-size:13px;overflow:hidden}
+.ticker-in{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:14px;height:42px}
+.tk-badge{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 10.5px 'Space Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:#1A1424;border:1px solid #4A2B7A;padding:4px 10px;border-radius:99px}
+.tk-dot{width:7px;height:7px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 3px rgba(18,183,106,.22);animation:ethosPulse 2.2s ease-in-out infinite}
+@keyframes ethosPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.88)}}
+.tk-vp{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+.tk-track{display:inline-flex;align-items:center;gap:0;white-space:nowrap;will-change:transform;animation:ethosTicker 56s linear infinite}
+.ticker-bar:hover .tk-track,.ticker-bar:focus-within .tk-track{animation-play-state:paused}
+@keyframes ethosTicker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tk-item{display:inline-flex;align-items:center;gap:8px;padding:0 20px;border:0;background:none;color:#E4E4E8;font:inherit;cursor:pointer;height:42px;transition:color .15s}
+.tk-item:hover{color:#fff}
+.tk-item:hover .tk-hl{text-decoration:underline;text-underline-offset:3px}
+.tk-c{font:700 10px 'Space Mono',monospace;padding:2px 6px;border-radius:3px;background:#241936;color:#D6C2FA;text-transform:uppercase;letter-spacing:.03em}
+.tk-hl{font-weight:500}
+.tk-pub{font:11px 'Space Mono',monospace;color:#8E8E96}
+.tk-sep{color:#4A4A52;user-select:none}
+.tk-all{flex:none;font:700 12px 'Space Mono',monospace;color:#CBB7F7;white-space:nowrap;padding:4px 0}
+.tk-all:hover{color:#fff;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){
+ .tk-dot{animation:none}
+ .tk-track{animation:none}
+ .tk-vp{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+ .tk-dup{display:none}
+}
+/* today's EMEA signals section */
+.sh-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sh-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sh-meta{font:11px 'Space Mono',monospace;color:var(--mute)}
+.nbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:7px;border:1px solid #D0D0D4;background:#fff;color:var(--ink);font:600 13px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.nbtn:hover{border-color:var(--brand);background:#FBF9FF}
+.nbtn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.nbtn.pri:hover{background:#241936;border-color:var(--brand)}
+.ngrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.22fr);gap:14px;align-items:stretch}
+.nlead{background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;border:1px solid #1E1E24}
+.nlead:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),#C8A5F5)}
+.nlead .ntags{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nbdg{display:inline-flex;align-items:center;gap:5px;font:700 10.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.nbdg.hi{background:#341B59;color:#DFCFFF;border:1px solid #5B3399}
+.nbdg.mh{background:#232329;color:#D4D4D8;border:1px solid #3A3A42}
+.nbdg.lt-hi{background:var(--tint);color:var(--brand-ink)}
+.nbdg.lt-mh{background:#EFEFF2;color:#3A3A3F}
+.nchip{font:11px 'Space Mono',monospace;padding:3px 8px;border-radius:4px;border:1px solid #35353C;color:#D4D4D8}
+.nlead h3{margin:0;font-size:25px;line-height:1.18;letter-spacing:-.02em}
+.nlead h3 button{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nlead h3 button:hover{color:#DFCFFF}
+.nlead .nsum{margin:0;color:#C9C9CE;font-size:15px;line-height:1.5}
+.nlead .nwhy{margin:0;padding:12px 14px;border-left:3px solid var(--brand);background:#15121C;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.45;color:#EDE5FC}
+.nlead .nwhy b{display:block;font:700 10.5px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#C8A5F5;margin-bottom:4px}
+.nlead .nft{margin-top:auto;padding-top:10px;border-top:1px solid #24242A;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:11.5px 'Space Mono',monospace;color:#9A9AA0}
+.nlead .nft a{color:#D6C2FA;font-weight:700}
+.nlead .nft a:hover{color:#fff;text-decoration:underline}
+.nlead .nft .qread{border:0;background:none;padding:0;color:#fff;font:700 12px 'Space Mono',monospace;cursor:pointer}
+.nlead .nft .qread:hover{color:#D6C2FA;text-decoration:underline}
+.nside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:9px;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,box-shadow .15s}
+.ncard:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,10,36,.06)}
+.ncard .ntags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ncard .nloc{font:11px 'Space Mono',monospace;color:var(--mute)}
+.ncard h4{margin:0;font-size:16.5px;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.ncard p{margin:0;font-size:13.5px;line-height:1.42;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.ncard .nft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #F0F0F2;font:11px 'Space Mono',monospace;color:var(--mute)}
+.ncard .nft .go{color:var(--brand-ink);font-weight:700}
+/* quick read modal */
+.nmod[hidden]{display:none}
+.nmod{position:fixed;inset:0;z-index:90;background:rgba(3,3,3,.64);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.nmod-box{background:#fff;color:var(--ink);border-radius:14px;max-width:680px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.32);border:1px solid var(--line)}
+.nmod-hd{background:var(--ink);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.nmod-hd h3{margin:8px 0 0;font-size:22px;line-height:1.22;letter-spacing:-.015em}
+.nmod-x{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid #3A3A3F;background:#141416;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.nmod-x:hover{border-color:var(--brand);color:#DFCFFF}
+.nmod-bd{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.nmod-meta{display:flex;gap:8px;flex-wrap:wrap;font:11px 'Space Mono',monospace;color:var(--mute)}
+.nmod-sum{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.nmod-why{padding:14px 16px;border-left:3px solid var(--brand);background:#F8F5FE;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.5;color:#271042}
+.nmod-why b{display:block;font:700 10.5px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:4px}
+.nmod-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:1020px){
+ .ngrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+ .ticker-in{padding:0 16px;gap:10px}
+ .tk-all{display:none}
+ .nside{grid-template-columns:minmax(0,1fr)}
+ .nlead{padding:20px 18px}
+ .nlead h3{font-size:21px}
+ .mrt a{font-size:12px}
+}
 </style><link rel="stylesheet" href="/assets/search.css"></head><body>
 <header><div class="wrap"><div class="hb">
 <a class="brand" href="/" aria-label="Ethos market intelligence, home"><svg class="sym" viewBox="0 0 36 36" fill="none"><path d="M35.1697 21.0228C33.7405 29.5124 26.4025 36 17.5858 36C8.76913 36 1.43311 29.5144 0.0019826 21.0228H6.34097C7.66704 26.0366 12.2042 29.7403 17.5839 29.7403C22.9635 29.7403 27.5026 26.0366 28.8267 21.0228H35.1657H35.1697ZM6.34295 14.9772C7.66903 9.96345 12.2062 6.25965 17.5858 6.25965C22.9655 6.25965 27.5046 9.96345 28.8287 14.9772H35.1677C33.7386 6.48764 26.4006 0 17.5839 0C8.76715 0 1.43113 6.48564 0 14.9772H6.33899H6.34295Z" fill="#fff"/></svg><svg class="word" viewBox="0 0 153 35"><path d="M0 .577h22.252v6.294H7.466v7.207h13.687v6.054H7.466v7.207h14.786v6.294H0zm34.803 6.294h-9.475V.577h26.606v6.294h-9.426v26.76h-7.705zm41.235 13.261h-13.4v13.501h-7.706V.577h7.706v13.501h13.4V.577h7.705v33.054h-7.705V20.13zm11.373-3.028C87.411 6.534 94.35 0 103.921 0c9.57 0 16.509 6.534 16.509 17.104s-6.891 17.104-16.509 17.104-16.51-6.534-16.51-17.104m25.123 0c0-6.486-3.206-10.906-8.613-10.906-5.408 0-8.615 4.42-8.615 10.906s3.253 10.906 8.615 10.906c5.361 0 8.613-4.42 8.613-10.906m10.21 5.575 7.945-.817c.526 4.564 3.732 6.631 7.705 6.631 3.493 0 6.03-1.586 6.03-4.18 0-2.162-1.676-3.074-5.025-3.795l-4.306-.913c-7.322-1.538-11.198-4.468-11.198-9.704 0-5.718 5.503-9.897 13.735-9.897s13.496 4.324 14.262 10.185l-8.136.817c-.336-3.362-2.823-5.285-6.222-5.285s-5.311 1.634-5.311 3.699 1.771 2.788 5.694 3.603l4.307.913c6.077 1.298 10.527 3.795 10.527 9.464 0 6.775-6.412 10.81-14.594 10.81s-14.454-3.458-15.409-11.531z" fill="#fff"/></svg><span class="sep"></span><span class="sub">market intelligence</span></a>
-<nav class="rt" aria-label="Main"><a href="/countries/">Countries</a><a class="later" aria-disabled="true">Accounts <em>later</em></a><a class="later" aria-disabled="true">Competitors <em>later</em></a><a class="later" aria-disabled="true">Sectors <em>later</em></a></nav><button type="button" class="sx-hb" data-sx-open aria-haspopup="dialog" aria-label="Search the platform"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sx-hb-t">Search</span><kbd class="sx-hb-k">/</kbd></button>
+<nav class="rt" aria-label="Main"><a href="/countries/">Countries</a><a href="/news.html">News</a><a class="later" aria-disabled="true">Accounts <em>later</em></a><a class="later" aria-disabled="true">Competitors <em>later</em></a><a class="later" aria-disabled="true">Sectors <em>later</em></a></nav><button type="button" class="sx-hb" data-sx-open aria-haspopup="dialog" aria-label="Search the platform"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sx-hb-t">Search</span><kbd class="sx-hb-k">/</kbd></button>
 </div></div>
-<nav class="mrt" aria-label="Main"><a href="/countries/">Countries</a><a class="later">Accounts<em>later</em></a><a class="later">Competitors<em>later</em></a><a class="later">Sectors<em>later</em></a></nav>
+<nav class="mrt" aria-label="Main"><a href="/countries/">Countries</a><a href="/news.html">News</a><a class="later">Accounts<em>later</em></a><a class="later">Competitors<em>later</em></a><a class="later">Sectors<em>later</em></a></nav>
 </header>
 
 <div class="hero"><div class="ghost" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M35.1697 21.0228C33.7405 29.5124 26.4025 36 17.5858 36C8.76913 36 1.43311 29.5144 0.0019826 21.0228H6.34097C7.66704 26.0366 12.2042 29.7403 17.5839 29.7403C22.9635 29.7403 27.5026 26.0366 28.8267 21.0228H35.1657H35.1697ZM6.34295 14.9772C7.66903 9.96345 12.2062 6.25965 17.5858 6.25965C22.9655 6.25965 27.5046 9.96345 28.8287 14.9772H35.1677C33.7386 6.48764 26.4006 0 17.5839 0C8.76715 0 1.43113 6.48564 0 14.9772H6.33899H6.34295Z" fill="#1D0C2B"/></svg></div>
@@ -207,7 +299,36 @@ footer{margin-top:40px;padding:18px 0 40px;border-top:1px solid var(--line);colo
   <a class="cc2" href="/countries/"><span><b>13</b> target countries</span><span class="dot"></span><span><b>7</b> Focus</span><span class="dot"></span><span><b>2</b> Watch</span><span class="dot"></span><span><b>4</b> Later</span></a></div>
 </div></div>
 
+
+<div class="ticker-bar" id="emea-ticker" hidden role="region" aria-label="Latest EMEA market intelligence signals">
+ <div class="ticker-in">
+  <a class="tk-badge" href="/news.html"><span class="tk-dot" aria-hidden="true"></span><span>EMEA Signals</span></a>
+  <div class="tk-vp"><div class="tk-track" id="tk-track"></div></div>
+  <a class="tk-all" href="/news.html">All news &rarr;</a>
+ </div>
+</div>
+
 <main class="wrap">
+
+<section class="s" id="emea-signals" hidden>
+ <div class="sh sh-row">
+  <div>
+   <div class="k">Daily EMEA intelligence</div>
+   <h2>Today's EMEA signals</h2>
+   <p>Verified developments across European data centres, power grids, cooling and major projects — auto-updated daily at 07:00 Dublin time.</p>
+  </div>
+  <div class="sh-acts">
+   <span class="sh-meta" id="sig-updated"></span>
+   <button type="button" class="nbtn" id="home-copy-brief">Copy brief for Teams</button>
+   <a class="nbtn pri" href="/news.html">All EMEA news <span aria-hidden="true">&rarr;</span></a>
+  </div>
+ </div>
+ <div class="ngrid">
+  <article class="nlead" id="sig-lead"></article>
+  <div class="nside" id="sig-side"></div>
+ </div>
+</section>
+
 
 <section class="s" id="needs">
  <div class="sh"><div><div class="k">What Ethos needs</div><h2>Three things the platform has to show</h2></div></div>
@@ -251,4 +372,162 @@ footer{margin-top:40px;padding:18px 0 40px;border-top:1px solid var(--line);colo
 
 <div class="endcta"><div><h2>Start with a country</h2><p>13 target countries &middot; 7 Focus &middot; 2 Watch &middot; 4 Later</p></div><a class="btn" href="/countries/">Explore countries <span aria-hidden="true">&rarr;</span></a></div>
 <footer><span>Ethos market intelligence</span><span>Register updated <span id="home-asof">2026-12-06</span></span></footer>
-</main><script defer src="/assets/search.js?v=20261206b"></script><script>(function(){fetch('/register.json').then(function(r){return r.ok?r.json():null}).then(function(b){var a=b&&b.meta&&b.meta.asof,el=document.getElementById('home-asof');if(a&&el)el.textContent=a}).catch(function(){})})();</script><script>/* old links to the Spain overview used /#... */(function(){var h=location.hash;if(h.length>1&&!document.getElementById(decodeURIComponent(h.slice(1))))location.replace('/overview.html'+h)})();</script></body></html>
+</main><script defer src="/assets/search.js?v=20261206c"></script>
+<div class="nmod" id="nmod" hidden role="dialog" aria-modal="true" aria-labelledby="nmod-title">
+ <div class="nmod-box">
+  <div class="nmod-hd">
+   <div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center" id="nmod-tags"></div>
+    <h3 id="nmod-title"></h3>
+   </div>
+   <button type="button" class="nmod-x" id="nmod-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="nmod-bd">
+   <div class="nmod-meta" id="nmod-meta"></div>
+   <p class="nmod-sum" id="nmod-sum"></p>
+   <div class="nmod-why"><b>Why it matters for Ethos</b><span id="nmod-why"></span></div>
+   <div class="nmod-acts">
+    <a class="nbtn pri" id="nmod-src" target="_blank" rel="noopener">Read source &nearr;</a>
+    <button type="button" class="nbtn" id="nmod-copy">Copy story</button>
+    <a class="nbtn" id="nmod-arch" href="/news.html">Open in News archive &rarr;</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+(function(){
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmtDay(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:(iso||'');}
+  function copyText(txt,btn,okLabel){
+    var orig=btn.textContent;
+    var done=function(){btn.textContent=okLabel;setTimeout(function(){btn.textContent=orig;},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}else{fallback();}
+    function fallback(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+  }
+  var ITEMS=[], CURRENT=null;
+  var mod=document.getElementById('nmod');
+  function openModal(item){
+    if(!item||!mod)return;
+    CURRENT=item;
+    var isHi=item.Impact==='High';
+    document.getElementById('nmod-tags').innerHTML=
+      '<span class="nbdg '+(isHi?'hi':'mh')+'">'+esc(item.Impact||'Signal')+'</span>'+
+      (item.Country?'<span class="nchip">'+esc(item.Country)+'</span>':'')+
+      (item.Sector?'<span class="nchip">'+esc(item.Sector)+'</span>':'');
+    document.getElementById('nmod-title').textContent=item.Headline||'';
+    var metaParts=[];
+    if(item.Published)metaParts.push('Published '+item.Published);
+    else if(item.Date)metaParts.push(fmtDay(item.Date));
+    if(item['Source publisher'])metaParts.push('Source: '+item['Source publisher']);
+    if(item['Ethos service'])metaParts.push('Ethos: '+item['Ethos service']);
+    document.getElementById('nmod-meta').textContent=metaParts.join(' · ');
+    document.getElementById('nmod-sum').textContent=item.Summary||'';
+    document.getElementById('nmod-why').textContent=item['Why it matters']||'';
+    var srcA=document.getElementById('nmod-src');
+    srcA.href=item['Source URL']||'/news.html';
+    srcA.textContent='Read at '+(item['Source publisher']||'source')+' ↗';
+    document.getElementById('nmod-arch').href='/news.html?id='+encodeURIComponent(item['News ID']||'');
+    mod.hidden=false;
+    document.getElementById('nmod-close').focus();
+  }
+  function closeModal(){if(mod)mod.hidden=true;}
+  if(mod){
+    document.getElementById('nmod-close').onclick=closeModal;
+    mod.addEventListener('click',function(e){if(e.target===mod)closeModal();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mod.hidden)closeModal();});
+    document.getElementById('nmod-copy').onclick=function(e){
+      if(!CURRENT)return;
+      var txt=CURRENT.Headline+' ['+CURRENT.Impact+' · '+CURRENT.Country+']\n'+CURRENT.Summary+'\nWhy it matters: '+CURRENT['Why it matters']+'\nSource: '+CURRENT['Source publisher']+' ('+CURRENT['Source URL']+')';
+      copyText(txt,e.currentTarget,'Copied ✓');
+    };
+  }
+  function renderNews(items){
+    ITEMS=items;
+    if(!items.length)return;
+    // 1. Ticker
+    var tkBar=document.getElementById('emea-ticker');
+    var tkTrack=document.getElementById('tk-track');
+    if(tkBar&&tkTrack){
+      var top=items.slice(0,8);
+      var mkRun=function(dup){
+        return '<span class="'+(dup?'tk-dup':'')+'" style="display:inline-flex;align-items:center">'+top.map(function(it,idx){
+          return '<button type="button" class="tk-item" data-ni="'+idx+'">'+
+            '<span class="tk-c">'+esc(it.Country||'EMEA')+'</span>'+
+            '<span class="tk-hl">'+esc(it.Headline)+'</span>'+
+            '<span class="tk-pub">&middot; '+esc(it['Source publisher']||'')+'</span>'+
+            '</button><span class="tk-sep" aria-hidden="true">/</span>';
+        }).join('')+'</span>';
+      };
+      tkTrack.innerHTML=mkRun(false)+mkRun(true);
+      tkTrack.addEventListener('click',function(e){
+        var b=e.target.closest('[data-ni]');
+        if(b)openModal(top[+b.getAttribute('data-ni')]);
+      });
+      tkBar.hidden=false;
+    }
+    // 2. Editorial Today's EMEA Signals deck
+    var sec=document.getElementById('emea-signals');
+    var leadEl=document.getElementById('sig-lead');
+    var sideEl=document.getElementById('sig-side');
+    if(sec&&leadEl&&sideEl){
+      var lead=items[0], rest=items.slice(1,5);
+      var upd=document.getElementById('sig-updated');
+      if(upd)upd.textContent=items.length+' live stories · latest '+fmtDay(lead.Date);
+      leadEl.innerHTML=
+        '<div class="ntags">'+
+          '<span class="nbdg '+(lead.Impact==='High'?'hi':'mh')+'">'+esc(lead.Impact||'High')+' impact</span>'+
+          (lead.Country?'<span class="nchip">'+esc(lead.Country)+'</span>':'')+
+          (lead.Sector?'<span class="nchip">'+esc(lead.Sector)+'</span>':'')+
+        '</div>'+
+        '<h3><button type="button" data-lead-open>'+esc(lead.Headline)+'</button></h3>'+
+        '<p class="nsum">'+esc(lead.Summary)+'</p>'+
+        '<div class="nwhy"><b>Why it matters for Ethos</b>'+esc(lead['Why it matters'])+'</div>'+
+        '<div class="nft">'+
+          '<span>'+esc(lead['Source publisher']||'')+' &middot; '+esc(fmtDay(lead.Date))+'</span>'+
+          '<span style="display:flex;gap:14px;align-items:center">'+
+            '<button type="button" class="qread" data-lead-open>Quick read</button>'+
+            '<a href="'+esc(lead['Source URL']||'/news.html')+'" target="_blank" rel="noopener">Source &nearr;</a>'+
+          '</span>'+
+        '</div>';
+      leadEl.querySelectorAll('[data-lead-open]').forEach(function(b){b.onclick=function(){openModal(lead);};});
+      sideEl.innerHTML=rest.map(function(it,idx){
+        var hi=it.Impact==='High';
+        return '<button type="button" class="ncard" data-si="'+(idx+1)+'">'+
+          '<div class="ntags">'+
+            '<span class="nbdg '+(hi?'lt-hi':'lt-mh')+'">'+esc(it.Impact||'Signal')+'</span>'+
+            '<span class="nloc">'+esc(it.Country||'')+(it.Sector?' &middot; '+esc(it.Sector):'')+'</span>'+
+          '</div>'+
+          '<h4>'+esc(it.Headline)+'</h4>'+
+          '<p>'+esc(it['Why it matters']||it.Summary)+'</p>'+
+          '<div class="nft"><span>'+esc(it['Source publisher']||'')+' &middot; '+esc(fmtDay(it.Date))+'</span><span class="go">Read &rarr;</span></div>'+
+        '</button>';
+      }).join('');
+      sideEl.addEventListener('click',function(e){
+        var c=e.target.closest('[data-si]');
+        if(c)openModal(items[+c.getAttribute('data-si')]);
+      });
+      var cpBtn=document.getElementById('home-copy-brief');
+      if(cpBtn){
+        cpBtn.onclick=function(e){
+          var top5=items.slice(0,5);
+          var txt='ETHOS EMEA MARKET BRIEF ('+fmtDay(top5[0].Date)+')\n\n'+top5.map(function(it,i){
+            return (i+1)+'. '+it.Headline+' ['+it.Impact+' · '+it.Country+']\n'+it.Summary+'\nWhy it matters: '+it['Why it matters']+'\nSource: '+it['Source publisher']+' ('+it['Source URL']+')';
+          }).join('\n\n')+'\n\nFull archive: https://ethos.davidchukwuemeka.com/news.html';
+          copyText(txt,e.currentTarget,'Brief copied ✓');
+        };
+      }
+      sec.hidden=false;
+    }
+  }
+  fetch('/register.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(b){
+    if(!b)return;
+    var a=b.meta&&b.meta.asof,el=document.getElementById('home-asof');
+    if(a&&el)el.textContent=a;
+    var ch=b.chunks||{}, news=[];
+    Object.keys(ch).sort().forEach(function(k){if(k.indexOf('news-')===0&&Array.isArray(ch[k]))news=news.concat(ch[k]);});
+    renderNews(news);
+  }).catch(function(){});
+})();
+</script><script>/* old links to the Spain overview used /#... */(function(){var h=location.hash;if(h.length>1&&!document.getElementById(decodeURIComponent(h.slice(1))))location.replace('/overview.html'+h)})();</script></body></html>

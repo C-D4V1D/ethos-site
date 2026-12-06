@@ -1,0 +1,439 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMEA News · Ethos MI</title>
+<meta name="theme-color" content="#030303">
+<link rel="icon" href="/assets/favicon.svg?v=20261206c" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=20261206c" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261206c">
+<link rel="stylesheet" href="/assets/search.css">
+<style>
+@font-face{font-family:'Hanken Grotesk';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2) format('woff2')}
+:root{--ink:#030303;--ink2:#3A3A3F;--mute:#626266;--line:#E2E2E2;--bg:#F4F4F4;--brand:#9244E6;--brand-ink:#481166;--tint:#F3EEFF;--ok:#12B76A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header.nh{position:sticky;top:0;z-index:60;background:#030303;color:#fff;border-bottom:1px solid #222226}
+.hb{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;flex:none;white-space:nowrap}
+.brand .sym{width:28px;height:28px;display:block}.brand .word{height:20px;width:auto;display:block}
+.brand .sep{width:1px;height:22px;background:#3A3A3F}.brand .sub{font-size:13.5px;color:#B8B8BC;letter-spacing:.01em}
+nav.rt{display:flex;align-items:stretch;gap:2px;margin-left:8px;align-self:stretch}
+nav.rt a{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:14px;font-weight:500;color:#C8C8CC;border-bottom:2px solid transparent;white-space:nowrap}
+nav.rt a:hover{color:#fff}nav.rt a.on{color:#fff;border-bottom-color:var(--brand)}
+nav.rt a.later{color:#6E6E74;cursor:default;pointer-events:none}
+nav.rt a em{font:10px 'Space Mono',monospace;color:#6E6E74;border:1px solid #303036;border-radius:99px;padding:1px 6px}
+.mrt{display:none}
+.nhero{background:#030303;color:#fff;padding:34px 0 30px;border-bottom:1px solid #222226}
+.nhero-in{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:11.5px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C8A5F5;margin-bottom:10px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 0 rgba(18,183,106,.7);animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(18,183,106,.7)}70%{box-shadow:0 0 0 7px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.nhero h1{margin:0;font-size:36px;line-height:1.08;letter-spacing:-.025em}
+.nhero p{margin:8px 0 0;color:#B8B8BC;font-size:15.5px;max-width:660px}
+.nstats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nstat{background:#121216;border:1px solid #2A2A30;border-radius:8px;padding:10px 14px;min-width:110px}
+.nstat b{display:block;font:700 20px/1.1 'Space Mono',monospace;color:#fff}
+.nstat span{display:block;font:10.5px 'Space Mono',monospace;color:#8E8E96;text-transform:uppercase;margin-top:3px}
+.btn-copy-brief{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:7px;border:0;background:var(--brand);color:#fff;font:600 13.5px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .15s}
+.btn-copy-brief:hover{background:#A35BF0}
+
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:20px 0 12px;display:flex;flex-direction:column;gap:10px}
+.tb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tb-search{flex:1 1 240px;min-width:190px;height:34px;border:1px solid #D0D0D4;border-radius:6px;padding:0 11px;font:13.5px inherit;background:#fff;color:var(--ink)}
+.tb-search:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px rgba(146,68,230,.15)}
+.chip-grp{display:inline-flex;gap:4px;flex-wrap:wrap}
+.fchip{height:32px;padding:0 11px;border-radius:6px;border:1px solid #D0D0D4;background:#fff;color:var(--ink2);font:500 12.5px inherit;cursor:pointer;white-space:nowrap}
+.fchip:hover{border-color:#030303;color:#030303}
+.fchip.on{background:#030303;color:#fff;border-color:#030303}
+.fchip.hi.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fsel{height:32px;border:1px solid #D0D0D4;border-radius:6px;padding:0 10px;font:12.5px inherit;background:#fff;color:var(--ink);cursor:pointer}
+.tb-sp{flex:1}
+.btn-sm{height:32px;padding:0 11px;border-radius:6px;border:1px solid #D0D0D4;background:#fff;color:var(--ink2);font:500 12.5px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-sm:hover{border-color:#030303;color:#030303}
+
+.day-grp{margin:24px 0 30px}
+.day-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.day-hd h2{margin:0;font:700 13px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.day-hd .cnt{font:11.5px 'Space Mono',monospace;color:var(--mute);background:#EAEAEF;border-radius:99px;padding:2px 8px}
+.day-hd::after{content:"";flex:1;height:1px;background:#DCDCE0}
+
+.ncards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;position:relative}
+.ncard:hover{border-color:#C6B0EE;box-shadow:0 4px 16px rgba(15,15,20,.05)}
+.ncard.pinned{border-color:var(--brand);box-shadow:0 2px 12px rgba(146,68,230,.10)}
+.ncard.flash{outline:2px solid var(--brand);box-shadow:0 0 0 4px rgba(146,68,230,.2)}
+.ntag-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.imp{font:700 10.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
+.imp.high{background:var(--brand);color:#fff}
+.imp.med{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE}
+.pin-b{font:700 10px 'Space Mono',monospace;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:#030303;color:#fff}
+.meta-pill{font:500 11.5px inherit;padding:2px 8px;border-radius:99px;border:1px solid #E2E2E6;background:#FAFAFC;color:var(--ink2);cursor:pointer}
+.meta-pill:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--tint)}
+.ncard h3{margin:0;font-size:18px;line-height:1.28;letter-spacing:-.015em;color:var(--ink)}
+.ncard .sum{margin:0;font-size:14.2px;line-height:1.55;color:#2E2E34}
+.why-box{background:#F8F5FF;border-left:3px solid var(--brand);border-radius:0 6px 6px 0;padding:9px 12px;font-size:13.5px;line-height:1.45;color:#231438}
+.why-box b{font:700 10.5px 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-ink);display:block;margin-bottom:2px}
+.srv-row{display:flex;gap:5px;flex-wrap:wrap}
+.srv-t{font:11px 'Space Mono',monospace;color:var(--mute);background:#F4F4F6;padding:2px 7px;border-radius:4px}
+.nfoot{margin-top:auto;padding-top:10px;border-top:1px solid #EFEFF2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.src-lnk{color:#1863DC;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.src-lnk:hover{text-decoration:underline}
+.nact{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn-copy-item{height:26px;padding:0 9px;border-radius:5px;border:1px solid #D8D8DE;background:#fff;color:var(--ink2);font:500 11.5px inherit;cursor:pointer}
+.btn-copy-item:hover{border-color:#030303;color:#030303}
+
+.digest-list{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.drow{padding:14px 18px;border-top:1px solid #EFEFF2;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:start}
+.drow:first-child{border-top:0}
+.drow .dh{font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.drow .dw{font-size:13.5px;color:#2D1A47;margin:0 0 5px}
+.drow .dm{font-size:12px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.empty{background:#fff;border:1px dashed #CBCBD2;border-radius:10px;padding:40px 24px;text-align:center;color:var(--mute)}
+.empty h3{margin:0 0 6px;color:var(--ink)}
+footer.nf{margin:40px 0 32px;padding-top:18px;border-top:1px solid #DCDCE0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+
+@media (max-width:960px){
+  .ncards{grid-template-columns:1fr}
+  .drow{grid-template-columns:1fr;gap:6px}
+  .wrap{padding:0 16px}
+  nav.rt{display:none}
+  .mrt{display:flex;gap:4px;overflow-x:auto;padding:8px 16px;border-top:1px solid #222226;background:#0A0A0D}
+  .mrt a{font-size:13px;color:#C8C8CC;padding:4px 10px;border-radius:99px;white-space:nowrap}
+  .mrt a.on{background:var(--brand);color:#fff}
+  .mrt a.later{color:#666;pointer-events:none}
+  .mrt a em{font-size:9px;margin-left:3px;opacity:.7}
+  .nhero h1{font-size:28px}
+}
+</style>
+</head><body>
+<header class="nh"><div class="wrap"><div class="hb">
+<a class="brand" href="/" aria-label="Ethos market intelligence, home"><svg class="sym" viewBox="0 0 36 36" fill="none"><path d="M35.1697 21.0228C33.7405 29.5124 26.4025 36 17.5858 36C8.76913 36 1.43311 29.5144 0.0019826 21.0228H6.34097C7.66704 26.0366 12.2042 29.7403 17.5839 29.7403C22.9635 29.7403 27.5026 26.0366 28.8267 21.0228H35.1657H35.1697ZM6.34295 14.9772C7.66903 9.96345 12.2062 6.25965 17.5858 6.25965C22.9655 6.25965 27.5046 9.96345 28.8287 14.9772H35.1677C33.7386 6.48764 26.4006 0 17.5839 0C8.76715 0 1.43113 6.48564 0 14.9772H6.33899H6.34295Z" fill="#fff"/></svg><svg class="word" viewBox="0 0 153 35"><path d="M0 .577h22.252v6.294H7.466v7.207h13.687v6.054H7.466v7.207h14.786v6.294H0zm34.803 6.294h-9.475V.577h26.606v6.294h-9.426v26.76h-7.705zm41.235 13.261h-13.4v13.501h-7.706V.577h7.706v13.501h13.4V.577h7.705v33.054h-7.705V20.13zm11.373-3.028C87.411 6.534 94.35 0 103.921 0c9.57 0 16.509 6.534 16.509 17.104s-6.891 17.104-16.509 17.104-16.51-6.534-16.51-17.104m25.123 0c0-6.486-3.206-10.906-8.613-10.906-5.408 0-8.615 4.42-8.615 10.906s3.253 10.906 8.615 10.906c5.361 0 8.613-4.42 8.613-10.906m10.21 5.575 7.945-.817c.526 4.564 3.732 6.631 7.705 6.631 3.493 0 6.03-1.586 6.03-4.18 0-2.162-1.676-3.074-5.025-3.795l-4.306-.913c-7.322-1.538-11.198-4.468-11.198-9.704 0-5.718 5.503-9.897 13.735-9.897s13.496 4.324 14.262 10.185l-8.136.817c-.336-3.362-2.823-5.285-6.222-5.285s-5.311 1.634-5.311 3.699 1.771 2.788 5.694 3.603l4.307.913c6.077 1.298 10.527 3.795 10.527 9.464 0 6.775-6.412 10.81-14.594 10.81s-14.454-3.458-15.409-11.531z" fill="#fff"/></svg><span class="sep"></span><span class="sub">market intelligence</span></a>
+<nav class="rt" aria-label="Main"><a href="/countries/">Countries</a><a class="on" href="/news.html" aria-current="page">News</a><a class="later" aria-disabled="true">Accounts <em>later</em></a><a class="later" aria-disabled="true">Competitors <em>later</em></a><a class="later" aria-disabled="true">Sectors <em>later</em></a></nav>
+<button type="button" class="sx-hb" data-sx-open aria-haspopup="dialog" aria-label="Search the platform"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sx-hb-t">Search</span><kbd class="sx-hb-k">/</kbd></button>
+</div></div>
+<nav class="mrt" aria-label="Main"><a href="/countries/">Countries</a><a class="on" href="/news.html">News</a><a class="later">Accounts<em>later</em></a><a class="later">Competitors<em>later</em></a><a class="later">Sectors<em>later</em></a></nav>
+</header>
+
+<section class="nhero"><div class="wrap"><div class="nhero-in">
+  <div>
+    <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Daily EMEA brief · Updated 07:00 Dublin</div>
+    <h1>EMEA Market &amp; M&amp;E News</h1>
+    <p>20-second plain-English signals for Client Partners, Sales, BD and Marketing — filtered to High and Medium-High commercial impact across EMEA.</p>
+  </div>
+  <div class="nstats">
+    <div class="nstat"><b id="st-total">—</b><span>Stories</span></div>
+    <div class="nstat"><b id="st-high">—</b><span>High impact</span></div>
+    <div class="nstat"><b id="st-latest">—</b><span>Latest brief</span></div>
+    <button type="button" class="btn-copy-brief" id="copy-digest-btn">Copy brief for Teams</button>
+  </div>
+</div></div></section>
+
+<main class="wrap">
+  <div class="toolbar" aria-label="Filter EMEA news">
+    <div class="tb-row">
+      <input type="search" id="f-q" class="tb-search" placeholder="Search headlines, summaries, publishers, countries…" aria-label="Search news">
+      <div class="chip-grp" id="grp-range" role="group" aria-label="Time window">
+        <button type="button" class="fchip" data-range="today">Today</button>
+        <button type="button" class="fchip" data-range="7d">7 days</button>
+        <button type="button" class="fchip" data-range="30d">30 days</button>
+        <button type="button" class="fchip on" data-range="all">All</button>
+      </div>
+      <div class="chip-grp" id="grp-impact" role="group" aria-label="Impact level">
+        <button type="button" class="fchip on" data-impact="all">All impact</button>
+        <button type="button" class="fchip hi" data-impact="High">High only</button>
+        <button type="button" class="fchip" data-impact="Medium-High">Medium-High</button>
+      </div>
+    </div>
+    <div class="tb-row">
+      <select id="f-country" class="fsel" aria-label="Filter by country"><option value="">All countries</option></select>
+      <select id="f-sector" class="fsel" aria-label="Filter by sector"><option value="">All sectors</option></select>
+      <select id="f-service" class="fsel" aria-label="Filter by Ethos service"><option value="">All Ethos services</option></select>
+      <span class="tb-sp"></span>
+      <div class="chip-grp" id="grp-view" role="group" aria-label="Layout mode">
+        <button type="button" class="fchip on" data-view="cards">Cards</button>
+        <button type="button" class="fchip" data-view="digest">Digest</button>
+      </div>
+      <button type="button" class="btn-sm" id="copy-link-btn">Copy view link</button>
+    </div>
+    <div class="af-bar" id="af-bar" style="display:none;margin:2px 0 0"></div>
+  </div>
+
+  <div id="news-root"><div class="empty"><h3>Loading EMEA news brief…</h3><p>Reading the live register feed.</p></div></div>
+
+  <footer class="nf">
+    <span>Ethos market intelligence · Automated daily EMEA news archive (managed via the Register News tab)</span>
+    <span>Register updated <span id="news-asof">—</span></span>
+  </footer>
+</main>
+
+<script src="/assets/site.js?v=20261206c"></script>
+<script defer src="/assets/search.js?v=20261206c"></script>
+<script>
+(function () {
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  function fmtDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? (+m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1]) : String(iso || '');
+  }
+  function fmtPub(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/.exec(String(s || ''));
+    if (!m) return String(s || '');
+    return (+m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1]) + (m[4] ? ', ' + m[4] + ' UTC' : '');
+  }
+  function copyText(txt, btn, doneLbl) {
+    var orig = btn.textContent;
+    var ok = function () { btn.textContent = doneLbl || 'Copied'; setTimeout(function () { btn.textContent = orig; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok);
+    else {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); ok();
+    }
+  }
+
+  var ALL = [], ASOF = '';
+  var S = { q: '', range: 'all', impact: 'all', country: '', sector: '', service: '', view: 'cards', id: '' };
+
+  function readUrl() {
+    var p = new URLSearchParams(location.search);
+    if (p.get('q')) S.q = p.get('q');
+    if (p.get('range')) S.range = p.get('range');
+    if (p.get('impact')) S.impact = p.get('impact');
+    if (p.get('country')) S.country = p.get('country');
+    if (p.get('sector')) S.sector = p.get('sector');
+    if (p.get('service')) S.service = p.get('service');
+    if (p.get('view') === 'digest') S.view = 'digest';
+    if (p.get('id')) S.id = p.get('id');
+  }
+
+  function syncUrl() {
+    var params = {
+      q: S.q || null,
+      range: S.range !== 'all' ? S.range : null,
+      impact: S.impact !== 'all' ? S.impact : null,
+      country: S.country || null,
+      sector: S.sector || null,
+      service: S.service || null,
+      view: S.view !== 'cards' ? S.view : null,
+      id: S.id || null
+    };
+    if (window.ethosSyncUrl) window.ethosSyncUrl(params);
+    else {
+      var u = new URL(location.href);
+      Object.keys(params).forEach(function (k) { if (params[k]) u.searchParams.set(k, params[k]); else u.searchParams.delete(k); });
+      history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
+    }
+  }
+
+  function spainLink(it) {
+    if (String(it.Country || '').toLowerCase() !== 'spain') return '';
+    var sec = String(it.Sector || '').toLowerCase();
+    if (sec.indexOf('grid') >= 0 || sec.indexOf('policy') >= 0) return '<a class="xref-chip" href="/energy.html">Spain Energy &amp; Grid →</a>';
+    return '<a class="xref-chip" href="/pipeline.html">Spain Pipeline →</a>';
+  }
+
+  function filtered() {
+    var latestDate = ALL.length ? ALL.map(function (x) { return x.Date || ''; }).sort().pop() : '';
+    var nowMs = latestDate ? Date.parse(latestDate + 'T23:59:59Z') : Date.now();
+    var q = (S.q || '').trim().toLowerCase();
+    return ALL.filter(function (it) {
+      if (S.impact !== 'all' && (it.Impact || '') !== S.impact) return false;
+      if (S.country && (it.Country || '') !== S.country) return false;
+      if (S.sector && (it.Sector || '') !== S.sector) return false;
+      if (S.service && String(it['Ethos service'] || '').toLowerCase().indexOf(S.service.toLowerCase()) < 0) return false;
+      if (S.range === 'today' && latestDate && (it.Date || '') !== latestDate) return false;
+      if (S.range === '7d' && it.Date && (nowMs - Date.parse(it.Date + 'T00:00:00Z')) > 8 * 86400000) return false;
+      if (S.range === '30d' && it.Date && (nowMs - Date.parse(it.Date + 'T00:00:00Z')) > 31 * 86400000) return false;
+      if (q) {
+        var hay = [it.Headline, it.Summary, it['Why it matters'], it.Country, it.Sector, it['Ethos service'], it['Source publisher'], it['Source title'], it['News ID']].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderPills() {
+    var bar = document.getElementById('af-bar');
+    var pills = [];
+    if (S.q) pills.push(['Search: ' + S.q, function () { S.q = ''; document.getElementById('f-q').value = ''; render(); }]);
+    if (S.range !== 'all') pills.push(['Window: ' + ({today:'Today','7d':'7 days','30d':'30 days'}[S.range] || S.range), function () { S.range = 'all'; render(); }]);
+    if (S.impact !== 'all') pills.push(['Impact: ' + S.impact, function () { S.impact = 'all'; render(); }]);
+    if (S.country) pills.push(['Country: ' + S.country, function () { S.country = ''; render(); }]);
+    if (S.sector) pills.push(['Sector: ' + S.sector, function () { S.sector = ''; render(); }]);
+    if (S.service) pills.push(['Service: ' + S.service, function () { S.service = ''; render(); }]);
+    if (!pills.length) { bar.style.display = 'none'; bar.innerHTML = ''; return; }
+    bar.style.display = 'flex';
+    bar.innerHTML = '<span class="af-lbl">Active filters</span>';
+    pills.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'af-pill';
+      b.innerHTML = esc(p[0]) + ' <span aria-hidden="true">✕</span>';
+      b.onclick = p[1];
+      bar.appendChild(b);
+    });
+    var rst = document.createElement('button');
+    rst.type = 'button'; rst.className = 'flt-reset'; rst.textContent = 'Reset all';
+    rst.onclick = function () { S.q = ''; S.range = 'all'; S.impact = 'all'; S.country = ''; S.sector = ''; S.service = ''; S.id = ''; document.getElementById('f-q').value = ''; render(); };
+    bar.appendChild(rst);
+  }
+
+  function syncControls() {
+    document.getElementById('f-q').value = S.q;
+    document.getElementById('f-country').value = S.country;
+    document.getElementById('f-sector').value = S.sector;
+    document.getElementById('f-service').value = S.service;
+    document.querySelectorAll('#grp-range .fchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-range') === S.range); });
+    document.querySelectorAll('#grp-impact .fchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-impact') === S.impact); });
+    document.querySelectorAll('#grp-view .fchip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === S.view); });
+  }
+
+  function render() {
+    syncControls();
+    syncUrl();
+    renderPills();
+    var list = filtered();
+    var root = document.getElementById('news-root');
+    if (!ALL.length) {
+      root.innerHTML = '<div class="empty"><h3>No EMEA news items yet</h3><p>The daily 07:00 Dublin briefing will populate this archive automatically.</p></div>';
+      return;
+    }
+    if (!list.length) {
+      root.innerHTML = '<div class="empty"><h3>No matching stories</h3><p>Try widening the time window or clearing one of your filters.</p></div>';
+      return;
+    }
+    var latestDate = ALL.map(function (x) { return x.Date || ''; }).sort().pop();
+    var groups = {};
+    list.forEach(function (it) { var d = it.Date || 'Undated'; (groups[d] = groups[d] || []).push(it); });
+    var days = Object.keys(groups).sort().reverse();
+    var html = '';
+    days.forEach(function (d) {
+      var rows = groups[d];
+      var lbl = (d === latestDate ? 'Latest brief · ' : '') + fmtDay(d);
+      html += '<section class="day-grp"><div class="day-hd"><h2>' + esc(lbl) + '</h2><span class="cnt">' + rows.length + ' ' + (rows.length === 1 ? 'item' : 'items') + '</span></div>';
+      if (S.view === 'digest') {
+        html += '<div class="digest-list">';
+        rows.forEach(function (it) {
+          var isHi = (it.Impact || '') === 'High';
+          html += '<article class="drow" id="' + esc(it['News ID']) + '">' +
+            '<div><span class="imp ' + (isHi ? 'high' : 'med') + '">' + esc(it.Impact || 'High') + '</span></div>' +
+            '<div><div class="dh">' + esc(it.Headline) + '</div><p class="dw"><strong>Why it matters:</strong> ' + esc(it['Why it matters']) + '</p>' +
+            '<div class="dm"><span>' + esc(it.Country || '') + '</span><span>·</span><span>' + esc(it.Sector || '') + '</span><span>·</span>' +
+            '<a class="src-lnk" href="' + esc(it['Source URL']) + '" target="_blank" rel="noopener">' + esc(it['Source publisher'] || 'Source') + ' ↗</a>' +
+            '<span>' + esc(fmtPub(it.Published)) + '</span>' + spainLink(it) + '</div></div>' +
+            '<div><button type="button" class="btn-copy-item" data-copy-id="' + esc(it['News ID']) + '">Copy</button></div></article>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="ncards">';
+        rows.forEach(function (it) {
+          var isHi = (it.Impact || '') === 'High';
+          var isPin = String(it.Status || '').toLowerCase() === 'pinned';
+          var srvs = String(it['Ethos service'] || '').split(/[;,]/).map(function (x) { return x.trim(); }).filter(Boolean);
+          html += '<article class="ncard' + (isPin ? ' pinned' : '') + (S.id && S.id === it['News ID'] ? ' flash' : '') + '" id="' + esc(it['News ID']) + '">' +
+            '<div class="ntag-row">' +
+              (isPin ? '<span class="pin-b">Pinned</span>' : '') +
+              '<span class="imp ' + (isHi ? 'high' : 'med') + '">' + esc(it.Impact || 'High') + '</span>' +
+              (it.Country ? '<button type="button" class="meta-pill" data-pick-country="' + esc(it.Country) + '">' + esc(it.Country) + '</button>' : '') +
+              (it.Sector ? '<button type="button" class="meta-pill" data-pick-sector="' + esc(it.Sector) + '">' + esc(it.Sector) + '</button>' : '') +
+            '</div>' +
+            '<h3>' + esc(it.Headline) + '</h3>' +
+            '<p class="sum">' + esc(it.Summary) + '</p>' +
+            '<div class="why-box"><b>Why it matters</b>' + esc(it['Why it matters']) + '</div>' +
+            (srvs.length ? '<div class="srv-row">' + srvs.map(function (sv) { return '<span class="srv-t">' + esc(sv) + '</span>'; }).join('') + '</div>' : '') +
+            '<div class="nfoot">' +
+              '<a class="src-lnk" href="' + esc(it['Source URL']) + '" target="_blank" rel="noopener" title="' + esc(it['Source title'] || '') + '">' + esc(it['Source publisher'] || 'Source') + ' · ' + esc(fmtPub(it.Published)) + ' ↗</a>' +
+              '<div class="nact">' + spainLink(it) + '<button type="button" class="btn-copy-item" data-copy-id="' + esc(it['News ID']) + '">Copy</button></div>' +
+            '</div></article>';
+        });
+        html += '</div>';
+      }
+      html += '</section>';
+    });
+    root.innerHTML = html;
+
+    root.querySelectorAll('[data-pick-country]').forEach(function (b) {
+      b.onclick = function () { S.country = b.getAttribute('data-pick-country'); render(); };
+    });
+    root.querySelectorAll('[data-pick-sector]').forEach(function (b) {
+      b.onclick = function () { S.sector = b.getAttribute('data-pick-sector'); render(); };
+    });
+    root.querySelectorAll('[data-copy-id]').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-copy-id');
+        var it = ALL.find(function (x) { return x['News ID'] === id; });
+        if (!it) return;
+        var txt = it.Headline + '\n' + it.Summary + '\nWhy it matters (' + it.Impact + '): ' + it['Why it matters'] + '\nSource: ' + (it['Source publisher'] || '') + ' — ' + it['Source URL'];
+        copyText(txt, b, 'Copied ✓');
+      };
+    });
+  }
+
+  function populateSelects() {
+    var uniq = function (arr) { return Array.from(new Set(arr.filter(Boolean))).sort(); };
+    var addOpts = function (id, vals) {
+      var sel = document.getElementById(id);
+      vals.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    };
+    addOpts('f-country', uniq(ALL.map(function (x) { return x.Country; })));
+    addOpts('f-sector', uniq(ALL.map(function (x) { return x.Sector; })));
+    var svcs = [];
+    ALL.forEach(function (x) { String(x['Ethos service'] || '').split(/[;,]/).forEach(function (s) { s = s.trim(); if (s) svcs.push(s); }); });
+    addOpts('f-service', uniq(svcs));
+  }
+
+  function wireControls() {
+    document.getElementById('f-q').addEventListener('input', function (e) { S.q = e.target.value; render(); });
+    document.getElementById('f-country').addEventListener('change', function (e) { S.country = e.target.value; render(); });
+    document.getElementById('f-sector').addEventListener('change', function (e) { S.sector = e.target.value; render(); });
+    document.getElementById('f-service').addEventListener('change', function (e) { S.service = e.target.value; render(); });
+    document.querySelectorAll('#grp-range .fchip').forEach(function (b) { b.onclick = function () { S.range = b.getAttribute('data-range'); render(); }; });
+    document.querySelectorAll('#grp-impact .fchip').forEach(function (b) { b.onclick = function () { S.impact = b.getAttribute('data-impact'); render(); }; });
+    document.querySelectorAll('#grp-view .fchip').forEach(function (b) { b.onclick = function () { S.view = b.getAttribute('data-view'); render(); }; });
+    document.getElementById('copy-link-btn').onclick = function (e) {
+      if (window.ethosCopyViewLink) window.ethosCopyViewLink(e.currentTarget);
+      else copyText(location.href, e.currentTarget, 'Link copied ✓');
+    };
+    document.getElementById('copy-digest-btn').onclick = function (e) {
+      var list = filtered().slice(0, 10);
+      var txt = 'ETHOS EMEA MARKET BRIEF (' + (list[0] ? fmtDay(list[0].Date) : 'Latest') + ')\n\n' +
+        list.map(function (it, i) {
+          return (i + 1) + '. ' + it.Headline + ' [' + it.Impact + ' · ' + it.Country + ']\n' +
+            it.Summary + '\nWhy it matters: ' + it['Why it matters'] + '\nSource: ' + it['Source publisher'] + ' (' + it['Source URL'] + ')';
+        }).join('\n\n');
+      copyText(txt, e.currentTarget, 'Brief copied ✓');
+    };
+  }
+
+  readUrl();
+  wireControls();
+  window.addEventListener('popstate', function () { readUrl(); render(); if (S.id) { var el = document.getElementById(S.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+  fetch('/register.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (reg) {
+    var ch = reg.chunks || {};
+    ASOF = (reg.meta && reg.meta.asof) || '';
+    document.getElementById('news-asof').textContent = ASOF || '—';
+    Object.keys(ch).sort().forEach(function (k) {
+      if (k.indexOf('news-') === 0 && Array.isArray(ch[k])) ALL = ALL.concat(ch[k]);
+    });
+    document.getElementById('st-total').textContent = String(ALL.length);
+    document.getElementById('st-high').textContent = String(ALL.filter(function (x) { return x.Impact === 'High'; }).length);
+    var latest = ALL.length ? ALL.map(function (x) { return x.Date || ''; }).sort().pop() : '';
+    document.getElementById('st-latest').textContent = latest ? fmtDay(latest).replace(/\s+\d{4}$/, '') : '—';
+    populateSelects();
+    render();
+    if (S.id) {
+      var el = document.getElementById(S.id);
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+    }
+  }).catch(function () {
+    document.getElementById('news-root').innerHTML = '<div class="empty"><h3>Could not load news feed</h3><p>Please refresh in a moment.</p></div>';
+  });
+})();
+</script>
+</body></html>

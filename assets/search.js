@@ -15,6 +15,7 @@
     { id: 'deal', label: 'Investments', one: 'Investment', icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>' },
     { id: 'grid', label: 'Grid & rules', one: 'Grid & rules', icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
     { id: 'page', label: 'Pages', one: 'Page', icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>' },
+    { id: 'news', label: 'News', one: 'News', icon: '<path d="M4 5h13v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zm13 4h3v9a2 2 0 0 1-2 2h-1M8 9h5M8 13h5M8 17h3"/>' },
     { id: 'source', label: 'Sources', one: 'Source', icon: '<path d="M10 13a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 11a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.7l1-1"/>' }
   ];
   var TYPE = {}; TYPES.forEach(function (t) { TYPE[t.id] = t; });
@@ -182,6 +183,14 @@
         meta: [r.Article, r['Deadline / date'] && r['Deadline / date'] !== '—' ? fmtDate(r['Deadline / date']) : '', r['Applies to']].filter(Boolean), val: '', badge: r.Status ? { t: r.Status, c: 'plain' } : null, pri: 0.9 };
       d.code = cc(d.country);
       add(d, [F('Rule', r.Rule, 12), F('ID', r['Rule ID'], 5, 1), F('Article', r.Article, 5), F('Applies to', r['Applies to'], 4), F('Status', r.Status, 3), F('Value', r.Value, 2)]);
+    });
+    /* news */
+    rowsOf(ch, 'news-').forEach(function (n) {
+      if (!n.Headline) return;
+      var d = { type: 'news', kind: 'News', title: n.Headline, country: n.Country || '', tab: 0, url: '/news.html?id=' + encodeURIComponent(n['News ID'] || ''), ext: /^https?:/.test(n['Source URL'] || '') ? n['Source URL'] : '',
+        meta: [n.Impact, n.Country, n.Sector, n['Source publisher'], n.Date ? fmtDate(n.Date) : ''].filter(Boolean), val: '', badge: n.Impact === 'High' ? { t: 'High', c: 'ok' } : (n.Impact ? { t: n.Impact, c: 'plain' } : null), pri: n.Impact === 'High' ? 1.05 : 0.95 };
+      d.code = cc(d.country);
+      add(d, [F('Headline', n.Headline, 12), F('ID', n['News ID'], 7, 1), F('Country', n.Country, 7), F('Sector', n.Sector, 6), F('Ethos service', n['Ethos service'], 5), F('Publisher', n['Source publisher'], 6), F('Summary', n.Summary, 4), F('Why it matters', n['Why it matters'], 4)]);
     });
     /* sources */
     rowsOf(ch, 'src-').forEach(function (s) {
@@ -520,7 +529,7 @@
     if (window.ETHOS_ASOF && /^\/(overview|market-size|pipeline|energy|investment|sources)\.html/.test(url)) url = url.replace(/^([^#?]+)(#.*)?$/, function (m, a, h) { return a + '?asof=' + window.ETHOS_ASOF + (h || ''); });
     if (newTab) { window.open(url, '_blank', 'noopener'); return; }
     var u = new URL(url, location.href);
-    if (u.pathname === location.pathname || (u.pathname === '/' && location.pathname === '/index.html')) { close(); history.pushState(null, '', u.pathname + u.search + u.hash); resolve(); }
+    if (u.pathname === location.pathname || (u.pathname === '/' && location.pathname === '/index.html')) { close(); history.pushState(null, '', u.pathname + u.search + u.hash); resolve(); if (u.pathname === '/news.html') { try { window.dispatchEvent(new PopStateEvent('popstate')); } catch (e) {} } }
     else { close(); location.href = url; }
   }
 

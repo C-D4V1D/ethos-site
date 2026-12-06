@@ -679,7 +679,7 @@ class Component extends DCLogic {
       tipOp: pt('T1-TIP-OPERATIONAL', 'Operational comes from a market report because our project list does not yet hold every running site. Everything else is added up from our own list of ' + P.length + ' projects, each with its own source.', { projN: P.length }),
       healthBadge: pt('T1-BADGE-HEALTH', 'Live'),
       awsLbl: (aws.Title || '').replace(/\s+programme\b.*$/i, '') || 'AWS Aragón', awsSrc: this.srcClick(awsSid, 'S06'), colSrc: this.srcClick(colSid, 'S01'), colLbl: colPub };
-    const isOpenMe = p => { const st = sk(p.Stage); if (['cl','cr','pl','an'].indexOf(st) < 0) return false; const me = String(p['M&E designer'] || '').trim(); return !me || /^(unknown|tbc|n\/a|-|—|none)$/i.test(me); };
+    const isOpenMe = p => { const st = sk(p.Stage); if (['com','early'].indexOf(st) < 0) return false; const me = String(p['M&E designer'] || '').trim(); return !me || /^(unknown|tbc|n\/a|-|—|none)$/i.test(me); };
     const isEarlyCert = p => /early signal|estimate/i.test(String(p._cert || ''));
     const openAllN = P.filter(isOpenMe).length;
     const openPrioN = P.filter(p => isOpenMe(p) && !isEarlyCert(p) && (num(p['Ethos fit (1-5)']) || 0) >= 4).length;

@@ -95,10 +95,10 @@
     h += '<div class="spot"><h3>What Real Decreto 1032/2026 &amp; CNMC rules mean for Ethos M&amp;E design</h3>' +
       '<p>Spain\'s data-centre decree (in force 22 Nov 2026 for facilities with ≥10 MW grid access) turns energy efficiency, BESS integration, and zero/low-water cooling into binding statutory compliance conditions — not optional ESG targets.</p>' +
       '<div class="cards-4" style="margin-top:12px">' +
-      '<div class="icard"><div class="lbl">Art. 6 · Efficiency</div><h3>PUE ≤ 1.25 &amp; strict WUE</h3><p>Transitional PUE ≤ 1.25 (within 2 yrs of start) and WUE limit (1 yr) until the EU efficiency label takes effect (~Aug 2027). Drives liquid/hybrid cooling &amp; heat-rejection selection.</p></div>' +
-      '<div class="icard"><div class="lbl">Art. 7 · Additionality</div><h3>80% new Spanish renewables</h3><p>80% of yearly electricity must come from self-consumption or PPAs with Spanish renewable plants ≤36 months older than the data centre.</p></div>' +
-      '<div class="icard"><div class="lbl">Art. 8 · Hourly matching</div><h3>≥80% same-hour · BESS counts</h3><p>At least 80% of each hour backed by same-hour renewables — on-site battery storage (BESS) counts directly, creating electrical &amp; microgrid design scope.</p></div>' +
-      '<div class="icard"><div class="lbl">CNMC · Grid access</div><h3>Flexible access Types 0–3</h3><p>Flexible demand permits (Types 0/1/3 available 6 mo after Sep 2026; Type 2 by Jan 2028) plus competitive demand tenders on congested substations.</p></div>' +
+      '<div class="tcard"><div class="lbl">Art. 6 · Efficiency</div><h3>PUE ≤ 1.25 &amp; strict WUE</h3><p>Transitional PUE ≤ 1.25 (within 2 yrs of start) and WUE limit (1 yr) until the EU efficiency label takes effect (~Aug 2027). Drives liquid/hybrid cooling &amp; heat-rejection selection.</p></div>' +
+      '<div class="tcard"><div class="lbl">Art. 7 · Additionality</div><h3>80% new Spanish renewables</h3><p>80% of yearly electricity must come from self-consumption or PPAs with Spanish renewable plants ≤36 months older than the data centre.</p></div>' +
+      '<div class="tcard"><div class="lbl">Art. 8 · Hourly matching</div><h3>≥80% same-hour · BESS counts</h3><p>At least 80% of each hour backed by same-hour renewables — on-site battery storage (BESS) counts directly, creating electrical &amp; microgrid design scope.</p></div>' +
+      '<div class="tcard"><div class="lbl">CNMC · Grid access</div><h3>Flexible access Types 0–3</h3><p>Flexible demand permits (Types 0/1/3 available 6 mo after Sep 2026; Type 2 by Jan 2028) plus competitive demand tenders on congested substations.</p></div>' +
       '</div></div>';
 
     /* Chronological Policy Timeline */

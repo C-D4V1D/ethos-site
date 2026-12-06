@@ -16,7 +16,13 @@
     pipeline: '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="19" cy="17" r="2.5"/>',
     energy: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     invest: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    policy: '<path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>',
+    clients: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    risks: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    opportunities: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    commercial: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     sources: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    all: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     other: '<circle cx="12" cy="12" r="8"/>'
   };
   function key(href, text) {
@@ -26,10 +32,19 @@
     if (/pipeline|project/.test(s)) return 'pipeline';
     if (/energy|grid|power/.test(s)) return 'energy';
     if (/invest/.test(s)) return 'invest';
+    if (/policy|planning/.test(s)) return 'policy';
+    if (/client|prospect/.test(s)) return 'clients';
+    if (/risk/.test(s)) return 'risks';
+    if (/opportunit|tender/.test(s)) return 'opportunities';
+    if (/commercial/.test(s)) return 'commercial';
     if (/source|evidence/.test(s)) return 'sources';
     return 'other';
   }
-  var SHORT = { overview: 'Overview', market: 'Market', pipeline: 'Pipeline', energy: 'Energy', invest: 'Invest', sources: 'Sources' };
+  var SHORT = {
+    overview: 'Overview', market: 'Market', pipeline: 'Pipeline', energy: 'Energy', invest: 'Invest',
+    policy: 'Policy', clients: 'Clients', risks: 'Risks', opportunities: 'Opps', commercial: 'Plan',
+    sources: 'Sources', all: 'All tabs'
+  };
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[k] || ICON.other) + '</svg>'; }
   function clean(t) { return (t || '').replace(/\s+/g, ' ').trim().replace(/^\d+\s+/, ''); }
   var here = (location.pathname.split('/').pop() || 'overview.html');
@@ -44,7 +59,7 @@
     built = true;
     aside.id = aside.id || 'm-side';
     var links = [].slice.call(aside.querySelectorAll('a.nav')).filter(function (a) { var h = a.getAttribute('href'); return h && h !== '#'; });
-    var active = [].slice.call(aside.querySelectorAll('a.nav')).filter(function (a) { var b = (a.style.background || a.style.backgroundColor || '').replace(/\s/g, ''); return /rgb\(3,3,3\)|#030303/i.test(b); })[0];
+    var active = [].slice.call(aside.querySelectorAll('a.nav')).filter(function (a) { if (a.classList.contains('on') || a.getAttribute('aria-current') === 'page') return true; var b = (a.style.background || a.style.backgroundColor || '').replace(/\s/g, ''); return /rgb\(3,3,3\)|#030303/i.test(b); })[0];
     var title = active ? clean(active.textContent) : '';
     var flag0 = aside.querySelector('span[aria-hidden="true"]'); var ctryBtn = flag0 ? flag0.parentElement : null;
     var ctry = ctryBtn ? ([].filter.call(ctryBtn.querySelectorAll('span'), function (s) { return s.style.fontWeight === '600'; })[0] || {}).textContent : '';
@@ -70,19 +85,29 @@
     document.body.appendChild(scrim);
 
     var seen = {}, tabs = el('nav', { id: 'm-tabs', 'aria-label': 'Pages' });
+    var hasMore = links.length > 5;
+    var maxDirect = hasMore ? 4 : 5;
     links.forEach(function (a) {
       var h = a.getAttribute('href'), k = key(h, a.textContent);
-      if (tabs.children.length >= 5 || seen[k] || k === 'other') return;
+      if (tabs.children.length >= maxDirect || seen[k] || k === 'other') return;
       seen[k] = 1;
       var t = el('a', { href: h }, svg(k) + '<span>' + (SHORT[k] || clean(a.textContent)) + '</span>');
       if (a.querySelector('span[title]')) t.appendChild(el('span', { class: 'dot', title: 'Changed since your last visit' }));
       tabs.appendChild(t);
     });
     var ov = el('a', { href: 'overview.html' }, svg('overview') + '<span>Overview</span>');
-    if (!seen.overview && active && key(here, '') === 'overview') tabs.insertBefore(ov, tabs.firstChild);
-    else if (!seen.overview) tabs.insertBefore(ov, tabs.firstChild);
-    while (tabs.children.length > 5) tabs.removeChild(tabs.lastChild);
-    [].forEach.call(tabs.children, function (t) { if (t.getAttribute('href') === here) { t.className = 'on'; t.setAttribute('aria-current', 'page'); } });
+    if (!seen.overview) tabs.insertBefore(ov, tabs.firstChild);
+    while (tabs.children.length > maxDirect) tabs.removeChild(tabs.lastChild);
+    var matched = false;
+    [].forEach.call(tabs.children, function (t) {
+      if (t.getAttribute('href') === here) { t.className = 'on'; t.setAttribute('aria-current', 'page'); matched = true; }
+    });
+    if (hasMore) {
+      var more = el('a', { href: '#all-tabs', role: 'button', 'aria-label': 'All tabs' }, svg('all') + '<span>All (' + links.length + ')</span>');
+      if (!matched) { more.className = 'on'; more.setAttribute('aria-current', 'page'); }
+      more.onclick = function (e) { e.preventDefault(); open(!document.documentElement.classList.contains('m-nav-open')); };
+      tabs.appendChild(more);
+    }
     document.body.appendChild(tabs);
 
     aside.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });

@@ -146,7 +146,7 @@
       h += '<div class="empty">No market signals match that filter. Try switching to All EMEA signals.</div>';
     } else {
       h += '<div class="cards-2">' + filteredNews.map(function (n) {
-        return '<div class="icard">' +
+        return '<div class="tcard">' +
           '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<span class="chip ' + (n.Impact === 'High' ? 'brand' : 'info') + '">' + esc(n.Impact || 'Medium') + ' impact</span>' +
@@ -156,7 +156,7 @@
           '<h3>' + esc(n.Headline) + '</h3>' +
           '<p>' + esc(n.Summary) + '</p>' +
           (n['Why it matters'] ? '<div style="background:#F8F5FF;border-left:3px solid var(--brand);padding:8px 10px;border-radius:0 5px 5px 0;font-size:12.5px;color:#231438"><b>Why it matters for Ethos:</b> ' + esc(n['Why it matters']) + '</div>' : '') +
-          '<div class="icard-foot"><span>' + esc(n['Source publisher'] || '') + '</span>' +
+          '<div class="tcard-foot"><span>' + esc(n['Source publisher'] || '') + '</span>' +
           '<div style="display:flex;gap:6px">' +
           '<button type="button" class="sbtn" data-copy-nws="' + esc(n['News ID']) + '">Copy brief</button>' +
           '<button type="button" class="sbtn" data-open-nws="' + esc(n['News ID']) + '">Quick read</button>' +

@@ -172,13 +172,13 @@
       '<div class="cards-2">' + shownAccs.map(function (a) {
         var isIll = String(a['Data status'] || '').toLowerCase() !== 'sourced';
         var dev = DEVS.find(function (d) { return d.account && d.account['Account ID'] === a['Account ID']; });
-        return '<div class="icard' + (isIll ? ' ill-card' : '') + '">' +
+        return '<div class="tcard' + (isIll ? ' ill-card' : '') + '">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
           '<span class="mono" style="font-size:11.5px;color:var(--mute)">' + esc(a['Account ID']) + '</span>' +
           (isIll ? '<span class="chip ill">Illustrative · Mockup</span>' : '<span class="chip srcd">Sourced</span>') + '</div>' +
           '<h3>' + esc(a.Company) + '</h3>' +
           '<p>' + esc(a.Notes || 'No profile notes recorded yet.') + '</p>' +
-          '<div class="icard-foot"><span>' + (dev ? (dev.projects.length + ' Spain project' + (dev.projects.length === 1 ? '' : 's') + ' · ' + (dev.mw > 0 ? Math.round(dev.mw).toLocaleString('en-GB') + ' MW' : 'MW tbd')) : 'Added ' + esc(T.fmtDate(a['Added on']))) + '</span>' +
+          '<div class="tcard-foot"><span>' + (dev ? (dev.projects.length + ' Spain project' + (dev.projects.length === 1 ? '' : 's') + ' · ' + (dev.mw > 0 ? Math.round(dev.mw).toLocaleString('en-GB') + ' MW' : 'MW tbd')) : 'Added ' + esc(T.fmtDate(a['Added on']))) + '</span>' +
           (dev ? '<button type="button" class="sbtn" data-dev="' + esc(dev.name) + '">Open dossier →</button>' : '<span class="chip">CRM stage: to add</span>') + '</div></div>';
       }).join('') + '</div></div>';
 

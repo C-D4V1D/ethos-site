@@ -93,12 +93,12 @@ table.dt tr.clickable{cursor:pointer}
 .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cards-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.icard{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
-.icard:hover{border-color:#C6B0EE;box-shadow:0 3px 12px rgba(15,15,20,.05)}
-.icard.ill-card{border-style:dashed;background:#FAFAFC}
-.icard h3{margin:0;font-size:16px;line-height:1.3;font-weight:700}
-.icard p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
-.icard-foot{margin-top:auto;padding-top:10px;border-top:1px solid #EFEFF2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.tcard{background:#FFFFFF;border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.tcard:hover{border-color:#C6B0EE;box-shadow:0 3px 12px rgba(15,15,20,.05)}
+.tcard.ill-card{border-style:dashed;background:#FAFAFC}
+.tcard h3{margin:0;font-size:16px;line-height:1.3;font-weight:700}
+.tcard p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.tcard-foot{margin-top:auto;padding-top:10px;border-top:1px solid #EFEFF2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
 
 /* Callout / Spotlight */
 .spot{background:linear-gradient(135deg,#F9F6FF 0%,#FFFFFF 100%);border:1px solid #DFD2FA;border-left:4px solid var(--brand);border-radius:6px;padding:16px 18px;margin-bottom:20px}
@@ -156,10 +156,62 @@ table.dt tr.clickable{cursor:pointer}
 @media (max-width:1100px){
   .kpi-grid,.cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-wrap{grid-template-columns:1fr}
+  .pg-main{flex:1 1 100%;max-width:100%}
 }
 @media (max-width:860px){
-  .pg-aside{display:none}
-  .pg-main{padding:18px 16px 40px}
-  .cards-2,.cards-3,.cards-4,.kpi-grid{grid-template-columns:1fr}
-  .ev-modal{right:12px;left:12px;width:auto}
+  .cards-2,.cards-3,.cards-4{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  /* Let mobile.css manage aside slide-in drawer and main bottom clearance */
+  .pg-main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+  .pg-hd{gap:10px;margin-bottom:14px}
+  .pg-hd h1{font-size:25px !important;line-height:1.15}
+  .pg-sub{font-size:13.5px}
+  .pg-acts{width:100%;gap:6px}
+  .pg-acts .sbtn{min-height:38px;font-size:12.5px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .kpi{padding:13px 13px;min-height:0}
+  .kpi-val{font-size:23px}
+  .kpi-sub{font-size:12px}
+  .sec{margin-bottom:20px}
+  .sec-hd{gap:6px;margin-bottom:10px}
+  .sec-hd h2{font-size:17px}
+  .toolbar{padding:10px;gap:6px}
+  .tb-in{flex:1 1 100%;min-width:0;height:40px;font-size:16px}
+  .fchip{min-height:36px;height:auto;padding:5px 10px;font-size:12px}
+  .tb-cnt{width:100%;margin-left:0;font-size:11px;padding-top:2px}
+  .tcard{padding:14px 14px}
+  .tcard h3{font-size:15.5px}
+  .tcard p{font-size:13.5px}
+  .spot{padding:14px 14px;margin-bottom:16px}
+  .tl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tl-it{padding:10px 11px}
+  /* Risk heatmap fits cleanly within 360-390px viewports */
+  .hm-wrap{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hm-box{padding:12px 10px;max-width:100%;box-sizing:border-box}
+  .hm-grid{grid-template-columns:44px repeat(3,minmax(0,1fr));gap:5px}
+  .hm-axis{font-size:9.5px}
+  .hm-cell{min-height:60px;padding:7px 4px}
+  .hm-cell b{font-size:19px}
+  .hm-cell small{font-size:9px}
+  /* Tables converted to stacked cards by mobile.js */
+  .tbl-wrap:has(> table.m-cards){overflow:visible;border-radius:10px}
+  table.dt.m-cards tr{padding:14px !important}
+  table.dt.m-cards td{min-width:0 !important}
+  table.dt.m-cards td .sbtn{min-height:36px;padding:6px 10px}
+  /* Native bottom sheet modal matching mobile.css */
+  .ev-modal{position:fixed;left:0;right:0;top:auto !important;bottom:0;width:auto;max-width:none;max-height:82vh;border-radius:16px 16px 0 0;border:0;padding:14px 16px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.28);z-index:85;overscroll-behavior:contain;animation:m-sheet .24s cubic-bezier(.2,.8,.2,1)}
+  .ev-modal::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#D0D0D0;margin:0 auto 12px}
+  .ev-kv{grid-template-columns:96px minmax(0,1fr);gap:6px 8px;font-size:12.5px}
+  .ev-acts .sbtn{min-height:40px}
+  /* Prevent horizontal bleed on narrow screens */
+  .pg-main .chip{max-width:100%;white-space:normal;line-height:1.3}
+}
+@media (max-width:380px){
+  .pg-main{padding-left:12px;padding-right:12px}
+  .pg-hd h1{font-size:22px !important}
+  .kpi-val{font-size:21px}
+  .tl-grid{grid-template-columns:1fr}
+  .ev-kv{grid-template-columns:1fr;gap:2px}
+  .ev-kv dt{margin-top:6px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 }

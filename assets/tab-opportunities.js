@@ -106,7 +106,7 @@
         var d = T.daysUntil(t.Closes, CTX.asof);
         var cdCls = d != null && d <= 10 ? 'err' : (d != null && d <= 21 ? 'warn' : 'info');
         var cdTxt = d == null ? ('Closes ' + T.fmtDate(t.Closes)) : (d < 0 ? 'Closed ' + Math.abs(d) + 'd ago' : (d === 0 ? 'Closes TODAY' : 'Closes in ' + d + ' days · ' + T.fmtDate(t.Closes)));
-        return '<div class="icard">' +
+        return '<div class="tcard">' +
           '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<span class="mono" style="font-size:11.5px;color:var(--mute)">' + esc(t['Tender ID']) + '</span>' +
@@ -116,7 +116,7 @@
           '<h3>' + esc(t.Title) + '</h3>' +
           '<div style="font-size:12.5px;color:var(--mute)"><b>Buyer:</b> ' + esc(t.Buyer) + '</div>' +
           '<p>' + esc(t.Scope) + '</p>' +
-          '<div class="icard-foot">' +
+          '<div class="tcard-foot">' +
           '<span class="mono" style="font-size:11.5px">Published ' + esc(T.fmtDate(t.Published)) + '</span>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
           '<button type="button" class="sbtn" data-copy-tnd="' + esc(t['Tender ID']) + '">Copy BD brief</button>' +
@@ -139,7 +139,7 @@
         var why = T.resolveTokens(o['Why now'], CTX);
         var illNext = isIllNextStep(o);
         var mw = T.num(p['Headline MW']) || T.num(p['IT MW']) || T.num(p['Grid MW']);
-        return '<div class="icard">' +
+        return '<div class="tcard">' +
           '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
           (o['Rank on overview'] ? '<span class="chip brand">Overview #' + esc(o['Rank on overview']) + '</span>' : '<span class="mono" style="font-size:11.5px;color:var(--mute)">' + esc(o['Opportunity ID']) + '</span>') +
@@ -152,7 +152,7 @@
           '<p><b>Why now:</b> ' + esc(why) + '</p>' +
           (o['Next step'] ? '<div style="background:#F8F8FA;border:1px ' + (illNext ? 'dashed #C6C6CE' : 'solid var(--line)') + ';border-radius:5px;padding:8px 10px;font-size:12.5px;color:var(--ink2)">' +
             '<b>Next step:</b> ' + esc(o['Next step']) + (o.Owner ? ' · <b>Owner:</b> ' + esc(o.Owner) : '') + (o.Due ? ' · <b>Due:</b> ' + esc(o.Due) : '') + '</div>' : '') +
-          '<div class="icard-foot">' +
+          '<div class="tcard-foot">' +
           '<a href="pipeline.html#find=' + encodeURIComponent(o['Project ID']) + '" class="chip lnk">' + esc(o['Project ID']) + ' in Tab 3 →</a>' +
           '<div style="display:flex;gap:6px">' +
           '<button type="button" class="sbtn" data-copy-opp="' + esc(o['Opportunity ID']) + '">Copy note</button>' +

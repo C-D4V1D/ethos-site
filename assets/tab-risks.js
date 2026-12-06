@@ -135,7 +135,7 @@
         var why = T.resolveTokens(r.Why, CTX);
         var linked = parseLinked(r['Linked IDs']);
         var trend = String(r.Trend || '').replace(/^↑\s*/, '');
-        return '<div class="icard' + (isIll ? ' ill-card' : '') + '">' +
+        return '<div class="tcard' + (isIll ? ' ill-card' : '') + '">' +
           '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">' +
           '<span class="mono" style="font-size:11.5px;color:var(--mute)">' + esc(r['Risk ID']) + '</span>' +
@@ -146,7 +146,7 @@
           '<p>' + esc(why) + '</p>' +
           (linked.length ? '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span style="font-size:11.5px;color:var(--mute)">Linked:</span>' +
             linked.map(function (id) { return '<a class="chip lnk" href="' + linkHref(id) + '">' + esc(id) + ' →</a>'; }).join('') + '</div>' : '') +
-          '<div class="icard-foot"><span>' + esc(r.Since ? ('Since ' + r.Since.replace(/^since\s+/i, '')) : 'Reviewed ' + T.fmtDate(r['Last reviewed'])) + '</span>' +
+          '<div class="tcard-foot"><span>' + esc(r.Since ? ('Since ' + r.Since.replace(/^since\s+/i, '')) : 'Reviewed ' + T.fmtDate(r['Last reviewed'])) + '</span>' +
           '<button type="button" class="sbtn" data-open-risk="' + esc(r['Risk ID']) + '">Full detail &amp; notes →</button></div></div>';
       }).join('') + '</div>';
     }

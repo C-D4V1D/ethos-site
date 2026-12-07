@@ -166,7 +166,7 @@
     if (!filteredDevs.length) {
       h += '<div class="empty">No developers match that filter.</div>';
     } else {
-      h += '<div class="tbl-wrap"><table class="dt"><thead><tr>' +
+      h += '<div class="tbl-wrap"><table class="dt lb71"><colgroup><col class="c-dev"><col class="c-mw"><col class="c-eur"><col class="c-stg"><col class="c-reg"><col class="c-me"><col class="c-pro"></colgroup><thead><tr>' +
         '<th data-sort="name">Developer</th><th data-sort="mw">Pipeline MW</th><th data-sort="inv">Committed € (Tab 5)</th><th data-sort="projects">Projects &amp; stages</th><th>Regions</th><th data-sort="open">Known M&amp;E / BD status</th><th>Profile</th>' +
         '</tr></thead><tbody>' + filteredDevs.map(function (d) {
           var pct = Math.max(4, Math.round((d.mw / maxMw) * 100));
@@ -180,18 +180,18 @@
           return '<tr class="clickable" data-dev="' + esc(d.name) + '">' +
             '<td><div style="font-weight:700">' + esc(d.name) + '</div>' +
             '<div style="font-size:12px;color:var(--mute)">' + esc(subMeta) + '</div></td>' +
-            '<td style="min-width:130px"><div class="mono num" style="font-weight:700;margin-bottom:4px">' + (d.mw > 0 ? Math.round(d.mw).toLocaleString('en-GB') + ' MW' : 'MW not published') + '</div>' +
+            '<td><div class="mono num" style="font-weight:700;margin-bottom:4px">' + (d.mw > 0 ? Math.round(d.mw).toLocaleString('en-GB') + ' MW' : 'MW not published') + '</div>' +
             '<div class="bar-track"><div class="bar-fill" style="width:' + (d.mw > 0 ? pct : 0) + '%"></div></div></td>' +
-            '<td style="white-space:nowrap">' + (d.invEurM > 0
+            '<td>' + (d.invEurM > 0
               ? '<div class="mono" style="font-weight:700">' + esc(T.fmtEurM(d.invEurM)) + '</div><div style="font-size:11.5px;color:var(--mute)">' + d.investments.length + ' Tab 5 deal' + (d.investments.length === 1 ? '' : 's') + '</div>'
               : '<span style="color:var(--mute)">—</span>') + '</td>' +
-            '<td style="white-space:nowrap"><b>' + d.projects.length + '</b> ' +
+            '<td><b>' + d.projects.length + '</b> ' +
             (d.uc ? '<span class="chip srcd">' + d.uc + ' UC</span> ' : '') +
             (d.com ? '<span class="chip brand">' + d.com + ' Com</span> ' : '') +
             (d.early ? '<span class="chip">' + d.early + ' Early</span>' : '') + '</td>' +
             '<td style="font-size:12.5px">' + esc(Object.keys(d.regions).join(', ') || '—') + '</td>' +
-            '<td>' + meHtml + '</td>' +
-            '<td>' + (d.account ? '<span class="chip srcd">' + esc(d.account['Account ID']) + '</span>' : '<span class="chip">Pipeline only</span>') +
+            '<td class="me-cell">' + meHtml + '</td>' +
+            '<td class="pro-cell">' + (d.account ? '<span class="chip srcd">' + esc(d.account['Account ID']) + '</span>' : '<span class="chip">Pipeline only</span>') +
             (d.opps.length ? ' <span class="chip warn">' + d.opps.length + ' opp</span>' : '') + '</td>' +
             '</tr>';
         }).join('') + '</tbody></table></div>';

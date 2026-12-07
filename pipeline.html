@@ -168,7 +168,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <th class="th-sort {{ sCls.mw }}" onClick="{{ sortBy.mw }}" style="padding:10px 8px;font-weight:600;text-align:right;white-space:nowrap">MW<span class="sa">{{ sArr.mw }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
 <th class="th-sort {{ sCls.on }}" onClick="{{ sortBy.on }}" style="padding:10px 8px;font-weight:600">Online<span class="sa">{{ sArr.on }}</span></th>
 <th style="padding:10px 8px;font-weight:600;white-space:nowrap">M&amp;E designer<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
-<th class="th-sort {{ sCls.fit }}" onClick="{{ sortBy.fit }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<span class="sa">{{ sArr.fit }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How well the project suits Ethos, 1 to 5. Equal parts size, timing (is design still open?), type of work, relationship and location. Illustrative until Ethos sets weights.</span></details></th>
+<th class="th-sort {{ sCls.fit }}" onClick="{{ sortBy.fit }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<span class="sa">{{ sArr.fit }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How worth chasing this project is for Ethos's M&amp;E work, from 1 to 5. NotebookLM scores it from the project facts. The reason is on the project card. A named designer is not an automatic 2.</span></details></th>
 <th class="th-sort {{ sCls.conf }}" onClick="{{ sortBy.conf }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Certainty &amp; source<span class="sa">{{ sArr.conf }}</span><details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
 <th class="th-sort {{ sCls.chk }}" onClick="{{ sortBy.chk }}" style="padding:10px 8px;font-weight:600">Checked<span class="sa">{{ sArr.chk }}</span></th>
 </tr></thead>
@@ -321,10 +321,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div>
 <div class="lbl">Ethos angle<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How Ethos could win work here: how good a fit it is, whether we know the developer, and the next step with an owner and date.</span></details></div>
 <dl style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:13px">
-<dt style="color:#626266">Fit score</dt><dd style="margin:0">{{ c.fit }} <span class="chip ill">{{ c.fitIll }}</span></dd>
+<dt style="color:#626266">Fit score</dt><dd style="margin:0">{{ c.fit }}</dd>
 <dt style="color:#626266">Relationship</dt><dd style="margin:0">{{ c.rel }}</dd>
 <dt style="color:#626266">Next action</dt><dd style="margin:0">{{ c.next }}</dd>
 </dl>
+<sc-if value="{{ c.hasFitWhy }}" hint-placeholder-val="{{ true }}">
+<p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #EDEDED;font-size:13.5px;line-height:1.55;color:#3A3A3F"><span class="lbl" style="display:block;margin-bottom:4px">Why this score</span>{{ c.fitWhy }}</p>
+</sc-if>
 </div>
 
 <div>
@@ -800,7 +803,6 @@ class Component extends DCLogic {
     const notShown = all.filter(a => a.s !== 'op' && !(['uc', 'cl', 'cr'].indexOf(a.s) >= 0 && this.t3Year(a.on))).length;
     return { gantt, ax, todayPct: pct(now), ganttFoot: notShown + ' projects not shown (no online year, or not yet committed)', ganttIll: est > 0, ganttUpd: 'Updated ' + this.dayTxt(M.today) };
   }
-  t3FitIll() { const r = (this.recs('marketseries') || []).find(x => x.Series === 'Ethos fit' && x.Key === 'Fit score status'); return !r || /illustrative/i.test(r['Data status'] || '') ? 'Illustrative' : 'Sourced'; }
   t3Card(id, all, isOpen, ST, fitTxt) {
     const R = this.reg(), P = this.recs('projects'), p = P.find(x => x.ID === id) || P[0] || {}, a = all.find(x => x.id === p.ID) || all[0] || {};
     const num = x => this.num(x), EV = (R.ev || {})['Projects|' + p.ID] || {}, SR = this.SRC();
@@ -847,7 +849,7 @@ class Component extends DCLogic {
     const inv = this.recs('investments').find(r => String(r['Linked project IDs'] || '').indexOf(p.ID) >= 0);
     const send = g => () => { try { window.localStorage.setItem('mi_go', JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (x) {} };
     return { id: p.ID, n: p.Project, town: p['Town / municipality'] || p.Province || '', reg: p.Region || '—', stage: ST[a.s][0], sbg: ST[a.s][1], sfg: ST[a.s][2],
-      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), fitIll: this.t3FitIll(), conf: p.Confidence || '—',
+      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—',
       chk: this.dayTxt(String(p['Last checked'] || '').slice(0, 10)), facts, team, teamNote, detail: miles.length >= 2 || power.length > 0, miles, power, hasPower: power.length > 0,
       slipTxt, hasSlip: !!slipTxt, hist, hasHist: hist.length > 0, note: p['Conflicts and notes'] || 'No conflicts recorded.',
       rel: acc ? (acc.Company + ' · ' + (acc['Relationship stage'] || acc.Status || 'account') + ill(acc)) : 'None recorded',

@@ -403,7 +403,7 @@ class Component extends DCLogic {
         else if (n.indexOf('src-') === 0) v.forEach(x => { src[x['Source ID']] = x; });
         else if (n.indexOf('ev-') === 0) Object.assign(ev, v);
         else if (n.indexOf('changes-') === 0) changes = changes.concat(v);
-        else if (n.indexOf('pagetext') === 0) pagetext = v; });
+        else if (n.indexOf('pagetext') === 0) pagetext = pagetext.concat(v); });
       this.setState({ reg: { live: true, asof: B.meta.asof, meta: B.meta, rec, src, ev, changes, pagetext } });
     }).catch(e => this.setState({ regErr: String((e && e.message) || e) }));
   }

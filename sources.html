@@ -282,7 +282,7 @@ class Component extends DCLogic {
         else if (n.indexOf('src-') === 0) src = src.concat(v);
         else if (n.indexOf('changes-') === 0) changes = changes.concat(v);
         else if (n.indexOf('queue-') === 0) queue = v;
-        else if (n.indexOf('pagetext') === 0) pagetext = v; });
+        else if (n.indexOf('pagetext') === 0) pagetext = pagetext.concat(v); });
       this.setState({ reg: { live: true, asof: B.meta.asof, rec, src, changes, queue, pagetext } });
     }).catch(e => this.setState({ regErr: String((e && e.message) || e) }));
   }

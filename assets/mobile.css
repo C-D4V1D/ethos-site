@@ -108,6 +108,7 @@
   #dc-root table.m-cards tr[style*="cursor: pointer"]::after{content:"›";position:absolute;right:14px;top:12px;font-size:22px;color:#8A8A90;line-height:1}
   #dc-root table.m-cards tr[style*="cursor: pointer"] td:first-child{padding-right:22px !important}
   #dc-root section:has(> table.m-cards),#dc-root div:has(> table.m-cards){overflow:visible !important}
+	#dc-root div:has(> table.m-cards){max-height:none !important;height:auto !important}
   /* narrow tables keep table layout but may scroll; first column sticks */
   #dc-root table:not(.m-cards){font-size:13px !important}
   #dc-root table:not(.m-cards) th:first-child,#dc-root table:not(.m-cards) td:first-child{position:sticky;left:0;background:inherit;z-index:1}

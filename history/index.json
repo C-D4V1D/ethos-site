@@ -2,6 +2,18 @@
  "note": "Daily register snapshots: the last register update of each UTC day. Latest = /register.json.",
  "snapshots": [
   {
+   "date": "2026-12-11",
+   "asof": "2026-12-11 23:45 UTC",
+   "file": "/history/register-2026-12-11.json",
+   "from": "ethos-site register.json, last update of the day",
+   "counts": {
+    "Projects": 40,
+    "Investments": 16,
+    "Figures": 78,
+    "Sources": 471
+   }
+  },
+  {
    "date": "2026-12-10",
    "asof": "2026-12-10 23:45 UTC",
    "file": "/history/register-2026-12-10.json",

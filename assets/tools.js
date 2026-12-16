@@ -102,7 +102,7 @@
   /* ---------- Export ---------- */
   var EX = null;
   function loadExport() {
-    if (!EX) EX = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/assets/export.js?v=20261206f'; s.onload = function () { window.EthosExport ? res(window.EthosExport) : rej(new Error('export')); }; s.onerror = function () { EX = null; rej(new Error('Could not load the exporter')); }; document.head.appendChild(s); });
+    if (!EX) EX = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = '/assets/export.js?v=20261216p'; s.onload = function () { window.EthosExport ? res(window.EthosExport) : rej(new Error('export')); }; s.onerror = function () { EX = null; rej(new Error('Could not load the exporter')); }; document.head.appendChild(s); });
     return EX;
   }
   var isBrief = FILE === 'overview.html';
@@ -143,13 +143,14 @@
 
   /* ---------- wiring ---------- */
   function hook() {
-    var tools = document.querySelector('.eh-tools'); if (!tools) return;
+    var tools = document.querySelector('.eh-tools'); if (!tools) return false;
     [].forEach.call(tools.querySelectorAll('button'), function (b) {
       if (b.__et) return; var t = b.textContent;
       if (b.querySelector('[data-eh-asof]')) { b.__et = 1; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.classList.add('et-asof-btn'); if (ASOF) b.classList.add('past'); b.addEventListener('click', function (e) { e.preventDefault(); pop && popBtn === b ? closePop() : openAsof(b); }); }
       else if (/^\s*Export/.test(t)) { b.__et = 1; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', function (e) { e.preventDefault(); pop && popBtn === b ? closePop() : openExport(b); }); b.addEventListener('pointerenter', function () { loadExport().catch(function () { }); }, { once: true }); }
     });
-    if (ASOF) { var s = tools.querySelector('[data-eh-asof]'); if (s) { var fix = function () { if (window.ETHOS_ASOF_MISSING) return; if (s.textContent !== day(ASOF)) s.textContent = day(ASOF); }; fix(); new MutationObserver(fix).observe(s, { childList: true, characterData: true, subtree: true }); } }
+    if (ASOF) { var s = tools.querySelector('[data-eh-asof]'); if (s && !s.__etObs) { s.__etObs = 1; var fix = function () { if (window.ETHOS_ASOF_MISSING) return; if (s.textContent !== day(ASOF)) s.textContent = day(ASOF); }; fix(); new MutationObserver(fix).observe(s, { childList: true, characterData: true, subtree: true }); } }
+    return true;
   }
   function mountMobile() {
     var mb = document.getElementById('m-menu'); if (!mb) return false;
@@ -162,8 +163,17 @@
     return true;
   }
   function init() {
-    hook(); banner();
-    if (!mountMobile()) { var mo = new MutationObserver(function () { if (mountMobile()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); }, 20000); }
+    var hk = hook(); banner();
+    var mb = mountMobile();
+    if (!hk || !mb) {
+      var mo = new MutationObserver(function () {
+        if (!hk) hk = hook();
+        if (!mb) mb = mountMobile();
+        if (hk && mb) mo.disconnect();
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 20000);
+    }
   }
   window.Ethos = window.Ethos || {}; window.Ethos.tools = { asof: ASOF, openAsof: openAsof, openExport: openExport, viewLink: viewLink, loadExport: loadExport };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

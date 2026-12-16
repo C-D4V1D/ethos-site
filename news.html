@@ -4,17 +4,17 @@
 <link rel="icon" href="/assets/favicon.svg?v=20261206c" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=20261206c" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261206c">
-<link rel="stylesheet" href="/assets/search.css">
+<link rel="preload" as="font" href="/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="fetch" href="/data/news.json" crossorigin>
+<link rel="preload" as="fetch" href="/data/shell.json" crossorigin>
+<script src="/assets/reg-loader.js?v=20261216p" data-preload="news,shell"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261216p">
+<link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
 <style>
-@font-face{font-family:'Hanken Grotesk';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
-@font-face{font-family:'Hanken Grotesk';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2')}
-@font-face{font-family:'Space Mono';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2) format('woff2')}
-@font-face{font-family:'Space Mono';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2) format('woff2')}
 :root{--ink:#030303;--ink2:#3A3A3F;--mute:#626266;--line:#E2E2E2;--bg:#F4F4F4;--brand:#9244E6;--brand-ink:#481166;--tint:#F3EEFF;--ok:#12B76A}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#news-root{min-height:70vh}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 header.nh{position:sticky;top:0;z-index:60;background:#030303;color:#fff;border-bottom:1px solid #222226}
@@ -111,6 +111,7 @@ footer.nf{margin:40px 0 32px;padding-top:18px;border-top:1px solid #DCDCE0;displ
   .mrt a em{font-size:9px;margin-left:3px;opacity:.7}
   .nhero h1{font-size:28px}
 }
+.sx-hb{margin-left:auto;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 10px 0 12px;border:1px solid #3A3A3F;border-radius:6px;background:#1A1A1C;color:#B8B8BC;font:500 13.5px 'Hanken Grotesk',sans-serif;cursor:pointer;flex:none}.sx-hb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.sx-hb-k{font:11px 'Space Mono',monospace;border:1px solid #3A3A3F;border-radius:4px;padding:0 6px;color:#8A8A90;background:#0C0C0D}@media (max-width:700px){.sx-hb{width:44px;height:44px;padding:0;justify-content:center;border:0;background:transparent;color:#fff}.sx-hb-t,.sx-hb-k{display:none}.sx-hb svg{width:22px;height:22px}}
 </style>
 </head><body>
 <header class="nh"><div class="wrap"><div class="hb">
@@ -173,8 +174,8 @@ footer.nf{margin:40px 0 32px;padding-top:18px;border-top:1px solid #DCDCE0;displ
   </footer>
 </main>
 
-<script src="/assets/site.js?v=20261206d"></script>
-<script defer src="/assets/search.js?v=20261206d"></script>
+<script defer src="/assets/site.js?v=20261216p"></script>
+<script defer src="/assets/search.js?v=20261216p"></script>
 <script>
 (function () {
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -414,7 +415,7 @@ footer.nf{margin:40px 0 32px;padding-top:18px;border-top:1px solid #DCDCE0;displ
   readUrl();
   wireControls();
   window.addEventListener('popstate', function () { readUrl(); render(); if (S.id) { var el = document.getElementById(S.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
-  fetch('/register.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (reg) {
+  (window.EthosReg ? window.EthosReg.news() : fetch('/data/news.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (reg) {
     var ch = reg.chunks || {};
     ASOF = (reg.meta && reg.meta.asof) || '';
     document.getElementById('news-asof').textContent = ASOF || '—';

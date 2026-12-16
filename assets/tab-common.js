@@ -62,10 +62,11 @@
   var _regP = null;
   function loadReg() {
     if (!_regP) {
-      _regP = fetch('/register.json', { cache: 'no-cache' }).then(function (r) {
-        if (!r.ok) throw new Error('register.json HTTP ' + r.status);
+      var loader = window.EthosReg ? window.EthosReg.core() : fetch('/data/core.json', { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('register core HTTP ' + r.status);
         return r.json();
-      }).then(function (d) {
+      });
+      _regP = loader.then(function (d) {
         var ch = d.chunks || {};
         var projects = rowsOf(ch, 'rec-projects');
         var investments = rowsOf(ch, 'rec-investments');
@@ -95,13 +96,37 @@
           projects: projects, investments: investments, figures: figures, rules: rules,
           accounts: accounts, risks: risks, tenders: tenders, opps: opps,
           scores: scores, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
-          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText
+          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText,
+          _srcLoaded: sources.length > 0
         };
         if (window.Ethos && Ethos.fillAsof) Ethos.fillAsof(ctx.asof);
         return ctx;
       });
     }
     return _regP;
+  }
+
+  function ensureSources(ctx) {
+    if (!ctx) return Promise.resolve(ctx);
+    if (ctx._srcLoaded) return Promise.resolve(ctx);
+    if (ctx._srcP) return ctx._srcP;
+    var loader = window.EthosReg ? window.EthosReg.sources() : fetch('/data/sources.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('sources HTTP ' + r.status);
+      return r.json();
+    });
+    ctx._srcP = loader.then(function (d) {
+      var ch = (d && d.chunks) || {};
+      var sources = rowsOf(ch, 'src-');
+      ctx.sources = sources;
+      ctx.bySrc = ctx.bySrc || {};
+      sources.forEach(function (s) { if (s['Source ID']) ctx.bySrc[s['Source ID']] = s; });
+      ctx._srcLoaded = true;
+      return ctx;
+    }).catch(function (e) {
+      ctx._srcP = null;
+      throw e;
+    });
+    return ctx._srcP;
   }
 
   /* Resolve live {ID.Field|fmt} tokens used in Risks, Opportunities, PageText */
@@ -206,6 +231,13 @@
 
   function openSourceModal(sid, ctx) {
     var s = ctx.bySrc[sid];
+    if (!s && !ctx._srcLoaded) {
+      openModal({ kicker: 'Source', title: sid, bodyHtml: '<p style="font-size:13.5px;color:var(--ink2)">Loading source ' + esc(sid) + '…</p>' });
+      ensureSources(ctx).then(function () { openSourceModal(sid, ctx); }).catch(function () {
+        openModal({ kicker: 'Source', title: sid, bodyHtml: '<p style="font-size:13.5px;color:var(--ink2)">Could not load source details for ' + esc(sid) + '.</p>', actions: [{ label: 'Open Tab 16 Sources →', href: 'sources.html' }] });
+      });
+      return;
+    }
     if (!s) {
       openModal({ kicker: 'Source', title: sid, bodyHtml: '<p style="font-size:13.5px;color:var(--ink2)">Source record ' + esc(sid) + ' is not currently indexed in register.json.</p>', actions: [{ label: 'Open Tab 16 Sources →', href: 'sources.html' }] });
       return;
@@ -287,7 +319,7 @@
   window.EthosTab = {
     esc: esc, fmtDate: fmtDate, fmtDM: fmtDM, daysUntil: daysUntil,
     num: num, fmtMw: fmtMw, fmtEurM: fmtEurM, fmtEur: fmtEur,
-    loadReg: loadReg, resolveTokens: resolveTokens, getPageText: getPageText,
+    loadReg: loadReg, ensureSources: ensureSources, resolveTokens: resolveTokens, getPageText: getPageText,
     openModal: openModal, closeModal: closeModal, openSourceModal: openSourceModal,
     downloadCsv: downloadCsv, copyText: copyText, getDeepFind: getDeepFind
   };

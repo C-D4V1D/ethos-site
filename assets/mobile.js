@@ -4,7 +4,7 @@
   var mq = window.matchMedia('(max-width:1099px)');
   function ensureCss() {
     if (document.getElementById('m-css')) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'm-css'; l.href = 'assets/mobile.css'; document.head.appendChild(l);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'm-css'; l.href = '/assets/mobile.css?v=20261216p'; l.media = '(max-width:1099px)'; document.head.appendChild(l);
   }
   if (mq.matches) ensureCss();
   if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) ensureCss(); });

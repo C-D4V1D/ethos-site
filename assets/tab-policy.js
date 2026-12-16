@@ -186,11 +186,8 @@
     bindEvents(rows);
   }
 
-  function openRuleModal(rid) {
-    var r = CTX.byRule[rid];
-    if (!r) return;
+  function showRuleModal(r, src) {
     var sid = r['Source ID'];
-    var src = sid && CTX.bySrc[sid];
     var acts = [];
     if (src && /^https?:/.test(src.URL || '')) acts.push({ label: 'Open primary legal text ↗', href: src.URL, ext: true, pri: true });
     if (sid) acts.push({ label: 'Inspect Source ' + sid, onClick: function () { T.openSourceModal(sid, CTX); } });
@@ -212,6 +209,19 @@
       quote: src && src.quote && src.quote[0] ? src.quote[0] : '',
       actions: acts
     });
+  }
+
+  function openRuleModal(rid) {
+    var r = CTX.byRule[rid];
+    if (!r) return;
+    var sid = r['Source ID'];
+    var src = sid && CTX.bySrc[sid];
+    if (sid && !src && !CTX._srcLoaded && T.ensureSources) {
+      T.openModal({ kicker: 'PolicyRule · ' + r['Rule ID'], title: r.Rule, bodyHtml: '<p style="font-size:13.5px;color:var(--ink2)">Loading primary source ' + esc(sid) + '…</p>' });
+      T.ensureSources(CTX).then(function () { showRuleModal(r, CTX.bySrc[sid]); }).catch(function () { showRuleModal(r, null); });
+      return;
+    }
+    showRuleModal(r, src);
   }
 
   function bindEvents(rows) {

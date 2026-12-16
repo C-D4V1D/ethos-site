@@ -13,7 +13,7 @@
   var _s = {};
   function script(src) { return _s[src] || (_s[src] = new Promise(function (res, rej) { var e = document.createElement('script'); e.src = src; e.onload = res; e.onerror = function () { delete _s[src]; rej(new Error('Could not load ' + src.split('/').pop())); }; document.head.appendChild(e); })); }
   var regP = null;
-  function reg() { if (!regP) regP = fetch('/register.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('register ' + r.status); return r.json(); }).catch(function (e) { regP = null; throw e; }); return regP; }
+  function reg() { if (!regP) regP = (window.EthosReg ? window.EthosReg.full() : fetch('/register.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('register ' + r.status); return r.json(); })).catch(function (e) { regP = null; throw e; }); return regP; }
   function rowsOf(ch, p) { return Object.keys(ch || {}).filter(function (k) { return k.indexOf(p) === 0; }).sort().reduce(function (a, k) { return a.concat(Array.isArray(ch[k]) ? ch[k] : []); }, []); }
   function tabsIn(s) { var r = [], m, re = /(?:Tab\s*|\bT)(\d+)/g; while ((m = re.exec(String(s || '')))) r.push(+m[1]); return r; }
   function num(x) { var v = parseFloat(String(x == null ? '' : x).replace(/[,\s~]/g, '')); return isFinite(v) ? v : null; }

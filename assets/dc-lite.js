@@ -115,7 +115,8 @@ function renderNode(n, scope) {
     case 'sc-for': {
       const list = attrValue(n.attrs.find(x => x[0] === 'list')[1], scope), as = asText(attrValue((n.attrs.find(x => x[0] === 'as') || [0, ['item']])[1], scope));
       if (!Array.isArray(list)) return null;
-      return list.map((item, i) => { const s = Object.create(scope); s[as] = item; s.$index = i; return h(Fragment, null, renderNodes(n.children, s)); });
+      const keyAttr = n.attrs.find(x => x[0] === 'key');
+      return list.map((item, i) => { const s = Object.create(scope); s[as] = item; s.$index = i; return h(Fragment, keyAttr ? { key: attrValue(keyAttr[1], s) } : null, renderNodes(n.children, s)); });
     }
     case 'x-dc': return h(Fragment, null, renderNodes(n.children, scope));
     case 'dc-import': {
@@ -132,7 +133,21 @@ function renderNode(n, scope) {
 
 // ---------- components ----------
 class DCLogic extends Component {
-  render() { return h(Fragment, null, renderNodes(this.constructor.__tpl, this.renderVals() || {})); }
+  render() {
+    if (this.constructor.__waitReg && !(this.state && this.state.reg)) {
+      if (this.state && this.state.regErr) {
+        return h('div', { style: 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Hanken Grotesk",sans-serif;background:#F4F4F4' },
+          h('div', { style: 'background:#fff;border:1px solid #E2E2E2;border-radius:10px;padding:20px 24px;max-width:440px;text-align:center' },
+            h('div', { style: 'font-weight:700;font-size:16px;margin-bottom:6px' }, 'Could not load register data'),
+            h('div', { style: 'font-size:13px;color:#626266;margin-bottom:14px' }, String(this.state.regErr)),
+            h('button', { class: 'sbtn pri', onClick: () => { this.setState({ regErr: null }); if (this.loadReg) this.loadReg(); } }, 'Retry')
+          )
+        );
+      }
+      return h('div', { class: 'dc-loading', style: 'min-height:100vh;display:flex;align-items:center;justify-content:center;color:#626266;font:14px "Hanken Grotesk",sans-serif' }, 'Loading live Spain register…');
+    }
+    return h(Fragment, null, renderNodes(this.constructor.__tpl, this.renderVals() || {}));
+  }
 }
 window.DCLogic = DCLogic;
 
@@ -148,10 +163,19 @@ function showError(e) {
   d.textContent = 'dc-lite error: ' + (e && e.stack || e); document.body.prepend(d);
 }
 
-try {
-  const get = (kind, n) => document.querySelector(`script[type="text/x-dc-${kind}"][data-name="${n}"]`).textContent;
-  const names = [...document.querySelectorAll('script[type="text/x-dc-template"]')].map(s => s.dataset.name);
-  for (const n of names) define(n, get('template', n), get('logic', n));
-  render(h(registry.Page, {}), document.getElementById('dc-root'));
-} catch (e) { showError(e); }
+(async function boot() {
+  try {
+    const get = (kind, n) => document.querySelector(`script[type="text/x-dc-${kind}"][data-name="${n}"]`).textContent;
+    const names = [...document.querySelectorAll('script[type="text/x-dc-template"]')].map(s => s.dataset.name);
+    for (const n of names) define(n, get('template', n), get('logic', n));
+    if (!registry.Inspector && registry.Page && /<dc-import\b[^>]*\bname=["']Inspector["']/.test(get('template', 'Page'))) {
+      const { INSPECTOR_TPL, INSPECTOR_LOGIC } = await import('./dc-inspector.js?v=20261216p');
+      define('Inspector', INSPECTOR_TPL, INSPECTOR_LOGIC);
+    }
+    if (registry.Page && window.DC_WAIT_REG !== false && typeof registry.Page.prototype.loadReg === 'function') {
+      registry.Page.__waitReg = true;
+    }
+    render(h(registry.Page, {}), document.getElementById('dc-root'));
+  } catch (e) { showError(e); }
+})();
 window.addEventListener('error', ev => showError(ev.error || ev.message));

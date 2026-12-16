@@ -4,9 +4,11 @@
 @media (max-width:1099px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{background:#F4F4F4;-webkit-tap-highlight-color:rgba(0,0,0,.06)}
-  /* our compact sticky top bar replaces the desktop header */
+  /* our compact fixed top bar replaces the desktop header without shifting #dc-root */
   #dc-root > div > header:first-child{display:none !important}
-  #m-bar{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:10px;background:#030303;color:#FFFFFF;
+  #dc-root{padding-top:calc(56px + env(safe-area-inset-top))}
+  html.et-past #dc-root{padding-top:0}
+  #m-bar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:10px;background:#030303;color:#FFFFFF;
     padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));height:calc(56px + env(safe-area-inset-top));box-sizing:border-box;
     font-family:'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif}
   #m-bar .mb-brand{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1;color:#FFFFFF;text-decoration:none}

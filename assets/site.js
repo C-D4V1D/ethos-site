@@ -14,14 +14,14 @@
   var _p = null;
   function load() {
     if (_p) return _p;
-    _p = fetch('/register.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-      var c = d.chunks || {}, rows = c['rec-countries-1'] || [], scores = c['rec-scores-1'] || [];
-      var dated = [].concat(c['rec-projects-1'] || [], c['rec-figures-1'] || [], c['rec-investments-1'] || []);
+    _p = (window.EthosReg ? window.EthosReg.shell() : fetch('/data/shell.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (d) {
+      var c = d.chunks || {}, rows = c['rec-countries-1'] || [], scores = c['rec-scores-1'] || [], cu = d.countryUpdated || null;
+      var dated = cu ? null : Object.keys(c).filter(function (k) { return /^(rec-projects|rec-figures|rec-investments)-/.test(k); }).reduce(function (a, k) { return a.concat(c[k] || []); }, []);
       var list = rows.map(function (r, i) {
         var code = normCode(r.Code), name = r.Country;
         var ov = scores.filter(function (s) { return s.Country === name && s.Part === 'Overall' && s.Score; })
           .sort(function (a, b) { return String(a.Date).localeCompare(String(b.Date)); }).pop();
-        var last = dated.filter(function (x) { return x.Country === name && x['Last checked']; })
+        var last = cu ? cu[name] : dated.filter(function (x) { return x.Country === name && x['Last checked']; })
           .map(function (x) { return String(x['Last checked']).slice(0, 10); }).sort().pop();
         var researched = !!ov;
         return { code: code, label: LABEL[code] || code, name: name, status: normStatus(r.Status), i: i,
@@ -163,15 +163,27 @@
     var menu = document.getElementById('m-menu'); bar.insertBefore(b, menu || null);
     return true;
   }
+  function mountDesktop(d, c) {
+    var host = document.getElementById('eh-ctry');
+    if (!host || host.querySelector('.eh-csb')) return !!host;
+    var b = document.createElement('button'); b.className = 'eh-csb'; b.innerHTML = btnInner(c); wire(b, c); host.appendChild(b);
+    fillAsof(d.asof);
+    return true;
+  }
   load().then(function (d) {
     data = d;
     fillAsof(d.asof);
     var c = d.countries.filter(function (x) { return x.code === cur; })[0]; if (!c) return;
-    var host = document.getElementById('eh-ctry');
-    if (host) { var b = document.createElement('button'); b.className = 'eh-csb'; b.innerHTML = btnInner(c); wire(b, c); host.appendChild(b); }
-    if (!mountMobile(c)) {
-      var mo = new MutationObserver(function () { if (mountMobile(c)) mo.disconnect(); });
-      mo.observe(document.body, { childList: true });
+    var deskOk = mountDesktop(d, c);
+    var mobOk = mountMobile(c);
+    if (!deskOk || !mobOk) {
+      var mo = new MutationObserver(function () {
+        if (!deskOk) deskOk = mountDesktop(d, c);
+        if (!mobOk) mobOk = mountMobile(c);
+        if (deskOk && mobOk) mo.disconnect();
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 20000);
     }
   }).catch(function (e) { console.warn('Ethos: country data unavailable', e); });
 })();
@@ -511,7 +523,7 @@
       return window.EthosExport.csv();
     }
     var s = document.createElement('script');
-    s.src = '/assets/export.js?v=20261206b';
+    s.src = '/assets/export.js?v=20261216p';
     s.onload = function () { if (window.EthosExport) window.EthosExport.csv(); };
     document.head.appendChild(s);
   };

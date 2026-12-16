@@ -271,7 +271,8 @@
   }
   function load() {
     if (loadP) return loadP;
-    loadP = Promise.all([fetch(REG, { cache: 'no-cache' }).then(function (r) { return r.json(); }), fetch(PGS).then(function (r) { return r.ok ? r.json() : { tabs: [], pages: {}, gloss: [], static: {} }; })]).then(function (a) { IDX = build(a[0], a[1]); return IDX; });
+    var regP = window.EthosReg ? window.EthosReg.forSearch() : fetch(REG, { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    loadP = Promise.all([regP, fetch(PGS).then(function (r) { return r.ok ? r.json() : { tabs: [], pages: {}, gloss: [], static: {} }; })]).then(function (a) { IDX = build(a[0], a[1]); return IDX; });
     loadP.catch(function () { loadP = null; });
     return loadP;
   }
@@ -637,10 +638,21 @@
   }
   function init() {
     hookHeader();
-    if (document.querySelector('#dc-root')) { if (!mountMobile()) { var mo = new MutationObserver(function () { if (mountMobile()) mo.disconnect(); }); mo.observe(document.body, { childList: true }); setTimeout(function () { mo.disconnect(); }, 15000); } }
+    if (document.querySelector('#dc-root')) {
+      var mobOk = mountMobile();
+      var hdrOk = !!document.querySelector('.eh-tools input[aria-label^="Search projects"]');
+      if (!mobOk || !hdrOk) {
+        var mo = new MutationObserver(function () {
+          hookHeader();
+          if (!mobOk) mobOk = mountMobile();
+          if (!hdrOk) hdrOk = !!document.querySelector('.eh-tools input[aria-label^="Search projects"]');
+          if (mobOk && hdrOk) mo.disconnect();
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+        setTimeout(function () { mo.disconnect(); }, 20000);
+      }
+    }
     resolve(); window.addEventListener('hashchange', resolve);
-    // warm the index when the browser is idle so the first open is instant
-    var warm = function () { load().catch(function () { }); }; if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 1500);
   }
   window.Ethos = window.Ethos || {}; window.Ethos.search = { open: open, close: close, load: load, _run: function (q) { return IDX ? run(q, { types: new Set() }) : null; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

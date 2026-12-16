@@ -23,7 +23,7 @@
 .et-foot{padding:10px 16px 12px;border-top:1px solid #E6E6E8;background:#FAFAFB;font-size:12px;color:#626266}
 .eh-tools .et-asof-btn.past{border-color:#9244E6 !important;background:#2A1640 !important}
 /* banner */
-#et-asof-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:9px 20px;background:#F1ECFD;border-bottom:1px solid #CBB0F5;color:#1D0C2B;font:14px 'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif}
+#et-asof-bar{position:sticky;top:0;z-index:39;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:9px 20px;background:#F1ECFD;border-bottom:1px solid #CBB0F5;color:#1D0C2B;font:14px 'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif}
 #et-asof-bar span{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap}
 #et-asof-bar svg{width:17px;height:17px;fill:none;stroke:#9244E6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #et-asof-bar .et-sub{font-style:normal;color:#5B4A6B;font-size:13px}
@@ -48,7 +48,7 @@
   .et-grab{display:block;width:40px;height:4px;border-radius:2px;background:#D0D0D4;margin:8px auto 0}
   .et-it{padding:13px 10px}
   .et-list{max-height:60vh}
-  #et-asof-bar{justify-content:space-between;padding:8px 14px;font-size:13px;gap:8px}
+  #et-asof-bar{top:calc(56px + env(safe-area-inset-top));margin-top:calc(56px + env(safe-area-inset-top));justify-content:space-between;padding:8px 14px;font-size:13px;gap:8px}
   #et-asof-bar .et-sub{display:none}
 }
 @keyframes et-up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}

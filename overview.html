@@ -346,7 +346,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.9 Data health<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How far you can trust this page. Tier 1 means the figure comes from an official body or the company itself; Tier 2 is a market report or the press. Gaps are things we know we are missing.</span></details><span class="upd"><span class="ud"></span>{{ w.healthBadge }}</span></span><a href="sources.html" style="font-size:12px">Gaps →</a></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
 <sc-for list="{{ health }}" as="h" hint-placeholder-count="4">
-<div style="cursor:help" data-tip-title="{{ h.name }}" data-tip-meta="{{ h.v }}" data-tip="{{ h.tip }}"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ h.name }}</span><span class="num mono">{{ h.v }}</span></div>
+<div onClick="{{ h.open }}" style="cursor:{{ h.cur }}" data-tip-title="{{ h.name }}" data-tip-meta="{{ h.v }}" data-tip="{{ h.tip }}"><div style="display:flex;justify-content:space-between;font-size:13px"><span>{{ h.name }} <span style="color:#1863DC;font-size:11px;font-weight:500;margin-left:4px">{{ h.actionTxt }}</span></span><span class="num mono">{{ h.v }}</span></div>
 <div style="height:6px;background:#EDEDED;border-radius:2px;margin-top:4px;position:relative"><div style="height:6px;border-radius:2px;background:{{ h.c }};width:{{ h.pct }}"></div><div style="position:absolute;top:-3px;width:2px;height:12px;background:#030303;left:{{ h.target }}"></div></div></div>
 </sc-for>
 </div>
@@ -386,6 +386,112 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <a href="{{ ev.rows }}" onClick="{{ ev.openRows }}" style="display:inline-block;margin-top:12px;font-size:13px;font-weight:600">Open all rows behind this figure →</a>
 </aside>
 </sc-if>
+<sc-if value="{{ gapsOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeGaps }}" style="position:fixed;inset:0;background:rgba(3,3,3,.45);z-index:84"></div>
+<aside role="dialog" aria-modal="true" aria-label="Open gaps breakdown" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:620px;max-width:calc(100vw - 24px);max-height:calc(100vh - 48px);overflow-y:auto;background:#FFFFFF;border:1px solid #030303;border-radius:8px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.28);z-index:85;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+  <div><span class="lbl">Open gaps breakdown</span><div style="font-size:12px;color:#626266;margin-top:2px">Live count across {{ gapModal.total }} open fields in Spain (Core vs Useful vs Optional)</div></div>
+  <button type="button" onClick="{{ closeGaps }}" aria-label="Close breakdown" style="border:1px solid #D0D0D0;background:#FFFFFF;border-radius:4px;width:32px;height:32px;cursor:pointer">✕</button>
+</div>
+<sc-if value="{{ gapModal.noData }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;padding:12px;border:1px solid #EDEDED;border-radius:6px;font-size:13px;color:#3A3A3F">Detailed gap breakdown is available on the live register snapshot. Open the Gaps tab or Tab 16 to inspect all open rows.</div>
+</sc-if>
+<sc-if value="{{ gapModal.hasData }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px">
+  <div style="border:1px solid #030303;border-radius:6px;padding:10px 12px;background:#FAFAFA">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266">Core (must-have)</div>
+    <div class="num" style="font-size:24px;font-weight:700;margin-top:4px">{{ gapModal.core }}</div>
+    <div style="font-size:11px;color:#626266;margin-top:2px">{{ gapModal.coreDueTxt }}</div>
+  </div>
+  <div style="border:1px solid #E2E2E2;border-radius:6px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266">Useful</div>
+    <div class="num" style="font-size:24px;font-weight:700;margin-top:4px">{{ gapModal.useful }}</div>
+    <div style="font-size:11px;color:#626266;margin-top:2px">Secondary site &amp; deal details</div>
+  </div>
+  <div style="border:1px solid #E2E2E2;border-radius:6px;padding:10px 12px">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266">Optional</div>
+    <div class="num" style="font-size:24px;font-weight:700;margin-top:4px">{{ gapModal.optional }}</div>
+    <div style="font-size:11px;color:#626266;margin-top:2px">Mostly unpublished private specs</div>
+  </div>
+</div>
+
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #EDEDED">
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266;margin-bottom:8px">Search coverage</div>
+  <div style="display:flex;height:8px;border-radius:3px;overflow:hidden;background:#EDEDED">
+    <span style="width:{{ gapModal.searchedBarW }};background:#1863DC"></span>
+    <span style="width:{{ gapModal.notSearchedBarW }};background:#F79009"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px;font-size:13px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#1863DC;margin-right:6px"></span><strong>Searched, not found:</strong> {{ gapModal.searchedN }} ({{ gapModal.searchedPctTxt }})</span>
+      <span class="mono" style="font-size:11.5px;color:#626266">{{ gapModal.searchedSplit }}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#F79009;margin-right:6px"></span><strong>Not searched yet:</strong> {{ gapModal.notSearchedN }} ({{ gapModal.notSearchedPctTxt }})</span>
+      <span class="mono" style="font-size:11.5px;color:#626266">{{ gapModal.notSearchedSplit }}</span>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #EDEDED">
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266;margin-bottom:8px">By how many times searched</div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <thead>
+      <tr style="border-bottom:1px solid #E2E2E2;color:#626266;font-size:11.5px;text-align:left">
+        <th style="padding:5px 6px 6px 0;font-weight:600">Search attempts</th>
+        <th style="padding:5px 8px 6px;text-align:right;font-weight:600">Core</th>
+        <th style="padding:5px 8px 6px;text-align:right;font-weight:600">All open</th>
+        <th style="padding:5px 0 6px 10px;width:130px;font-weight:600">Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      <sc-for list="{{ gapModal.buckets }}" as="b" hint-placeholder-count="5">
+      <tr style="border-bottom:1px solid #F3F3F3">
+        <td style="padding:6px 6px 6px 0">{{ b.label }}</td>
+        <td class="mono" style="padding:6px 8px;text-align:right;font-weight:600">{{ b.core }}</td>
+        <td class="mono" style="padding:6px 8px;text-align:right">{{ b.total }}</td>
+        <td style="padding:6px 0 6px 10px"><div style="height:6px;background:#EDEDED;border-radius:2px"><div style="height:6px;background:#1863DC;border-radius:2px;width:{{ b.pct }}"></div></div></td>
+      </tr>
+      </sc-for>
+    </tbody>
+  </table>
+  <div style="font-size:11.5px;color:#626266;margin-top:6px">High counts (50+) reflect legacy repeat passes before the upgraded researcher was deployed.</div>
+</div>
+
+<sc-if value="{{ gapModal.hasTopCore }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #EDEDED">
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266;margin-bottom:6px">Top open Core fields</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <sc-for list="{{ gapModal.topCore }}" as="f" hint-placeholder-count="6"><span class="chip">{{ f.label }}</span></sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ gapModal.hasCoreRecs }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid #EDEDED">
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#626266;margin-bottom:6px">Projects with most open Core fields</div>
+  <div style="display:flex;flex-direction:column;gap:4px;font-size:12.5px">
+    <sc-for list="{{ gapModal.coreRecs }}" as="r" hint-placeholder-count="6">
+    <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #F5F5F5">
+      <span><strong class="mono">{{ r.id }}</strong> · {{ r.name }}</span>
+      <span class="mono" style="color:#626266;white-space:nowrap">{{ r.coreN }} · {{ r.totalN }}</span>
+    </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ gapModal.hasOptSummary }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:12px;font-size:12px;color:#626266"><strong>Most common Optional (mostly private) gaps:</strong> {{ gapModal.optSummary }}.</div>
+</sc-if>
+</sc-if>
+
+<div style="margin-top:16px;padding-top:12px;border-top:1px solid #EDEDED;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600">
+  <a href="{{ gapModal.sheetUrl }}" target="_blank" rel="noopener">Open Gaps tab in Sheet ↗</a>
+  <a href="sources.html">Tab 16 Sources &amp; Gaps →</a>
+</div>
+</aside>
+</sc-if>
 </main>
 </div>
 </div>
@@ -396,7 +502,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if></script>
 <script type="text/x-dc-logic" data-name="Page">const REGISTER_URL = 'register.json';
 class Component extends DCLogic {
-  constructor(p){ super(p); let bo = true; try { bo = window.localStorage.getItem('mi_exec_brief') !== '0'; } catch (x) {} this.state = { src:null, srcY:76, srcX:24, basis: 'head', ev: null, evY:76, evX:24, target: null, chTab: 'all', chAll: false, selReg: null, hoverReg: null, briefOpen: bo }; }
+  constructor(p){ super(p); let bo = true; try { bo = window.localStorage.getItem('mi_exec_brief') !== '0'; } catch (x) {} this.state = { src:null, srcY:76, srcX:24, basis: 'head', ev: null, evY:76, evX:24, gapsOpen: false, target: null, chTab: 'all', chAll: false, selReg: null, hoverReg: null, briefOpen: bo }; }
   SRC(){ return this.liveSRC() || this.SRC0(); }
   SRC0(){ return {}; }
   // ===== register wiring (Capacity by stage card) =====
@@ -404,14 +510,15 @@ class Component extends DCLogic {
   loadReg() {
     const p = window.EthosReg ? window.EthosReg.dcBundle({ sources: true, history: true, changesCore: true }) : fetch(REGISTER_URL).then(r => { if (!r.ok) throw new Error('register ' + r.status); return r.json(); });
     p.then(B => {
-      const rec = {}, src = {}, ev = {}; let changes = [], pagetext = [];
+      const rec = {}, src = {}, ev = {}; let changes = [], pagetext = [], queue = null;
       (B.meta.chunks || []).forEach(n => { const v = B.chunks[n]; if (v == null) return;
         if (n.indexOf('rec-') === 0) { const t = n.replace(/^rec-/, '').replace(/-\d+$/, ''); rec[t] = (rec[t] || []).concat(v); }
         else if (n.indexOf('src-') === 0) v.forEach(x => { src[x['Source ID']] = x; });
         else if (n.indexOf('ev-') === 0) Object.assign(ev, v);
         else if (n.indexOf('changes-') === 0) changes = changes.concat(v);
-        else if (n.indexOf('pagetext') === 0) pagetext = pagetext.concat(v); });
-      this.setState({ reg: { live: true, asof: B.meta.asof, meta: B.meta, rec, src, ev, changes, pagetext } });
+        else if (n.indexOf('pagetext') === 0) pagetext = pagetext.concat(v);
+        else if (n.indexOf('queue-') === 0) queue = v; });
+      this.setState({ reg: { live: true, asof: B.meta.asof, meta: B.meta, rec, src, ev, changes, pagetext, queue } });
     }).catch(e => this.setState({ regErr: String((e && e.message) || e) }));
   }
   ensureDetails() {
@@ -425,7 +532,7 @@ class Component extends DCLogic {
     if (this.state.target && !this._detP) this.ensureDetails();
   }
   componentDidMount() { this.loadReg(); }
-  reg() { const R = this.state.reg; if (R) return R; const F = this.REGFALLBACK(); return { live: false, asof: F.asof, meta: { asof: F.asof }, rec: F.rec, src: {}, ev: {}, changes: [], pagetext: F.pagetext || [] }; }
+  reg() { const R = this.state.reg; if (R) return R; const F = this.REGFALLBACK(); return { live: false, asof: F.asof, meta: { asof: F.asof }, rec: F.rec, src: {}, ev: {}, changes: [], pagetext: F.pagetext || [], queue: F.queue || null }; }
   card(it) {
     const RG = this.reg(), P = RG.rec.projects || [], F = RG.rec.figures || [], H = RG.rec.history || [];
     const num = x => { const v = parseFloat(String(x == null ? '' : x).replace(/[,\s~]/g, '')); return isNaN(v) ? null : v; };
@@ -674,11 +781,55 @@ class Component extends DCLogic {
     const gaps = H('Open gaps'), pend = H('Pending review');
     const S = k => num(this.setting(k, '')) || 0;
     const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const gs = (R.queue && R.queue.gap_stats) || null;
+    const coreGaps = (gs && gs.by_class && gs.by_class.Core != null) ? gs.by_class.Core : gaps;
+    const allGaps = (gs && gs.total != null) ? gs.total : gaps;
+    const gScale = S('health.gaps.scale') || 150, gTarget = S('health.gaps.target') || 30;
     o.health = [
-      { name: 'Figures with a Tier 1 source', v: pc(t1, FG.length) + '%', pct: pc(t1, FG.length) + '%', target: S('health.tier1.target') + '%', c: pc(t1, FG.length) >= S('health.tier1.target') ? '#067647' : '#B54708', tip: 'Share of headline figures backed by an official government, grid operator, or company document (target: ' + S('health.tier1.target') + '%+).' },
-      { name: 'Updated in the last 90 days', v: pc(fresh, checked.length) + '%', pct: pc(fresh, checked.length) + '%', target: S('health.fresh.target') + '%', c: pc(fresh, checked.length) >= S('health.fresh.target') ? '#067647' : '#B54708', tip: 'Share of tracked records re-checked within the past 90 days so numbers stay current (target: ' + S('health.fresh.target') + '%+).' },
-      { name: 'Open gaps', v: gaps == null ? '—' : fmt(gaps), pct: Math.min(100, pc(gaps || 0, S('health.gaps.scale'))) + '%', target: pc(S('health.gaps.target'), S('health.gaps.scale')) + '%', c: (gaps || 0) <= S('health.gaps.target') ? '#067647' : '#B42318', tip: 'Known missing facts we are actively hunting down — fewer is better (target: ≤ ' + S('health.gaps.target') + ').' },
-      { name: 'Items awaiting review', v: pend == null ? '—' : fmt(pend), pct: Math.min(100, pc(pend || 0, S('health.review.scale'))) + '%', target: pc(S('health.review.target'), S('health.review.scale')) + '%', c: (pend || 0) <= S('health.review.target') ? '#067647' : '#B42318', tip: 'Newly captured updates waiting for human sign-off before entering headline numbers (target: ≤ ' + S('health.review.target') + ').' }];
+      { name: 'Figures with a Tier 1 source', v: pc(t1, FG.length) + '%', pct: pc(t1, FG.length) + '%', target: S('health.tier1.target') + '%', c: pc(t1, FG.length) >= S('health.tier1.target') ? '#067647' : '#B54708', cur: 'help', actionTxt: '', open: () => {}, tip: 'Share of headline figures backed by an official government, grid operator, or company document (target: ' + S('health.tier1.target') + '%+).' },
+      { name: 'Updated in the last 90 days', v: pc(fresh, checked.length) + '%', pct: pc(fresh, checked.length) + '%', target: S('health.fresh.target') + '%', c: pc(fresh, checked.length) >= S('health.fresh.target') ? '#067647' : '#B54708', cur: 'help', actionTxt: '', open: () => {}, tip: 'Share of tracked records re-checked within the past 90 days so numbers stay current (target: ' + S('health.fresh.target') + '%+).' },
+      { name: 'Open core gaps', v: coreGaps == null ? '—' : fmt(coreGaps), pct: Math.min(100, pc(coreGaps || 0, gScale)) + '%', target: pc(gTarget, gScale) + '%', c: (coreGaps || 0) <= gTarget ? '#067647' : ((coreGaps || 0) <= gTarget * 2 ? '#B54708' : '#B42318'), cur: 'pointer', actionTxt: 'Breakdown ▾', open: () => this.setState({ gapsOpen: true }), tip: 'Must-have Core facts still missing (target: ≤ ' + gTarget + '). All open gaps incl. optional/private specs: ' + (allGaps == null ? '—' : fmt(allGaps)) + '. Click to open full breakdown.' },
+      { name: 'Items awaiting review', v: pend == null ? '—' : fmt(pend), pct: Math.min(100, pc(pend || 0, S('health.review.scale'))) + '%', target: pc(S('health.review.target'), S('health.review.scale')) + '%', c: (pend || 0) <= S('health.review.target') ? '#067647' : '#B42318', cur: 'help', actionTxt: '', open: () => {}, tip: 'Newly captured updates waiting for human sign-off before entering headline numbers (target: ≤ ' + S('health.review.target') + ').' }];
+    const ss = (gs && gs.search_state) || {}, sb = ss.searched_by_class || {}, nb = ss.not_searched_by_class || {};
+    const searchedN = ss.searched_not_found != null ? ss.searched_not_found : 0;
+    const notSearchedN = ss.not_searched != null ? ss.not_searched : 0;
+    const denom = (allGaps && allGaps > 0) ? allGaps : 1;
+    const srPct = gs ? pc(searchedN, denom) : 0;
+    const nsPct = gs ? Math.max(0, 100 - srPct) : 0;
+    const topCore = ((gs && gs.top_core_fields) || []).map(x => ({ label: x.field + ' (' + x.n + ')' }));
+    const topOptList = ((gs && gs.top_optional_fields) || []).map(x => x.field + ' (' + x.n + ')');
+    const coreRecs = ((gs && gs.core_records) || []).slice(0, 6).map(r => ({ id: r.id, name: r.name || r.id, coreN: r.core_n + ' core', totalN: r.total_n + ' total', att: r.max_att + '× max' }));
+    const sheetUrl = (R.meta && R.meta.sheet && R.meta.gid && R.meta.gid.Gaps != null) ? (R.meta.sheet + R.meta.gid.Gaps) : 'sources.html';
+    o.gapModal = {
+      hasData: !!gs,
+      noData: !gs,
+      total: fmt(allGaps || 0),
+      core: fmt(coreGaps || 0),
+      useful: fmt((gs && gs.by_class && gs.by_class.Useful) || 0),
+      optional: fmt((gs && gs.by_class && gs.by_class.Optional) || 0),
+      coreDueTxt: gs ? ((gs.core_due_now || 0) + ' queued now' + (gs.core_next_date ? ' · next batch ' + this.dayTxt(gs.core_next_date) : '')) : '—',
+      searchedN: fmt(searchedN),
+      searchedPctTxt: srPct + '%',
+      searchedBarW: (searchedN ? Math.max(2, srPct) : 0) + '%',
+      searchedSplit: 'Core ' + fmt(sb.Core || 0) + ' · Useful ' + fmt(sb.Useful || 0) + ' · Optional ' + fmt(sb.Optional || 0),
+      notSearchedN: fmt(notSearchedN),
+      notSearchedPctTxt: nsPct + '%',
+      notSearchedBarW: (notSearchedN ? Math.max(2, nsPct) : 0) + '%',
+      notSearchedSplit: 'Core ' + fmt(nb.Core || 0) + ' · Useful ' + fmt(nb.Useful || 0) + ' · Optional ' + fmt(nb.Optional || 0),
+      buckets: ((gs && gs.by_attempts) || []).map(b => ({
+        label: b.label,
+        core: fmt(b.core),
+        total: fmt(b.total),
+        pct: (b.total ? Math.max(2, pc(b.total, denom)) : 0) + '%'
+      })),
+      topCore,
+      hasTopCore: topCore.length > 0,
+      optSummary: topOptList.length ? topOptList.join(', ') : '',
+      hasOptSummary: topOptList.length > 0,
+      coreRecs,
+      hasCoreRecs: coreRecs.length > 0,
+      sheetUrl
+    };
     // next 3 dates
     const ND = [{ d: this.addDays(today, cad), t: 'Next scheduled update of this page', ill: false }];
     this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || '') }));
@@ -874,6 +1025,7 @@ class Component extends DCLogic {
       w: T.w, sc: T.sc, grid: T.grid, share: T.share, capex: T.capex, tenders: T.tenders, accounts: T.accounts, hasMap: T.hasMap, regionNote: T.regionNote, chUpd: T.chUpd, chCounts: T.chCounts,
       oppUpd: T.oppUpd, oppIll: T.oppIll, riskUpd: T.riskUpd, riskFoot: T.riskFoot, fp: T.fp, dates: T.dates,
       inspOpen: !!this.state.target, target: this.state.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
+      gapsOpen: !!this.state.gapsOpen, closeGaps: () => this.setState({ gapsOpen: false }), gapModal: T.gapModal,
       s0: st[0][1], s1: st[1][1], s2: st[2][1], s3: st[3][1],
       barLabel: 'Operational ' + st[0][1] + ' MW, under construction ' + st[1][1] + ', committed ' + st[2][1] + ', early stage ' + st[3][1],
       headBg: it ? '#FFFFFF' : '#030303', headFg: it ? '#030303' : '#FFFFFF',

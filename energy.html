@@ -385,7 +385,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;margin-top:16px">
 <div><div class="lbl" style="margin-top:2px">PPAs signed by data-centre companies<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Buyer, seller, technology, size, length and date of each power contract signed for Spanish data centres.</span></details></div>
 <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px"><thead><tr style="background:#F7F7F7;text-align:left"><th style="padding:6px">Buyer</th><th style="padding:6px">Seller</th><th style="padding:6px">Tech</th><th style="padding:6px">MW</th><th style="padding:6px">Years</th><th style="padding:6px">Date</th></tr></thead>
-<tbody><tr><td colspan="6" style="padding:14px;text-align:center;color:#626266">{{ t4.px.PPAEMPTY.a }}<a href="sources.html">See gaps →</a>{{ t4.px.PPAEMPTY.b }}</td></tr></tbody></table></div>
+<tbody><sc-for list="{{ t4.dcPpas }}" as="p" hint-placeholder-count="0"><tr style="border-top:1px solid #EDEDED"><td style="padding:6px;font-weight:600">{{ p.buyer }}</td><td style="padding:6px">{{ p.seller }}</td><td style="padding:6px">{{ p.tech }}</td><td style="padding:6px" class="mono num">{{ p.mw }}</td><td style="padding:6px">{{ p.yrs }}</td><td style="padding:6px" class="mono">{{ p.date }}</td></tr></sc-for><sc-if value="{{ t4.dcPpasEmpty }}" hint-placeholder-val="{{ false }}"><tr><td colspan="6" style="padding:14px;text-align:center;color:#626266">{{ t4.px.PPAEMPTY.a }}<a href="sources.html">See gaps →</a>{{ t4.px.PPAEMPTY.b }}</td></tr></sc-if></tbody></table></div>
 <div><div class="lbl" style="margin-top:2px">Heat reuse and emerging options<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Rules or schemes that use data-centre heat, and plans for small reactors, hydrogen or long-duration storage.</span></details></div>
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:13px">
 <div style="border-left:3px solid #D0D0D0;padding-left:10px">{{ t4.px.HEAT.a }}<span class="chip ill">Gap</span></div>
@@ -401,7 +401,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:12px">
 <div><div class="lbl" style="margin-top:2px">Water stress by river basin<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Basins where most projects sit. Stress levels to take from the EU water-stress index.</span></details></div>
 <sc-for list="{{ t4.basin }}" as="b" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:170px 1fr 80px;gap:8px;align-items:center;font-size:13px;margin-top:8px"><span>{{ b.n }}</span><div style="background:#F4F4F4;height:12px"><div style="width:{{ b.w }};height:100%;background:{{ b.c }}"></div></div><span class="clk mono" style="font-size:11px" onClick="{{ b.open }}">{{ b.v }}</span></div></sc-for>
-<div style="font-size:12px;color:#626266;margin-top:6px">Stress levels <span class="chip ill">Illustrative</span> · project counts from <a href="pipeline.html">Tab 3</a></div></div>
+<div style="font-size:12px;color:#626266;margin-top:6px">Stress levels <sc-if value="{{ t4.basinIll }}" hint-placeholder-val="{{ true }}"><span class="chip ill">Illustrative</span></sc-if><sc-if value="{{ t4.basinSourced }}" hint-placeholder-val="{{ false }}"><span class="chip" style="border-color:#A6F4C5;background:#ECFDF3;color:#067647">WRI / EEA</span></sc-if> · project counts from <a href="pipeline.html">Tab 3</a></div></div>
 <div><div class="lbl" style="margin-top:2px">Rules on cooling water<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The decree’s water-efficiency limit for new data centres.</span></details></div>
 <div class="clk num" style="font-size:22px;font-weight:700;margin-top:8px" onClick="{{ t4.pr.R05 }}">WUE ≤ {{ t4.rc.wue }} l/kWh</div>
 <div style="font-size:13px;margin-top:4px">Until the EU label applies (expected {{ t4.rc.label }}). This all but rules out evaporative cooling, pushing designs to closed-loop or liquid cooling. <button class="srcl" onClick="{{ sr.S34 }}">BOE</button></div></div>
@@ -710,9 +710,24 @@ class Component extends DCLogic {
         [gasP, batP, solP].map((l, i) => l.map(p => ({ label: ['Gas', 'Battery', 'Solar'][i] + ' · ' + p.ID + ' · ' + p.Project, value: p['On-site generation type'] || p['Battery storage (MWh)'] || '', tab: 'Projects', id: p.ID, field: 'On-site generation type' }))).reduce((a, b) => a.concat(b), [])) };
     o.stor = f18.Value + ' ' + f18.Unit; o.storYr = rx(f18['As of'], /(\d{4})/, '');
     o.sheetUrl = (meta.sheet || '#').replace(/#gid=$/, ''); o.sheetGrid = meta.sheet && meta.gid && meta.gid.GridNodes != null ? meta.sheet + meta.gid.GridNodes : o.sheetUrl;
-    // ---- 4.6 water
+    // ---- 4.5b data-centre PPAs (from MarketSeries Series === 'Data-centre PPAs')
+    const PPAS = SERS.filter(r => r.Series === 'Data-centre PPAs' && r.Key);
+    o.dcPpas = PPAS.map(r => {
+      const parts = String(r.Notes || '').split('|').map(x => x.trim());
+      return { buyer: r.Key, seller: parts[0] || '—', tech: parts[1] || '—', mw: r.Value ? fmt(num(r.Value), 1) : '—', yrs: parts[2] || '—', date: parts[3] || r['As of'] || '—' };
+    });
+    o.dcPpasEmpty = o.dcPpas.length === 0;
+    // ---- 4.6 water (uses sourced River basin water stress scores when filled, else illustrative bars)
     const BAS = { 'SER-ES-BASIN-EBRO': [75, '#F79009'], 'SER-ES-BASIN-TAJO': [80, '#B42318'], 'SER-ES-BASIN-GUAD': [85, '#B42318'], 'SER-ES-BASIN-CAT': [70, '#F79009'] };
-    const BS = SERS.filter(r => r.Series === 'Projects per river basin'); o.basin = BS.map(r => ({ n: r.Key, w: (BAS[r['Series ID']] || [50, '#8A8A90'])[0] + '%', c: (BAS[r['Series ID']] || [50, '#8A8A90'])[1], v: num(r.Value) + ' project' + (num(r.Value) === 1 ? '' : 's'), open: ps(r['Series ID']) })); o.basinIll = BS.some(stat);
+    const WSM = {}; SERS.filter(r => r.Series === 'River basin water stress' && num(r.Value) != null && !stat(r)).forEach(r => { WSM[r.Key] = num(r.Value); });
+    const BS = SERS.filter(r => r.Series === 'Projects per river basin');
+    o.basin = BS.map(r => {
+      const ws = WSM[r.Key], pctW = ws != null ? Math.min(100, Math.round(ws <= 5 ? ws * 20 : ws)) : (BAS[r['Series ID']] || [50, '#8A8A90'])[0];
+      const colW = ws != null ? (pctW >= 75 ? '#B42318' : pctW >= 40 ? '#F79009' : '#12B76A') : (BAS[r['Series ID']] || [50, '#8A8A90'])[1];
+      return { n: r.Key, w: pctW + '%', c: colW, v: num(r.Value) + ' project' + (num(r.Value) === 1 ? '' : 's') + (ws != null ? ' · WRI ' + fmt(ws, 1) : ''), open: ps(r['Series ID']) };
+    });
+    o.basinIll = BS.length > 0 && BS.some(r => WSM[r.Key] == null);
+    o.basinSourced = BS.length > 0 && !o.basinIll;
     o.aws = fmt(num(FG('FIG-ES-053').Value)) + ' ' + FG('FIG-ES-053').Unit;
     o.ethos = { gw: fmt(num(f27.Value) / 1000, 1), day: this.dayTxt(asof) };
     // ---- PageText wiring: segmented sentences (o.px), whole texts (o.pxf)

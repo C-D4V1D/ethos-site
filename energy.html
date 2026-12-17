@@ -734,7 +734,7 @@ class Component extends DCLogic {
     const PXD = this.PXD(); o.px = {}; Object.keys(PXD.S).forEach(k => { const e = {}; this.PXP(PXD.S[k].id, PXD.S[k].p).forEach((x, i) => { e['abcdefghij'[i]] = x; }); o.px[k] = e; });
     const WANT = ['Germany', 'France', 'Ireland', 'UK'], HAVE = SERS.filter(r => r.Series === 'Day-ahead price 2025, by country').map(r => r.Key), MISS = WANT.filter(c => HAVE.indexOf(c) < 0);
     o.ctyHasMiss = MISS.length > 0;
-    const NC = SERS.filter(r => /^Network charges/.test(r.Series)), CM = this.recs('figures').find(r => /capacity margin/i.test(r.Figure || ''));
+    const NC = SERS.filter(r => /^Network charges/.test(r.Series)), CM = this.recs('figures').find(r => /capacity margin/i.test(r.Figure || '') && String(r.Value || '').trim() !== '');
     const PP = SERS.filter(r => r.Series === 'PPA deals');
     const FCX = { BLACKOUT: { blk: (FG('FIG-ES-061').Value || '28 Apr 2025') }, QNOTE: { avgY: o.outlook.avgY }, ANOTE: { fwdY: o.outlook.fwdY, end: o.outlook.end }, CAPMARGIN: { capm: CM ? CM.Value + (CM.Unit ? ' ' + CM.Unit : '') : 'to add' }, MEDIAN: { median: o.med.v }, PRICEADD: { missing: MISS.length ? MISS.join(' and ') : 'none' } };
     o.pxf = {}; Object.keys(PXD.F).forEach(k => { o.pxf[k] = this.PXF(PXD.F[k].id, PXD.F[k].t, FCX[k]); });

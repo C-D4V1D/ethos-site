@@ -913,7 +913,7 @@ class Component extends DCLogic {
     const all = this.data().map(a => ({ id:a[0], n:a[1], dev:a[2], reg:a[3], town:a[4], type:a[5], s:a[6], mw:a[7], b:a[8], on:a[9], permit:a[10], pd:a[11], ev:a[12], cs:a[13], is:a[14], conf:a[15], note:a[16], me:a[17], fit:a[18], flag:a[19] }));
     const IS = cert => ({ Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' } }[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' });
     const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
-    all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.fc = r._fc || {}; x.mwCert = r._mw_cert || ''; x.onCert = x.fc['Expected online (year)'] || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.mwEarly = x.early || x.mwCert === 'Early signal' || x.mwCert === 'Estimate'; });
+    all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.fc = r._fc || {}; x.mwCert = r._mw_cert || ''; x.onCert = x.fc['Expected online (year)'] || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.mwEarly = x.early || x.mwCert === 'Estimate'; });
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
     const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip;
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
@@ -955,7 +955,7 @@ class Component extends DCLogic {
     sKeys.forEach(k => { sortBy[k] = mkSort(k); sArr[k] = skey === k ? (S.sortDir === 'asc' ? '↑' : '↓') : '↕'; sCls[k] = skey === k ? 'act' : ''; });
     const fitTxt = f => '●'.repeat(f) + '○'.repeat(5-f);
     const cc = { High:'#12B76A', Medium:'#F79009', Low:'#B42318' };
-    const earlyAll = all.filter(p => p.early || p.mwEarly || !!p.onCert);
+    const earlyAll = all.filter(p => p.early || p.mwEarly || p.onCert === 'Estimate');
     const baseUc = Math.round(all.filter(p => p.s==='uc' && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
     const earlyUc = Math.round(all.filter(p => p.s==='uc' && p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
     const baseCom = Math.round(all.filter(p => (p.s==='cl'||p.s==='cr') && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));

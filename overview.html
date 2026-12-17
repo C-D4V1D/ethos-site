@@ -534,7 +534,7 @@ class Component extends DCLogic {
   componentDidMount() { this.loadReg(); }
   reg() { const R = this.state.reg; if (R) return R; const F = this.REGFALLBACK(); return { live: false, asof: F.asof, meta: { asof: F.asof }, rec: F.rec, src: {}, ev: {}, changes: [], pagetext: F.pagetext || [], queue: F.queue || null }; }
   card(it) {
-    const RG = this.reg(), _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = (p, fld) => _isRecE(p) || /early signal|estimate/i.test(String(p._mw_cert || (p._fc && p._fc[fld]) || '')), P = (RG.rec.projects || []).filter(p => !_isRecE(p)), F = RG.rec.figures || [], H = RG.rec.history || [];
+    const RG = this.reg(), _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = (p, fld) => _isRecE(p) || /^estimate$/i.test(String(p._mw_cert || (p._fc && p._fc[fld]) || '')), P = (RG.rec.projects || []).filter(p => !_isRecE(p)), F = RG.rec.figures || [], H = RG.rec.history || [];
     const num = x => { const v = parseFloat(String(x == null ? '' : x).replace(/[,\s~]/g, '')); return isNaN(v) ? null : v; };
     const sk = s => { s = String(s || '').toLowerCase(); if (s.indexOf('operational') === 0) return 'op'; if (s.indexOf('under construction') === 0) return 'uc';
       if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };
@@ -648,7 +648,7 @@ class Component extends DCLogic {
     const R = this.reg(), today = String(R.asof || '').slice(0, 10), num = x => this.num(x);
     const fmt = (n, d) => n == null ? '—' : Number(n).toLocaleString('en-GB', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
     const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
-    const _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = p => _isRecE(p) || /early signal|estimate/i.test(String(p._mw_cert || ''));
+    const _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = p => _isRecE(p) || /^estimate$/i.test(String(p._mw_cert || ''));
     const P = this.recs('projects').filter(p => !_isRecE(p)), F = id => this.recById('figures', id) || {};
     const C = this.recs('countries')[0] || {};
     const sk = s => { s = String(s || '').toLowerCase(); if (s.indexOf('operational') === 0) return 'op'; if (s.indexOf('under construction') === 0) return 'uc'; if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };

@@ -461,7 +461,7 @@ class Component extends DCLogic {
     const sum = (l, f) => l.reduce((a, x) => a + (f ? f(x) : x.amt), 0);
     const IS = cert => ({ Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' } }[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' });
     const IBY = {}; this.recs('investments').forEach(r => { if (r['Investment ID']) IBY[r['Investment ID']] = r; });
-    all.forEach(x => { const r = IBY[x.id] || {}; x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || 'Primary'; x.amtCert = r._amt_cert || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.amtEarly = x.early || x.amtCert === 'Early signal' || x.amtCert === 'Estimate'; });
+    all.forEach(x => { const r = IBY[x.id] || {}; x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || 'Primary'; x.amtCert = r._amt_cert || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.amtEarly = x.early || x.amtCert === 'Estimate'; });
     const earlyAll = all.filter(x => x.early || x.amtEarly);
     const H = all.filter(x => x.h && (S.showEarly || !x.amtEarly)), B = all.filter(x => x.b && (S.showEarly || !x.amtEarly));
     const calc = (title, value, formula, xs) => this.ivCalc(title, value, formula, xs.map(x => ({ label: x.id + ' · ' + x.t, value: eur(x.amt), tab: 'Investments', id: x.id, field: 'Amount (€ m)' })));

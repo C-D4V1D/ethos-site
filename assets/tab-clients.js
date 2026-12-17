@@ -45,7 +45,7 @@
       g.projects.push(p);
       if (p.ID) g.projIds[p.ID] = 1;
       var isRecEarly = /early signal|estimate/i.test(String(p._cert || ''));
-      var isMwEarly = isRecEarly || /early signal|estimate/i.test(String(p._mw_cert || ''));
+      var isMwEarly = isRecEarly || /^estimate$/i.test(String(p._mw_cert || ''));
       var mw = isMwEarly ? 0 : (T.num(p['Headline MW']) || T.num(p['IT MW']) || T.num(p['Grid MW']) || T.num(p['Facility MW']) || 0);
       var st = String(p.Stage || '').toLowerCase();
       var isStalled = st.indexOf('rejected') >= 0 || st.indexOf('withdrawn') >= 0 || st.indexOf('stalled') >= 0;

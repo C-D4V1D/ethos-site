@@ -1,7 +1,12 @@
 /* Tab 13 · Opportunities and tenders (Spain) */
 (function () {
   var T = window.EthosTab, esc = T.esc;
-  var state = { q: '', stage: 'all', focus: 'all', bidOnly: false };
+  var state = { q: '', stage: 'all', focus: 'all', bidOnly: false, showClosed: false };
+  function isOpenTender(t) {
+    if (!/^open/i.test(String(t.Status || '').trim())) return false;
+    var d = T.daysUntil(t.Closes, CTX.asof);
+    return d == null || d >= 0;
+  }
   var CTX = null;
 
   function isIllNextStep(o) {
@@ -30,15 +35,17 @@
       return (parseInt(a['Rank on overview'], 10) || 99) - (parseInt(b['Rank on overview'], 10) || 99);
     });
 
-    var urgent = tenders.filter(function (t) {
+    var openTenders = tenders.filter(isOpenTender);
+    var closedTenders = tenders.filter(function (t) { return !isOpenTender(t); });
+    var urgent = openTenders.filter(function (t) {
       var d = T.daysUntil(t.Closes, CTX.asof);
       return d != null && d >= 0 && d <= 14;
     });
-    var bidWatchCnt = tenders.filter(function (t) {
+    var bidWatchCnt = openTenders.filter(function (t) {
       var b = bidBucket(t['Bid / no-bid']);
       return b === 'bid' || b === 'watch';
     }).length;
-    var tenderTotalEur = tenders.reduce(function (s, t) { return s + (T.num(t['Value (€)']) || 0); }, 0);
+    var tenderTotalEur = openTenders.reduce(function (s, t) { return s + (T.num(t['Value (€)']) || 0); }, 0);
 
     var openMeOpps = opps.filter(function (o) {
       var p = CTX.byProj[o['Project ID']];
@@ -49,7 +56,7 @@
       return s + (p ? (T.num(p['Headline MW']) || T.num(p['IT MW']) || T.num(p['Grid MW']) || 0) : 0);
     }, 0);
 
-    var filteredTenders = tenders.filter(function (t) {
+    var filteredTenders = (state.showClosed ? tenders : openTenders).filter(function (t) {
       if (state.bidOnly) {
         var b = bidBucket(t['Bid / no-bid']);
         if (b !== 'bid' && b !== 'watch') return false;
@@ -88,12 +95,12 @@
     /* KPI Strip */
     h += '<div class="kpi-grid">' +
       '<div class="kpi brand-accent" data-tip-title="Open public tenders" data-tip="Live Spanish public procurement tenders matching Ethos M&E / cooling / electrical design or supervision scope, with verified contract value and bid screening.">' +
-        '<div class="lbl">Open public tenders</div><div class="kpi-val">' + tenders.length + '</div>' +
-        '<div class="kpi-sub">' + esc(T.fmtEur(tenderTotalEur)) + ' combined base value · ' + bidWatchCnt + ' Bid / Watch</div>' +
+        '<div class="lbl">Open public tenders</div><div class="kpi-val">' + openTenders.length + '</div>' +
+        '<div class="kpi-sub">' + esc(T.fmtEur(tenderTotalEur)) + ' open value · ' + bidWatchCnt + ' Bid / Watch' + (closedTenders.length ? ' · ' + closedTenders.length + ' closed' : '') + '</div>' +
         '<div class="kpi-foot"><span class="chip srcd">100% Sourced</span></div></div>' +
       '<div class="kpi err-accent" data-tip-title="Closing within 14 days" data-tip="Public tenders with bid deadlines in the next 14 days from the register date.">' +
         '<div class="lbl">Closing ≤ 14 days</div><div class="kpi-val">' + urgent.length + '</div>' +
-        '<div class="kpi-sub">Next deadline: ' + (tenders[0] ? esc(T.fmtDate(tenders[0].Closes)) : '—') + '</div>' +
+        '<div class="kpi-sub">Next deadline: ' + (openTenders[0] ? esc(T.fmtDate(openTenders[0].Closes)) : 'None open') + '</div>' +
         '<div class="kpi-foot"><span class="chip err">Action now</span></div></div>' +
       '<div class="kpi ok-accent" data-tip-title="Project pursuits tracked" data-tip="Open commercial pursuits linked to major private/hyperscale Spain projects in Tab 3.">' +
         '<div class="lbl">Project pursuits</div><div class="kpi-val">' + opps.length + '</div>' +
@@ -114,7 +121,8 @@
       '<button type="button" class="fchip' + (state.stage === 'uc' ? ' on' : '') + '" data-stg="uc">Under construction</button>' +
       '<button type="button" class="fchip brand' + (state.focus === 'top3' ? ' on' : '') + '" data-foc="' + (state.focus === 'top3' ? 'all' : 'top3') + '">Overview Top 3</button>' +
       '<button type="button" class="fchip brand' + (state.focus === 'open_me' ? ' on' : '') + '" data-foc="' + (state.focus === 'open_me' ? 'all' : 'open_me') + '">M&amp;E open</button>' +
-      ((state.q || state.stage !== 'all' || state.focus !== 'all' || state.bidOnly) ? '<button type="button" class="sbtn" id="btn-reset">Reset all</button>' : '') +
+      (closedTenders.length ? '<button type="button" class="fchip' + (state.showClosed ? ' on' : '') + '" id="btn-closed">Show closed (' + closedTenders.length + ')</button>' : '') +
+      ((state.q || state.stage !== 'all' || state.focus !== 'all' || state.bidOnly || state.showClosed) ? '<button type="button" class="sbtn" id="btn-reset">Reset all</button>' : '') +
       '<span class="tb-cnt">' + filteredTenders.length + ' tenders · ' + filteredOpps.length + ' pursuits</span></div>';
 
     /* Section 13.1 Open Public Tenders */
@@ -263,8 +271,10 @@
     [].forEach.call(document.querySelectorAll('[data-foc]'), function (b) {
       b.addEventListener('click', function () { state.focus = b.getAttribute('data-foc'); render(); });
     });
+    var clBtn = document.getElementById('btn-closed');
+    if (clBtn) clBtn.addEventListener('click', function () { state.showClosed = !state.showClosed; render(); });
     var rst = document.getElementById('btn-reset');
-    if (rst) rst.addEventListener('click', function () { state = { q: '', stage: 'all', focus: 'all', bidOnly: false }; render(); });
+    if (rst) rst.addEventListener('click', function () { state = { q: '', stage: 'all', focus: 'all', bidOnly: false, showClosed: false }; render(); });
     [].forEach.call(document.querySelectorAll('[data-open-tnd]'), function (b) {
       b.addEventListener('click', function () { openTenderModal(b.getAttribute('data-open-tnd')); });
     });

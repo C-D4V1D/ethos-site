@@ -351,7 +351,7 @@ class Component extends DCLogic {
       const note = [r['Conflicts and notes'], r['Investment period'] ? 'Period ' + r['Investment period'] + '.' : '', r['Planned completion'] ? 'Completion expected ' + r['Planned completion'] + '.' : ''].filter(Boolean).join(' ');
       return [r['Investment ID'], r.Title || '', r.Investor || '', r['Parent company'] || '', r['Investor type'] || '', r['Home country'] || '', r['Linked project IDs'] || 'Not yet in Tab 3', this.num(r['Amount (€ m)']) || 0,
         r['What it covers'] || '', r['Kind of deal'] || '', d ? d[1] + ' ' + this.dayTxt(iso, true) : '', +iso.slice(0, 4) || 0, r.Region || '', r.Municipality || '', mw == null ? '' : mw, mw == null ? '' : (r['MW basis'] || '?'),
-        r.Status || '', r['Public support'] || '', r['Counted in headline total'] || 'No', r['Counted in build value'] || 'No', r['Why not counted'] || '', ids[ids.length - 1] || '', r.Confidence || '', note, '', ''];
+        r.Status || '', r['Public support'] || '', r['Counted in headline total'] || 'No', r['Counted in build value'] || 'No', r['Why not counted'] || '', ids[ids.length - 1] || '', r.Confidence || '', note, r['First DC investment in this country (date)'] || '', r['How they entered this country'] || ''];
     });
   }
   // PageText template -> plain text. Tokens: {ID.Field|fmt}, {calc:key|fmt}, {link:ID|label}, {src:ID|label}. Returns fb when the row is missing/empty or a token has no value.
@@ -411,8 +411,8 @@ class Component extends DCLogic {
   }
   ivOpenFirst() {
     const PR = id => this.recById('projects', id), TEAM = ['Architect', 'M&E designer', 'Structural engineer', 'Main contractor', 'Project manager'];
-    const hit = this.recs('investments').filter(i => i.Status === 'Committed' && String(i['Linked project IDs'] || '').split(/[,\s]+/).filter(Boolean).every(id => { const p = PR(id) || {}; return !p['Construction start date'] && !TEAM.some(k => p[k]); }));
-    const nm = i => String(i['Parent company'] || i.Investor).split(/[\s,]/)[0].replace(/\.com$/, '');
+    const hit = this.recs('investments').filter(i => { const pids = String(i['Linked project IDs'] || '').split(/[,\s]+/).filter(Boolean); return i.Status === 'Committed' && pids.length > 0 && pids.every(id => { const p = PR(id); return p && !p['Construction start date'] && !TEAM.some(k => p[k]); }); });
+    const nm = i => { const raw = String(i.Investor || i['Parent company'] || '').trim(); if (/zarza/i.test(raw)) return 'Meta'; return raw.replace(/\s*\([^)]*\)/g, '').split(/[\/,]/)[0].trim(); };
     return { names: hit.map(nm).join(', '), open: this.ivCalc('Open first', hit.map(nm).join(', '), 'Investments with status Committed whose linked projects (Projects tab) have no construction start date and no architect, M&E designer, structural engineer, main contractor or project manager.',
       hit.map(i => ({ label: i['Investment ID'] + ' · ' + i.Title, value: i['Linked project IDs'] || 'no linked project', tab: 'Investments', id: i['Investment ID'] }))) };
   }
@@ -467,7 +467,7 @@ class Component extends DCLogic {
     const calc = (title, value, formula, xs) => this.ivCalc(title, value, formula, xs.map(x => ({ label: x.id + ' · ' + x.t, value: eur(x.amt), tab: 'Investments', id: x.id, field: 'Amount (€ m)' })));
     const proof = (id, field) => this.ivProof('Investments', id, field);
     const headT = sum(H), buildT = sum(B);
-    const uw = all.filter(x => x.st==='Under way'), notStarted = H.filter(x => ['Announced','Committed','Rumoured'].indexOf(x.st) >= 0);
+    const uw = H.filter(x => x.st==='Under way'), notStarted = H.filter(x => ['Announced','Committed','Rumoured'].indexOf(x.st) >= 0);
     const STC = { 'Rumoured':['#E2E2E2','#3A3A3F'], 'Announced':['#C9D9F6','#0B2A5B'], 'Committed':['#7FA7EC','#0B2A5B'], 'Under way':['#1863DC','#FFFFFF'], 'Completed':['#030303','#FFFFFF'], 'Paused':['#FEF3F2','#B42318'], 'Stalled':['#F4F4F5','#626266'], 'Withdrawn':['#F4F4F5','#626266'] };
     const kpis = [
       { l:'Headline announced', v: bn(headT), open: calc('Headline announced', bn(headT), 'Sum of Amount (€ m) for investments counted in the headline total.', H), s: H.length + ' investments counted', tip:'Sum of every investment marked “counted in headline total”: Spain-only amounts as announced, not counted twice. Includes AWS’s €33.7 bn programme to 2035 and the Mora memorandum.' },
@@ -487,7 +487,7 @@ class Component extends DCLogic {
       rumourTxt: H.filter(x => x.st === 'Rumoured').length ? H.filter(x => x.st === 'Rumoured').length + ' rumoured investments.' : 'No rumoured investments loaded yet.',
       hyperNames: JN([...new Set(H.filter(x => /hyperscaler/i.test(x.type)).map(pn))]), topRegion: reg1, topNames: JN(grp(w1, H.filter(x => x.reg === reg1)).slice(0, 3).map(p => p[0])) };
     kpis[0].tip = this.ivPT('T5-TIP-HEADLINE', kpis[0].tip, K); kpis[1].tip = this.ivPT('T5-TIP-BUILD', kpis[1].tip, K);
-    const stOrder = ['Rumoured','Announced','Committed','Under way'];
+    const stOrder = ['Rumoured','Announced','Committed','Under way'].concat(H.some(x => x.st==='Paused') ? ['Paused'] : []).concat(H.some(x => x.st==='Stalled') ? ['Stalled'] : []);
     const bySt = stOrder.map(s => [s, sum(H.filter(x => x.st===s))]);
     const endY = Math.max.apply(null, H.map(x => x.yr).filter(Boolean).concat([0])) || 2026;
     const yrs = [4, 3, 2, 1, 0].map(d => endY - d).map(y => [String(y), sum(H.filter(x => x.yr===y))]);

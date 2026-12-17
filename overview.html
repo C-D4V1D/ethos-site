@@ -315,7 +315,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 
 <section class="card" aria-label="Top risks">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><span class="mono" style="font-size:11px;color:#8A8A90;cursor:help" data-tip-title="Tab 12 (planned)" data-tip="The full Risk Register module is planned for a future release. Top active risks are tracked right here in the meantime.">Tab 12 later</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><a href="risks.html" class="mono" style="font-size:11px;color:#1863DC">All risks (Tab 12) →</a></div>
 <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ risks }}" as="k" hint-placeholder-count="3">
 <li style="display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:12px;align-items:center;border:1px solid #E2E2E2;border-radius:6px;padding:12px">
@@ -561,7 +561,8 @@ class Component extends DCLogic {
     const qualified = ucT + comT;
     const today = String(RG.asof || '').slice(0, 10);
     const basisH = it ? 'IT' : 'Headline';
-    const hist = m => H.filter(h => h.Measure === m && h.Basis === basisH && h.Date).sort((a, b) => a.Date < b.Date ? -1 : 1);
+    const cName = ((RG.rec.countries || [])[0] || {}).Country || 'Spain';
+    const hist = m => H.filter(h => h.Measure === m && h.Basis === basisH && h.Date && (!h.Country || h.Country === cName)).sort((a, b) => a.Date < b.Date ? -1 : 1);
     const prev = hist('Qualified pipeline').filter(h => h.Date < today).pop();
     let qualDelta = 'no earlier record';
     if (prev) { const d = qualified - Math.round(num(prev.Value) || 0); qualDelta = (d > 0 ? '▲ ' + fmt(d) + ' MW' : d < 0 ? '▼ ' + fmt(-d) + ' MW' : 'no change') + ' since ' + day(prev.Date); }
@@ -678,7 +679,7 @@ class Component extends DCLogic {
     o.hlDate = this.dayTxt(maxDate(['T1-HL-MARKET', 'T1-HL-OPP', 'T1-HL-RISK'].map(i => PT(i)['Last drafted'])));
     // key numbers
     const f8 = F('FIG-ES-008'), f27 = F('FIG-ES-027'), f36 = F('FIG-ES-036'), f1 = F('FIG-ES-001'), f10 = F('FIG-ES-010');
-    const dist = /(\d+(?:\.\d+)?)\s*GW distribution/i.exec(f8.Scope || '');
+    const dist = /~?(\d+(?:\.\d+)?)\s*GW(?:\s*\([^)]*\))?\s*distribution/i.exec(f8.Scope || '');
     const srcTier = id => ((R.src || {})[id] || {}).Tier || '';
     o.grid = { v: f8.Value ? fmt(num(f8.Value) / 1000) + ' GW' : '—', t: f27.Value ? fmt(num(f27.Value) / 1000, 1) + ' GW' : '—', d: dist ? '~' + dist[1] + ' GW' : '—',
                svc: f36.Value != null && f36.Value !== '' ? fmt(num(f36.Value)) + ' in service' : 'in service: being checked', tier: srcTier(f8['Source ID']) || 'T1', upd: 'Updated ' + (f8['As of'] || '') };
@@ -691,7 +692,7 @@ class Component extends DCLogic {
     const amt = r => num(r['Amount (€ m)']) || 0, capT = invH.reduce((a, r) => a + amt(r), 0), buildT = invB.reduce((a, r) => a + amt(r), 0);
     const aws = invH.slice().sort((a, b) => amt(b) - amt(a))[0] || this.recById('investments', 'INV-ES-001') || {}; const endY = /(\d{4})\s*$/.exec(aws['Investment period'] || '');
     o.capex = { v: '€' + fmt(capT / 1000, 1) + 'bn', aws: '€' + fmt(amt(aws) / 1000, 1) + 'bn' + (endY ? ' to ' + endY[1] : ''), build: '€' + fmt(buildT / 1000, 1) + 'bn', upd: 'Updated ' + this.dayTxt(maxDate(inv.map(r => r['Last checked']))), invH, invB, capT, buildT };
-    const TD = this.recs('tenders').filter(t => /^open/i.test(t.Status || '')), lastUpd = this.addDays(today, -cad);
+    const TD = this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && (!t.Closes || t.Closes >= today)), lastUpd = this.addDays(today, -cad);
     o.tenders = { n: String(TD.length), d: TD.filter(t => (t['Added on'] || '') > lastUpd).length, soon: TD.filter(t => t.Closes && t.Closes >= today && t.Closes <= this.addDays(today, 30)).length,
                   ill: TD.some(t => /illustrative/i.test(t['Data status'] || '')), upd: 'Updated ' + this.dayTxt(TD.length ? maxDate(TD.map(t => t['Added on'])) : today) };
     o.tenders.dTxt = o.tenders.d ? '▲ ' + o.tenders.d : ''; o.tenders.soonTxt = TD.length ? o.tenders.soon + ' close within 30 days' : 'Live tender feed pending';
@@ -832,7 +833,7 @@ class Component extends DCLogic {
     };
     // next 3 dates
     const ND = [{ d: this.addDays(today, cad), t: 'Next scheduled update of this page', ill: false }];
-    this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || '') }));
+    this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || '') }));
     this.recs('policyrules').filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r['Deadline / date'] || '') && r['Deadline / date'] >= today).forEach(r => ND.push({ d: r['Deadline / date'], t: r.Rule + ' (' + r['Rule ID'] + ')', ill: false }));
     P.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p['Construction start date'] || '') && p['Construction start date'] >= today).forEach(p => ND.push({ d: p['Construction start date'], t: p.Project + ': construction start', ill: false }));
     inv.forEach(v => [['Planned start', 'planned start'], ['Decision date', 'decision date'], ['Planned completion', 'planned completion']].forEach(k => { const d = v[k[0]]; if (/^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= today) ND.push({ d, t: v.Title + ': ' + k[1], ill: false }); }));

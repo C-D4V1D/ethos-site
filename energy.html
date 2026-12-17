@@ -665,7 +665,7 @@ class Component extends DCLogic {
     o.dl = nxt ? { t: nxt.d + ' (in ' + nxt.dd + ' days)', bg: nxt.dd < 90 ? '#B54708' : '#030303', open: calc('Next deadline', nxt.d + ' (in ' + nxt.dd + ' days)', 'Earliest future date among the policy timeline rules, minus the register date (' + this.dayTxt(asof) + ').', ['R07', 'R08', 'R04'].map(id => ({ label: id + ' · ' + RU(id).Rule, value: String(RU(id)['Deadline / date'] || ''), tab: 'PolicyRules', id, field: 'Deadline / date' }))) } : { t: 'none ahead', bg: '#030303', open: () => {} };
     // rule cards and compliance thresholds
     const r01 = RU('R01'), r02 = RU('R02'), r03 = RU('R03'), r04 = RU('R04'), r05 = RU('R05'), r06 = RU('R06');
-    o.rc = { scope: rx(r01['Applies to'], /(\d+)\s*MW/), ren: rx(r02.Value, /^(\d+)\s*%/), months: rx(r02.Value, /≤\s*(\d+)\s*months/), hr: rx(r03.Value, /≥\s*(\d+)\s*%/), pue: rx(r04.Value, /PUE\s*≤\s*([\d.]+)/), wue: rx(r05.Value, /WUE\s*≤\s*([\d.]+)/), label: rx(r04.Value, /expected\s+([A-Za-z]{3}\s+\d{4})/),
+    o.rc = { scope: rx(r01['Applies to'], /(\d+)\s*MW/), ren: rx(r02.Value, /^(\d+)\s*%/), months: rx(r02.Value, /≤\s*(\d+)\s*months/), hr: rx(r03.Value, /≥\s*(\d+)\s*%/), pue: rx(r04.Value, /PUE\s*≤\s*([\d.]+)/), wue: rx(r05.Value, /WUE\s*≤\s*([\d.]+)/), label: rx(r04.Value, /expected\s+([A-Za-z]{3}\s+\d{4})/) || rx(r04['Deadline / date'], /([A-Za-z]{3}\s+\d{4})/) || (r05['Deadline / date'] === '2027-08' ? 'Aug 2027' : (r04['Deadline / date'] || '—')),
       flexP1: rx(r06.Value, /(\d+)\s*%\s*in\s*P1/), flexY: rx(r06.Value, /P1 hours to (\d{4})/), flexB: rx(r06.Value, /(\d+)\s*%\s*P1\s*\+/), flexC: rx(r06.Value, /\+\s*(\d+)\s*%\s*P2/) };
     // funnel
     const f29 = FG('FIG-ES-029'), f33 = FG('FIG-ES-033'), f34 = FG('FIG-ES-034'), f52 = FG('FIG-ES-052'), f32 = FG('FIG-ES-032'), f50 = FG('FIG-ES-050'), f51 = FG('FIG-ES-051'), mw = g => num(g.Value) * (g.Unit === 'GW' ? 1000 : 1), lab = g => (g.Value) + ' ' + g.Unit;
@@ -696,12 +696,12 @@ class Component extends DCLogic {
     o.med = { v: med == null ? 'to calculate once milestone dates are filled' : fmt(med, 1) + ' years (' + WV.length + ' projects)', gap: med == null ? 'Gap' : 'Calculated' };
     // grid plan
     const GP = SERS.filter(r => r.Series === '2030 grid plan, new demand by use'), gps = GP.reduce((a, r) => a + num(r.Value), 0), GCOL = { 'Industry': '#8A8A90', 'Renewable hydrogen': '#7FA7EC', 'Data centres': '#1863DC', 'Housing and urban': '#C9D9F6', 'Transport electrification': '#D0D0D0', 'Ports': '#E2E2E2', 'Rail': '#B8B8BC' };
-    o.gp = { inv: '€' + f32.Value + 'm', served: f33.Value + ' ' + f33.Unit, pct: '~' + String(f52.Value).replace('~', '') + '%', km: f50.Value + ' ' + f50.Unit, bays: f51.Value + ' substation bays', dcGw: f34.Value, total: f33.Value,
+    o.gp = { inv: '€' + f32.Value + 'm', served: f33.Value + ' ' + f33.Unit, pct: '~' + String(f52.Value).replace('~', '') + '%', km: fmt(num(f50.Value)) + ' ' + f50.Unit, bays: f51.Value + ' substation bays', dcGw: f34.Value, total: f33.Value,
       bar: GP.map(r => ({ w: (num(r.Value) / gps * 100).toFixed(2) + '%', c: GCOL[r.Key] || '#D0D0D0', ol: r.Key === 'Data centres' ? 'outline:2px solid #030303;outline-offset:-2px;' : '', t: r.Key + ': ' + Number(r.Value).toFixed(1) + ' GW', k: r.Key, v: Number(r.Value).toFixed(1) + ' GW', open: ps(r['Series ID']) })), sum: fmt(gps, 1) };
     o.pc.plan = calc('Grid plan split: total', fmt(gps, 1) + ' GW', 'Sum of the seven uses; each bar width is its share of this total.', GP.map(r => srow(r['Series ID'])));
     o.planDate = mr('R10');
     // ---- 4.5 on-site power counts (Projects columns)
-    const PA = this.recs('projects'), pn = p => String(p.Project || p.ID).replace(/\s*\(.*?\)/g, '').split(',')[0].trim(), has = v => v && !/^(not|none|n\/a)/i.test(String(v));
+    const PA = this.recs('projects'), pn = p => String(p.Project || p.ID).replace(/\s*\(.*?\)/g, '').trim(), has = v => v && !/^(not|none|n\/a)/i.test(String(v));
     const gasP = PA.filter(p => /\bgas\b/i.test(p['On-site generation type'] || '')), batP = PA.filter(p => has(p['Battery storage (MWh)']) || /batter/i.test(p['On-site generation type'] || '')), solP = PA.filter(p => /solar/i.test(p['On-site generation type'] || ''));
     const goP = id => () => { try { window.localStorage.setItem('mi_go', JSON.stringify({ t: Date.now(), page: 'Pipeline', card: id })); } catch (x) {} };
     const grp = (lab, ps2) => ({ lab, n: ps2.length, ps: ps2.map((p, i) => ({ name: pn(p), sep: i ? ', ' : '', go: goP(p.ID) })), has: ps2.length > 0 });

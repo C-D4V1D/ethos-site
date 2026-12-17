@@ -40,16 +40,15 @@
     var map = {};
     CTX.projects.forEach(function (p) {
       var k = normDev(p.Developer);
-      if (!map[k]) map[k] = { name: k, projects: [], projIds: {}, mw: 0, uc: 0, com: 0, early: 0, regions: {}, designers: {}, openMe: 0, types: {}, investments: [], invEurM: 0 };
+      if (!map[k]) map[k] = { name: k, projects: [], projIds: {}, mw: 0, stalledMw: 0, uc: 0, com: 0, early: 0, stalled: 0, regions: {}, designers: {}, openMe: 0, types: {}, investments: [], invEurM: 0 };
       var g = map[k];
       g.projects.push(p);
       if (p.ID) g.projIds[p.ID] = 1;
       var mw = T.num(p['Headline MW']) || T.num(p['IT MW']) || T.num(p['Grid MW']) || T.num(p['Facility MW']) || 0;
-      g.mw += mw;
       var st = String(p.Stage || '').toLowerCase();
-      if (st.indexOf('under construction') >= 0) g.uc++;
-      else if (st.indexOf('committed') >= 0) g.com++;
-      else g.early++;
+      var isStalled = st.indexOf('rejected') >= 0 || st.indexOf('withdrawn') >= 0 || st.indexOf('stalled') >= 0;
+      if (isStalled) { g.stalled++; g.stalledMw += mw; }
+      else { g.mw += mw; if (st.indexOf('under construction') >= 0) g.uc++; else if (st.indexOf('committed') >= 0) g.com++; else g.early++; }
       if (p.Region) g.regions[p.Region] = 1;
       if (p['Facility type']) g.types[p['Facility type']] = 1;
       var me = String(p['M&E designer'] || '').trim();
@@ -147,7 +146,7 @@
         '<div class="kpi-foot"><a href="opportunities.html">See pursuits (Tab 13) →</a></div></div>' +
       '<div class="kpi" data-tip-title="Committed investment linked from Tab 5" data-tip="Headline committed Spain investment totals from Tab 5 alongside tracked headline pipeline capacity.">' +
         '<div class="lbl">Tracked capex &amp; MW</div><div class="kpi-val">' + esc(T.fmtEurM(totalInvM)) + '</div>' +
-        '<div class="kpi-sub">' + Math.round(totalMw).toLocaleString('en-GB') + ' MW published pipeline across ' + CTX.projects.length + ' projects</div>' +
+        '<div class="kpi-sub">' + Math.round(totalMw).toLocaleString('en-GB') + ' MW active pipeline (excl. stalled) across ' + CTX.projects.length + ' projects</div>' +
         '<div class="kpi-foot"><a href="investment.html">See investment register (Tab 5) →</a></div></div>' +
       '</div>';
 
@@ -188,7 +187,7 @@
             '<td><b>' + d.projects.length + '</b> ' +
             (d.uc ? '<span class="chip srcd">' + d.uc + ' UC</span> ' : '') +
             (d.com ? '<span class="chip brand">' + d.com + ' Com</span> ' : '') +
-            (d.early ? '<span class="chip">' + d.early + ' Early</span>' : '') + '</td>' +
+            (d.early ? '<span class="chip">' + d.early + ' Early</span> ' : '') + (d.stalled ? '<span class="chip err">' + d.stalled + ' Stalled</span>' : '') + '</td>' +
             '<td style="font-size:12.5px">' + esc(Object.keys(d.regions).join(', ') || '—') + '</td>' +
             '<td class="me-cell">' + meHtml + '</td>' +
             '<td class="pro-cell">' + (d.account ? '<span class="chip srcd">' + esc(d.account['Account ID']) + '</span>' : '<span class="chip">Pipeline only</span>') +

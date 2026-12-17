@@ -7,8 +7,8 @@
   var GROUP_CO = [
     { name: 'Ethos Engineering', role: 'Lead MEP, HV power & cooling', hook: 'RD 1032/2026 PUE ≤ 1.25, waterless/liquid cooling & 80% hourly BESS electrical design.' },
     { name: 'Hanley Pepper', role: 'Civil & structural engineering', hook: 'Large-span AI halls, seismic/wind resilience & fast-track PIGA/PREMIA civils packs.' },
-    { name: '3DEC', role: 'Digital delivery & BIM', hook: 'Multi-phase hyperscale BIM coordination across Zaragoza, Madrid & Extremadura campuses.' },
-    { name: 'MEPCO', role: 'Commissioning & handover', hook: 'IST, integrated BESS/generator testing & compliance verification before energisation.' },
+    { name: '3DEC', role: 'Project management, BIM & digital delivery', hook: 'Hyperscale project management, cost control & BIM coordination across Zaragoza, Madrid & Extremadura campuses.' },
+    { name: 'MEPCO', role: 'Energy consultancy, BESS & commissioning', hook: 'Hourly renewable matching, BESS compliance modelling, IST & grid handover testing.' },
     { name: 'SimStudio', role: 'CFD, thermal & energy modelling', hook: 'Dynamic hourly renewable matching, WUE/waterless thermal proof & AI rack CFD.' }
   ];
 
@@ -49,15 +49,31 @@
   function render() {
     var root = document.getElementById('tab-app');
     var spainScores = CTX.scores.filter(function (s) { return !s.Country || s.Country === 'Spain'; });
-    var latestDate = spainScores.map(function (s) { return s.Date || ''; }).sort().pop() || '';
-    var latestParts = spainScores.filter(function (s) { return s.Date === latestDate && s.Part !== 'Overall'; });
-    var latestOverall = spainScores.find(function (s) { return s.Date === latestDate && s.Part === 'Overall'; }) || { Score: '3.8', Reason: '' };
+    var PILLAR_ORDER = ['Pipeline', 'Investment', 'Grid', 'Policy', 'Ethos fit'];
+    var byPart = {};
+    spainScores.forEach(function (s) {
+      var k = String(s.Part || '').trim();
+      if (!k) return;
+      if (!byPart[k] || String(s.Date || '') >= String(byPart[k].Date || '')) byPart[k] = s;
+    });
+    var latestDate = Object.keys(byPart).map(function (k) { return byPart[k].Date || ''; }).sort().pop() || '';
+    var latestParts = PILLAR_ORDER.filter(function (k) { return !!byPart[k]; }).map(function (k) { return byPart[k]; })
+      .concat(Object.keys(byPart).filter(function (k) { return k !== 'Overall' && PILLAR_ORDER.indexOf(k) < 0; }).map(function (k) { return byPart[k]; }));
+    var latestOverall = byPart['Overall'] || { Score: '3.8', Reason: '' };
     var history = spainScores.filter(function (s) { return s.Part === 'Overall'; }).sort(function (a, b) { return String(a.Date).localeCompare(String(b.Date)); });
 
     var topOpps = CTX.opps.slice().sort(function (a, b) {
       return (parseInt(a['Rank on overview'], 10) || 99) - (parseInt(b['Rank on overview'], 10) || 99);
     }).slice(0, 5);
-    var nextTenders = CTX.tenders.slice().sort(function (a, b) {
+    var openTenders = CTX.tenders.filter(function (t) {
+      if (!/^open/i.test(String(t.Status || '').trim())) return false;
+      var d = T.daysUntil(t.Closes, CTX.asof);
+      return d == null || d >= 0;
+    });
+    var bidRank = function (t) { var b = String(t['Bid / no-bid'] || '').toLowerCase(); return /^bid/.test(b) ? 0 : (/^watch/.test(b) ? 1 : 2); };
+    var nextTenders = openTenders.slice().sort(function (a, b) {
+      var br = bidRank(a) - bidRank(b);
+      if (br !== 0) return br;
       return String(a.Closes || '9999').localeCompare(String(b.Closes || '9999'));
     }).slice(0, 4);
 

@@ -825,12 +825,13 @@ class Component extends DCLogic {
     o.nReports = String(mkt.length);
     const vm = /Madrid\s+([\d.]+)\s*percent/i.exec(f4.Scope || ''), vb = /Barcelona\s+([\d.]+)\s*percent/i.exec(f4.Scope || ''), vx = /;\s*(.+)$/.exec(f4.Scope || '');
     o.vac = Object.assign({ mad: vm ? vm[1] + '%' : '—', bcn: vb ? vb[1] + '%' : '—', other: vx ? vx[1].replace(/\bhas\s+/, '') : '', asof: months(f4['As of']) }, srcBtn(f4['Source ID']), { proof: proof('FIG-ES-004', 'Scope') });
-    const lv = /([\d,.]+)\s*live/i.exec(f5.Scope || ''), oc = /([\d,.]+)\s*occupied/i.exec(f5.Scope || ''), va = /([\d,.]+)\s*vacant/i.exec(f5.Scope || '');
-    const live = lv ? num(lv[1]) : null, occ = oc ? num(oc[1]) : null;
+    const lv = /([\d,.]+)\s*(?:MW\s*)?live/i.exec(f5.Scope || ''), oc = /([\d,.]+)\s*(?:MW\s*)?occupied/i.exec(f5.Scope || ''), va = /([\d,.]+)\s*(?:MW\s*)?vacant/i.exec(f5.Scope || '');
+    const live = (lv ? num(lv[1]) : null) ?? num(f5.Value), vacMw = va ? num(va[1]) : null;
+    const occ = oc ? num(oc[1]) : (live != null && vacMw != null ? Math.round(live - vacMw) : null);
     o.mad = Object.assign({ v: fmt(occ) + ' / ' + fmt(live) + ' MW', occW: pct(occ, live) + '%', freeW: (100 - pct(occ, live)) + '%', asof: months(f5['As of']) }, srcBtn(f5['Source ID']), { proof: proof('FIG-ES-005', 'Scope') });
     o.pricingUpd = 'Checked ' + this.dayTxt(maxDate([f4['Last checked'], f5['Last checked']])) + ' · data ' + months(f4['As of']);
     // ---- 2.1 ladder (basis toggle) with grey outline = last daily record
-    const HIST = this.recs('history').filter(h => h.Basis === (it ? 'IT' : 'Headline') && h.Date && h.Date < today);
+    const HIST = this.recs('history').filter(h => h.Basis === (it ? 'IT' : 'Headline') && h.Date && h.Date < today && (!h.Country || h.Country === (C.Country || 'Spain')));
     const prevOf = m => HIST.filter(h => h.Measure === m).sort((a, b) => a.Date < b.Date ? -1 : 1).pop();
     const yr0 = +today.slice(0, 4);
     const uc = by('uc'), com = by('com'), pl = by('plan'), an = by('ann'), stl = by('st'), unk = by('un');
@@ -1045,14 +1046,14 @@ class Component extends DCLogic {
     // ---- 2.8 growth and ranking
     const OH = ser('Operational MW, history').map(x => [+x.Key, num(x.Value)]).concat([[yr0, opv]]).sort((a, b) => a[0] - b[0]);
     const FC = ser('Operational MW, forecast'), fv = k => num((FC.find(x => new RegExp(k).test(x.Key)) || {}).Value), fy = +((FC[0] || {}).Key || String(yr0 + 4)).slice(0, 4);
-    const lo = fv('low'), mid = fv('central'), hi = fv('high'), gmax = Math.max(hi || 0, ...OH.map(x => x[1]));
+    const lo = fv('low'), mid = fv('central'), hiRaw = fv('high'), hi = (hiRaw != null && mid != null && hiRaw < mid) ? null : hiRaw, gmax = Math.max(hi || 0, mid || 0, lo || 0, ...OH.map(x => x[1]));
     const y0 = OH.length ? OH[0][0] : yr0, gx = y => y <= yr0 ? (y - y0) / Math.max(1, yr0 - y0) * 300 : 300 + (y - yr0) / Math.max(1, fy - yr0) * 180, gy = v => Math.round(170 - v / gmax * 160);
     const yNow = gy(opv);
-    o.gr = { hist: OH.map(x => Math.round(gx(x[0])) + ',' + gy(x[1])).join(' '), band: '300,' + yNow + ' 480,' + gy(lo) + ' 480,' + gy(hi) + ' 300,' + yNow, nowY: yNow, midY: gy(mid), fc: '300,' + yNow + ' 480,' + gy(mid),
+    o.gr = { hist: OH.map(x => Math.round(gx(x[0])) + ',' + gy(x[1])).join(' '), band: '300,' + yNow + ' 480,' + gy(lo || mid) + ' 480,' + gy(hi || mid) + ' 300,' + yNow, nowY: yNow, midY: gy(mid), fc: '300,' + yNow + ' 480,' + gy(mid),
       nowTy: yNow - 5, midTy: gy(mid) - 5, nowTp: (yNow - 15) + 'px', midTp: (gy(mid) - 15) + 'px', now: fmt(opv), mid: fmt(mid), y0: String(y0), y1: String(yr0), y2: String(fy),
       aria: 'Operational MW ' + y0 + ' to ' + yr0 + ' rising to ' + fmt(opv) + ', forecast to ' + fy + ' with low, central and high band' };
     const cagr = OH.length > 1 && OH[0][1] ? (Math.pow(opv / OH[0][1], 1 / (yr0 - y0)) - 1) * 100 : null;
-    o.gr.txt = 'Central ' + fmt(mid) + ' MW by ' + fy + ' · low ' + fmt(lo) + ' · high ' + fmt(hi) + ' · CAGR ' + y0 + '–' + String(yr0).slice(2) + ' ≈ ' + fmt(cagr) + '%';
+    o.gr.txt = 'Central ' + fmt(mid) + ' MW by ' + fy + (lo != null && hi != null ? (' · low ' + fmt(lo) + ' · high ' + fmt(hi)) : (lo != null ? (' · illustrative low ' + fmt(lo)) : '')) + ' · CAGR ' + y0 + '–' + String(yr0).slice(2) + ' ≈ ' + fmt(cagr) + '%';
     const FR = ['', '', 'half', 'third', 'quarter', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'], nf = cagr ? Math.round(100 / cagr) : 0;
     o.gr.tip = PTX('T2-TIP-CAGR', 'CAGR is the average growth per year. {calc:cagr}% means capacity grew by about a {calc:frac} each year. The shaded area after {calc:yr} is the range between our low and high forecasts.', { cagr: cagr == null ? '14' : fmt(cagr), frac: FR[nf] || 'seventh', yr: String(yr0) });
     o.gr.ill = serIll(ser('Operational MW, history').concat(FC));

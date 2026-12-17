@@ -831,7 +831,7 @@ class Component extends DCLogic {
     o.mad = Object.assign({ v: fmt(occ) + ' / ' + fmt(live) + ' MW', occW: pct(occ, live) + '%', freeW: (100 - pct(occ, live)) + '%', asof: months(f5['As of']) }, srcBtn(f5['Source ID']), { proof: proof('FIG-ES-005', 'Scope') });
     o.pricingUpd = 'Checked ' + this.dayTxt(maxDate([f4['Last checked'], f5['Last checked']])) + ' · data ' + months(f4['As of']);
     // ---- 2.1 ladder (basis toggle) with grey outline = last daily record
-    const HIST = this.recs('history').filter(h => h.Basis === (it ? 'IT' : 'Headline') && h.Date && h.Date < today && (!h.Country || h.Country === (C.Country || 'Spain')));
+    const HIST = this.recs('history').filter(h => h.Basis === (it ? 'IT' : 'Headline') && h.Date && h.Date < today && (!h.Country || h.Country === ((this.recs('countries')[0] || {}).Country || 'Spain')));
     const prevOf = m => HIST.filter(h => h.Measure === m).sort((a, b) => a.Date < b.Date ? -1 : 1).pop();
     const yr0 = +today.slice(0, 4);
     const uc = by('uc'), com = by('com'), pl = by('plan'), an = by('ann'), stl = by('st'), unk = by('un');

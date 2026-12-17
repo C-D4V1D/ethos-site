@@ -172,14 +172,14 @@
           var des = Object.keys(d.designers);
           var meHtml = des.length
             ? '<span class="chip info">' + esc(des.join(', ')) + '</span>'
-            : (d.openMe > 0 ? '<span class="chip brand">No M&amp;E named (' + d.openMe + ' active)</span>' : '<span class="chip">Early / not stated</span>');
+            : (d.openMe > 0 ? '<span class="chip brand">No M&amp;E named (' + d.openMe + ' active)</span>' : (d.stalled > 0 && d.stalled === d.projects.length ? '<span class="chip err">Stalled</span>' : '<span class="chip">Early / not stated</span>'));
           var subMeta = d.account && (d.account['Company type'] || d.account.HQ)
             ? [d.account['Company type'], d.account.HQ].filter(Boolean).join(' · ')
             : (Object.keys(d.types).slice(0, 2).join(' · ') || 'Data centre developer');
           return '<tr class="clickable" data-dev="' + esc(d.name) + '">' +
             '<td><div style="font-weight:700">' + esc(d.name) + '</div>' +
             '<div style="font-size:12px;color:var(--mute)">' + esc(subMeta) + '</div></td>' +
-            '<td><div class="mono num" style="font-weight:700;margin-bottom:4px">' + (d.mw > 0 ? Math.round(d.mw).toLocaleString('en-GB') + ' MW' : 'MW not published') + '</div>' +
+            '<td><div class="mono num" style="font-weight:700;margin-bottom:4px">' + (d.mw > 0 ? Math.round(d.mw).toLocaleString('en-GB') + ' MW' : (d.stalledMw > 0 ? '<span style="color:var(--mute)">0 MW active</span>' : 'MW not published')) + '</div>' + (d.stalledMw > 0 ? '<div style="font-size:11px;color:var(--mute);margin-bottom:4px">' + Math.round(d.stalledMw).toLocaleString('en-GB') + ' MW stalled</div>' : '') +
             '<div class="bar-track"><div class="bar-fill" style="width:' + (d.mw > 0 ? pct : 0) + '%"></div></div></td>' +
             '<td>' + (d.invEurM > 0
               ? '<div class="mono" style="font-weight:700">' + esc(T.fmtEurM(d.invEurM)) + '</div><div style="font-size:11.5px;color:var(--mute)">' + d.investments.length + ' Tab 5 deal' + (d.investments.length === 1 ? '' : 's') + '</div>'

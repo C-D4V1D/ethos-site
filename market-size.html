@@ -9,7 +9,7 @@
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
 <link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261216p">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261217f4">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -479,7 +479,7 @@ class Component extends DCLogic {
   componentDidMount() { this.loadReg(); }
   reg() { const R = this.state.reg; if (R) return R; const F = this.REGFALLBACK(); return { live: false, asof: F.asof, meta: { asof: F.asof }, rec: F.rec, src: {}, ev: {}, changes: [], pagetext: F.pagetext || [] }; }
   card(it) {
-    const RG = this.reg(), P = RG.rec.projects || [], F = RG.rec.figures || [], H = RG.rec.history || [];
+    const RG = this.reg(), _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = (p, fld) => _isRecE(p) || /early signal|estimate/i.test(String(p._mw_cert || (p._fc && p._fc[fld]) || '')), P = (RG.rec.projects || []).filter(p => !_isRecE(p)), F = RG.rec.figures || [], H = RG.rec.history || [];
     const num = x => { const v = parseFloat(String(x == null ? '' : x).replace(/[,\s~]/g, '')); return isNaN(v) ? null : v; };
     const sk = s => { s = String(s || '').toLowerCase(); if (s.indexOf('operational') === 0) return 'op'; if (s.indexOf('under construction') === 0) return 'uc';
       if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };
@@ -489,8 +489,8 @@ class Component extends DCLogic {
     const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const f = it ? 'IT MW' : 'Headline MW';
     const by = k => P.filter(p => sk(p.Stage) === k);
-    const sum = (ps, fld) => ps.reduce((a, p) => a + (num(p[fld]) || 0), 0);
-    const noMw = (ps, fld) => ps.filter(p => num(p[fld || f]) == null).length;
+    const sum = (ps, fld) => ps.reduce((a, p) => a + (_isMwE(p, fld) ? 0 : (num(p[fld]) || 0)), 0);
+    const noMw = (ps, fld) => ps.filter(p => _isMwE(p, fld || f) || num(p[fld || f]) == null).length;
     const fig = id => F.find(x => x['Figure ID'] === id) || {};
     const f1 = fig('FIG-ES-001'), op = num(f1.Value) || 0;
     const opSub = (fig('FIG-ES-001').Topic || 'Market') + ' figure · ' + (String(fig('FIG-ES-001').Unit || 'MW IT').replace(/^MW\s*/, '') || 'IT');
@@ -788,7 +788,8 @@ class Component extends DCLogic {
     const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
     const pct = (a, b) => b ? (a / b * 100) : 0;
     const normType = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
-    const Pall = this.recs('projects'), tf = this.state.typeF || 'all', P = tf === 'all' ? Pall : Pall.filter(p => normType(p['Facility type']) === tf);
+    const _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = (p, fld) => _isRecE(p) || /early signal|estimate/i.test(String(p._mw_cert || (p._fc && p._fc[fld]) || ''));
+    const Pall = this.recs('projects').filter(p => !_isRecE(p)), tf = this.state.typeF || 'all', P = tf === 'all' ? Pall : Pall.filter(p => normType(p['Facility type']) === tf);
     const F = id => this.recById('figures', id) || {}, src = id => (R.src || {})[id] || {};
     const SER = this.recs('marketseries'), ser = name => SER.filter(x => x.Series === name);
     const serIll = rows => rows.some(x => /illustrative/i.test(x['Data status'] || ''));
@@ -796,7 +797,7 @@ class Component extends DCLogic {
     const sk = s => { s = String(s || '').toLowerCase(); if (s.indexOf('operational') === 0) return 'op'; if (s.indexOf('under construction') === 0) return 'uc'; if (s.indexOf('committed') === 0) return 'com';
       if (s.indexOf('in planning') === 0) return 'plan'; if (s.indexOf('announced') === 0) return 'ann'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };
     const by = k => P.filter(p => sk(p.Stage) === k), LIVE = ['uc', 'com', 'plan', 'ann'];
-    const sum = (ps, fld) => ps.reduce((a, p) => a + (num(p[fld]) || 0), 0);
+    const sum = (ps, fld) => ps.reduce((a, p) => a + (_isMwE(p, fld) ? 0 : (num(p[fld]) || 0)), 0);
     const short = p => String(p.Project || p.ID).replace(/\s*\(.*?\)/g, '').replace(/,\s*(phase|stage|building|remaining)/i, ' $1').split(',')[0].trim();
     const first = p => String(p.Project || p.ID).split(/\s+/)[0];
     const bsh = b => ({ 'IT': 'IT', 'Grid (not IT)': 'grid', 'IT estimated from facility': 'IT est.' })[b] || (b ? String(b).toLowerCase() : 'basis not stated');

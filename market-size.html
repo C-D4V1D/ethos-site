@@ -485,7 +485,7 @@ class Component extends DCLogic {
       if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };
     const fmt = n => Math.round(n).toLocaleString('en-GB');
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const day = (iso, yr) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (+m[3] + ' ' + MON[+m[2] - 1] + (yr ? ' ' + m[1] : '')) : String(iso || ''); };
+    const day = (iso, yr) => { const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr ? ' ' + m[1] : ''); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr ? ' UTC' : ''))) : d; };
     const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const f = it ? 'IT MW' : 'Headline MW';
     const by = k => P.filter(p => sk(p.Stage) === k);
@@ -519,7 +519,7 @@ class Component extends DCLogic {
     const f2 = fig('FIG-ES-002'), f3 = fig('FIG-ES-003'), f6 = fig('FIG-ES-006');
     const f6uc = /under construction\s+([\d,]+)/i.exec(f6.Scope || '');
     const s1 = (RG.src || {})[f1['Source ID']] || {};
-    const regDate = day(today, true);
+    const regDate = day(RG.asof || today, true);
     const ev = {
       op: { rows: f1['Source URL'] || 'pipeline.html', title: 'Operational capacity', value: fmt(op) + ' MW', basis: /IT/.test(f1.Unit || '') ? 'IT load' : (f1.Unit || ''), asof: f1['As of'] || '',
             source: f1.Source || '', url: f1['Source URL'] || '', tier: s1.Tier || 'T2', conf: (f1.Confidence || 'Medium') + ': one market report; operating sites not yet in the register',
@@ -552,7 +552,7 @@ class Component extends DCLogic {
   // ===== end register wiring =====
   // ===== register wiring: the rest of Tab 1 (one loader, pure calculations, no markup of its own) =====
   num(x) { const v = parseFloat(String(x == null ? '' : x).replace(/[,\s~€%]/g, '')); return isNaN(v) ? null : v; }
-  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (+m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1])) : String(iso || ''); }
+  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1]); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr === false ? '' : ' UTC'))) : d; }
   addDays(iso, n) { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   recs(t) { return (this.reg().rec || {})[t] || []; }
   recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
@@ -600,7 +600,7 @@ class Component extends DCLogic {
     const o = {};
     // header and identity
     const cad = this.num(this.setting('page.cadence.T1', '7')) || 7;
-    o.regDate = this.dayTxt(today); o.nextUpd = this.dayTxt(this.addDays(today, cad)); o.cadWord = cad === 7 ? 'weekly' : 'every ' + cad + ' days';
+    o.regDate = this.dayTxt(R.asof || today); o.nextUpd = this.dayTxt(this.addDays(today, cad)); o.cadWord = cad === 7 ? 'weekly' : 'every ' + cad + ' days';
     o.ident = [C.Region, C.Currency, C.Languages, C['Time zone']].filter(Boolean).join(' · ');
     o.country = C.Country || 'Spain'; o.statusUp = String(C.Status || '').toUpperCase(); o.owner = C['Page owner'] || '';
     // priority score
@@ -814,7 +814,7 @@ class Component extends DCLogic {
     const goAct = (go, n) => [{ label: go.stf || go.q ? 'See these ' + plural(n, 'project') + ' in Tab 3 →' : 'Open Tab 3 Project pipeline →', href: 'pipeline.html', target: '_self', go: Object.assign({ page: 'Pipeline' }, go) }];
     const calc = (title, value, formula, ps, f, go) => e => this.openCalc(e, { title, value, formula, rows: ps.slice().sort((a, b) => (num(b[f]) || 0) - (num(a[f]) || 0)).map(p => prow(p, f)), actions: goAct(go || {}, ps.length) });
     const proof = (id, field) => e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'value', tab: 'Figures', id, field: field || 'Value' } }); };
-    o.regDate = this.dayTxt(today); o.projRows = P.length + ' project rows'; o.projN = String(P.length);
+    o.regDate = this.dayTxt(R.asof || today); o.projRows = P.length + ' project rows'; o.projN = String(P.length);
     // ---- header numbers
     const f1 = F('FIG-ES-001'), f2 = F('FIG-ES-002'), f3 = F('FIG-ES-003'), f4 = F('FIG-ES-004'), f5 = F('FIG-ES-005'), f6 = F('FIG-ES-006'), f7 = F('FIG-ES-007');
     const opv = num(f1.Value) || 0;

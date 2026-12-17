@@ -286,7 +286,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 <ol style="list-style:none;margin:0;padding:0">
 <sc-for list="{{ changes }}" as="c" hint-placeholder-count="5">
-<li style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #F0F0F0">
+<li style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #F0F0F0">
 <span class="mono" style="font-size:11px;color:#626266;padding-top:2px">{{ c.d }}</span>
 <span><span style="display:block;font-size:14px;font-weight:600">{{ c.t }}</span>
 <span style="display:block;font-size:13px;margin-top:2px"><s style="color:#8A8A90">{{ c.from }}</s> → <strong>{{ c.to }}</strong></span>
@@ -540,7 +540,7 @@ class Component extends DCLogic {
       if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; if (s.indexOf('rejected') === 0) return 'st'; return 'un'; };
     const fmt = n => Math.round(n).toLocaleString('en-GB');
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const day = (iso, yr) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (+m[3] + ' ' + MON[+m[2] - 1] + (yr ? ' ' + m[1] : '')) : String(iso || ''); };
+    const day = (iso, yr) => { const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr ? ' ' + m[1] : ''); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr ? ' UTC' : ''))) : d; };
     const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const f = it ? 'IT MW' : 'Headline MW';
     const by = k => P.filter(p => sk(p.Stage) === k);
@@ -575,7 +575,7 @@ class Component extends DCLogic {
     const f2 = fig('FIG-ES-002'), f3 = fig('FIG-ES-003'), f6 = fig('FIG-ES-006');
     const f6uc = /under construction\s+([\d,]+)/i.exec(f6.Scope || '');
     const s1 = (RG.src || {})[f1['Source ID']] || {};
-    const regDate = day(today, true);
+    const regDate = day(RG.asof || today, true);
     const ev = {
       op: { rows: f1['Source URL'] || 'pipeline.html', title: 'Operational capacity', value: fmt(op) + ' MW', basis: /IT/.test(f1.Unit || '') ? 'IT load' : (f1.Unit || ''), asof: f1['As of'] || '',
             source: f1.Source || '', url: f1['Source URL'] || '', tier: s1.Tier || 'T2', conf: (f1.Confidence || 'Medium') + ': one market report; operating sites not yet in the register',
@@ -608,10 +608,10 @@ class Component extends DCLogic {
   // ===== end register wiring =====
   // ===== register wiring: the rest of Tab 1 (one loader, pure calculations, no markup of its own) =====
   num(x) { const v = parseFloat(String(x == null ? '' : x).replace(/[,\s~€%]/g, '')); return isNaN(v) ? null : v; }
-  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (+m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1])) : String(iso || ''); }
+  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1]); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr === false ? '' : ' UTC'))) : d; }
   addDays(iso, n) { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   recs(t) { return (this.reg().rec || {})[t] || []; }
-  recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
+  recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID', marketseries: 'Series ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
   setting(key, dflt) { const r = this.recs('settings').find(x => x.Key === key); return r ? r.Value : dflt; }
   tabOfId(id) { id = String(id); return /^ES-\d/.test(id) ? 'projects' : /^FIG-/.test(id) ? 'figures' : /^R\d/.test(id) ? 'policyrules' : /^INV-/.test(id) ? 'investments' : /^A\d/.test(id) ? 'assumptions' : ''; }
   // Fill a register text template: {ID.Field|fmt}, {calc:key|fmt}, {link:ID|label}, **bold**. Returns segments for the page.
@@ -657,7 +657,7 @@ class Component extends DCLogic {
     const o = {};
     // header and identity
     const cad = this.num(this.setting('page.cadence.T1', '7')) || 7;
-    o.regDate = this.dayTxt(today); o.nextUpd = this.dayTxt(this.addDays(today, cad)); o.cadWord = cad === 7 ? 'weekly' : 'every ' + cad + ' days';
+    o.regDate = this.dayTxt(R.asof || today); o.nextUpd = this.dayTxt(this.addDays(today, cad)); o.cadWord = cad === 7 ? 'weekly' : 'every ' + cad + ' days';
     o.ident = [C.Region, C.Currency, C.Languages, C['Time zone']].filter(Boolean).join(' · ');
     o.country = C.Country || 'Spain'; o.statusUp = String(C.Status || '').toUpperCase(); o.owner = C['Page owner'] || '';
     // priority score
@@ -732,32 +732,39 @@ class Component extends DCLogic {
     const noReg = live.filter(p => !p.Region).length;
     o.hasMap = (C.Country || 'Spain') === 'Spain' && o.regions.some(r => r.x > 0);
     o.regionNote = (o.hasMap ? 'Bubble = pipeline MW (headline basis), positions approximate' : 'Pipeline MW by region (headline basis)') + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
-    // what changed: core fields, since the last update (strip no-op from===to & duplicate rows)
-    const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
-    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 4.5', 'energy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
+    // what changed: core + research fields incl. MarketSeries, newest-first with exact sheet-order & timestamp tie-breaking
+    const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Facility MW, Grid MW, Expected online (year), Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
+    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], MarketSeries: ['Tab 2 / 4', 'market-size.html', 'marketseries', 'Series'], PolicyRules: ['Tab 4.5', 'energy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
     const normVal = v => { const x = String(v == null ? '' : v).trim(); return (!x || x === '—' || x === '-' || /^not recorded$/i.test(x)) ? '' : x; };
     const seenCh = {};
-    const ch = (R.changes || []).filter(c => {
-      if (!TABS[c.Tab] || CORE.indexOf(c.Field) < 0 || !((c.Date || '') > lastUpd)) return false;
+    const ch = (R.changes || []).map((c, i) => ({ c, i })).filter(({ c }) => {
+      if (!TABS[c.Tab] || CORE.indexOf(c.Field) < 0 || !(String(c.Date || '').slice(0, 10) > lastUpd)) return false;
       if (c.Field !== 'New record') {
         const ov = normVal(c['Old value']), nv = normVal(c['New value']);
         if (ov === nv) return false;
       }
-      const key = [c.Date, c.Tab, c['Item ID'], c.Field, normVal(c['Old value']), normVal(c['New value'])].join('|');
+      const key = [String(c.Date || '').slice(0, 10), c.Tab, c['Item ID'], c.Field, normVal(c['Old value']), normVal(c['New value'])].join('|');
       if (seenCh[key]) return false;
       seenCh[key] = 1;
       return true;
-    }).sort((a, b) => a.Date < b.Date ? 1 : -1);
+    }).sort((a, b) => {
+      const da = String(a.c.Date || ''), db = String(b.c.Date || '');
+      return da < db ? 1 : da > db ? -1 : b.i - a.i;
+    }).map(x => x.c);
     const srcByUrl = {}; Object.values(R.src || {}).forEach(s => { if (s.URL) srcByUrl[s.URL] = s; });
-    o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures').length, inv: ch.filter(c => c.Tab === 'Investments').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };
+    const catOf = tab => tab === 'MarketSeries' ? 'Figures' : tab;
+    o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures' || c.Tab === 'MarketSeries').length, inv: ch.filter(c => c.Tab === 'Investments').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };
     o.allChanges = ch.map(c => { const T = TABS[c.Tab], r = this.recById(T[2], c['Item ID']) || {}, s = srcByUrl[c['Source URL']];
       const isNew = c.Field === 'New record';
-      return { cat: c.Tab, d: this.dayTxt(c.Date, false), t: (isNew ? 'New: ' : '') + (r[T[3]] || c['Item ID']) + (isNew ? '' : ' · ' + c.Field),
+      const isMs = c.Tab === 'MarketSeries';
+      const rName = isMs ? (r.Series ? (r.Series + (r.Key ? ' — ' + r.Key : '')) : c['Item ID']) : (r[T[3]] || c['Item ID']);
+      const msT4 = isMs && /^T4/i.test(String(r['Page section'] || ''));
+      return { cat: catOf(c.Tab), d: this.dayTxt(c.Date, false), t: (isNew ? 'New: ' : '') + rName + (isNew ? '' : ' · ' + c.Field),
                from: isNew ? 'not tracked' : (normVal(c['Old value']) || 'not recorded'), to: isNew ? (c.Tab === 'Investments' ? '€' + fmt(amt(r)) + ' m' : 'added') : (normVal(c['New value']) || 'cleared'),
                src: s ? (s.Title || '').slice(0, 60) + ' · ' + (s.Tier || '') : (c['Source URL'] ? String(c['Source URL']).replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'source not recorded'),
-               url: c['Source URL'] || '#', tab: T[0], th: T[1] }; });
+               url: c['Source URL'] || '#', tab: msT4 ? 'Tab 4' : (isMs ? 'Tab 2' : T[0]), th: msT4 ? 'energy.html' : T[1] }; });
     o.changes = o.allChanges.slice(0, 5);
-    o.chUpd = 'Updated ' + this.dayTxt(maxDate(ch.map(c => c.Date)) || today);
+    o.chUpd = 'Updated ' + this.dayTxt(R.asof || maxDate(ch.map(c => c.Date)) || today);
     // opportunities and risks (register rows, text through templates)
     const rk = v => { const n = num(v); return n == null ? 999 : n; };
     const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);

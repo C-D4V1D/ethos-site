@@ -294,7 +294,7 @@ class Component extends DCLogic {
     }).catch(e => this.setState({ regErr: String((e && e.message) || e) }));
   }
   reg() { const R = this.state.reg; if (R) return R; const F = this.REGFALLBACK(); return { live: false, asof: F.asof, rec: F.rec || {}, src: F.src || [], changes: F.changes || [], queue: F.queue || null, pagetext: F.pagetext || [] }; }
-  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? (+m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1])) : String(iso || ''); }
+  dayTxt(iso, yr) { const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr === false ? '' : ' ' + m[1]); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr === false ? '' : ' UTC'))) : d; }
   t16Today() { return String(this.reg().asof || '').slice(0, 10); }
   t16Nm(id) { return parseInt(String(id || '').replace(/\D/g, ''), 10) || 0; }
   // Sources rows in the typed-array shape renderVals already uses; null = typed fallback
@@ -342,7 +342,7 @@ class Component extends DCLogic {
     const o = {};
     const ptRow = (R.pagetext || []).find(x => x['Text ID'] === 'T6-INTRO');
     o.intro = (ptRow && ptRow['Current text']) || 'Every figure on this site links to its source here. Open any row to see where it is used and visit the document.';
-    const today = this.t16Today(), rd = this.dayTxt(today);
+    const today = this.t16Today(), rd = this.dayTxt(R.asof || today);
     o.regDate = today ? rd : typed.regDate;
     const C = (R.rec.countries || [])[0] || {}, ov = (R.rec.scores || []).filter(s => s.Part === 'Overall').sort((a, b) => a.Date < b.Date ? -1 : 1).pop();
     o.side = today && ov && C.Status ? (Math.round(parseFloat(ov.Score) * 10) / 10).toFixed(1) + ' · ' + C.Status + ' · ' + this.dayTxt(today, false) : typed.side;

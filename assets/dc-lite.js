@@ -169,7 +169,7 @@ function showError(e) {
     const names = [...document.querySelectorAll('script[type="text/x-dc-template"]')].map(s => s.dataset.name);
     for (const n of names) define(n, get('template', n), get('logic', n));
     if (!registry.Inspector && registry.Page && /<dc-import\b[^>]*\bname=["']Inspector["']/.test(get('template', 'Page'))) {
-      const { INSPECTOR_TPL, INSPECTOR_LOGIC } = await import('./dc-inspector.js?v=20261217f4');
+      const { INSPECTOR_TPL, INSPECTOR_LOGIC } = await import('./dc-inspector.js?v=20261217f6');
       define('Inspector', INSPECTOR_TPL, INSPECTOR_LOGIC);
     }
     if (registry.Page && window.DC_WAIT_REG !== false && typeof registry.Page.prototype.loadReg === 'function') {

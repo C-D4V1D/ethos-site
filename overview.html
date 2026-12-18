@@ -508,7 +508,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </div>
 <sc-if value="{{ inspOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex">
+<div style="position:fixed;top:0;right:0;bottom:0;z-index:85;display:flex">
 <dc-import name="Inspector" target="{{ target }}" data="{{ inspD }}" on-close="{{ closeInsp }}" hint-size="440px,100%"></dc-import>
 </div>
 </sc-if></script>
@@ -1206,7 +1206,7 @@ class Component extends DCLogic {
       itBg: it ? '#030303' : '#FFFFFF', itFg: it ? '#FFFFFF' : '#030303',
       setHead: () => this.setState({ basis: 'head' }), setIt: () => this.setState({ basis: 'it' }),
       evOpen: !!this.state.ev, evTop: (this.state.evY || 76) + 'px', evLeft: (this.state.evX || 24) + 'px', close: () => this.setState({ ev: null }), o_score: open('score'),
-      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second read', paras: ['Top to bottom: the verdict, the numbers, where it is happening, what changed, what to do, and how far to trust it.', 'Click any number to see where it comes from: its source, the exact quote and its history open in this panel.', 'Where internal Ethos company data awaits confirmation, it is clearly badged "To confirm".', 'ⓘ explains a term in plain words.'] } }); }
+      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second executive brief', paras: ['Top to bottom: the 60-second executive brief, market & pipeline totals, regional spread, priority score, recent changes, top openings and risks, data health, and upcoming statutory dates.', 'Click any underlined figure, bar, or change item to inspect its exact source quote, calculation breakdown, and change history in this panel.', 'Switch between Headline MW and IT load only in section 1.2 to compare mixed-basis permits against pure IT capacity. Early signals and estimates are excluded from Confirmed headline totals.', 'Internal Ethos footprint counts are badged "Public sources" (verified group figures) or "Internal input pending" where private local counts are NDA-protected. Use i tooltips for plain-English definitions and Ctrl K to search across all tabs.'], actions: [{ label: 'Open Tab 16 Sources & change log →', href: 'sources.html', target: '_self' }] } }); }
     });
   }
   EV() {

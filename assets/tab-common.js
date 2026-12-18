@@ -204,6 +204,7 @@
   }
   function openModal(opts) {
     ensureModal();
+    _modal.classList.remove('ev-drawer');
     var h = '<div class="ev-mh"><div>' +
       (opts.kicker ? '<div class="lbl">' + esc(opts.kicker) + '</div>' : '') +
       '<h3>' + esc(opts.title || '') + '</h3></div>' +
@@ -372,6 +373,42 @@
     return '<details class="tw' + (alignRight ? ' r' : '') + '"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">' + esc(text) + '</span></details>';
   }
 
+  function openHelpDrawer(opts) {
+    opts = opts || {};
+    ensureModal();
+    _modal.classList.add('ev-drawer');
+    var label = opts.label || 'Help';
+    var title = opts.title || 'How to read this page';
+    var sub = opts.sub || '';
+    var paras = opts.paras || [];
+    var extraHtml = opts.extraHtml || '';
+    var actions = opts.actions || [];
+    var stamp = opts.stamp || '';
+    var h = '<div class="ev-dhd"><span class="lbl">' + esc(label) + '</span><button type="button" class="ev-x" aria-label="Close panel">✕</button></div>' +
+      '<div class="ev-dbd"><h3>' + esc(title) + '</h3>' +
+      (sub ? '<div class="ev-dsub">' + esc(sub) + '</div>' : '') +
+      paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      extraHtml +
+      (actions.length ? '<div class="ev-acts" style="margin-top:18px;border-top:0;padding-top:0">' + actions.map(function (a, i) {
+        if (a.href) return '<a class="sbtn' + (a.pri ? ' pri' : '') + '" href="' + esc(a.href) + '"' + (a.ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.label) + '</a>';
+        return '<button type="button" class="sbtn' + (a.pri ? ' pri' : '') + '" data-ev-act="' + i + '">' + esc(a.label) + '</button>';
+      }).join('') + '</div>' : '') +
+      (stamp ? '<div class="ev-dstamp">' + esc(stamp) + '</div>' : '') +
+      '</div>';
+    _modal.innerHTML = h;
+    _modal.querySelector('.ev-x').addEventListener('click', closeModal);
+    actions.forEach(function (a, i) {
+      if (a.onClick) {
+        var b = _modal.querySelector('[data-ev-act="' + i + '"]');
+        if (b) b.addEventListener('click', function (ev) { a.onClick(ev, b); });
+      }
+    });
+    _scrim.classList.add('open');
+    _modal.classList.add('open');
+    var bd = _modal.querySelector('.ev-dbd');
+    if (bd) bd.scrollTop = 0;
+  }
+
   function openFeedbackModal(opts) {
     opts = opts || {};
     var title = opts.title || 'Suggest an update';
@@ -404,7 +441,7 @@
     esc: esc, fmtDate: fmtDate, fmtDM: fmtDM, daysUntil: daysUntil,
     num: num, fmtMw: fmtMw, fmtEurM: fmtEurM, fmtEur: fmtEur,
     loadReg: loadReg, ensureSources: ensureSources, ensureEvidence: ensureEvidence, getEvidenceQuote: getEvidenceQuote,
-    infoTip: infoTip, openFeedbackModal: openFeedbackModal,
+    infoTip: infoTip, openHelpDrawer: openHelpDrawer, openFeedbackModal: openFeedbackModal,
     resolveTokens: resolveTokens, getPageText: getPageText,
     openModal: openModal, closeModal: closeModal, openSourceModal: openSourceModal,
     downloadCsv: downloadCsv, copyText: copyText, getDeepFind: getDeepFind

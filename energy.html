@@ -139,8 +139,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
 
 <section aria-label="Tab summary" style="display:flex;flex-direction:column;gap:12px">
-<div class="lbl">Tab 4 · Energy and grid · power is the main limit on data centres<span class="upd"><span class="ud"></span>Updated {{ t4.regDate }}</span></div>
-<h1 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.01em;line-height:1.2;max-width:960px">{{ t4.px.TITLE.a }}<span class="clk" style="" onClick="{{ t4.pf.F027 }}">{{ t4.title.gw }} GW</span>{{ t4.px.TITLE.b }}<span class="clk" style="" onClick="{{ t4.pf.F036 }}">{{ t4.title.conn }}</span>{{ t4.px.TITLE.c }}</h1>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:280px"><div class="lbl">Tab 4 · Energy and grid · power is the main limit on data centres<span class="upd"><span class="ud"></span>Updated {{ t4.regDate }}</span></div>
+<h1 style="margin:6px 0 0;font-size:32px;font-weight:700;letter-spacing:-.01em;line-height:1.2;max-width:960px">{{ t4.px.TITLE.a }}<span class="clk" style="" onClick="{{ t4.pf.F027 }}">{{ t4.title.gw }} GW</span>{{ t4.px.TITLE.b }}<span class="clk" style="" onClick="{{ t4.pf.F036 }}">{{ t4.title.conn }}</span>{{ t4.px.TITLE.c }}</h1></div>
+<div style="padding-top:4px;text-align:right"><button type="button" class="mono" onClick="{{ o_help }}" style="border:0;background:none;padding:0;color:#1863DC;font-size:12px;cursor:pointer;line-height:1.4;white-space:nowrap">How to read this page</button></div>
+</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
 <span style="background:#FEF0C7;color:#7A2E0E;border-radius:4px;padding:6px 10px">{{ t4.px.BANNER.a }}<span class="clk" style="" onClick="{{ t4.pr.R01d }}">{{ t4.title.r01 }}</span>{{ t4.px.BANNER.b }}<span class="clk" style="" onClick="{{ t4.pr.R10d }}">{{ t4.title.r10 }}</span>{{ t4.px.BANNER.c }}<button class="srcl" onClick="{{ sr.S34 }}">Decree</button>{{ t4.px.BANNER.d }}<button class="srcl" onClick="{{ sr.S35 }}">Grid plan</button>{{ t4.px.BANNER.e }}</span>
 
@@ -858,7 +861,7 @@ class Component extends DCLogic {
     const ck = { mw:S.mw, pue:S.pue, wue:S.wue, ren:S.ren, hr:S.hr, srap:S.srap, res,
       setMw:(e)=>this.setState({ mw:num(e)||0 }), setPue:(e)=>this.setState({ pue:num(e)||0 }), setWue:(e)=>this.setState({ wue:num(e)||0 }), setRen:(e)=>this.setState({ ren:num(e)||0 }), setHr:(e)=>this.setState({ hr:num(e)||0 }), setSrap:(e)=>this.setState({ srap: !!(e && e.target ? e.target.checked : !S.srap) }) };
     const o = this.wire({ scens, scen:SC[S.scen], bars, pviews, pnote, funnel, fviews, fnote, tl, dl, layers, nodes, nd, nodeOpen: S.node!==null, closeNode: () => this.setState({ node:null }), ck, t4:T,
-      inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }) });
+      inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: 'Tab 4 · Energy and grid', paras: ['Sections 4.1–4.3 cover national power demand, renewable generation mix, wholesale electricity prices, and solar/hybrid PPAs backed by grid-operator and regulator releases.', 'Section 4.4 tracks data-centre grid access permits (granted vs actually in service), congested substation nodes on the interactive map, and competitive demand tenders.', 'Click any underlined figure, chart bar, substation pin, or source badge to inspect its exact quote and primary TSO/regulator document in this panel.', 'Sections 4.5–4.6 cover on-site power, storage, water stress, and the interactive decree compliance quick-check (indicative guide — legal decree texts in Tab 6 govern).'], actions: [{ label: 'Open Tab 6 Policy & planning →', href: 'policy.html', target: '_self' }, { label: 'Open Tab 16 Sources →', href: 'sources.html', target: '_self' }] } }); } });
     tl.forEach(t => { t.os = o.sr[t.sid] || (() => {}); });
     nd.os = o.sr[nd.sid] || (() => {});
     return o;

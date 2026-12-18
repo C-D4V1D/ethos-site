@@ -217,11 +217,11 @@
       '<span class="upd"><i class="ud"></i>Updated ' + esc(T.fmtDate(CTX.asof)) + '</span></div>' +
       '<h1>Policy &amp; planning</h1>' +
       '<p class="pg-sub">Live national and regional rules governing data-centre grid access, energy &amp; water efficiency, fire code, incentives, and fast-track permitting — mapped directly to M&amp;E design impact and Ethos advisory scope.</p>' +
-      '</div><div class="pg-acts">' +
+      '</div><div class="pg-acts-col"><div class="pg-acts">' +
       '<button type="button" class="sbtn" onclick="ethosCopyViewLink(event)">Copy view link</button>' +
       '<button type="button" class="sbtn" id="btn-csv">Download CSV</button>' +
       '<button type="button" class="sbtn pri" id="btn-suggest">+ Suggest rule update</button>' +
-      '</div></div>';
+      '</div><button type="button" class="pg-help" id="btn-help">How to read this page</button></div></div>';
 
     /* KPI Strip (evergreen country-agnostic tooltips, zero 'illustrative', interactive clicks) */
     var legalVal = legal.rule ? 'Challenge active' : 'No active challenges';
@@ -433,6 +433,22 @@
     });
     [].forEach.call(document.querySelectorAll('[data-open-rule]'), function (el) {
       el.addEventListener('click', function () { openRuleModal(el.getAttribute('data-open-rule')); });
+    });
+    var helpBtn = document.getElementById('btn-help');
+    if (helpBtn && T.openHelpDrawer) helpBtn.addEventListener('click', function () {
+      T.openHelpDrawer({
+        label: 'Help',
+        title: 'How to read this page',
+        sub: 'Tab 6 · Policy and planning',
+        paras: [
+          'Top to bottom: key statutory counts and active legal status, M&E design implications, the chronological compliance timeline (6.1), and the complete filterable rules register (6.2).',
+          'Click any KPI card, spotlight theme card, timeline milestone, or rule row to filter the table or inspect the exact legal requirement, verified quote, M&E design impact, and Ethos advisory scope.',
+          'Every rule is backed by a primary official gazette, regulator, or grid-operator source. Click any source badge (e.g. S34) to inspect its metadata and open the official text.',
+          'Deadlines highlight upcoming statutory cut-offs; active court challenges are tracked live and linked to Tab 9 Risks. Rules remain legally binding unless formally suspended.'
+        ],
+        actions: [{ label: 'Open Tab 16 Sources & methodology →', href: 'sources.html' }],
+        stamp: CTX && CTX.asof ? ('Register as of ' + CTX.asof) : ''
+      });
     });
     var sugBtn = document.getElementById('btn-suggest');
     if (sugBtn && T.openFeedbackModal) sugBtn.addEventListener('click', function () {

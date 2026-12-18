@@ -600,7 +600,7 @@
     return h + '</div>';
   }
   function nav() {
-    return '<nav class="t7-nav" aria-label="Sections">' + SECS.map(function (s, i) { return '<a class="chip' + (i === 0 ? ' on' : '') + '" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') + '<a class="chip" href="#sec-read">How to read</a></nav>';
+    return '<nav class="t7-nav" aria-label="Sections">' + SECS.map(function (s, i) { return '<a class="chip' + (i === 0 ? ' on' : '') + '" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') + '</nav>';
   }
 
   /* 7.1 */
@@ -789,13 +789,13 @@
     var root = document.getElementById('tab-app'), fnd = TR.filter(finding).length, rated = TR.filter(function (x) { return !!fmtDir(x.Direction); }).length;
     var h = '<div class="pg-hd t7-hd"><div><div class="pg-kicker"><span class="lbl">Tab 7 · Trends · ' + esc(COUNTRY) + '</span>' +
       '<span class="chip ' + (fnd ? 'srcd' : 'info') + '">' + (fnd ? (fnd + ' of ' + (TR.length || AREAS.length) + ' findings reviewed') : ('Live data · ' + rated + ' of ' + (TR.length || AREAS.length) + ' rated')) + '</span>' + upd() + '</div>' +
-      '<h1 class="t7-h1">' + esc(headline()) + '</h1><p class="pg-sub t7-sub1">' + proofLine() + '</p></div><div class="pg-acts">' +
+      '<h1 class="t7-h1">' + esc(headline()) + '</h1><p class="pg-sub t7-sub1">' + proofLine() + '</p></div><div class="pg-acts-col"><div class="pg-acts">' +
       '<button type="button" class="sbtn" onclick="ethosCopyViewLink(event)">Copy view link</button>' +
       '<button type="button" class="sbtn" id="btn-csv" data-tip-title="Download CSV" data-tip="One row per project with every trend field this page uses: density, cooling and its class, heat reuse, renewable supply, target PUE, region, stage, MW and its certainty.">Download CSV</button>' +
-      '<button type="button" class="sbtn pri" id="btn-suggest">+ Suggest signal</button></div></div>';
+      '<button type="button" class="sbtn pri" id="btn-suggest">+ Suggest signal</button></div><button type="button" class="pg-help" id="btn-help">How to read this page</button></div></div>';
     h += '<div id="t7-banner">' + bannerHtml() + '</div>';
     h += kpis() + nav();
-    h += board() + secCloud() + secCooling() + secSust() + secLoc() + secConn() + secMeans() + secNews() + readCard();
+    h += board() + secCloud() + secCooling() + secSust() + secLoc() + secConn() + secMeans() + secNews();
     root.innerHTML = h;
     spy();
   }
@@ -910,6 +910,29 @@
       if (t.closest('[data-newsmore]')) { state.newsN += 12; document.getElementById('news-wrap').innerHTML = newsHtml(); return; }
       if (t.closest('#btn-csv')) { csvEvidence(); return; }
       if (t.closest('#btn-csv-tr')) { csvTrends(); return; }
+      if (t.closest('#btn-help') && T.openHelpDrawer) {
+        var ns = sourcesCount();
+        T.openHelpDrawer({
+          label: 'Help',
+          title: 'How to read this page',
+          sub: 'Tab 7 · Trends',
+          paras: [
+            'Start with the 7.1 Trend board: one row per trend showing its direction, supporting evidence volume, and strongest key figure. Each section below presents the charts first with full project tables folded underneath.',
+            'Click any underlined figure to inspect the exact project records behind it, click any chart dot or project name to open that campus in Tab 3, and click any evidence badge to open its linked record or source.',
+            'Confirmed and Reported figures drive all headline totals. Early-signal and estimated MW are shown dashed for early visibility and excluded from headline totals, matching Tab 3.',
+            'Sources: ' + ns + ' distinct source ' + (ns === 1 ? 'reference' : 'references') + ' behind the project records and digital-infrastructure items shown on this page.'
+          ],
+          extraHtml: '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
+            '<span class="chip brand">Calculated</span>' +
+            '<span class="chip info">Written judgement</span>' +
+            '<span class="chip srcd">Sourced</span>' +
+            certChip('Confirmed') + certChip('Reported') + certChip('Early signal') + certChip('Estimate') +
+            '</div>',
+          actions: [{ label: 'Open Tab 16 Sources & change log →', href: 'sources.html' }],
+          stamp: CTX && CTX.asof ? ('Register as of ' + CTX.asof) : ''
+        });
+        return;
+      }
       if (t.closest('#btn-suggest') && T.openFeedbackModal) { T.openFeedbackModal({ title: 'Suggest a market trend or digital-infrastructure signal', sub: 'Share a new cloud region, AI cluster, subsea cable, IXP, or technical trend for verification.', placeholder: 'Trend area, company/programme name, location, date, and source context...' }); return; }
       if ((b = t.closest('a[href^="#sec-"]'))) {
         e.preventDefault();

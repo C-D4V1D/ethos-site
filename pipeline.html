@@ -9,7 +9,7 @@
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
 <link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218c">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218d">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -121,7 +121,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section aria-label="Tab header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
 <div><div class="lbl">Tab 3 · Project pipeline · the register every total is built from<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
 <h1 style="margin:6px 0 0;font-size:34px;font-weight:700;letter-spacing:-.01em">{{ title }}</h1></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{ openCmp }}" data-tip-title="Side-by-side comparison" data-tip="Compare up to 4 projects side by side. Open any project card and click + Compare to add it.">{{ cmpBtnTxt }}</button><button type="button" class="btn" onClick="{{ dlCsv }}">Download CSV</button><a class="btn" href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center" data-tip-title="Add to Register" data-tip="Opens the master Ethos Register spreadsheet in a new tab to submit a new project row.">+ Propose a project ↗</a></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{ openCmp }}" data-tip-title="Side-by-side comparison" data-tip="Compare up to 4 projects side by side. Open any project card and click + Compare to add it.">{{ cmpBtnTxt }}</button><button type="button" class="btn" onClick="{{ dlCsv }}">Download CSV</button><button type="button" class="btn" onClick="{{ openProposeNew }}" style="background:#030303;color:#FFFFFF;border-color:#030303" data-tip-title="Suggest a new project" data-tip="Submit a project tip or missing campus for verification in the register.">+ Suggest project</button></div>
 </section>
 
 <nav aria-label="Saved views" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -266,7 +266,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 
 <sc-if value="{{ cardOpen }}" hint-placeholder-val="{{ false }}">
-<aside aria-label="Project card" style="position:fixed;top:{{ cardTop }};left:{{ cardLeft }};width:520px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #030303;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:75;max-height:calc(100vh - 92px);overflow-y:auto">
+<aside aria-label="Project card" style="position:fixed;top:{{ cardTop }};left:{{ cardLeft }};width:540px;max-width:calc(100vw - 24px);background:#FFFFFF;border:1px solid #030303;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:75;max-height:calc(100vh - 92px);overflow-y:auto;overflow-x:hidden">
 <div style="padding:18px 20px;border-bottom:1px solid #EDEDED">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
 <div><div class="mono" style="font-size:11px;color:#626266">{{ c.id }} · {{ c.town }}, {{ c.reg }}</div><h2 style="margin:4px 0 0;font-size:22px;font-weight:700">{{ c.n }}</h2></div>
@@ -280,7 +280,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span class="ib-wrap"><span class="ib-cert" style="background:{{ c.cbg }};color:{{ c.cfg }};border-color:{{ c.cbd }};border-style:{{ c.cbs }}"><i style="background:{{ c.cdot }}"></i>{{ c.cert }}</span><span class="ib-orig">{{ c.orig }}</span></span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
-<button type="button" class="btn" onClick="{{ toggleWatch }}">{{ watchBtnTxt }}</button><button type="button" class="btn" onClick="{{ toggleCmpCard }}">{{ cmpCardTxt }}</button><button type="button" class="btn" onClick="{{ copyCardLink }}">{{ copyTxt }}</button><a class="btn" href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Propose correction ↗</a><button type="button" class="btn" onClick="{{ openFullProof }}" style="background:#030303;color:#FFFFFF;border-color:#030303">Full proof &amp; quotes →</button>
+<button type="button" class="btn" onClick="{{ toggleWatch }}" data-tip-title="Personal watchlist" data-tip="Pins or removes this project in your browser’s My watchlist saved view (stored locally in this browser).">{{ watchBtnTxt }}</button><button type="button" class="btn" onClick="{{ toggleCmpCard }}" data-tip-title="Side-by-side compare" data-tip="Adds or removes this project from the Compare (0–4) tray at the top of Tab 3 to compare specs side by side.">{{ cmpCardTxt }}</button><button type="button" class="btn" onClick="{{ copyCardLink }}" data-tip-title="Share direct link" data-tip="Copies a direct URL to open this exact project card in one click.">{{ copyTxt }}</button><button type="button" class="btn" onClick="{{ openFlagCard }}" data-tip-title="Flag an update or correction" data-tip="Send a structured correction or new source for this project without needing database access.">Flag correction</button><button type="button" class="btn" onClick="{{ openFullProof }}" style="background:#030303;color:#FFFFFF;border-color:#030303" data-tip-title="Full evidence inspector" data-tip="Opens every recorded field, verified source quote, linked record, and change history for this project.">Full proof &amp; quotes →</button>
 </div>
 </div>
 
@@ -290,7 +290,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dl style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;margin:10px 0 0;font-size:13px">
 <sc-for list="{{ c.facts }}" as="f" hint-placeholder-count="8">
 <dt style="color:#626266">{{ f.k }}</dt>
-<dd style="margin:0"><span class="clk" style="color:{{ f.col }};font-style:{{ f.fs }}" onClick="{{ f.proof }}">{{ f.v }}</span> <sc-if value="{{ f.hasU }}" hint-placeholder-val="{{ false }}"><button class="srcl mono" onClick="{{ f.os }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px;white-space:nowrap">{{ f.s }}</button></sc-if><sc-if value="{{ f.noU }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:10px;border:1px solid #D0D0D0;border-radius:2px;padding:0 4px;color:#3A3A3F;white-space:nowrap">{{ f.s }}</span></sc-if></dd>
+<dd style="margin:0;min-width:0;overflow-wrap:anywhere"><span class="clk" style="color:{{ f.col }};font-style:{{ f.fs }}" onClick="{{ f.proof }}">{{ f.v }}</span> <sc-if value="{{ f.hasU }}" hint-placeholder-val="{{ false }}"><button class="srcl mono" onClick="{{ f.os }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px;white-space:nowrap">{{ f.s }}</button></sc-if><sc-if value="{{ f.noU }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:10px;border:1px solid #D0D0D0;border-radius:2px;padding:0 4px;color:#3A3A3F;white-space:nowrap">{{ f.s }}</span></sc-if></dd>
 </sc-for>
 </dl>
 </div>
@@ -310,7 +310,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div>
 <div class="lbl">Power and site<span class="upd"><span class="ud"></span>Checked {{ c.chk }}</span></div>
 <dl style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;margin:10px 0 0;font-size:13px">
-<sc-for list="{{ c.power }}" as="w" hint-placeholder-count="4"><dt style="color:#626266">{{ w.k }}</dt><dd style="margin:0"><span class="clk" style="" onClick="{{ w.proof }}">{{ w.v }}</span> <sc-if value="{{ w.hasU }}" hint-placeholder-val="{{ false }}"><button class="srcl mono" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px" onClick="{{ w.os }}">{{ w.s }}</button></sc-if><sc-if value="{{ w.noU }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:10px;border:1px solid #D0D0D0;border-radius:2px;padding:0 4px;color:#3A3A3F">{{ w.s }}</span></sc-if></dd></sc-for>
+<sc-for list="{{ c.power }}" as="w" hint-placeholder-count="4"><dt style="color:#626266">{{ w.k }}</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><span class="clk" style="" onClick="{{ w.proof }}">{{ w.v }}</span> <sc-if value="{{ w.hasU }}" hint-placeholder-val="{{ false }}"><button class="srcl mono" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px" onClick="{{ w.os }}">{{ w.s }}</button></sc-if><sc-if value="{{ w.noU }}" hint-placeholder-val="{{ true }}"><span class="mono" style="font-size:10px;border:1px solid #D0D0D0;border-radius:2px;padding:0 4px;color:#3A3A3F">{{ w.s }}</span></sc-if></dd></sc-for>
 </dl>
 </div>
 </sc-if>
@@ -321,7 +321,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dl style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:13px">
 <sc-for list="{{ c.team }}" as="t" hint-placeholder-count="5"><dt style="color:#626266">{{ t.r }}</dt><dd style="margin:0;color:{{ t.col }};font-weight:{{ t.fw }}">{{ t.v }}</dd></sc-for>
 </dl>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12px;color:#7A2E0E">{{ c.teamNote }}</span><sc-if value="{{ c.hasOpp }}" hint-placeholder-val="{{ false }}"><a class="btn" href="opportunities.html" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">View opportunity (Tab 13) →</a></sc-if><sc-if value="{{ c.noOpp }}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{ c.oppAddUrl }}" target="_blank" rel="noopener" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">Add to opportunities ↗</a></sc-if></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12px;color:#7A2E0E">{{ c.teamNote }}</span><sc-if value="{{ c.hasOpp }}" hint-placeholder-val="{{ false }}"><a class="btn" href="opportunities.html" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">View opportunity (Tab 13) →</a></sc-if><sc-if value="{{ c.noOpp }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{ openFlagOpp }}" style="background:#030303;color:#FFFFFF;border-color:#030303">Flag as opportunity</button></sc-if></div>
 </div>
 
 <div>
@@ -340,20 +340,35 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 
 <div>
-<div class="lbl">Notes and conflicts</div>
-<p style="font-size:13px;color:#3A3A3F;margin:8px 0 0;line-height:1.55">{{ c.note }}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="lbl">Notes and conflicts</span><sc-if value="{{ c.hasManyNotes }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:11px;color:#626266">{{ c.noteCountTxt }}</span></sc-if></div>
+<sc-if value="{{ c.hasNotes }}" hint-placeholder-val="{{ true }}">
+<ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ c.noteItems }}" as="ni" hint-placeholder-count="3">
+<li style="background:#FAFAFB;border:1px solid #EAEAEF;border-radius:6px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:#27272A;overflow-wrap:anywhere;word-break:break-word"><sc-if value="{{ ni.hasTag }}" hint-placeholder-val="{{ true }}"><span class="mono" style="display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#175CD3;background:#EFF8FF;border:1px solid #B2DDFF;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px">{{ ni.tag }}</span></sc-if><span>{{ ni.text }}</span></li>
+</sc-for>
+</ul>
+<sc-if value="{{ c.hasNoteToggle }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="mv-more" onClick="{{ toggleCardNotes }}" style="margin-top:8px">{{ c.noteToggleTxt }}</button>
+</sc-if>
+<sc-if value="{{ c.hasNoteDocs }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+<sc-for list="{{ c.noteDocs }}" as="nd" hint-placeholder-count="1"><a class="chip" href="{{ nd.url }}" target="_blank" rel="noopener" style="text-decoration:none;color:#175CD3;border-color:#B2DDFF;background:#F5FAFF;font-size:11.5px">{{ nd.label }} ↗</a></sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ c.noNotes }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px;color:#626266;margin:8px 0 0">No conflicts or extra notes recorded.</p></sc-if>
 </div>
 
 <sc-if value="{{ c.hasHist }}" hint-placeholder-val="{{ false }}">
 <div>
-<div class="lbl">History of this project<span class="upd"><span class="ud"></span>Checked {{ c.chk }}</span></div>
-<ol style="list-style:none;margin:8px 0 0;padding:0;font-size:13px;display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{ c.hist }}" as="h" hint-placeholder-count="2"><li><span class="mono" style="font-size:11px;color:#626266">{{ h.d }}</span> {{ h.f }} <sc-if value="{{ h.hasOld }}" hint-placeholder-val="{{ true }}"><s style="color:#8A8A90">{{ h.o }}</s> → <strong>{{ h.n }}</strong></sc-if></li></sc-for>
+<div class="lbl">History of this project<span class="upd">Latest register changes</span></div>
+<ol style="list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ c.hist }}" as="h" hint-placeholder-count="2"><li style="line-height:1.45;overflow-wrap:anywhere"><span class="mono" style="font-size:11px;color:#626266;margin-right:6px">{{ h.d }}</span><strong style="font-weight:600;color:#030303">{{ h.f }}</strong> <sc-if value="{{ h.hasOld }}" hint-placeholder-val="{{ true }}"><span style="color:#626266">·</span> <s style="color:#8A8A90">{{ h.o }}</s> → <strong>{{ h.n }}</strong></sc-if></li></sc-for>
 </ol>
 </div>
 </sc-if>
 
-<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:13px;padding-top:12px;border-top:1px solid #EDEDED"><a href="{{ c.sheetUrl }}" target="_blank" rel="noopener">Evidence and change history in the Sheet ({{ c.nsrc }} sources)</a><a href="pipeline.html" onClick="{{ c.devGo }}">Related: same developer</a><a href="investment.html" onClick="{{ c.invGo }}">{{ c.invLabel }}</a></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;padding-top:12px;border-top:1px solid #EDEDED"><button type="button" class="srcl" onClick="{{ openFullProof }}" style="font-weight:600">Full evidence &amp; sources ({{ c.nsrc }}) →</button><a href="pipeline.html" onClick="{{ c.devGo }}">Related: same developer</a><a href="investment.html" onClick="{{ c.invGo }}">{{ c.invLabel }}</a></div>
 </div>
 </aside>
 </sc-if>
@@ -397,6 +412,24 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 </div>
 </div>
+<sc-if value="{{ fbOpen }}" hint-placeholder-val="{{ false }}">
+<div class="eh-modal-scrim" onClick="{{ closeFb }}"></div>
+<div class="eh-modal" role="dialog" aria-modal="true" aria-label="{{ fbTitle }}" style="max-width:520px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #E2E2E2;background:#FAFAFB">
+<div><div class="lbl">Register feedback</div><h2 style="margin:2px 0 0;font-size:18px;font-weight:700">{{ fbTitle }}</h2></div>
+<button type="button" class="btn" onClick="{{ closeFb }}" aria-label="Close feedback modal">✕</button>
+</div>
+<div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:13px">
+<p style="margin:0;color:#3A3A3F;line-height:1.5">{{ fbSub }}</p>
+<label style="display:flex;flex-direction:column;gap:4px"><span class="lbl">Details (project, figure, or correction)</span><textarea rows="4" value="{{ fbText }}" onInput="{{ setFbText }}" placeholder="Describe the update, project name, MW, stage, or correction..." style="font:inherit;font-size:13px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:4px;resize:vertical"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:4px"><span class="lbl">Source URL (optional)</span><input type="url" value="{{ fbUrl }}" onInput="{{ setFbUrl }}" placeholder="https://..." style="font:inherit;font-size:13px;padding:8px 10px;border:1px solid #D0D0D0;border-radius:4px"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:6px;border-top:1px solid #EDEDED">
+<button type="button" class="btn" onClick="{{ copyFb }}">{{ fbCopyTxt }}</button>
+<a class="btn" href="{{ fbMailHref }}" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">Send via email ↗</a>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ inspOpen }}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;top:0;right:0;bottom:0;z-index:60;display:flex">
 <dc-import name="Inspector" target="{{ target }}" data="{{ inspD }}" on-close="{{ closeInsp }}" hint-size="440px,100%"></dc-import>
@@ -406,7 +439,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 class Component extends DCLogic {
   constructor(p){ super(p);
     let savedW = [], savedH = []; try { savedW = JSON.parse(window.localStorage.getItem('mi_watch') || '[]'); if (!Array.isArray(savedW)) savedW = []; } catch (x) {} try { savedH = JSON.parse(window.localStorage.getItem('mi_watch_hide') || '[]'); if (!Array.isArray(savedH)) savedH = []; } catch (x) {}
-    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, watchHide:savedH, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, target:null };
+    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, watchHide:savedH, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, cardNotesExp:false, fbOpen:false, fbTitle:'', fbSub:'', fbText:'', fbUrl:'', fbCopied:false, target:null };
     this.applyGo('Pipeline');
     try {
       const sp = new URLSearchParams(window.location.search || '');
@@ -782,15 +815,18 @@ class Component extends DCLogic {
     const cad = this.num(this.setting('page.cadence.T1', '7')) || 7, since = this.addDays(today, -cad), since30 = this.addDays(today, -30);
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Expected online (year), New record')).split(/\s*,\s*/);
     const ch = {}, new30 = {};
+    const isNewFld = f => /^(?:\(new record\)|new record)$/i.test(String(f || '').trim());
     (R.changes || []).filter(c => c.Tab === 'Projects').forEach(c => {
       const k = c['Item ID'], d = String(c.Date || '').slice(0, 10);
-      if (d >= since30 && c.Field === 'New record') new30[k] = 1;
+      if (d >= since30 && isNewFld(c.Field)) new30[k] = 1;
       if (d > since) {
-        if (c.Field === 'New record') ch[k] = 'new';
+        if (isNewFld(c.Field)) ch[k] = 'new';
         else if (CORE.indexOf(c.Field) >= 0 && ch[k] !== 'new') ch[k] = 'chg';
       }
     });
     this.recs('projects').forEach(p => {
+      const added = String(p['Added on'] || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(added) && added >= since30) new30[p.ID] = 1;
       const ad = String(p['Announced date'] || '').slice(0, 10);
       if (/^\d{4}-\d{2}-\d{2}$/.test(ad) && ad >= since30) new30[p.ID] = 1;
     });
@@ -836,6 +872,44 @@ class Component extends DCLogic {
     const notShown = all.filter(a => a.s !== 'op' && !(['uc', 'cl', 'cr'].indexOf(a.s) >= 0 && this.t3Year(a.on))).length;
     return { gantt, ax, todayPct: pct(now), ganttFoot: notShown + ' projects not shown (no online year, or not yet committed)', ganttIll: est > 0, ganttUpd: 'Updated ' + this.dayTxt(M.today) };
   }
+  t3CleanUrls(str) {
+    return String(str || '').replace(/https?:\/\/[^\s),;]+/g, u => {
+      try {
+        const clean = u.replace(/[.,;)]+$/, ''), tail = u.slice(clean.length);
+        const parsed = new URL(clean), host = parsed.hostname.replace(/^www\./, '');
+        const segs = parsed.pathname.split('/').filter(Boolean);
+        const last = segs.length ? decodeURIComponent(segs[segs.length - 1]) : '';
+        const ext = /\.([a-z0-9]{2,5})$/i.exec(last);
+        const shortLast = ext ? (ext[1].toLowerCase() + ' file') : (last.length > 22 ? last.slice(0, 19) + '…' : last);
+        return (shortLast ? (host + ' (' + shortLast + ')') : host) + tail;
+      } catch (e) { return u.length > 36 ? u.slice(0, 33) + '…' : u; }
+    });
+  }
+  t3ExtractUrls(str) {
+    const m = String(str || '').match(/https?:\/\/[^\s),;]+/g) || [];
+    return [...new Set(m.map(u => u.replace(/[.,;)]+$/, '')))].map(url => {
+      try {
+        const parsed = new URL(url), host = parsed.hostname.replace(/^www\./, '');
+        const last = parsed.pathname.split('/').filter(Boolean).pop() || '';
+        const ext = /\.([a-z0-9]{2,5})$/i.exec(last);
+        return { url, label: host + (ext ? ' (' + ext[1].toUpperCase() + ')' : '') };
+      } catch (e) { return { url, label: 'Linked document' }; }
+    });
+  }
+  t3SplitNotes(raw) {
+    const cleaned = this.t3CleanUrls(String(raw || '').replace(/\s+/g, ' ').trim());
+    if (!cleaned) return [];
+    const TAG_RX = /\s+(?=(?:Online|MW|IT|Facility|Grid|Capex|Pending|Substation|Older figures|Regional press note|Stage|Permit|Water use|Water|Power|Dates|Site area|Site|Phasing|Rack density|Slippage|Buildings|Campus buildings|Campus total|Battery storage|Connection capacity|Connection voltage|Floor area|On-site generation|Build type|Reason|Source|Tracker|Works|DC Blueprint|Note)\s*:)/gi;
+    let parts = cleaned.replace(/;\s+/g, '\n').replace(TAG_RX, '\n').split('\n').map(x => x.trim()).filter(Boolean);
+    if (parts.length === 1 && cleaned.length > 180) {
+      parts = cleaned.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(x => x.trim()).filter(Boolean);
+    }
+    return parts.map(p => {
+      const m = /^([A-Za-z0-9 &\/-]{2,26}):\s+([\s\S]+)$/.exec(p);
+      if (m && !/^https?$/i.test(m[1])) return { hasTag: true, tag: m[1].trim(), text: m[2].trim() };
+      return { hasTag: false, tag: '', text: p };
+    });
+  }
   t3Card(id, all, isOpen, ST, fitTxt) {
     const R = this.reg(), P = this.recs('projects'), p = P.find(x => x.ID === id) || P[0] || {}, a = all.find(x => x.id === p.ID) || all[0] || {};
     const num = x => this.num(x), EV = (R.ev || {})['Projects|' + p.ID] || {}, SR = this.SRC();
@@ -849,7 +923,7 @@ class Component extends DCLogic {
     const facts = [F('Developer', p.Developer || '—', 'Developer'),
       F('Location', [...new Set([p['Town / municipality'], p.Province, p.Region].filter(Boolean))].join(', ') || '—', 'Town / municipality'),
       F('Type', p['Facility type'] || '—', 'Facility type'),
-      F('Stage', (p.Stage || '—') + (p['Stage evidence'] ? ' · ' + p['Stage evidence'] : ''), 'Stage'),
+      F('Stage', (p.Stage || '—') + (p['Stage evidence'] ? ' · ' + String(p['Stage evidence']).replace(/^Stage unchanged\s*(?:\([^)]*\))?\.?\s*/i, '').trim() : ''), 'Stage'),
       mw != null ? F('Capacity', Math.round(mw) + ' MW ' + basis + (parts.length > 1 ? ' (' + parts.join(' · ') + ')' : ''), { 'IT': 'IT MW', 'Grid (not IT)': 'Grid MW', 'IT estimated from facility': 'Facility MW' }[p['Headline basis']] || 'Headline MW') : NF('Capacity', 'MW not published'),
       this.t3Year(p['Expected online (year)']) ? F('Online', String(p['Expected online (year)']), 'Expected online (year)') : NF('Online', 'no year published'),
       p['Permit / approval'] ? F('Permit or approval', p['Permit / approval'] + (p['Permit date'] ? ' · ' + this.dayTxt(String(p['Permit date']).slice(0, 10)) : ''), 'Permit / approval') : NF('Permit or approval', 'permit record'),
@@ -867,8 +941,20 @@ class Component extends DCLogic {
     const power = PW.filter(x => p[x[0]]).map(x => { const s = srcOf(x[0]), S = SR[s]; return { k: x[1], v: String(p[x[0]]).length > 160 ? String(p[x[0]]).slice(0, 157) + '…' : String(p[x[0]]), s: s ? s + (S && S[3] ? ' · ' + S[3] : '') : 'Register', u: S && S[4] ? S[4] : '', hasU: !!(S && S[4]), noU: !(S && S[4]), proof: proof(x[0]) }; });
     const f0 = this.t3Year(p['First announced online year']), sm = num(p['Slippage (months)']);
     const slipTxt = f0 && y && y > f0 ? 'Slippage: first said to start operating in ' + f0 + '; now ' + y + '. +' + (y - f0) + ' year' + (y - f0 === 1 ? '' : 's') + '.' : (sm != null && sm > 0 ? 'Slippage: ' + sm + ' months against the first announced date.' : '');
-    const hist = (R.changes || []).filter(c => c.Tab === 'Projects' && c['Item ID'] === p.ID && c.Field !== 'New record').sort((c1, c2) => c1.Date < c2.Date ? 1 : -1).slice(0, 6)
-      .map(c => { const bulk = c.Field === '(all fields)'; return { d: this.dayTxt(c.Date, false), f: bulk ? 'Updated ' + String(c['New value'] || '').replace(/^(\d+ fields?): /, '$1: ') : c.Field, hasOld: !bulk, o: c['Old value'] ? this.t3Short(c['Old value'], 30) : 'none', n: bulk ? '' : this.t3Short(c['New value'], 40), hasNew: !bulk }; });
+    const _cleanHistVal = v => this.t3CleanUrls(String(v || '').replace(/\s*\((?:stored as text|number)\)/gi, '').trim());
+    const hist = (R.changes || []).filter(c => {
+      if (c.Tab !== 'Projects' || c['Item ID'] !== p.ID) return false;
+      if (/^(?:\(new record\)|new record)$/i.test(String(c.Field || ''))) return false;
+      if (/AUTO-NUMBER-FIX/i.test(String(c['Review ID'] || ''))) return false;
+      const ov = _cleanHistVal(c['Old value']), nv = _cleanHistVal(c['New value']);
+      if (c.Field !== '(all fields)' && ov && nv && ov.toLowerCase() === nv.toLowerCase()) return false;
+      return true;
+    }).sort((c1, c2) => String(c1.Date || '') < String(c2.Date || '') ? 1 : -1).slice(0, 6)
+      .map(c => {
+        const bulk = c.Field === '(all fields)';
+        const ov = _cleanHistVal(c['Old value']), nv = _cleanHistVal(c['New value']);
+        return { d: this.dayTxt(c.Date, false), f: bulk ? 'Updated ' + nv.replace(/^(\d+ fields?): /, '$1: ') : c.Field, hasOld: !bulk, o: ov ? this.t3Short(ov, 32) : 'none', n: bulk ? '' : this.t3Short(nv, 44), hasNew: !bulk };
+      });
     const isO = isOpen(a), grey = { col: '#8A8A90', fw: 400 }, K = { col: '#030303', fw: 400 }, U = { col: '#B54708', fw: 700 };
     const tm = (r, f) => Object.assign({ r, v: p[f] ? this.t3Short(p[f], 60) : 'Unknown' }, p[f] ? K : (f === 'M&E designer' && isO ? U : grey));
     const team = [tm('M&E designer', 'M&E designer'), tm('Architect', 'Architect'), tm('Main contractor', 'Main contractor'), tm('Project manager', 'Project manager')];
@@ -880,13 +966,19 @@ class Component extends DCLogic {
     const srcIds = [...new Set(Object.keys(EV).filter(k => k !== '_src').map(srcOf).concat(EV._src ? [String(EV._src).split(/[,; ]+/)[0]] : []).filter(Boolean))];
     const meta = R.meta || {}, gid = (meta.gid || {}).Projects, oppGid = (meta.gid || {}).Opportunities;
     const ptAngle = (R.pagetext || []).find(x => x['Text ID'] === 'T3-ANGLE-' + p.ID);
-    const angleTxt = ptAngle ? this.plain(ptAngle.Template || ptAngle['Current text'] || '') : '';
+    const angleTxt = ptAngle ? this.plain(ptAngle.Template || ptAngle['Current text'] || '').replace(/(\d+)\.0(\s*MW)/gi, '$1$2') : '';
+    const rawNote = String(p['Conflicts and notes'] || '').trim();
+    const allNotes = this.t3SplitNotes(rawNote);
+    const noteDocs = this.t3ExtractUrls(rawNote).slice(0, 3);
+    const notesExp = !!this.state.cardNotesExp;
+    const noteItems = notesExp ? allNotes : allNotes.slice(0, 3);
+    const hasNoteToggle = allNotes.length > 3;
     const inv = this.recs('investments').find(r => String(r['Linked project IDs'] || '').indexOf(p.ID) >= 0);
     const send = g => () => { try { window.localStorage.setItem('mi_go', JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (x) {} };
     return { id: p.ID, n: p.Project, town: p['Town / municipality'] || p.Province || '', reg: p.Region || '—', stage: ST[a.s][0], sbg: ST[a.s][1], sfg: ST[a.s][2],
       mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), angle: angleTxt, hasAngle: !!angleTxt, fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—', hasOpp: !!opp, noOpp: !opp, oppAddUrl: meta.sheet && oppGid != null ? meta.sheet + oppGid : (meta.sheet || 'opportunities.html'),
       chk: this.dayTxt(String(p['Last checked'] || '').slice(0, 10)), facts, team, teamNote, detail: miles.length >= 2 || power.length > 0, miles, power, hasPower: power.length > 0,
-      slipTxt, hasSlip: !!slipTxt, hist, hasHist: hist.length > 0, note: p['Conflicts and notes'] || 'No conflicts recorded.',
+      slipTxt, hasSlip: !!slipTxt, hist, hasHist: hist.length > 0, note: rawNote || 'No conflicts recorded.', noteItems, hasNotes: allNotes.length > 0, noNotes: allNotes.length === 0, hasManyNotes: allNotes.length > 1, noteCountTxt: allNotes.length + ' notes', hasNoteToggle, noteToggleTxt: notesExp ? 'Show fewer notes ▴' : ('Show all ' + allNotes.length + ' notes ▾'), noteDocs, hasNoteDocs: noteDocs.length > 0,
       rel: acc ? (acc.Company + ' · ' + (acc['Relationship stage'] || acc.Status || 'account') + ill(acc)) : 'None recorded',
       next: opp ? [opp['Next step'], opp.Owner, opp.Due].filter(Boolean).join(' · ') + ill(opp) : 'None set', nsrc: srcIds.length,
       sheetUrl: meta.sheet && gid != null ? meta.sheet + gid + '&range=A' + (p._row || 1) : '#',
@@ -1043,6 +1135,16 @@ class Component extends DCLogic {
       card: S.card || ''
     });
     const copyViewLink = (e) => { if (window.ethosCopyViewLink) window.ethosCopyViewLink(e); };
+    const toggleCardNotes = () => this.setState({ cardNotesExp: !this.state.cardNotesExp });
+    const openProposeNew = () => this.setState({ fbOpen: true, fbTitle: 'Suggest a new project', fbSub: 'Share a missing data-centre campus or phase for verification and inclusion in the register.', fbText: '', fbUrl: '', fbCopied: false });
+    const openFlagCard = () => this.setState({ fbOpen: true, fbTitle: 'Flag correction · ' + c.id, fbSub: 'Report an updated figure, stage change, or correction for ' + c.n + ' (' + c.id + ').', fbText: 'Project: ' + c.id + ' (' + c.n + ')\nField / update: ', fbUrl: '', fbCopied: false });
+    const openFlagOpp = () => this.setState({ fbOpen: true, fbTitle: 'Flag as opportunity · ' + c.id, fbSub: 'Nominate ' + c.n + ' (' + c.id + ') for tracking on Tab 13 Opportunities.', fbText: 'Opportunity nomination: ' + c.id + ' (' + c.n + ')\nWhy now: ', fbUrl: '', fbCopied: false });
+    const closeFb = () => this.setState({ fbOpen: false });
+    const setFbText = (e) => this.setState({ fbText: e.target.value });
+    const setFbUrl = (e) => this.setState({ fbUrl: e.target.value });
+    const fbFullBody = (S.fbText || '') + (S.fbUrl ? '\nSource URL: ' + S.fbUrl : '') + '\nPage: ' + location.href;
+    const copyFb = () => { try { if (navigator.clipboard) navigator.clipboard.writeText((S.fbTitle || 'Register feedback') + '\n\n' + fbFullBody); } catch (x) {} this.setState({ fbCopied: true }); setTimeout(() => this.setState({ fbCopied: false }), 1800); };
+    const fbMailHref = 'mailto:mail@davidchukwuemeka.com?subject=' + encodeURIComponent('[Ethos MI] ' + (S.fbTitle || 'Register feedback')) + '&body=' + encodeURIComponent(fbFullBody);
     return this.wire({ afChips, hasAf: afChips.length > 0, copyViewLink, views, modes, rows, gantt, boardCols, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c,
       q:S.q, stf:S.stf, typf:S.typf, regf:S.regf, devf:S.devf, fitf:S.fitf, conff:S.conff,
       typOpts, regOpts, devOpts, hasFilters,
@@ -1053,6 +1155,7 @@ class Component extends DCLogic {
       sortBy, sArr, sCls,
       cmpBtnTxt: 'Compare (' + cmpItems.length + ')', cmpOpen: !!S.cmpOpen, cmpCount: cmpItems.length, hasCmp: cmpItems.length > 0, noCmp: cmpItems.length === 0, cmpItems,
       openCmp: () => this.setState({ cmpOpen: true }), closeCmp: () => this.setState({ cmpOpen: false }), clearCmp: () => this.setState({ cmp: [] }),
+      toggleCardNotes, openProposeNew, openFlagCard, openFlagOpp, closeFb, setFbText, setFbUrl, copyFb, fbOpen: !!S.fbOpen, fbTitle: S.fbTitle || '', fbSub: S.fbSub || '', fbText: S.fbText || '', fbUrl: S.fbUrl || '', fbCopyTxt: S.fbCopied ? 'Copied!' : 'Copy details', fbMailHref,
       dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); },
       watchBtnTxt: inWatch ? '★ Watching' : '☆ Watch', toggleWatch,
       cmpCardTxt: inCmp ? '✓ Comparing' : '+ Compare', toggleCmpCard,
@@ -1070,7 +1173,7 @@ class Component extends DCLogic {
       ax0: TG.ax[0], ax1: TG.ax[1], ax2: TG.ax[2], ax3: TG.ax[3], ax4: TG.ax[4], ax5: TG.ax[5], ax6: TG.ax[6], ax7: TG.ax[7],
       todayPct: TG.todayPct, ganttFoot: TG.ganttFoot, ganttIll: TG.ganttIll, ganttUpd: TG.ganttUpd,
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
-      cardOpen: !!S.card, cardTop: (S.cardY || 76) + 'px', cardLeft: (S.cardX || 24) + 'px', closeCard: () => this.setState({ card:null }) });
+      cardOpen: !!S.card, cardTop: (S.cardY || 76) + 'px', cardLeft: (S.cardX || 24) + 'px', closeCard: () => this.setState({ card:null, cardNotesExp:false }) });
   }
 }</script>
 <script type="module" src="/assets/dc-lite.js?v=20261216p"></script></body></html>

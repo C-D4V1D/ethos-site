@@ -743,18 +743,33 @@ class Component extends DCLogic {
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Facility MW, Grid MW, Expected online (year), Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
     const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], MarketSeries: ['Tab 2 / 4', 'market-size.html', 'marketseries', 'Series'], PolicyRules: ['Tab 4.5', 'energy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
     const normVal = v => { const x = String(v == null ? '' : v).trim(); return (!x || x === '—' || x === '-' || /^not recorded$/i.test(x)) ? '' : x; };
-    const seenCh = {};
-    const ch = (R.changes || []).map((c, i) => ({ c, i })).filter(({ c }) => {
+    // Consolidate same-(Tab, Item ID, Field) edits inside the update window into one net change:
+    // cancels out reverted round-trips (e.g. blank -> bad -> blank) so only real net changes appear in 1.5
+    // while the complete raw history remains untouched in Tab 16 Full change log.
+    const rawWin = (R.changes || []).map((c, i) => ({ c, i })).filter(({ c }) => {
       if (!TABS[c.Tab] || CORE.indexOf(c.Field) < 0 || !(String(c.Date || '').slice(0, 10) > lastUpd)) return false;
-      if (c.Field !== 'New record') {
-        const ov = normVal(c['Old value']), nv = normVal(c['New value']);
-        if (ov === nv) return false;
-      }
-      const key = [String(c.Date || '').slice(0, 10), c.Tab, c['Item ID'], c.Field, normVal(c['Old value']), normVal(c['New value'])].join('|');
-      if (seenCh[key]) return false;
-      seenCh[key] = 1;
+      if (c.Field !== 'New record' && normVal(c['Old value']) === normVal(c['New value'])) return false;
       return true;
     }).sort((a, b) => {
+      const da = String(a.c.Date || ''), db = String(b.c.Date || '');
+      return da < db ? -1 : da > db ? 1 : a.i - b.i;
+    });
+    const byField = {};
+    rawWin.forEach(item => {
+      const c = item.c;
+      const gk = c.Field === 'New record' ? ('NEW|' + c.Tab + '|' + c['Item ID']) : (c.Tab + '|' + c['Item ID'] + '|' + c.Field);
+      if (!byField[gk]) byField[gk] = [];
+      byField[gk].push(item);
+    });
+    const ch = Object.values(byField).map(grp => {
+      const first = grp[0], last = grp[grp.length - 1];
+      if (last.c.Field !== 'New record') {
+        const netOld = normVal(first.c['Old value']), netNew = normVal(last.c['New value']);
+        if (netOld === netNew) return null;
+        return { i: last.i, c: Object.assign({}, last.c, { 'Old value': netOld, 'New value': netNew }) };
+      }
+      return last;
+    }).filter(Boolean).sort((a, b) => {
       const da = String(a.c.Date || ''), db = String(b.c.Date || '');
       return da < db ? 1 : da > db ? -1 : b.i - a.i;
     }).map(x => x.c);

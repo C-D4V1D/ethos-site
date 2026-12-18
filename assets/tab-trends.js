@@ -48,7 +48,8 @@
   function notIll(r) { return !/illustrat/i.test(r['Data status'] || ''); }
   function isOp(p) { return /^operational/i.test(p.Stage || ''); }
   function isOut(p) { return /rejected|withdrawn|stalled/i.test(p.Stage || ''); }
-  function isPipe(p) { return !isOp(p) && !isOut(p); }
+  function isRetrofit(p) { return /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim()); }
+  function isPipe(p) { return !isOp(p) && !isOut(p) && !isRetrofit(p); }
   function dsBucket(ds) {
     var l = String(ds || '').toLowerCase();
     if (l.indexOf('illustrat') >= 0) return 'ill';
@@ -79,14 +80,22 @@
     return { t: s, c: '' };
   }
   function parseLinked(s) {
-    return String(s || '').split(/[;,\s]+/).map(function (x) { return x.trim(); }).filter(function (x) { return /^(ES-\d|R\d|FIG-|S\d|INV-|SER-|TND-|OPP-|ACC-|RSK-|TRD-|TI-|N-[A-Z]{2}-|A\d)/i.test(x); });
+    return String(s || '').split(/[,;\s]+/).map(function (x) { return x.trim(); }).filter(function (x) { return /^([A-Z]{2}-\d|R\d|FIG-|S\d|INV-|SER-|TND-|OPP-|ACC-|RSK-|TRD-|TI-|N-[A-Z]{2}-|A\d)/i.test(x); });
   }
   function linkHref(id) {
     var q = '#find=' + encodeURIComponent(id);
-    if (/^ES-\d/i.test(id)) return 'pipeline.html' + q;
+    if (/^[A-Z]{2}-\d/i.test(id)) return 'pipeline.html?card=' + encodeURIComponent(id);
     if (/^R\d/i.test(id)) return 'policy.html' + q;
-    if (/^FIG-|^N-/i.test(id)) return 'energy.html';
-    if (/^INV-/i.test(id)) return 'investment.html';
+    if (/^FIG-/i.test(id)) {
+      var f = CTX && CTX.byFig && CTX.byFig[id];
+      var ps = String((f && f['Page section']) || ''), tp = String((f && f.Topic) || '');
+      if (/Tab\s*4|^T4/i.test(ps) || /^(Energy|Grid|Water|Power)/i.test(tp)) return 'energy.html';
+      if (/Tab\s*5|^T5/i.test(ps) || /^Investment/i.test(tp)) return 'investment.html';
+      if (/Tab\s*6|^T6/i.test(ps) || /^Policy/i.test(tp)) return 'policy.html';
+      return 'market-size.html';
+    }
+    if (/^N-/i.test(id)) return 'energy.html';
+    if (/^INV-/i.test(id)) return 'investment.html?q=' + encodeURIComponent(id);
     if (/^SER-/i.test(id)) return 'market-size.html';
     if (/^(TND|OPP)-/i.test(id)) return 'opportunities.html' + q;
     if (/^ACC-/i.test(id)) return 'clients.html' + q;
@@ -98,7 +107,7 @@
     return ids.map(function (id) { return '<a class="chip lnk" href="' + esc(linkHref(id)) + '">' + esc(id) + ' →</a>'; }).join('');
   }
   function projLink(p) {
-    return '<a href="pipeline.html#find=' + encodeURIComponent(p.ID) + '"><b>' + esc(p.Project || p.ID) + '</b></a>' +
+    return '<a href="pipeline.html?card=' + encodeURIComponent(p.ID) + '"><b>' + esc(p.Project || p.ID) + '</b></a>' +
       '<div class="mono" style="font-size:11px;color:var(--mute)">' + esc(p.ID) + '</div>';
   }
   function stageChip(st) {
@@ -171,7 +180,7 @@
       var pos = x.v / axis * 100, lane = 0;
       while (lanes[lane] != null && pos - lanes[lane] < (big ? 2.4 : 4) && lane < 7) lane++;
       lanes[lane] = pos;
-      return '<a class="tr-dot' + (x.v >= HIGH_KW ? ' hi' : '') + '" href="pipeline.html#find=' + encodeURIComponent(x.p.ID) + '" style="left:' + pos + '%;top:' + (9 + lane * pitch) + 'px" aria-label="' + esc((x.p.Project || x.p.ID) + ', ' + fnum(x.v) + ' kW per rack') + '" data-tip-title="' +
+      return '<a class="tr-dot' + (x.v >= HIGH_KW ? ' hi' : '') + '" href="pipeline.html?card=' + encodeURIComponent(x.p.ID) + '" style="left:' + pos + '%;top:' + (9 + lane * pitch) + 'px" aria-label="' + esc((x.p.Project || x.p.ID) + ', ' + fnum(x.v) + ' kW per rack') + '" data-tip-title="' +
         esc(x.p.Project || x.p.ID) + '" data-tip-meta="' + esc(fnum(x.v) + ' kW per rack') + '" data-tip="' + esc([x.p.Stage || 'Stage not stated', x.p.Region || 'Region not stated', 'Cooling: ' + (has(x.p['Cooling type']) ? x.p['Cooling type'] : 'not stated')].join(' · ')) + '"></a>';
     }).join('');
     var rp = HIGH_KW / axis * 100;
@@ -455,8 +464,8 @@
       case 'Cooling shift': return c.stated ? { v: pct(c.lh / c.stated * 100), s: 'of stated designs liquid or hybrid', k: 'cool' } : null;
       case 'Sustainability': return p.n ? { v: fpue(p.median), s: 'median target PUE' + (M.pueLim ? ' (limit ' + fpue(M.pueLim.v) + ')' : ''), k: 'pue' } : null;
       case 'Location shift': return L.outPipe != null ? { v: pct(L.outPipe), s: 'of pipeline MW outside ' + L.hub.name, k: 'out' } : null;
-      case 'Data sovereignty': var s = itemsOf('Data sovereignty').length; return s ? { v: String(s), s: 'sovereign programmes recorded', k: '' } : null;
-      case 'Connectivity': var n = itemsOf('Connectivity').length; return n ? { v: String(n), s: 'cables and exchanges recorded', k: '' } : null;
+      case 'Data sovereignty': var s = itemsOf('Data sovereignty').length; return s ? { v: String(s), s: s === 1 ? 'sovereign programme recorded' : 'sovereign programmes recorded', k: '' } : null;
+      case 'Connectivity': var n = itemsOf('Connectivity').length; return n ? { v: String(n), s: n === 1 ? 'cable or exchange recorded' : 'cables and exchanges recorded', k: '' } : null;
     }
     return null;
   }
@@ -472,7 +481,7 @@
   }
   function meter(n) {
     var lv = n >= 21 ? 5 : n >= 11 ? 4 : n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
-    return '<span class="t7-meter" aria-label="' + esc(n + ' evidence records') + '">' + [1, 2, 3, 4, 5].map(function (i) { return '<i class="' + (i <= lv ? 'on' : '') + '" style="height:' + (4 + i * 2.4) + 'px"></i>'; }).join('') + '</span>';
+    return '<span class="t7-meter" aria-label="' + esc(n + (n === 1 ? ' evidence record' : ' evidence records')) + '">' + [1, 2, 3, 4, 5].map(function (i) { return '<i class="' + (i <= lv ? 'on' : '') + '" style="height:' + (4 + i * 2.4) + 'px"></i>'; }).join('') + '</span>';
   }
 
   /* ---------- charts ---------- */
@@ -486,7 +495,7 @@
       while (lanes[lane] != null && pos - lanes[lane] < 3.2 && lane < 6) lane++;
       lanes[lane] = pos;
       var cls = coolClass(x.p['Cooling type']);
-      return '<a class="t7-dot" href="pipeline.html#find=' + encodeURIComponent(x.p.ID) + '" style="left:' + pos + '%;bottom:' + (12 + lane * pitch) + 'px;background:' + CCOL[cls] + (cls === 'Not stated' ? ';border-color:#8A8A90' : '') + '" aria-label="' + esc((x.p.Project || x.p.ID) + ', ' + fnum(x.v) + ' kW per rack, cooling ' + (CLAB[cls] || cls)) + '" data-tip-title="' + esc(x.p.Project || x.p.ID) + '" data-tip-meta="' +
+      return '<a class="t7-dot" href="pipeline.html?card=' + encodeURIComponent(x.p.ID) + '" style="left:' + pos + '%;bottom:' + (12 + lane * pitch) + 'px;background:' + CCOL[cls] + (cls === 'Not stated' ? ';border-color:#8A8A90' : '') + '" aria-label="' + esc((x.p.Project || x.p.ID) + ', ' + fnum(x.v) + ' kW per rack, cooling ' + (CLAB[cls] || cls)) + '" data-tip-title="' + esc(x.p.Project || x.p.ID) + '" data-tip-meta="' +
         esc(fnum(x.v) + ' kW per rack · ' + (CLAB[cls] || cls)) + '" data-tip="' + esc((has(x.p['Cooling type']) ? 'Stated cooling: ' + x.p['Cooling type'] : 'Cooling not stated') + ' · ' + (x.p.Stage || 'Stage not stated') + '.') + '" data-tip-action="Click to open the project in Tab 3"></a>';
     }).join('');
     var h = Math.max(lanes.length * pitch + 34, 92);
@@ -510,7 +519,7 @@
     var dots = p.list.map(function (o) {
       var pos = x(o.v), lane = 0; while (lanes[lane] != null && pos - lanes[lane] < 2.6 && lane < 6) lane++; lanes[lane] = pos;
       var ok = !lim || o.v <= lim.v;
-      return '<a class="t7-dot sm" href="pipeline.html#find=' + encodeURIComponent(o.p.ID) + '" style="left:' + pos + '%;bottom:' + (10 + lane * 16) + 'px;background:' + (ok ? BLUE : '#F79009') + '" aria-label="' + esc((o.p.Project || o.p.ID) + ', target PUE ' + fpue(o.v)) + '" data-tip-title="' + esc(o.p.Project || o.p.ID) + '" data-tip-meta="' + esc('Target PUE ' + fpue(o.v)) + '" data-tip="' +
+      return '<a class="t7-dot sm" href="pipeline.html?card=' + encodeURIComponent(o.p.ID) + '" style="left:' + pos + '%;bottom:' + (10 + lane * 16) + 'px;background:' + (ok ? BLUE : '#F79009') + '" aria-label="' + esc((o.p.Project || o.p.ID) + ', target PUE ' + fpue(o.v)) + '" data-tip-title="' + esc(o.p.Project || o.p.ID) + '" data-tip-meta="' + esc('Target PUE ' + fpue(o.v)) + '" data-tip="' +
         esc((lim ? (ok ? 'Within' : 'Above') + ' the ' + fpue(lim.v) + ' limit. ' : '') + (o.p.Stage || '')) + '" data-tip-action="Click to open the project in Tab 3"></a>';
     }).join('');
     var h = Math.max(lanes.length * 16 + 30, 70), ticks = [1.0, 1.1, 1.2, 1.3, 1.4, 1.5].filter(function (t) { return t <= hi + 0.001; }).map(function (t) { return '<span style="left:' + x(t) + '%">' + t.toFixed(1) + '</span>'; }).join('');
@@ -544,7 +553,7 @@
     var rows = top.map(function (p) {
       var v = mwRaw(p), early = isEarly(p), ai = M.ai.indexOf(p) >= 0, c = stageCol(p.Stage); seen[stageKey(p.Stage)] = c;
       return '<div class="tr-row" tabindex="0" data-tip-title="' + esc(p.Project || p.ID) + '" data-tip-meta="' + esc(T.fmtMw(v) + (early ? ' · early signal' : '')) + '" data-tip="' + esc([p.Stage, p.Developer, p.Region].filter(Boolean).join(' · ')) + '">' +
-        '<span class="tr-l"><a href="pipeline.html#find=' + encodeURIComponent(p.ID) + '">' + esc(p.Project || p.ID) + '</a>' + (ai ? ' <span class="chip draft">AI</span>' : '') + '</span>' +
+        '<span class="tr-l"><a href="pipeline.html?card=' + encodeURIComponent(p.ID) + '">' + esc(p.Project || p.ID) + '</a>' + (ai ? ' <span class="chip draft">AI</span>' : '') + '</span>' +
         '<div class="tr-trk"><div class="tr-fil' + (early ? ' t7-dash' : '') + '" style="width:' + Math.max(1.5, v / mx * 100) + '%;background:' + (early ? 'transparent' : c) + ';' + (early ? 'border-color:' + c : '') + '"></div></div>' +
         '<span class="tr-v num">' + esc(T.fmtMw(v)) + '</span></div>';
     }).join('');
@@ -554,7 +563,7 @@
 
   /* ---------- page parts ---------- */
   function headline() {
-    var t = pt('T10-HEADER'); if (t) return t;
+    var t = pt('T7-HEADER') || pt('T10-HEADER'); if (t) return t;
     var d = M.dens, c = M.cool, L = M.loc, adj = [];
     if (d.n >= 3 && d.median >= HIGH_KW) adj.push('denser');
     if (c.stated >= 5 && c.lh / c.stated >= 0.4) adj.push('liquid-ready');
@@ -602,18 +611,18 @@
       '<span>Evidence' + tip('How many register records support this trend: projects that disclose the relevant fields plus recorded items such as cloud regions or cables. More bars means more evidence.') + '</span>' +
       '<span>Key figure' + tipR('The reviewed key figure for the trend. Until a finding is approved, the strongest figure calculated from the register is shown and labelled Calculated.') + '</span><span></span></div>';
     var body = rows.map(function (r) {
-      var ok = finding(r), dir = ok ? fmtDir(r.Direction) : null, area = r['Trend area'], cf = calcFig(area), n = evCount(area);
+      var ok = finding(r), dir = fmtDir(r.Direction), area = r['Trend area'], cf = calcFig(area), n = evCount(area);
       var kf = ok && has(r['Key figure']) ? '<b>' + esc(txt(r['Key figure'])) + '</b>' : cf ? (cf.k ? clk('<b>' + esc(cf.v) + '</b>', cf.k, cf.s) : '<b>' + esc(cf.v) + '</b>') + ' <span>' + esc(cf.s) + '</span> <span class="chip brand t7-cx">Calculated</span>' : '<span class="t7-mute">No evidence recorded yet</span>';
       return '<div class="t7-br" id="' + esc(r['Trend ID']) + '"><div class="t7-bt" role="button" tabindex="0" data-open-trend="' + esc(r['Trend ID']) + '"><i class="t7-ad" style="background:' + (ACOL[area] || GREY) + '"></i><div><div class="t7-ba">' + esc(area || 'Trend') + '</div><b>' + esc(r.Title) + '</b>' +
         (ok ? '<p class="tr-clamp">' + esc(txt(r['What is happening'])) + '</p>' : '') + '</div></div>' +
-        '<div class="t7-bd">' + (dir ? '<span class="chip ' + dir.c + '">' + esc(dir.t) + '</span>' + (has(r.Since) ? '<span class="t7-mute">' + esc(r.Since) + '</span>' : '') : '<span class="chip ill">Awaiting review</span>') + '</div>' +
+        '<div class="t7-bd">' + (dir ? '<span class="chip ' + dir.c + '">' + esc(dir.t) + '</span>' + (has(r.Since) ? '<span class="t7-mute">' + esc(r.Since) + '</span>' : '') : '<span class="chip">Pending</span>') + '</div>' +
         '<div class="t7-be">' + meter(n) + '<span class="t7-mute">' + (n ? n + (n === 1 ? ' record' : ' records') : 'none yet') + '</span></div>' +
         '<div class="t7-bk">' + kf + '</div>' +
         '<div class="t7-bg">' + (AREA_SEC[area] ? '<a class="sbtn" href="#' + AREA_SEC[area] + '" aria-label="' + esc('Evidence for ' + area) + '">Evidence →</a>' : '') + '</div></div>';
     }).join('');
     return sect({ id: 'sec-7-1', label: '7.1 Trend board', tip: 'One row per trend. Open a row for every field of the trend record; Evidence jumps to the section with its charts.',
-      chips: '<span class="chip ' + (fnd ? 'srcd' : 'ill') + '">' + fnd + ' of ' + rows.length + ' reviewed</span>',
-      title: fnd ? fnd + ' of ' + rows.length + ' trends have a reviewed finding' : 'Seven trends tracked; reviewed findings are on their way',
+      chips: '<span class="chip ' + (fnd ? 'srcd' : 'info') + '">' + (fnd ? (fnd + ' of ' + rows.length + ' reviewed') : ('Live data · ' + rows.filter(function (x) { return !!fmtDir(x.Direction); }).length + ' of ' + rows.length + ' rated')) + '</span>',
+      title: fnd ? fnd + ' of ' + rows.length + ' trends have a reviewed finding' : rows.length + ' trends tracked with live register metrics',
       lead: fnd ? '' : 'Until each finding is approved, every row shows the strongest figure calculated from the register, so the board is useful from day one.',
       body: '<div class="t7-board" role="table">' + head + body + '</div>',
       src: '<span>Trend records: ' + rows.length + ' · findings are written from the register and checked before they appear.</span><button type="button" class="chip lnk" id="btn-csv-tr">Trend rows (CSV) ↓</button>' });
@@ -629,7 +638,7 @@
           return '<tr><td>' + projLink(p) + '</td><td>' + esc(p.Developer || '—') + '</td><td>' + esc(p.Region || '—') + '</td><td>' + stageChip(p.Stage) + '</td><td class="num" style="white-space:nowrap">' + esc(T.fmtMw(mwRaw(p))) + (isEarly(p) ? ' ' + certChip('Early signal') : '') + '</td></tr>';
         }))) + '</div><div>' + sub('Cloud regions', 'Public cloud regions live or announced in the country, recorded with their source.') + itemsBlock(cr, 'cloud regions') +
         sub('AI programmes and clusters', 'National AI programmes, AI factories and GPU clusters, recorded with their source.') + itemsBlock(ap, 'AI programmes or clusters') + '</div></div>',
-      src: srcLine(db.n, M.early.length ? '; ' + M.early.length + ' early-signal MW figures (' + T.fmtMw(M.earlyMw) + ') shown dashed and not in totals' : '') });
+      src: srcLine(db.n, M.early.length ? '; ' + M.early.length + (M.early.length === 1 ? ' early-signal MW figure (' : ' early-signal MW figures (') + T.fmtMw(M.earlyMw) + ') shown dashed and not in totals' : '') });
   }
   /* 7.3 */
   function secCooling() {
@@ -648,7 +657,7 @@
             var v = numIn(r.p['Design rack density (kW per rack)']);
             return '<tr><td>' + projLink(r.p) + '</td><td class="num">' + (v != null ? fnum(v) : '—') + '</td><td style="min-width:220px">' + esc(r.text || '—') + '</td><td><span class="chip" style="border-color:' + CCOL[r.cls] + '">' + esc(CLAB[r.cls] || r.cls) + '</span></td></tr>';
           }))),
-      src: srcLine(Math.max(d.n, c.stated), '; ' + (M.N - c.stated) + ' projects state no cooling method') });
+      src: srcLine(Math.max(d.n, c.stated), '; ' + (M.N - c.stated) + ((M.N - c.stated) === 1 ? ' project states no cooling method' : ' projects state no cooling method')) });
   }
   /* 7.4 */
   function secSust() {
@@ -670,8 +679,8 @@
     t = L.outPipe != null ? clk('<b>' + pct(L.outPipe) + '</b>', 'out', 'Pipeline outside the main hub') + ' of pipeline MW is outside ' + esc(L.hub.name) + (top && top !== L.hub ? '; ' + esc(top.name) + ' leads with ' + esc(T.fmtMw(top.pipe)) : '') : 'No pipeline MW recorded yet';
     var notes = [];
     if (!L.byMw) notes.push(esc(L.hub ? L.hub.name : 'The hub') + ' is treated as the main hub because it has the most projects; only ' + L.opSites + ' operational ' + (L.opSites === 1 ? 'site is' : 'sites are') + ' recorded, too few to rank regions by live MW.');
-    if (L.noMw) notes.push(L.noMw + ' live projects have no published MW and are not in these totals.');
-    if (M.early.length) notes.push(M.early.length + ' early-signal MW figures (' + T.fmtMw(M.earlyMw) + ') are left out, as in Tab 3.');
+    if (L.noMw) notes.push(L.noMw + (L.noMw === 1 ? ' live project has no published MW and is not in these totals.' : ' live projects have no published MW and are not in these totals.'));
+    if (M.early.length) notes.push(M.early.length + (M.early.length === 1 ? ' early-signal MW figure (' + T.fmtMw(M.earlyMw) + ') is left out, as in Tab 3.' : ' early-signal MW figures (' + T.fmtMw(M.earlyMw) + ') are left out, as in Tab 3.'));
     return sect({ id: 'sec-7-5', label: '7.5 Location shift', tip: 'Pipeline MW is the headline MW of projects that are not yet operational, leaving out rejected, withdrawn and stalled projects. Confirmed and reported MW only.',
       chips: CALC, title: t,
       body: '<div class="t7-g2"><div>' + sub('Pipeline MW by region', 'Headline MW of pipeline projects, summed by region. The main hub is highlighted.') + (L.pipeTotal > 0 ? regionBars(7) : line('No pipeline MW recorded yet.')) + '</div>' +
@@ -694,7 +703,7 @@
   }
   /* 7.7 */
   function secMeans() {
-    var me = pt('T10-ME-DESIGN'), et = pt('T10-ETHOS'), rows = sortedTrends();
+    var me = pt('T7-ME-DESIGN') || pt('T10-ME-DESIGN'), et = pt('T7-ETHOS') || pt('T10-ETHOS'), rows = sortedTrends();
     var col = function (title, text, fld, t) {
       var items = rows.filter(function (r) { return implText(r, fld); });
       var h = '<div class="t7-mc"><div class="lbl">' + esc(title) + tip(t) + '</div>' + (text ? '<p class="t7-mt">' + esc(text) + '</p>' : '');
@@ -740,7 +749,7 @@
     return '<details class="t7-new"><summary><b>New since ' + esc(T.fmtDate(String(since).slice(0, 10))) + ':</b> ' + esc(parts.join('; ')) + '. <span class="t7-nl">See what changed</span></summary><div class="tbl-wrap" style="margin-top:8px"><table class="dt"><thead><tr>' + th('Date') + th('Record') + th('Field') + th('New value') + th('Source') + '</tr></thead><tbody>' +
       list.map(function (x) {
         var p = CTX.byProj[x['Item ID']], name = p ? p.Project : x['Item ID'], url = /^https?:/.test(x['Source URL'] || '') ? x['Source URL'] : '';
-        return '<tr><td class="mono" style="white-space:nowrap">' + esc(T.fmtDate(String(x.Date).slice(0, 10))) + '</td><td>' + (p ? '<a href="pipeline.html#find=' + encodeURIComponent(x['Item ID']) + '">' + esc(name) + '</a>' : esc(name)) + '</td><td>' + esc(x.Field) + '</td><td style="min-width:200px">' + esc(String(x['New value'] || '').slice(0, 160)) + '</td><td>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Source ↗</a>' : '—') + '</td></tr>';
+        return '<tr><td class="mono" style="white-space:nowrap">' + esc(T.fmtDate(String(x.Date).slice(0, 10))) + '</td><td>' + (p ? '<a href="pipeline.html?card=' + encodeURIComponent(x['Item ID']) + '">' + esc(name) + '</a>' : esc(name)) + '</td><td>' + esc(x.Field) + '</td><td style="min-width:200px">' + esc(String(x['New value'] || '').slice(0, 160)) + '</td><td>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Source ↗</a>' : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>' + (CHG.length > list.length ? '<p class="tr-fn">Latest ' + list.length + ' of ' + CHG.length + ' changes. The full change log is in <a href="sources.html">Tab 16</a>.</p>' : '') + '</details>';
   }
   function loadChanges() {
@@ -777,13 +786,14 @@
   }
 
   function render() {
-    var root = document.getElementById('tab-app'), fnd = TR.filter(finding).length;
+    var root = document.getElementById('tab-app'), fnd = TR.filter(finding).length, rated = TR.filter(function (x) { return !!fmtDir(x.Direction); }).length;
     var h = '<div class="pg-hd t7-hd"><div><div class="pg-kicker"><span class="lbl">Tab 7 · Trends · ' + esc(COUNTRY) + '</span>' +
-      '<span class="chip ' + (fnd ? 'srcd' : 'ill') + '">' + fnd + ' of ' + (TR.length || AREAS.length) + ' findings reviewed</span>' + upd() + '</div>' +
+      '<span class="chip ' + (fnd ? 'srcd' : 'info') + '">' + (fnd ? (fnd + ' of ' + (TR.length || AREAS.length) + ' findings reviewed') : ('Live data · ' + rated + ' of ' + (TR.length || AREAS.length) + ' rated')) + '</span>' + upd() + '</div>' +
       '<h1 class="t7-h1">' + esc(headline()) + '</h1><p class="pg-sub t7-sub1">' + proofLine() + '</p></div><div class="pg-acts">' +
       '<a class="sbtn" href="#sec-read" data-openread="1">How to read this page</a>' +
       '<button type="button" class="sbtn" onclick="ethosCopyViewLink(event)">Copy view link</button>' +
-      '<button type="button" class="sbtn pri" id="btn-csv" data-tip-title="Download CSV" data-tip="One row per project with every trend field this page uses: density, cooling and its class, heat reuse, renewable supply, target PUE, region, stage, MW and its certainty.">Download CSV</button></div></div>';
+      '<button type="button" class="sbtn" id="btn-csv" data-tip-title="Download CSV" data-tip="One row per project with every trend field this page uses: density, cooling and its class, heat reuse, renewable supply, target PUE, region, stage, MW and its certainty.">Download CSV</button>' +
+      '<button type="button" class="sbtn pri" id="btn-suggest">+ Suggest signal</button></div></div>';
     h += '<div id="t7-banner">' + bannerHtml() + '</div>';
     h += kpis() + nav();
     h += board() + secCloud() + secCooling() + secSust() + secLoc() + secConn() + secMeans() + secNews() + readCard();
@@ -839,12 +849,12 @@
     if (ok) acts.push({ label: 'Copy summary', onClick: function (ev, b) { T.copyText(r['Trend ID'] + ' — ' + r.Title + ': ' + txt(r['What is happening']) + (has(r['Key figure']) ? '\nKey figure: ' + txt(r['Key figure']) : ''), b, '✓ Copied'); } });
     T.openModal({
       kicker: 'Trend · ' + r['Trend ID'] + (r['Trend area'] ? ' · ' + r['Trend area'] : ''), title: r.Title,
-      badgesHtml: (ok ? dsBadge(r) : '<span class="chip ill">Awaiting review</span>') + (dir && ok ? ' <span class="chip ' + dir.c + '">' + esc(dir.t) + '</span>' : ''),
+      badgesHtml: (ok ? dsBadge(r) : '<span class="chip info">Live register metrics</span>') + (dir ? ' <span class="chip ' + dir.c + '">' + esc(dir.t) + '</span>' : ''),
       kv: [['Trend area', r['Trend area']],
-        ['What is happening', ok ? txt(r['What is happening']) : 'The reviewed finding for this trend has not been approved yet.'],
+        ['What is happening', ok ? txt(r['What is happening']) : 'Written narrative in progress — live register metrics shown below.'],
         ['Key figure', ok && has(r['Key figure']) ? txt(r['Key figure']) : ''],
         ['Calculated figure', cf ? cf.v + ' ' + cf.s + ' (calculated from the register)' : ''],
-        ['Direction', dir && ok ? dir.t + (has(r.Since) ? ' (' + r.Since + ')' : '') : ''],
+        ['Direction', dir ? dir.t + (has(r.Since) ? ' (' + r.Since + ')' : '') : ''],
         ['Design implication', implText(r, 'M&E design implication')], ['Ethos implication', implText(r, 'Ethos implication')],
         ['Evidence', linked.length ? chips(linked) : '', true], ['Confidence', has(r.Confidence) ? r.Confidence : ''],
         ['Notes', has(r.Notes) ? r.Notes : ''], ['Last reviewed', has(r['Last reviewed']) ? T.fmtDate(r['Last reviewed']) : '']],
@@ -901,6 +911,7 @@
       if (t.closest('[data-newsmore]')) { state.newsN += 12; document.getElementById('news-wrap').innerHTML = newsHtml(); return; }
       if (t.closest('#btn-csv')) { csvEvidence(); return; }
       if (t.closest('#btn-csv-tr')) { csvTrends(); return; }
+      if (t.closest('#btn-suggest') && T.openFeedbackModal) { T.openFeedbackModal({ title: 'Suggest a market trend or digital-infrastructure signal', sub: 'Share a new cloud region, AI cluster, subsea cable, IXP, or technical trend for verification.', placeholder: 'Trend area, company/programme name, location, date, and source context...' }); return; }
       if ((b = t.closest('a[href^="#sec-"]'))) {
         e.preventDefault();
         var id = b.getAttribute('href').slice(1), el = document.getElementById(id);
@@ -912,6 +923,7 @@
 
   T.loadReg().then(function (ctx) {
     CTX = ctx;
+    if (ctx.countries && ctx.countries[0] && ctx.countries[0].Country) COUNTRY = ctx.countries[0].Country;
     TR = (ctx.trends || []).filter(inC).filter(function (r) { return r['Trend ID'] && r.Title; });
     TI = (ctx.trenditems || []).filter(inC).filter(notIll).filter(function (r) { return r['Item ID'] && r.Name; });
     M = compute(); compute2();

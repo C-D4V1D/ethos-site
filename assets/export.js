@@ -286,7 +286,7 @@
       var asof = meta.asof || '';
       return { country: country, code: code, tab: n, tabName: T[1], slug: T[2], asof: asof, asofDate: asof.slice(0, 10), past: !!window.ETHOS_ASOF && !window.ETHOS_ASOF_MISSING,
         generated: new Date(), url: location.origin + location.pathname, view: (window.Ethos && Ethos.tools && Ethos.tools.viewLink) ? Ethos.tools.viewLink() : location.href,
-        page: pg, kpiT: kpiT, figT: figT, regTables: reg.filter(Boolean), sources: sources, charts: charts, main: main };
+        page: pg, kpiT: kpiT, figT: figT, regTables: reg.filter(Boolean), sources: sources, charts: charts, main: main, scores: (function () { var by = {}; SCO.forEach(function (r) { var k = norm(r.Part); if (!k) return; if (!by[k] || String(r.Date || '') >= String(by[k].Date || '')) by[k] = r; }); return Object.keys(by).map(function (k) { var r = by[k]; return { part: k, score: norm(r.Score), reason: norm(r.Reason), date: norm(r.Date), status: norm(r['Data status']) }; }); })() };
     });
   }
   function fname(d, ext) { return 'Ethos_' + d.country.replace(/[^A-Za-z0-9]+/g, '') + '_Tab' + d.tab + '-' + d.slug + '_' + (d.asofDate || new Date().toISOString().slice(0, 10)) + '.' + ext; }
@@ -378,6 +378,7 @@
   }
 
   /* ---------- PDF ---------- */
+  /* Print-ready brief. Presentation only: every figure is printed as the page or the register gives it. */
   function b64(buf) { var s = '', b = new Uint8Array(buf), i, CH = 0x8000; for (i = 0; i < b.length; i += CH) s += String.fromCharCode.apply(null, b.subarray(i, i + CH)); return btoa(s); }
   function fontFile(n) { return fetch('/assets/vendor/fonts/' + n).then(function (r) { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); }).then(b64); }
   function svgPng(url, w, h, recolor) {
@@ -386,198 +387,386 @@
       return new Promise(function (res) { var img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h); res(c.toDataURL('image/png')); }; img.onerror = function () { res(null); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t); });
     }).catch(function () { return null; });
   }
-  var OK = /[\u0020-\u007E\u00A0-\u017F\u2013\u2014\u2018-\u201E\u2022\u2026\u20AC\u2190-\u2193\u2212\u2264\u2265\u2248\u2122]/;
-  function san(s) { s = String(s == null ? '' : s).replace(/\u25B2/g, '+').replace(/\u25BC/g, '-'); var o = ''; for (var i = 0; i < s.length; i++) { var c = s[i]; if (OK.test(c)) o += c; else if (c === '\n') o += ' '; else { var d = c.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); o += (d && OK.test(d[0])) ? d : (c === '²' ? '2' : c === '³' ? '3' : ''); } } return o; }
+  /* characters the embedded fonts can draw; arrows and triangles the fonts lack become words or signs */
+  var OK = /[\u0020-\u007E\u00A0-\u017F\u2013\u2014\u2018-\u201E\u2022\u2026\u20AC\u2190\u2192\u2212\u2264\u2265\u2248\u2122]/;
+  function san(s) {
+    s = String(s == null ? '' : s).replace(/\u25B2\s*/g, '+').replace(/\u25BC\s*/g, '\u2212').replace(/[\u2191\u2197]\s*/g, '').replace(/[\u2193\u2198]\s*/g, '').replace(/\u25BE/g, '');
+    var o = ''; for (var i = 0; i < s.length; i++) { var c = s[i]; if (OK.test(c)) o += c; else if (c === '\n') o += ' '; else { var d = c.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); o += (d && OK.test(d[0])) ? d : (c === '\u00B2' ? '2' : c === '\u00B3' ? '3' : ''); } }
+    return o.replace(/ {2,}/g, ' ');
+  }
   function pdf() {
     return Promise.all([data(), script('/assets/vendor/jspdf.umd.min.js')]).then(function (r) {
       return script('/assets/vendor/jspdf.plugin.autotable.min.js').then(function () { return r[0]; });
     }).then(function (d) {
       return Promise.all([fontFile('HG-Regular.ttf'), fontFile('HG-Bold.ttf'), fontFile('HG-SemiBold.ttf'), fontFile('SM-Regular.ttf'), fontFile('SM-Bold.ttf'),
-        svgPng('/assets/ethos-symbol.svg', 144, 144, '#FFFFFF'), svgPng('/assets/flags/' + d.code.toLowerCase() + '.svg', 160, 120)]).then(function (f) { return build(d, f); });
+        svgPng('/assets/ethos-symbol.svg', 144, 144, '#FFFFFF'), svgPng('/assets/flags/' + d.code.toLowerCase() + '.svg', 160, 120), svgPng('/assets/ethos-symbol.svg', 144, 144)]).then(function (f) { return build(d, f); });
     });
   }
+  /* section titles on the page carry numbers and "Updated …" stamps that mean nothing on paper */
+  function ct(s) { return norm(String(s == null ? '' : s).replace(/^\d+(\.\d+)?[a-z]?(\s+|$)/, '').replace(/(Updated|Checked|Inputs set|Stale)\b.*$/, '').replace(/\s*(Live|Stale)$/, '').replace(/\s*[·•]\s*$/, '')); }
+  function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function parts(s) { return String(s || '').split(/\s+·\s+/).map(function (x) { return norm(x.replace(/[\u2191\u2193\u2197\u2198\u2605\u26A0\uFE0F]/g, '').replace(/\s*\u2192\s*$/, '')); }).filter(Boolean); }
+  function longest(a) { return a.reduce(function (m, x) { return x.length > m.length ? x : m; }, ''); }
   function build(d, f) {
     var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4', compress: true });
     doc.addFileToVFS('HG-R.ttf', f[0]); doc.addFont('HG-R.ttf', 'HG', 'normal'); doc.addFileToVFS('HG-B.ttf', f[1]); doc.addFont('HG-B.ttf', 'HG', 'bold');
     doc.addFileToVFS('HG-S.ttf', f[2]); doc.addFont('HG-S.ttf', 'HGS', 'normal'); doc.addFileToVFS('SM-R.ttf', f[3]); doc.addFont('SM-R.ttf', 'SM', 'normal'); doc.addFileToVFS('SM-B.ttf', f[4]); doc.addFont('SM-B.ttf', 'SM', 'bold');
-    var W = 210, H = 297, M = 14, CW = W - 2 * M, y = 0, TOP = 20, BOT = 282;
-    var INK = [3, 3, 3], PUR = [146, 68, 230], DEEP = [72, 17, 102], GREY = [98, 98, 102], LINE = [226, 226, 230], TINT = [241, 236, 253], SOFT = [248, 247, 251];
+    var W = 210, H = 297, M = 16, CW = W - 2 * M, y = 0, TOP = 25, BOT = 278;
+    var INK = [3, 3, 3], BODY = [38, 38, 42], PUR = [146, 68, 230], DEEP = [72, 17, 102], GREY = [98, 98, 102], MUTE = [140, 140, 146], LINE = [226, 226, 230],
+      TINT = [241, 236, 253], SOFT = [248, 247, 251], RISK = [181, 71, 8], RISKT = [253, 240, 232], TRACK = [236, 236, 240];
+    var BRIEF = d.tab === 1, SYM = f[7], FLAG = f[6];
+    var DOCNAME = BRIEF ? 'Executive country brief' : d.tabName;
+    var live = String(d.url || '').replace(/^https?:\/\//, '').replace(/^www\./, '');
     function font(n, st, sz, col) { doc.setFont(n, st || 'normal'); doc.setFontSize(sz); doc.setTextColor.apply(doc, col || INK); }
+    function fill(c) { doc.setFillColor(c[0], c[1], c[2]); }
+    function rule(c, w) { doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(w); }
     function txt(s, x, yy, o) { doc.text(san(s), x, yy, o || {}); }
     function lines(s, w) { return doc.splitTextToSize(san(s), w); }
-    function need(h) { if (y + h > BOT) { doc.addPage(); y = TOP + 4; return true; } return false; }
-    function label(s, yy) { font('SM', 'bold', 7.2, PUR); doc.setCharSpace(0.35); txt(String(s).toUpperCase(), M, yy); doc.setCharSpace(0); }
-    function sectionHead(kick, title, sub) {
-      need(22); label(kick, y); y += 5.2; font('HG', 'bold', 13, INK); var L = lines(title, CW); doc.text(L, M, y); y += L.length * 5.6;
-      if (sub) { font('HG', 'normal', 8.4, GREY); var S = lines(sub, CW); doc.text(S, M, y); y += S.length * 3.8; } y += 2.5;
+    function newPage() { doc.addPage(); y = TOP; }
+    function need(h) { if (y + h > BOT) { newPage(); return true; } return false; }
+    function capsW(s, sz, bold) { font('SM', bold === false ? 'normal' : 'bold', sz); return doc.getTextWidth(san(String(s).toUpperCase())) + 0.35 * Math.max(0, san(s).length - 1); }
+    function caps(s, x, yy, col, sz, bold) { font('SM', bold === false ? 'normal' : 'bold', sz || 6.6, col || PUR); doc.setCharSpace(0.35); txt(String(s).toUpperCase(), x, yy); doc.setCharSpace(0); }
+    /* section heading, kept with what follows it */
+    function section(kick, title, sub, keep) {
+      need((keep || 24) + 14);
+      fill(PUR); doc.rect(M, y - 2.6, 1.1, 3.2, 'F'); caps(kick, M + 3, y); y += 6;
+      font('HG', 'bold', 14, INK); var L = lines(title, CW); doc.text(L, M, y); y += (L.length - 1) * 5.8 + 2.2;
+      if (sub) { font('HG', 'normal', 7.9, GREY); var S = lines(sub, CW); y += 1.8; doc.text(S, M, y); y += (S.length - 1) * 3.5 + 1; }
+      y += 4.5;
     }
-    /* ---- cover strip ---- */
-    doc.setFillColor.apply(doc, INK); doc.rect(0, 0, W, 32, 'F'); doc.setFillColor.apply(doc, PUR); doc.rect(0, 32, W, 1.4, 'F');
-    if (f[5]) doc.addImage(f[5], 'PNG', M, 9, 14, 14);
-    font('HG', 'bold', 17, [255, 255, 255]); doc.setCharSpace(0.6); txt('ETHOS', M + 18, 19.2); doc.setCharSpace(0);
-    var ew = doc.getTextWidth('ETHOS') + 0.6 * 5; doc.setDrawColor(90, 90, 96); doc.setLineWidth(0.3); doc.line(M + 18 + ew + 4, 13, M + 18 + ew + 4, 22);
-    font('SM', 'normal', 8, [184, 184, 188]); txt('market intelligence', M + 18 + ew + 8, 18.8);
-    font('SM', 'bold', 7.5, [203, 176, 245]); doc.setCharSpace(0.5); txt(T[0] === 1 ? 'EXECUTIVE COUNTRY BRIEF' : 'TAB EXPORT', W - M, 15.5, { align: 'right' }); doc.setCharSpace(0);
-    font('SM', 'normal', 7, [138, 138, 144]); txt('ethos.davidchukwuemeka.com', W - M, 20.5, { align: 'right' });
-    y = 47;
-    if (f[6]) { doc.addImage(f[6], 'PNG', M, y - 8.6, 13.3, 10); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.2); doc.rect(M, y - 8.6, 13.3, 10); }
-    font('HG', 'bold', 28, INK); txt(d.country, M + (f[6] ? 17.5 : 0), y);
-    y += 8; font('HGS', 'normal', 13, DEEP); txt('Tab ' + d.tab + '  ·  ' + d.tabName, M, y);
-    /* meta row */
-    var pagePath = (function (u) { try { var x = new URL(u); return x.pathname + x.search; } catch (e) { return String(u || '').replace(/^https?:\/\/[^/]+/, '') || u; } })(d.url);
-    y += 6; var cells = [['REGISTER AS OF', asofTxt(d)], ['GENERATED', genTxt(d)], ['PAGE', pagePath]];
-    var cw = [56, 58, CW - 56 - 58 - 6]; var cx = M;
-    cells.forEach(function (c, i) { doc.setFillColor.apply(doc, i === 0 && d.past ? TINT : SOFT); doc.roundedRect(cx, y, cw[i], 14, 1.6, 1.6, 'F'); font('SM', 'bold', 6.2, GREY); doc.setCharSpace(0.3); txt(c[0], cx + 3, y + 4.8); doc.setCharSpace(0); font('HG', 'bold', 8.2, INK); if (i === 2) { var fs = 8.2; while (fs > 5.8 && doc.getTextWidth(c[1]) > cw[i] - 6) { fs -= 0.3; doc.setFontSize(fs); } } var L = lines(c[1], cw[i] - 6); doc.text(L.slice(0, 2), cx + 3, y + 9.4); if (i === 2) doc.link(cx, y, cw[i], 14, { url: d.url }); cx += cw[i] + 3; });
-    y += 22;
-    if (d.page.headline) { font('HG', 'bold', 15.5, INK); var HL = lines(d.page.headline, CW); doc.text(HL, M, y); y += HL.length * 6.6 + 1; }
-    if (d.page.kicker) { font('HG', 'normal', 8.6, GREY); var KL = lines(d.page.kicker.replace(/Updated .*$/, ''), CW); doc.text(KL, M, y); y += KL.length * 3.9 + 2; }
-    if (d.past) { doc.setFillColor.apply(doc, TINT); doc.roundedRect(M, y, CW, 9, 1.5, 1.5, 'F'); font('HG', 'bold', 8.4, DEEP); txt('Snapshot: the register as it stood at the end of ' + day(d.asofDate) + '. Page wording is current; figures, tables and sources are from that day.', M + 3, y + 5.7); y += 13; }
-    y += 3;
-    /* ---- key figures ---- */
-    var K = d.page.kpis.slice(0, 16);
-    if (K.length) {
-      sectionHead('Key figures', 'What the page shows', K.length + ' headline figures' + (d.page.kpis.length > 16 ? ' (first 16; all are in the Excel export)' : '') + '. Every figure links back to its source in the register.');
-      var cols = 4, gap = 3, w = (CW - gap * (cols - 1)) / cols;
-      for (var i = 0; i < K.length; i += cols) {
-        var row = K.slice(i, i + cols), hs = row.map(function (k) { font('SM', 'normal', 6.3); var a = lines(k.label.toUpperCase(), w - 6).slice(0, 2).length; font('HG', 'normal', 6.8); var b = k.note ? lines(k.note, w - 6).slice(0, 3).length : 0; font('HG', 'bold', 14); var v = lines(k.value, w - 6).slice(0, 2).length; return 6 + a * 2.8 + v * 5.6 + b * 2.9 + 2; });
+    /* ---------- the figures to print ---------- */
+    function kpis() {
+      var out = [];
+      d.page.kpis.forEach(function (k) {
+        var lab = ct(k.label), val = norm(k.value), note = norm(k.note), sec = ct(k.section), m;
+        if (/^\/\s*\d+$/.test(norm(k.label))) { lab = sec || 'Score'; val = val + ' ' + norm(k.label); }
+        if (lab && sec && lab === sec && (m = /^([a-z][a-z \-]{2,40}?)\s*(?:\(([^)]*)\))?\s*(?:·\s*(.*))?$/.exec(note))) { lab = m[1]; note = [m[2] ? cap1(m[2]) : '', m[3] || ''].filter(Boolean).join(' · '); }
+        lab = cap1(lab);
+        var dm = /^(.*?\S)\s*([\u25B2\u25BC])\s*(\S.*)$/.exec(val), delta = '';
+        if (dm) { val = dm[1]; delta = (dm[2] === '\u25B2' ? '+' : '\u2212') + dm[3]; }
+        var core = val.replace(/[^\d.,]/g, ''), words = lab.toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length > 3; });
+        if (out.some(function (o) { return core && o.core === core && (o.value === val || o.words.some(function (w) { return words.indexOf(w) >= 0; })); })) return;
+        out.push({ label: lab, value: val, delta: delta, note: note, section: sec, core: core, words: words });
+      });
+      return out;
+    }
+    function cols(n) { return n <= 4 ? Math.max(n, 2) : n === 5 || n === 10 ? 5 : n === 6 || n === 9 ? 3 : 4; }
+    var K = kpis();
+    var TX = (d.page.texts || []).slice(), used = [];
+    function pick(re) { var t = TX.filter(function (x) { return used.indexOf(x) < 0 && (re.test(x.label) || re.test(x.title)); })[0]; if (t) used.push(t); return t; }
+    var SC = (d.scores || []).filter(function (s) { return s.part && s.score !== ''; }), OVER = SC.filter(function (s) { return /^overall$/i.test(s.part); })[0], PILL = SC.filter(function (s) { return s !== OVER; });
+    var scoreK = K.filter(function (k) { return /score/i.test(k.label) && /\/\s*\d/.test(k.value); })[0];
+    var SCALE = (function () { var m = scoreK && /\/\s*(\d+(\.\d+)?)\s*$/.exec(scoreK.value); return m ? +m[1] : 5; })();
+    /* ---------- drawing blocks ---------- */
+    function tiles(list, cols, opt) {
+      opt = opt || {}; var gap = 3, w = (CW - gap * (cols - 1)) / cols, vs = opt.big ? 15.5 : 13;
+      for (var i = 0; i < list.length; i += cols) {
+        var row = list.slice(i, i + cols);
+        var hs = row.map(function (k) {
+          font('SM', 'bold', 6); var a = lines(k.label.toUpperCase(), w - 5).slice(0, 3).length;
+          font('HG', 'normal', 6.9); var b = k.note ? lines(k.note, w - 5).slice(0, 9).length : 0;
+          return 5.8 + a * 2.7 + 2.2 + vs * 0.36 + (k.delta ? 3.2 : 0) + (b ? 1.6 + b * 2.9 : 0) + 3;
+        });
         var h = Math.max.apply(null, hs); need(h + gap);
         row.forEach(function (k, j) {
-          var x = M + j * (w + gap); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.3); doc.setFillColor(255, 255, 255); doc.roundedRect(x, y, w, h, 1.6, 1.6, 'FD');
-          doc.setFillColor.apply(doc, PUR); doc.rect(x, y + 3, 0.9, 5, 'F');
-          var yy = y + 5.2; font('SM', 'normal', 6.3, GREY); var a = lines(k.label.toUpperCase(), w - 6).slice(0, 2); doc.text(a, x + 3, yy); yy += a.length * 2.8 + 3.6;
-          font('HG', 'bold', 14, INK); var v = lines(k.value, w - 6).slice(0, 2); doc.text(v, x + 3, yy); yy += (v.length - 1) * 5.6 + 3.8;
-          if (k.note) { font('HG', 'normal', 6.8, GREY); var b = lines(k.note, w - 6).slice(0, 3); doc.text(b, x + 3, yy); }
+          var x = M + j * (w + gap); fill(SOFT); doc.rect(x, y, w, h, 'F'); fill(INK); doc.rect(x, y, w, 0.7, 'F');
+          var yy = y + 5.6; font('SM', 'bold', 6, GREY); doc.setCharSpace(0.25); var a = lines(k.label.toUpperCase(), w - 5).slice(0, 3); doc.text(a, x + 2.6, yy); doc.setCharSpace(0); yy += (a.length - 1) * 2.7 + 2.2 + vs * 0.36;
+          var fs = vs; font('HG', 'bold', fs, INK); while (fs > 8 && doc.getTextWidth(san(k.value)) > w - 5) { fs -= 0.5; doc.setFontSize(fs); }
+          txt(k.value, x + 2.6, yy);
+          if (k.delta) { yy += 3.4; font('HG', 'bold', 7, /^\u2212/.test(k.delta) ? RISK : DEEP); txt(k.delta, x + 2.6, yy); }
+          if (k.note) { yy += 3.6; font('HG', 'normal', 6.9, GREY); doc.text(lines(k.note, w - 5).slice(0, 9), x + 2.6, yy); }
         });
         y += h + gap;
       }
-      y += 4;
+      y += 3;
     }
-    /* ---- priority score & pillars summary on Tab 1 ---- */
-    if (T[0] === 1 && reg.length) {
-      var scTbl = reg.filter(function (rt) { return /score/i.test(rt.name); })[0];
-      if (scTbl && scTbl.rows && scTbl.rows.length) {
-        sectionHead('Priority score', 'How ' + d.country + ' scores (1.0 - 5.0)', 'Equal-weight average of five scored pillars; click any pillar bar on the live page for full step-by-step arithmetic.');
-        var pIdx = scTbl.cols.indexOf('Part'), vIdx = scTbl.cols.indexOf('Score'), rIdx = scTbl.cols.indexOf('Reason');
-        var scBody = scTbl.rows.filter(function (r) { return norm(r[pIdx]) !== 'Overall'; }).map(function (r) {
-          return [san(r[pIdx] || ''), san((r[vIdx] || '') + ' / 5'), san(r[rIdx] || '')];
-        });
-        doc.autoTable({
-          startY: y,
-          head: [['Pillar', 'Score', 'Rationale']],
-          body: scBody,
-          margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 },
-          theme: 'plain',
-          styles: { font: 'HG', fontSize: 7.4, cellPadding: { top: 1.5, bottom: 1.5, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
-          headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], fontSize: 7.4 },
-          alternateRowStyles: { fillColor: SOFT },
-          columnStyles: { 0: { cellWidth: 26, fontStyle: 'bold' }, 1: { cellWidth: 18, font: 'SM', halign: 'right' }, 2: { cellWidth: 'auto' } }
-        });
-        y = doc.lastAutoTable.finalY + 7;
+    function chartH(c, w) { var LW = Math.min(72, w * 0.4); font('HG', 'bold', 7.6); var ex = c.items.reduce(function (s, i) { return s + (lines(i.label, LW - 2).length > 1 ? 3.2 : 0); }, 0); font('HG', 'normal', 6.9); return 9 + (c.note ? lines(c.note, w).length * 3.2 : 0) + c.items.length * 7.4 + ex + 2; }
+    function chart(c, x, w, y0) {
+      var yy = y0; caps(c.title, x, yy, INK, 6.8); yy += 3.6;
+      if (c.note) { font('HG', 'normal', 6.9, GREY); var L = lines(c.note, w); doc.text(L, x, yy); yy += L.length * 3.2; }
+      yy += 2.4;
+      var LW = Math.min(72, w * 0.4), VW = 22, BW = w - LW - VW, max = Math.max.apply(null, c.items.map(function (i) { return i.value; })) || 1;
+      c.items.forEach(function (it) {
+        font('HG', 'bold', 7.6, INK); var ll = lines(it.label, LW - 2).slice(0, 2); doc.text(ll, x, yy + 2.6); var ex = (ll.length - 1) * 3.2;
+        if (it.sub) { font('HG', 'normal', 6.2, MUTE); txt(lines(it.sub, LW - 2)[0], x, yy + 5.5 + ex); }
+        fill(TRACK); doc.rect(x + LW, yy, BW, 4.2, 'F');
+        if (it.value > 0) { fill(it.color || PUR); doc.rect(x + LW, yy, Math.max(0.7, BW * it.value / max), 4.2, 'F'); }
+        font('HG', 'bold', 7.8, INK); txt(it.value.toLocaleString('en-GB') + ' ' + c.unit, x + w, yy + 3.2, { align: 'right' });
+        yy += 7.4 + ex;
+      });
+      return yy;
+    }
+    function charts(list) {
+      for (var i = 0; i < list.length; i += 2) {
+        var a = list[i], b = list[i + 1];
+        if (b && a.items.length <= 12 && b.items.length <= 12) {
+          var w = (CW - 9) / 2, h = Math.max(chartH(a, w), chartH(b, w)); need(h + 4);
+          var y1 = chart(a, M, w, y), y2 = chart(b, M + w + 9, w, y); rule(LINE, 0.2); doc.line(M + w + 4.5, y, M + w + 4.5, Math.max(y1, y2) - 3); y = Math.max(y1, y2) + 5;
+        } else { [a, b].forEach(function (c) { if (!c) return; need(Math.min(chartH(c, CW), 70)); y = chart(c, M, CW, y) + 5; }); }
       }
     }
-    /* ---- charts ---- */
-    d.charts.forEach(function (c) {
-      var n = c.items.length, rowH = 6.4, h = 14 + n * rowH;
-      if (y + Math.min(h, 60) > BOT) { doc.addPage(); y = TOP + 4; }
-      sectionHead('Chart', c.title, c.note);
-      var max = Math.max.apply(null, c.items.map(function (i) { return i.value; })) || 1, LW = 58, BW = CW - LW - 30;
-      c.items.forEach(function (it, k) {
-        need(rowH); var yy = y + 4;
-        font('HG', 'normal', 7.8, INK); var L = lines(it.label, LW - 2)[0]; txt(L, M, yy);
-        if (it.sub) { font('SM', 'normal', 5.8, GREY); txt(it.sub, M, yy + 2.6); }
-        doc.setFillColor(242, 242, 245); doc.rect(M + LW, yy - 3.2, BW, 4.2, 'F');
-        if (it.value > 0) { doc.setFillColor.apply(doc, it.color || PUR); doc.rect(M + LW, yy - 3.2, Math.max(0.6, BW * it.value / max), 4.2, 'F'); }
-        font('SM', 'bold', 7.4, INK); txt(it.value.toLocaleString('en-GB') + ' ' + c.unit, M + LW + BW + 2.5, yy);
-        y += rowH + (it.sub ? 1 : 0);
-      });
-      y += 6;
-    });
-    /* ---- written sections (Overview brief) ---- */
-    if (T[0] === 1) (d.page.texts || []).forEach(function (t) {
-      if (y + 24 > BOT) { doc.addPage(); y = TOP + 4; }
-      sectionHead('Section', t.title, t.note ? 'Note on the page: ' + t.note : null);
-      t.items.forEach(function (it) { font('HG', 'normal', 8.6, [40, 40, 44]); var L = lines((t.list || t.items.length > 1 ? '•  ' : '') + it, CW - 2); need(L.length * 3.9 + 1.6); doc.text(L, M + (t.list ? 1 : 0), y); y += L.length * 3.9 + 1.6; });
-      y += 4;
-    });
-    /* ---- tables ---- */
-    function table(t, kick, maxCols) {
-      var cols = t.cols, rows = t.rows;
-      if (maxCols && cols.length > maxCols) return;
-      if (y + 30 > BOT) { doc.addPage(); y = TOP + 4; }
-      sectionHead(kick, t.name, rows.length + (rows.length === 1 ? ' row' : ' rows') + (t.reg ? ' · from the register' : ' · as shown on the page') + (t.note ? ' · page note: ' + t.note : ''));
-      var numCol = cols.map(function (c, i) { var vals = rows.map(function (r) { return r[i]; }).filter(function (v) { return v && !/^[—–-]+$/.test(String(v).trim()); }); return vals.length && vals.filter(function (v) { return /^[€~≈]?-?[\d.,]+\s?(%|MW|GW|kV|bn|m)?$/.test(v); }).length / vals.length > 0.7; });
-      var fs = cols.length > 8 ? 6.3 : cols.length > 6 ? 6.9 : 7.6;
-      doc.autoTable({ startY: y, head: [cols.map(san)], body: rows.map(function (r) { return r.map(function (x) { return san(String(x == null ? '' : x).replace(/\u0001/g, '|NL|')).replace(/\s*\|NL\|\s*/g, '\n'); }); }), margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 }, theme: 'plain',
-        styles: { font: 'HG', fontSize: fs, cellPadding: { top: 1.5, bottom: 1.5, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
-        headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], fontSize: fs, valign: 'middle', lineWidth: 0 },
+    var STAGE = function (tx) { return /^operational/i.test(tx) ? INK : /^under construction/i.test(tx) ? [24, 99, 220] : /^committed/i.test(tx) ? PUR : /rejected|stalled|withdrawn/i.test(tx) ? RISK : /^(in planning|announced)/i.test(tx) ? GREY : null; };
+    function table(t, kick, opt) {
+      opt = opt || {}; var cols = t.cols, rows = t.rows;
+      if (!rows || !rows.length || (opt.maxCols && cols.length > opt.maxCols)) return;
+      section(kick, opt.title || ct(t.name) || 'Table', opt.sub != null ? opt.sub : (rows.length + (rows.length === 1 ? ' row' : ' rows') + (t.reg ? ', from the register' : ', as shown on the live page') + (t.note ? '. Page note: ' + t.note : '') + '.'), 30);
+      var numCol = cols.map(function (c, i) { var vals = rows.map(function (r) { return r[i]; }).filter(function (v) { return v && !/^[\u2014\u2013-]+$/.test(String(v).trim()); }); return vals.length && vals.filter(function (v) { return /^[\u20AC~\u2248]?-?[\d.,]+\s?(%|MW|GW|kV|bn|m)?$/.test(String(v).trim()); }).length / vals.length > 0.7; });
+      var fs = cols.length > 9 ? 6.1 : cols.length > 7 ? 6.6 : cols.length > 5 ? 7.1 : 7.7;
+      doc.autoTable({ startY: y, head: [cols.map(function (c) { return san(c).toUpperCase(); })], body: rows.map(function (r) { return r.map(function (x) { return san(String(x == null ? '' : x).replace(/\u0001/g, '|NL|')).replace(/\s*\|NL\|\s*/g, '\n'); }); }),
+        margin: { left: M, right: M, top: TOP, bottom: H - BOT }, theme: 'plain', rowPageBreak: 'avoid', showHead: 'everyPage',
+        styles: { font: 'HG', fontSize: fs, cellPadding: { top: 1.7, bottom: 1.7, left: 1.8, right: 1.8 }, textColor: BODY, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
+        headStyles: { font: 'SM', fontStyle: 'bold', fontSize: fs - 1.3, textColor: GREY, fillColor: false, lineColor: INK, lineWidth: { bottom: 0.4 }, valign: 'bottom' },
         alternateRowStyles: { fillColor: SOFT },
-        columnStyles: cols.reduce(function (o, c, i) { o[i] = numCol[i] ? { halign: 'right', font: 'SM', fontSize: fs - 0.4 } : {}; return o; }, {}),
+        columnStyles: cols.reduce(function (o, c, i) { o[i] = numCol[i] ? { halign: 'right', fontStyle: 'bold', textColor: INK } : (opt.widths && opt.widths[i] ? { cellWidth: opt.widths[i] } : {}); return o; }, {}),
         didParseCell: function (h) {
           if (h.section === 'head' && numCol[h.column.index]) h.cell.styles.halign = 'right';
-          if (h.section === 'body' && /^(stage|status)$/i.test(cols[h.column.index])) {
-            var tx = (h.cell.text || []).join(' ');
-            var col = /^operational/i.test(tx) ? [3, 3, 3] : /^under construction/i.test(tx) ? [24, 99, 220] : /^committed/i.test(tx) ? [146, 68, 230] : /rejected|stalled|withdrawn/i.test(tx) ? [181, 71, 8] : /^(in planning|announced)/i.test(tx) ? [98, 98, 102] : null;
-            if (col) { h.cell.styles.textColor = col; h.cell.styles.fontStyle = 'bold'; }
-          }
-          if (h.section === 'body' && h.column.index === 0 && (h.cell.text || []).length > 1) h.cell.styles.fontStyle = 'bold';
+          if (h.section !== 'body') return;
           var body = (h.cell.text || []).join(' ');
-          if (h.section === 'body' && (/MW not published/i.test(body) || /^[\u2014\u2013\-]$/.test(body))) { h.cell.styles.textColor = GREY; h.cell.styles.fontStyle = 'normal'; }
+          if (/^(stage|status)$/i.test(cols[h.column.index])) { var col = STAGE(body); if (col) { h.cell.styles.textColor = col; h.cell.styles.fontStyle = 'bold'; } }
+          if (h.column.index === 0) { h.cell.styles.textColor = INK; if ((h.cell.text || []).length > 1 || cols.length > 2) h.cell.styles.fontStyle = 'bold'; }
+          if (/MW not published/i.test(body) || /^[\u2014\u2013-]$/.test(body)) { h.cell.styles.textColor = MUTE; h.cell.styles.fontStyle = 'normal'; }
         }
       });
-      y = doc.lastAutoTable.finalY + 8;
+      y = doc.lastAutoTable.finalY + 9;
     }
+    /* page text that is really chart or widget residue (number lists, record strings, empty labels) stays out of print; the brief's own sections are parsed above */
+    function residue(it) { var s = String(it), p = s.split(/\s+\u00B7\s+/); if (p.length >= 4 && p.filter(function (x) { return /^[\d.,%\u20AC~\s\u2013-]+$/.test(x.trim()); }).length / p.length >= 0.5) return true; return !BRIEF && (p.length >= 4 || s.length < 40); }
+    function bullets(t) {
+      t = { title: t.title, label: t.label, note: t.note, list: t.list, items: t.items.filter(function (it) { return !residue(it); }) };
+      if (!t.items.length) return;
+      var title = ct(t.title) || ct(t.label) || 'Notes';
+      need(22); caps(title, M, y, INK, 6.8); y += 4.6;
+      if (t.note) { font('HG', 'normal', 7.2, GREY); var nl = lines('Page note: ' + t.note, CW); doc.text(nl, M, y); y += nl.length * 3.3 + 0.8; }
+      t.items.forEach(function (it) {
+        font('HG', 'normal', 8.3, BODY); var L = lines(it, CW - 5); need(L.length * 3.8 + 1.8);
+        if (t.list || t.items.length > 1) { fill(PUR); doc.rect(M + 0.4, y - 1.9, 1.3, 1.3, 'F'); }
+        doc.text(L, M + ((t.list || t.items.length > 1) ? 4 : 0), y); y += L.length * 3.8 + 1.8;
+      });
+      y += 4;
+    }
+    /* ---------- running header and footer (added at the end) ---------- */
+    function chrome(p, N) {
+      doc.setPage(p);
+      if (p > 1) {
+        if (SYM) doc.addImage(SYM, 'PNG', M, 9.2, 4.6, 4.6);
+        font('HG', 'bold', 8.4, INK); doc.setCharSpace(0.45); txt('ETHOS', M + 6.4, 12.9); doc.setCharSpace(0);
+        var ew = doc.getTextWidth('ETHOS') + 0.45 * 4; font('SM', 'normal', 6.4, MUTE); txt('Market intelligence', M + 6.4 + ew + 3, 12.8);
+        font('HG', 'normal', 7.4, GREY); txt(d.country + '  \u00B7  ' + DOCNAME, W - M, 12.9, { align: 'right' });
+        rule(LINE, 0.25); doc.line(M, 16.4, W - M, 16.4);
+      }
+      rule(LINE, 0.25); doc.line(M, 284, W - M, 284);
+      font('SM', 'normal', 6.2, MUTE); txt('Register as of ' + asofTxt(d) + '  \u00B7  prepared ' + genTxt(d), M, 288.6);
+      font('SM', 'bold', 6.4, INK); txt(p + ' / ' + N, W - M, 288.6, { align: 'right' });
+    }
+    /* ---------- first page ---------- */
+    function masthead() {
+      if (SYM) doc.addImage(SYM, 'PNG', M, 12.5, 8.4, 8.4);
+      font('HG', 'bold', 15, INK); doc.setCharSpace(0.7); txt('ETHOS', M + 11.2, 19.4); doc.setCharSpace(0);
+      var ew = doc.getTextWidth('ETHOS') + 0.7 * 4; rule(LINE, 0.3); doc.line(M + 11.2 + ew + 3.5, 14, M + 11.2 + ew + 3.5, 20.5);
+      font('SM', 'normal', 7.2, GREY); txt('Market intelligence', M + 11.2 + ew + 7, 18.9);
+      var k = BRIEF ? 'Executive country brief' : 'Country data pack'; caps(k, W - M - capsW(k, 6.6), 15.6, PUR, 6.6);
+      font('SM', 'normal', 6.4, MUTE); txt('Data-centre markets', W - M, 20, { align: 'right' });
+      fill(INK); doc.rect(M, 26, CW, 0.6, 'F');
+    }
+    function metaRow() {
+      var cells = [['Register as of', asofTxt(d)], ['Prepared', genTxt(d)], ['Live page', live]], cw = [CW * 0.33, CW * 0.33, CW * 0.34], x = M;
+      cells.forEach(function (c, i) {
+        if (i) { rule(LINE, 0.25); doc.line(x - 3, y - 2.4, x - 3, y + 5.6); }
+        caps(c[0], x, y, MUTE, 5.8); var fs = 8.2; font('HG', 'bold', fs, INK); while (fs > 6 && doc.getTextWidth(san(c[1])) > cw[i] - 6) { fs -= 0.3; doc.setFontSize(fs); }
+        txt(c[1], x, y + 4.4); if (i === 2) doc.link(x, y - 3, cw[i] - 4, 9, { url: d.url }); x += cw[i] + 1;
+      });
+      y += 11;
+      if (d.past) { fill(TINT); doc.rect(M, y, CW, 9, 'F'); font('HG', 'bold', 7.8, DEEP); txt('Snapshot: the register as it stood at the end of ' + day(d.asofDate) + '. Page wording is current; figures, tables and sources are from that day.', M + 3, y + 5.7); y += 13; }
+    }
+    function scorePanel() {
+      var val = OVER ? OVER.score : scoreK ? scoreK.value.replace(/\s*\/\s*\d+\s*$/, '') : '';
+      if (!val) return;
+      var rows = PILL.length, h = Math.max(40, 17 + rows * 7.6), LWp = 60, x2 = M + LWp + 8, bw = CW - LWp - 8 - 27 - 20;
+      need(h + 6); fill(INK); doc.rect(M, y, CW, h, 'F');
+      caps('Priority score', M + 6, y + 8.5, [203, 176, 245], 6.6);
+      font('HG', 'bold', 40, [255, 255, 255]); txt(val, M + 6, y + 25); var vw = doc.getTextWidth(san(val));
+      font('HG', 'normal', 15, [150, 150, 158]); txt('/ ' + SCALE, M + 6 + vw + 2, y + 25);
+      font('HG', 'normal', 7, [184, 184, 190]); var sl = lines(OVER && OVER.reason ? OVER.reason : 'Overall attractiveness for Ethos, as the live page shows it.', LWp - 6); doc.text(sl.slice(0, 4), M + 6, y + 31.5);
+      if (rows) {
+        rule([60, 60, 66], 0.25); doc.line(x2 - 4, y + 6, x2 - 4, y + h - 6);
+        caps('How it breaks down', x2, y + 8.5, [150, 150, 158], 5.8);
+        var yy = y + 14.5;
+        PILL.forEach(function (p) {
+          var v = num(p.score) || 0; font('HG', 'bold', 8, [255, 255, 255]); txt(p.part, x2, yy + 3);
+          fill([48, 48, 54]); doc.rect(x2 + 27, yy, bw, 3.6, 'F'); fill(v < SCALE * 0.6 ? [235, 140, 90] : [178, 132, 245]); doc.rect(x2 + 27, yy, Math.max(0.6, bw * Math.min(v, SCALE) / SCALE), 3.6, 'F');
+          font('HG', 'bold', 9, [255, 255, 255]); txt(p.score, W - M - 6, yy + 3.2, { align: 'right' });
+          yy += 7.6;
+        });
+      }
+      y += h + 8;
+    }
+    function headline(t) {
+      section('The headline', 'What leadership needs to know', null, 30);
+      t.items.forEach(function (it, i) {
+        var p = parts(it), tag = p.length > 1 && p[0].length < 24 ? p.shift() : '', s = p.join(' \u00B7 ').replace(/\s*See [^.]*\(Tab \d+\)\s*$/, '');
+        font('HG', 'normal', 9.4, INK); var L = lines(s, CW - 34); need(L.length * 4.3 + 5);
+        if (i) { rule(LINE, 0.2); doc.line(M, y - 3.4, W - M, y - 3.4); }
+        if (tag) { var risk = /risk/i.test(tag); font('HG', 'bold', 8.2, risk ? RISK : DEEP); doc.setCharSpace(0.4); txt(tag.toUpperCase(), M, y); doc.setCharSpace(0); }
+        doc.text(L, M + 34, y); y += L.length * 4.3 + 4.2;
+      });
+      y += 3;
+    }
+    /* ---------- executive summary (Overview brief) ---------- */
+    function summary() {
+      var brief = pick(/60-second|executive brief/i), opp = pick(/opportunit/i), risk = pick(/top risk/i), dates = pick(/next \d*\s*dates|key dates/i), health = pick(/data health/i);
+      if (!brief && !opp && !risk) return;
+      newPage();
+      section('Executive summary', 'In 60 seconds', 'The three points, the openings and the risks a pursuit decision rests on.', 40);
+      if (brief) {
+        var n = Math.min(3, brief.items.length), gap = 5, w = (CW - gap * (n - 1)) / n, cards = brief.items.slice(0, n).map(function (it, i) { var p = parts(it); if (/^\d+$/.test(p[0])) p.shift(); return { n: i + 1, t: p.length > 1 ? p.shift() : '', b: p.join(' \u00B7 ') }; });
+        var hh = Math.max.apply(null, cards.map(function (c) { font('HG', 'bold', 9); var a = lines(c.t, w - 8).length; font('HG', 'normal', 8.2); return 17 + a * 4 + lines(c.b, w - 8).length * 3.8 + 4; }));
+        need(hh + 6);
+        cards.forEach(function (c, i) {
+          var x = M + i * (w + gap); fill(SOFT); doc.rect(x, y, w, hh, 'F'); fill(PUR); doc.rect(x, y, w, 0.8, 'F');
+          font('HG', 'bold', 17, PUR); txt(String(c.n), x + 4, y + 10);
+          font('HG', 'bold', 9, INK); var a = lines(c.t, w - 8); doc.text(a, x + 4, y + 16.5);
+          font('HG', 'normal', 8.2, BODY); doc.text(lines(c.b, w - 8), x + 4, y + 16.5 + a.length * 4 + 1.2);
+        });
+        y += hh + 9;
+      }
+      if (opp || risk) {
+        var cw = (CW - 9) / 2, x2 = M + cw + 9;
+        function oppItems(t) { return (t ? t.items : []).map(function (it) { var p = parts(it); if (/^\d+$/.test(p[0])) p.shift(); var name = p.shift() || ''; var next = p.filter(function (x) { return /^next:/i.test(x); })[0] || ''; var size = p.filter(function (x) { return /^[~\u2248]?[\d.,]+\s*(MW|GW)\b/.test(x); })[0] || ''; var rest = p.filter(function (x) { return x !== next && x !== size; }); var desc = longest(rest); return { name: name, meta: [size].concat(rest.filter(function (x) { return x !== desc; })).filter(Boolean).join(' \u00B7 '), desc: desc, next: next.replace(/^next:\s*/i, '') }; }); }
+        function riskItems(t) { return (t ? t.items : []).map(function (it) { var p = parts(it); var name = p.shift() || ''; var desc = longest(p); return { name: name, meta: p.filter(function (x) { return x !== desc; }).map(cap1).join(' \u00B7 '), desc: desc, next: '' }; }); }
+        function itemH(o, w) { font('HG', 'bold', 9); var a = lines(o.name, w - 7).length; font('HG', 'normal', 7.9); var b = o.desc ? lines(o.desc, w - 7).length : 0; font('HG', 'bold', 7.6); var c = o.next ? lines('\u2192 Next: ' + o.next, w - 7).length : 0; return a * 4 + (o.meta ? 3.6 : 0) + b * 3.6 + (c ? 1 + c * 3.6 : 0) + 5.5; }
+        function column(title, list, x, w, accent, y0) {
+          var yy = y0; caps(title, x, yy, INK, 6.8); yy += 2.2; fill(accent); doc.rect(x, yy, w, 0.6, 'F'); yy += 6;
+          list.forEach(function (o, i) {
+            fill(accent); doc.circle(x + 2.3, yy - 1.2, 2.3, 'F'); font('SM', 'bold', 6.6, [255, 255, 255]); txt(String(i + 1), x + 2.3, yy - 0.1, { align: 'center' });
+            font('HG', 'bold', 9, INK); var a = lines(o.name, w - 7); doc.text(a, x + 7, yy); yy += (a.length - 1) * 4 + 3.6;
+            if (o.meta) { font('HG', 'bold', 7, accent); txt(lines(o.meta, w - 7)[0], x + 7, yy); yy += 3.6; }
+            if (o.desc) { font('HG', 'normal', 7.9, BODY); var b = lines(o.desc, w - 7); doc.text(b, x + 7, yy); yy += b.length * 3.6; }
+            if (o.next) { font('HG', 'bold', 7.6, DEEP); var c = lines('\u2192 Next: ' + o.next, w - 7); yy += 1; doc.text(c, x + 7, yy); yy += c.length * 3.6; }
+            yy += 1.6; if (i < list.length - 1) { rule(LINE, 0.2); doc.line(x + 7, yy - 1.6, x + w, yy - 1.6); } yy += 3.9;
+          });
+          return yy;
+        }
+        var OL = oppItems(opp), RL = riskItems(risk);
+        var hO = 8 + OL.reduce(function (s, o) { return s + itemH(o, cw); }, 0), hR = 8 + RL.reduce(function (s, o) { return s + itemH(o, cw); }, 0);
+        need(Math.max(hO, hR) + 4);
+        var y1 = OL.length ? column('Top opportunities', OL, M, cw, PUR, y) : y, y2 = RL.length ? column('Top risks', RL, x2, cw, RISK, y) : y;
+        y = Math.max(y1, y2) + 4;
+      }
+      if (dates && dates.items.length) {
+        var dl = dates.items.slice(0, 4).map(function (it) { var p = parts(it), today = /\s+Today$/i.test(it); return { d: p.shift() || '', w: p.join(' \u00B7 ').replace(/\s+Today$/i, ''), today: today }; });
+        var n2 = dl.length, g2 = 4, w2 = (CW - g2 * (n2 - 1)) / n2;
+        var h2 = 9 + Math.max.apply(null, dl.map(function (o) { font('HG', 'normal', 7.8); return lines(o.w, w2 - 6).length * 3.6; })) + 3;
+        need(h2 + 12); caps('Coming up', M, y, INK, 6.8); y += 3.5;
+        dl.forEach(function (o, i) {
+          var x = M + i * (w2 + g2); rule(LINE, 0.3); doc.rect(x, y, w2, h2, 'S'); fill(o.today ? RISK : INK); doc.rect(x, y, 0.9, h2, 'F');
+          font('HG', 'bold', 8, INK); txt(o.d, x + 3.6, y + 5.2);
+          if (o.today) { var tw = capsW('Today', 5.6) + 3; fill(RISKT); doc.rect(x + w2 - tw - 2.5, y + 2, tw, 4.2, 'F'); caps('Today', x + w2 - tw - 1, y + 5.1, RISK, 5.6); }
+          font('HG', 'normal', 7.8, BODY); doc.text(lines(o.w, w2 - 6), x + 3.6, y + 9.6);
+        });
+        y += h2 + 9;
+      }
+      /* data confidence and Ethos footprint */
+      var stats = [];
+      if (health) { var hp = parts(health.items.join(' \u00B7 ').replace(/Breakdown/g, '')).filter(function (x) { return !/data health|^live$/i.test(x); }); for (var i = 0; i < hp.length - 1; i++) { if (!/^[~\u2248]?[\d.,]+\s?%?$/.test(hp[i]) && /^[~\u2248]?[\d.,]+\s?%?$/.test(hp[i + 1])) { stats.push({ v: hp[i + 1], l: hp[i] }); i++; } } }
+      K.filter(function (k) { return /footprint/i.test(k.section); }).forEach(function (k) { stats.push({ v: k.value, l: 'Ethos: ' + k.label.toLowerCase(), ethos: true }); });
+      if (stats.length) {
+        stats = stats.slice(0, 6); var n3 = stats.length, g3 = 3, w3 = (CW - g3 * (n3 - 1)) / n3;
+        need(24); caps('Data confidence and Ethos footprint', M, y, INK, 6.8); y += 3.5;
+        var h3 = 6 + Math.max.apply(null, stats.map(function (s) { font('HG', 'normal', 6.8); return lines(s.l, w3 - 5).length * 3; })) + 7;
+        stats.forEach(function (s, i) { var x = M + i * (w3 + g3); fill(s.ethos ? TINT : SOFT); doc.rect(x, y, w3, h3, 'F'); font('HG', 'bold', 13, s.ethos ? DEEP : INK); txt(s.v, x + 2.6, y + 7.4); font('HG', 'normal', 6.8, GREY); doc.text(lines(s.l, w3 - 5), x + 2.6, y + 11.4); });
+        y += h3 + 8;
+      }
+    }
+    /* ---------- build ---------- */
+    masthead(); y = 38;
+    if (FLAG) { doc.addImage(FLAG, 'PNG', M, y - 9.4, 14.6, 11); rule(LINE, 0.2); doc.rect(M, y - 9.4, 14.6, 11); }
+    font('HG', 'bold', BRIEF ? 32 : 26, INK); txt(d.country, M + (FLAG ? 18.5 : 0), y);
+    if (!BRIEF) { var cw0 = doc.getTextWidth(san(d.country)); font('HG', 'normal', 26, MUTE); txt('/', M + (FLAG ? 18.5 : 0) + cw0 + 3, y); font('HG', 'bold', 26, DEEP); var tn = d.tabName, tf = 26; while (tf > 14 && doc.getTextWidth(san(tn)) > CW - (FLAG ? 18.5 : 0) - cw0 - 12) { tf -= 1; doc.setFontSize(tf); } txt(tn, M + (FLAG ? 18.5 : 0) + cw0 + 10, y); }
+    y += 6.5;
+    var kick = norm(String(d.page.kicker || '').replace(/(Updated|Checked).*$/, ''));
+    if (BRIEF && kick) { font('HG', 'normal', 8.8, GREY); var KL = lines(kick, CW); doc.text(KL, M, y); y += KL.length * 4; }
+    else if (!BRIEF) { font('HG', 'normal', 8.8, GREY); txt('Tab ' + d.tab + ' of the ' + d.country + ' country page', M, y); y += 4; }
+    y += 5; metaRow();
+    if (!BRIEF && d.page.headline && d.page.headline.length > 28 && norm(d.page.headline).toLowerCase() !== d.tabName.toLowerCase()) { font('HG', 'bold', 15, INK); var HL = lines(d.page.headline, CW); need(HL.length * 6.4 + 4); doc.text(HL, M, y + 2); y += HL.length * 6.4 + 5; }
+    if (BRIEF) {
+      scorePanel();
+      var hd = pick(/^headline$/i) || pick(/headline|analyst view/i);
+      if (hd) headline(hd);
+      var cover = K.filter(function (k) { return k !== scoreK && !/footprint/i.test(k.section); });
+      if (cover.length) { need(30); caps('Key figures', M, y, INK, 6.8); y += 3.5; tiles(cover.slice(0, 10), cols(Math.min(10, cover.length))); }
+      summary();
+    } else if (K.length) { section('Key figures', 'At a glance', K.length + ' headline figures from the live page.', 30); tiles(K, cols(K.length)); }
+    /* detail */
+    var CH = d.charts.slice(), reg2 = pick(/where the pipeline is/i);
+    if (BRIEF && reg2 && !CH.some(function (c) { return /region/i.test(c.title); })) {
+      var ri = reg2.items.map(function (it) { var p = parts(it), mw = p.filter(function (x) { return /MW$/.test(x); })[0]; return mw ? { label: p[0], value: num(mw.replace(/MW$/, '')) || 0, sub: p.filter(function (x) { return /%$/.test(x); })[0] || '' } : null; }).filter(Boolean);
+      if (ri.length) CH.push({ title: 'Pipeline by region', unit: 'MW', note: 'Share of qualified MW, as shown on the live page', items: ri }); else used.splice(used.indexOf(reg2), 1);
+    } else if (reg2) used.splice(used.indexOf(reg2), 1);
+    var opK = K.filter(function (k) { return /^operational$/i.test(k.label); })[0];
+    CH.forEach(function (c) { if (opK && /stage/i.test(c.title) && c.items.some(function (i) { return /^operational/i.test(i.label); })) c.note = (c.note ? c.note + '. ' : '') + 'Operational counts tracked projects only; the market-wide figure is ' + opK.value + '.'; });
+    if (CH.length) {
+      if (BRIEF) newPage();
+      section(BRIEF ? 'Market detail' : 'Charts', BRIEF ? 'Where the capacity is' : 'What the register shows', 'Computed from the same register as the live page.', Math.min(110, chartH(CH[0], CH[1] ? (CW - 9) / 2 : CW)));
+      charts(CH);
+    }
+    if (BRIEF && PILL.length) table({ name: 'How the score is built', cols: ['Pillar', 'Score', 'Basis'], rows: PILL.concat(OVER ? [OVER] : []).map(function (p) { return [p.part, p.score + ' / ' + SCALE, p.reason]; }), reg: true }, 'Priority score', { sub: 'Each part as the register scores it, with the register\'s reason' + (OVER && OVER.date ? ', as of ' + day(OVER.date) : '') + '.', widths: { 0: 26, 2: 'auto' } });
+    var chg = pick(/what changed/i);
+    if (chg) {
+      var cr = chg.items.map(function (it) { var p = parts(it), when = p.shift() || ''; if (/^\d{1,2}:\d{2}$/.test(p[0] || '')) when += ', ' + p.shift(); var ci = -1; p.forEach(function (x, i) { if (ci < 0 && /\u2192/.test(x)) ci = i; }); if (ci < 1) return [when, '', p.join(' \u00B7 ')]; var ch = p[ci]; if (ch.length > 160) ch = ch.slice(0, 157).replace(/\s+\S*$/, '') + '\u2026'; return [when, p.slice(0, ci - 1).join(' \u00B7 ') || p[ci - 1], (ci > 1 ? p[ci - 1] + ': ' : '') + ch]; });
+      table({ name: 'What changed since the last update', cols: ['When', 'Record', 'Change'], rows: cr }, 'Latest changes', { sub: 'The most recent register edits behind this page. Long entries are shortened; the full log is on the Sources tab.', widths: { 0: 24, 1: 52 } });
+    }
+    TX.filter(function (t) { return used.indexOf(t) < 0 && !/^tab \d+\s*·/i.test(t.title) && !/identity/i.test(t.label) && t.items.some(function (it) { return !residue(it); }); }).forEach(function (t, i) { if (!i) section('On the page', BRIEF ? 'Further detail' : 'What the page says', null, 30); bullets(t); });
     d.page.tables.forEach(function (t) { table(t, 'Table'); });
     if (!d.page.tables.length && (d.tab === 12 || d.tab === 13 || d.tab === 15)) {
-      var pick = {
+      var pk = {
         'Spain risk register': ['Risk ID', 'Category', 'Title', 'Likelihood (1-3)', 'Impact (1-3)', 'Escalate?'],
-        'Open public tenders': ['Tender ID', 'Title', 'Portal', 'Value (€)', 'Closes', 'Bid / no-bid'],
+        'Open public tenders': ['Tender ID', 'Title', 'Portal', 'Value (\u20AC)', 'Closes', 'Bid / no-bid'],
         'Priority project pursuits': ['Opportunity ID', 'Project ID', 'Title on page', 'Next step', 'Data status'],
         'Country attractiveness scores': ['Date', 'Part', 'Score', 'Reason', 'Data status'],
         'Spain events, associations & trade media': ['Item ID', 'Kind', 'Name', 'City / Scope', 'Dates / Cadence'],
         'Commercial & Ethos Group plan': ['Slot', 'Text']
       };
       d.regTables.forEach(function (rt) {
-        var wantCols = pick[rt.name];
-        if (!wantCols) return;
+        var key = Object.keys(pk).filter(function (k) { return k === rt.name || k.replace(/^Spain /, d.country + ' ') === rt.name || k.replace(/^Spain /, '') === rt.name.replace(new RegExp('^' + d.country + ' '), ''); })[0];
+        var wantCols = pk[key]; if (!wantCols) return;
         var idxs = wantCols.map(function (c) { return rt.cols.indexOf(c); }).filter(function (i) { return i >= 0; });
         if (!idxs.length) return;
         table({ name: rt.name, cols: idxs.map(function (i) { return rt.cols[i]; }), rows: rt.rows.map(function (r) { return idxs.map(function (i) { return r[i]; }); }), reg: true }, 'Register');
       });
     }
-    if (d.figT) table(d.figT, 'Register', 12);
-    /* ---- sources ---- */
+    if (d.figT) {
+      var fw = ['ID', 'Figure', 'Value', 'Unit', 'As of', 'Source ID', 'Certainty', 'Confidence'], fi = fw.map(function (c) { return d.figT.cols.indexOf(c); }).filter(function (i) { return i >= 0; });
+      table({ name: 'Figures behind this ' + (BRIEF ? 'brief' : 'tab'), cols: fi.map(function (i) { return d.figT.cols[i]; }), rows: d.figT.rows.map(function (r) { return fi.map(function (i) { return r[i]; }); }), reg: true }, 'Evidence', { sub: d.figT.rows.length + (d.figT.rows.length === 1 ? ' figure' : ' figures') + ' from the register. Scope, source names and check dates are in the Excel export.' });
+    }
+    /* about */
+    var about = ['Built from the Ethos market-intelligence register' + (d.past ? ' as it stood at the end of ' + day(d.asofDate) : ', as of ' + asofTxt(d)) + '. Figures are printed exactly as the register and the live page give them.',
+      'Illustrative or placeholder values on the live page are left out' + (d.page.omitted ? ' (' + d.page.omitted + ' on this page)' : '') + '.',
+      BRIEF && SC.length ? 'The priority score and its parts are printed as the register records them, with the register\'s reason for each.' : '',
+      'Every record and field, and the full source list, are in the Excel export of this page.',
+      'Live page: ' + live];
+    about = about.filter(Boolean);
+    var ah = 12 + about.reduce(function (s, a) { font('HG', 'normal', 7.6); return s + lines(a, CW - 10).length * 3.5 + 1.4; }, 0);
+    need(ah + 4); fill(SOFT); doc.rect(M, y, CW, ah, 'F'); caps('About this ' + (BRIEF ? 'brief' : 'export'), M + 5, y + 6.5, INK, 6.6);
+    var ay = y + 11.5; about.forEach(function (a, i) { font('HG', 'normal', 7.6, BODY); var L = lines(a, CW - 10); doc.text(L, M + 5, ay); if (i === about.length - 1) doc.link(M + 5, ay - 3, CW - 10, L.length * 3.5 + 1, { url: d.url }); ay += L.length * 3.5 + 1.4; });
+    y += ah + 4;
+    /* sources */
     if (d.sources.length) {
-      if (y + 40 > BOT) { doc.addPage(); y = TOP + 4; }
-      sectionHead('Sources', 'Sources behind this ' + (d.tab === 1 ? 'brief' : 'tab'), d.sources.length + ' sources. Tier 1 official or primary · Tier 2 industry or trade press · Tier 3 other.');
       var S = d.sources;
-      doc.autoTable({ startY: y, head: [['ID', 'Source', 'Tier', 'Published', 'Link']],
-        body: S.map(function (s) { return [s.id, san(s.title) + (s.publisher ? '\n' + san(s.publisher) + (s.type ? ' · ' + san(s.type) : '') : ''), s.tier, san(s.date), s.url ? san(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) : '']; }),
-        margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 }, theme: 'plain',
-        styles: { font: 'HG', fontSize: 6.8, cellPadding: { top: 1.4, bottom: 1.4, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
-        headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], lineWidth: 0 },
+      section('Sources', 'Sources behind this ' + (BRIEF ? 'brief' : 'tab'), S.length + (S.length === 1 ? ' source' : ' sources') + '. Tier 1 official or primary \u00B7 Tier 2 industry or trade press \u00B7 Tier 3 other. Each link opens the source.', 30);
+      doc.autoTable({ startY: y, head: [['ID', 'SOURCE', 'TIER', 'PUBLISHED', 'LINK']],
+        body: S.map(function (s) { return [s.id, san(s.title) + (s.publisher ? '\n' + san(s.publisher) + (s.type ? ' \u00B7 ' + san(s.type) : '') : ''), s.tier.replace(/^Tier\s*/, 'T'), san(s.date), s.url ? san(s.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) : '']; }),
+        margin: { left: M, right: M, top: TOP, bottom: H - BOT }, theme: 'plain', rowPageBreak: 'avoid', showHead: 'everyPage',
+        styles: { font: 'HG', fontSize: 6.6, cellPadding: { top: 1.15, bottom: 1.15, left: 1.8, right: 1.8 }, textColor: BODY, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
+        headStyles: { font: 'SM', fontStyle: 'bold', fontSize: 5.8, textColor: GREY, fillColor: false, lineColor: INK, lineWidth: { bottom: 0.4 } },
         alternateRowStyles: { fillColor: SOFT },
-        columnStyles: { 0: { cellWidth: 11, font: 'SM', fontStyle: 'bold' }, 1: { cellWidth: 82 }, 2: { cellWidth: 13 }, 3: { cellWidth: 24 }, 4: { cellWidth: 'auto', textColor: [24, 99, 220] } },
+        columnStyles: { 0: { cellWidth: 12, font: 'SM', fontStyle: 'bold', textColor: INK }, 1: { cellWidth: 92 }, 2: { cellWidth: 10, font: 'SM', fontStyle: 'bold', halign: 'center' }, 3: { cellWidth: 25 }, 4: { cellWidth: 'auto', textColor: [24, 99, 220], overflow: 'ellipsize' } },
+        didParseCell: function (h) { if (h.section === 'body' && h.column.index === 2) { var t = (h.cell.text || []).join(''); h.cell.styles.textColor = t === 'T1' ? INK : t === 'T2' ? DEEP : GREY; } },
         didDrawCell: function (h) { if (h.section === 'body' && h.column.index === 4) { var s = S[h.row.index]; if (s && s.url) doc.link(h.cell.x, h.cell.y, h.cell.width, h.cell.height, { url: s.url }); } }
       });
-      y = doc.lastAutoTable.finalY + 8;
+      y = doc.lastAutoTable.finalY + 9;
     }
-    /* ---- about ---- */
-    need(34); sectionHead('About', 'About this export', null);
-    font('HG', 'normal', 8.2, [58, 58, 63]);
-    var about = ['Generated from the Ethos Market Intelligence register' + (d.past ? ' as it stood at the end of ' + day(d.asofDate) : ' (live, as of ' + asofTxt(d) + ')') + '.',
-      (T[0] === 1 ? 'Executive country brief compiled directly from verified register records, fixed scoring rubrics, and cited sources.' : 'Full register records and additional fields are included in the companion Excel export.'),
-      'Interactive view: ' + d.view];
-    about.forEach(function (a) { var L = lines('•  ' + a, CW); need(L.length * 3.9 + 1.5); doc.text(L, M, y); y += L.length * 3.9 + 1.5; });
-    /* ---- running header and footer on every page ---- */
-    var N = doc.getNumberOfPages();
-    for (var p = 1; p <= N; p++) {
-      doc.setPage(p);
-      if (p > 1) { doc.setFillColor.apply(doc, INK); doc.rect(0, 0, W, 11, 'F'); doc.setFillColor.apply(doc, PUR); doc.rect(0, 11, W, 0.7, 'F'); if (f[5]) doc.addImage(f[5], 'PNG', M, 2.8, 5.4, 5.4); font('HG', 'bold', 8.5, [255, 255, 255]); doc.setCharSpace(0.4); txt('ETHOS', M + 7.5, 7); doc.setCharSpace(0); font('SM', 'normal', 6.8, [184, 184, 188]); txt(d.country + '  ·  Tab ' + d.tab + ' ' + d.tabName, W - M, 7, { align: 'right' }); }
-      doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.25); doc.line(M, 286, W - M, 286);
-      font('SM', 'normal', 6.6, GREY); txt('Ethos · ' + d.country + ' · Tab ' + d.tab + ' ' + d.tabName + ' · register as of ' + day(d.asofDate) + ' · generated ' + genTxt(d), M, 290.5);
-      font('SM', 'bold', 6.8, INK); txt('Page ' + p + ' of ' + N, W - M, 290.5, { align: 'right' });
-    }
-    doc.setProperties({ title: 'Ethos · ' + d.country + ' · Tab ' + d.tab + ' ' + d.tabName, subject: 'Register as of ' + asofTxt(d), author: 'Ethos market intelligence', creator: 'ethos.davidchukwuemeka.com' });
+    var N = doc.getNumberOfPages(); for (var p = 1; p <= N; p++) chrome(p, N);
+    doc.setProperties({ title: 'Ethos \u00B7 ' + d.country + ' \u00B7 ' + DOCNAME, subject: 'Register as of ' + asofTxt(d), author: 'Ethos market intelligence', creator: 'ethos.davidchukwuemeka.com' });
     return save(doc.output('blob'), fname(d, 'pdf'));
   }
   window.EthosExport = { pdf: pdf, xlsx: xlsx, csv: csv, _data: data };

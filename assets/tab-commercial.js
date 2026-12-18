@@ -49,7 +49,11 @@
   function render() {
     var root = document.getElementById('tab-app');
     var spainScores = CTX.scores.filter(function (s) { return !s.Country || s.Country === 'Spain'; });
-    var PILLAR_ORDER = ['Pipeline', 'Investment', 'Grid', 'Policy', 'Ethos fit'];
+    var PILLAR_ORDER = ['Open opportunity', 'Market momentum', 'Grid deliverability', 'Policy and stability', 'Ability to win'];
+    /* Focus line from the ScoreRubric tab: a Spain row overrides the 'All' row */
+    var rbFocus = (CTX.scorerubric || []).filter(function (r) { return r.Part === 'Overall' && r.Setting === 'Focus line' && (r.Country === 'Spain' || r.Country === 'All'); })
+      .sort(function (a, b) { return (a.Country === 'Spain' ? 0 : 1) - (b.Country === 'Spain' ? 0 : 1); })[0];
+    var focusLine = (rbFocus && parseFloat(rbFocus.Value)) || 3.5;
     var byPart = {};
     spainScores.forEach(function (s) {
       var k = String(s.Part || '').trim();
@@ -59,7 +63,9 @@
     var latestDate = Object.keys(byPart).map(function (k) { return byPart[k].Date || ''; }).sort().pop() || '';
     var latestParts = PILLAR_ORDER.filter(function (k) { return !!byPart[k]; }).map(function (k) { return byPart[k]; })
       .concat(Object.keys(byPart).filter(function (k) { return k !== 'Overall' && PILLAR_ORDER.indexOf(k) < 0; }).map(function (k) { return byPart[k]; }));
-    var latestOverall = byPart['Overall'] || { Score: '3.8', Reason: '' };
+    var latestOverall = byPart['Overall'] || { Score: '—', Reason: '' };
+    var tierTxt = parseFloat(latestOverall.Score) >= focusLine ? 'Focus' : 'Watch';
+    var illParts = latestParts.filter(function (p) { return /illustrative/i.test(p['Data status'] || ''); });
     var history = spainScores.filter(function (s) { return s.Part === 'Overall'; }).sort(function (a, b) { return String(a.Date).localeCompare(String(b.Date)); });
 
     var topOpps = CTX.opps.slice().sort(function (a, b) {
@@ -107,7 +113,7 @@
 
     var h = '';
     h += '<div class="pg-hd"><div>' +
-      '<div class="pg-kicker"><span class="lbl">Tab 15 · Spain</span><span class="chip brand">Priority score ' + esc(latestOverall.Score) + ' / 5 (Focus)</span>' +
+      '<div class="pg-kicker"><span class="lbl">Tab 15 · Spain</span><span class="chip brand">Priority score ' + esc(latestOverall.Score) + ' / 5 (' + tierTxt + ')</span>' +
       '<span class="upd"><i class="ud"></i>Updated ' + esc(T.fmtDate(CTX.asof)) + '</span></div>' +
       '<h1>Commercial plan &amp; signals</h1>' +
       '<p class="pg-sub">Spain\'s weighted market attractiveness scorecard, immediate BD pursuit &amp; tender priorities, sector &amp; Ethos Group cross-sell plan, verified Spain events &amp; trade media, and live market signals.</p>' +
@@ -117,26 +123,26 @@
       '</div></div>';
 
     /* 15.1 Country Attractiveness Scorecard */
-    h += '<div class="sec"><div class="sec-hd"><h2>15.1 Spain attractiveness scorecard</h2><p>Equal-weight average across 5 sourced pillars (' + esc(T.fmtDate(latestDate)) + '); historical Jul–Nov trend points are clearly marked Illustrative</p></div>' +
+    h += '<div class="sec"><div class="sec-hd"><h2>15.1 Spain attractiveness scorecard</h2><p>Weighted total of ' + latestParts.length + ' parts, worked out every hour from the register (' + esc(T.fmtDate(latestDate)) + '). ' + focusLine.toFixed(1) + ' or more marks a Focus market. The rules are in the ScoreRubric tab of the register.</p></div>' +
       '<div class="cards-2" style="align-items:stretch">' +
       '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">' +
           '<div><div class="lbl">Overall country score</div><div style="font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-top:4px">' + esc(latestOverall.Score) + '<span style="font-size:20px;color:var(--mute);font-weight:500"> / 5.0</span></div></div>' +
-          '<span class="chip srcd">Sourced · ' + esc(T.fmtDate(latestDate)) + '</span></div>' +
+          (illParts.length ? '<span class="chip ill">Partly illustrative · ' + esc(T.fmtDate(latestDate)) + '</span>' : '<span class="chip srcd">Sourced · ' + esc(T.fmtDate(latestDate)) + '</span>') + '</div>' +
         '<p style="margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5">' + esc(latestOverall.Reason) + '</p>' +
         '<div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line)">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl">Score trajectory</span><span class="chip ill">Jul–Nov: Illustrative · Dec: Sourced</span></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl">Score trajectory</span><span class="chip">Updated hourly</span></div>' +
           buildHistorySvg(history) +
         '</div></div>' +
       '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
-        '<div class="lbl">5 weighted pillars (all Sourced · ' + esc(T.fmtDate(latestDate)) + ')</div>' +
+        '<div class="lbl">' + latestParts.length + ' weighted parts · ' + esc(T.fmtDate(latestDate)) + '</div>' +
         latestParts.map(function (p) {
           var sc = parseFloat(p.Score) || 0;
           var pct = Math.min(100, Math.round((sc / 5) * 100));
           var cls = sc >= 4 ? 'ok' : (sc >= 3 ? '' : 'warn');
           return '<div>' +
             '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">' +
-              '<b style="font-size:14px">' + esc(p.Part) + '</b>' +
+              '<b style="font-size:14px">' + esc(p.Part) + (parseFloat(p.Weight) ? ' <span style="font-weight:500;color:var(--mute);font-size:12.5px">' + Math.round(parseFloat(p.Weight) * 100) + '% of the score</span>' : '') + (/illustrative/i.test(p['Data status'] || '') ? ' <span class="chip ill">Illustrative</span>' : '') + '</b>' +
               '<span class="mono" style="font-weight:700;font-size:13.5px">' + sc.toFixed(1) + ' / 5</span></div>' +
             '<div class="bar-track" style="margin-bottom:4px"><div class="bar-fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
             '<div style="font-size:12.5px;color:var(--ink2)">' + esc(p.Reason) + '</div></div>';

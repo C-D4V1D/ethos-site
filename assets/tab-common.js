@@ -77,6 +77,7 @@
         var tenders = rowsOf(ch, 'rec-tenders');
         var opps = rowsOf(ch, 'rec-opportunities');
         var scores = rowsOf(ch, 'rec-scores');
+        var scorerubric = rowsOf(ch, 'rec-scorerubric');
         var eventsmedia = rowsOf(ch, 'rec-eventsmedia');
         var sources = rowsOf(ch, 'src-');
         var news = rowsOf(ch, 'news-');
@@ -95,7 +96,7 @@
           sheetUrl: (d.meta && d.meta.sheetUrl) || '',
           projects: projects, investments: investments, figures: figures, rules: rules,
           accounts: accounts, risks: risks, tenders: tenders, opps: opps,
-          scores: scores, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
+          scores: scores, scorerubric: scorerubric, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
           byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText,
           _srcLoaded: sources.length > 0
         };

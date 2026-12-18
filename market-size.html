@@ -604,7 +604,7 @@ class Component extends DCLogic {
     o.ident = [C.Region, C.Currency, C.Languages, C['Time zone']].filter(Boolean).join(' · ');
     o.country = C.Country || 'Spain'; o.statusUp = String(C.Status || '').toUpperCase(); o.owner = C['Page owner'] || '';
     // priority score
-    const SC = this.recs('scores'), parts = SC.filter(s => s.Part !== 'Overall'), lastD = maxDate(parts.map(s => s.Date));
+    const SC = this.recs('scores').filter(s => !s.Country || s.Country === (o.country || C.Country || 'Spain')), parts = SC.filter(s => s.Part !== 'Overall'), lastD = maxDate(parts.map(s => s.Date));
     const ov = SC.filter(s => s.Part === 'Overall').sort((a, b) => a.Date < b.Date ? -1 : 1);
     const cur = ov.length ? num(ov[ov.length - 1].Score) : null;
     const ref = ov.filter(s => s.Date <= this.addDays(ov.length ? ov[ov.length - 1].Date : today, -90)).pop();
@@ -758,7 +758,7 @@ class Component extends DCLogic {
       accounts: { rows: sheet('Accounts'), title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Accounts tab (register)', url: sheet('Accounts'), tier: '—', conf: T.accounts.ill ? 'Illustrative: placeholder rows in the Accounts tab' : 'From the Accounts tab',
                   method: 'Companies with a live opportunity or contact', hist: T.accounts.dTxt ? T.accounts.dTxt + ' since the last update' : 'No new accounts since the last update', note: 'Newest: ' + T.accounts.newest },
       score: { rows: sheet('Scores'), title: 'Priority score', value: T.sc.v + ' / 5 · ' + ((this.recs('countries')[0] || {}).Status || ''), basis: 'Weighted score', asof: T.sc.upd.replace('Updated ', ''), source: 'Scores tab (register)', url: sheet('Scores'), tier: '—', conf: T.sc.ill ? 'Illustrative' : 'Scored from the register',
-               method: 'Average of five parts: ' + T.parts.map(p => p.name.toLowerCase() + ' ' + p.v).join(', '), hist: f.ov.map(s => fmt(num(s.Score), 1)).join(' → '), note: 'Each part will carry its own one-line reason and data link.' }
+               method: (f.ov.length && f.ov[f.ov.length - 1].Reason) || ('Weighted total of ' + T.parts.length + ' parts: ' + T.parts.map(p => p.name.toLowerCase() + ' ' + p.v).join(', ')), hist: f.ov.map(s => fmt(num(s.Score), 1)).join(' → '), note: 'Each part has its own reason and rules: open Tab 1 Overview and click “how the score works”.' }
     };
   }
   // Headline MW is calculated, so its proof is the field it was taken from

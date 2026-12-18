@@ -200,7 +200,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </table>
 </div>
 </sc-if>
-<div class="foot"><span><a href="pipeline.html">{{ projN }} projects</a> · <span class="clk" style="" onClick="{{ noMwOpen }}">{{ nNoMw }} without MW</span> · operational is a market figure (<button class="srcl" onClick="{{ op.open }}">{{ op.pub }}</button>), not summed from rows</span><span style="flex:1"></span><button type="button" class="srcl" onClick="{{ toggleStageTbl }}">{{ stageTblTxt }}</button><button type="button" class="srcl" onClick="{{ dlCsv }}">Download CSV</button><button type="button" class="srcl" onClick="{{ openMethod }}">Method</button></div>
+<div class="foot"><span><a href="pipeline.html">{{ projN }} projects</a> · <span class="clk" style="" onClick="{{ noMwOpen }}">{{ nNoMw }} without MW</span><sc-if value="{{ hasRet }}" hint-placeholder-val="{{ false }}"> · <strong class="clk" style="color:#5925DC" onClick="{{ retOpen }}">{{ retTxt }}</strong></sc-if> · operational is a market figure (<button class="srcl" onClick="{{ op.open }}">{{ op.pub }}</button>), not summed from rows</span><span style="flex:1"></span><button type="button" class="srcl" onClick="{{ toggleStageTbl }}">{{ stageTblTxt }}</button><button type="button" class="srcl" onClick="{{ dlCsv }}">Download CSV</button><button type="button" class="srcl" onClick="{{ openMethod }}">Method</button></div>
 </section>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px">
@@ -811,7 +811,9 @@ class Component extends DCLogic {
     const pct = (a, b) => b ? (a / b * 100) : 0;
     const normType = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const _isRecE = p => /early signal|estimate/i.test(String(p._cert || '')), _isMwE = (p, fld) => _isRecE(p) || /^estimate$/i.test(String(p._mw_cert || (p._fc && p._fc[fld]) || ''));
-    const Pall = this.recs('projects').filter(p => !_isRecE(p)), tf = this.state.typeF || 'all', P = tf === 'all' ? Pall : Pall.filter(p => normType(p['Facility type']) === tf);
+    const isRet = p => /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim());
+    const Pall = this.recs('projects').filter(p => !_isRecE(p)), tf = this.state.typeF || 'all', P_all_tf = tf === 'all' ? Pall : Pall.filter(p => normType(p['Facility type']) === tf);
+    const P = P_all_tf.filter(p => !isRet(p)), P_ret = P_all_tf.filter(isRet);
     const F = id => this.recById('figures', id) || {}, src = id => (R.src || {})[id] || {};
     const SER = this.recs('marketseries'), ser = name => SER.filter(x => x.Series === name);
     const serIll = rows => rows.some(x => /illustrative/i.test(x['Data status'] || ''));
@@ -833,10 +835,15 @@ class Component extends DCLogic {
     const lnk = (t, id, href) => ({ isT: false, isB: false, isL: true, isS: false, t, href: href || 'pipeline.html', open: id ? (e => this.openRec(e, id)) : (() => {}) });
     const sbt = (t, id) => ({ isT: false, isB: false, isL: false, isS: true, t, href: '', open: srcBtn(id).open });
     const prow = (p, f) => ({ label: p.ID + ' · ' + p.Project, value: num(p[f]) == null ? 'no MW' : fmt(num(p[f])) + ' MW' + (f === H ? ' ' + bsh(p['Headline basis']) : ''), tab: 'Projects', id: p.ID, field: this.proofField(p, f) });
-    const goAct = (go, n) => [{ label: go.stf || go.q ? 'See these ' + plural(n, 'project') + ' in Tab 3 →' : 'Open Tab 3 Project pipeline →', href: 'pipeline.html', target: '_self', go: Object.assign({ page: 'Pipeline' }, go) }];
+    const goAct = (go, n) => [{ label: go.stf || go.q || go.btf ? 'See these ' + plural(n, 'project') + ' in Tab 3 →' : 'Open Tab 3 Project pipeline →', href: go.btf ? ('pipeline.html?build=' + encodeURIComponent(go.btf)) : 'pipeline.html', target: '_self', go: Object.assign({ page: 'Pipeline' }, go) }];
     const calc = (title, value, formula, ps, f, go) => e => this.openCalc(e, { title, value, formula, rows: ps.slice().sort((a, b) => (num(b[f]) || 0) - (num(a[f]) || 0)).map(p => prow(p, f)), actions: goAct(go || {}, ps.length) });
     const proof = (id, field) => e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'value', tab: 'Figures', id, field: field || 'Value' } }); };
-    o.regDate = this.dayTxt(R.asof || today); o.projRows = P.length + ' project rows'; o.projN = String(P.length);
+    o.regDate = this.dayTxt(R.asof || today); o.projRows = P_all_tf.length + ' project rows'; o.projN = String(P_all_tf.length);
+    const retAct = P_ret.filter(p => LIVE.indexOf(sk(p.Stage)) >= 0);
+    const retMw = Math.round(sum(retAct, fld));
+    o.hasRet = retAct.length > 0;
+    o.retTxt = '+' + fmt(retMw) + ' MW in ' + plural(retAct.length, 'retrofit');
+    o.retOpen = calc('Retrofit & repowering (excluded from net-new capacity)', fmt(retMw) + ' MW', 'Existing facilities undergoing major M&E or cooling retrofits (excluded from net-new MW totals to prevent double-counting).', retAct, fld, { btf: 'Retrofit' });
     // ---- header numbers
     const f1 = F('FIG-ES-001'), f2 = F('FIG-ES-002'), f3 = F('FIG-ES-003'), f4 = F('FIG-ES-004'), f5 = F('FIG-ES-005'), f6 = F('FIG-ES-006'), f7 = F('FIG-ES-007');
     const opv = num(f1.Value) || 0;
@@ -1196,20 +1203,24 @@ class Component extends DCLogic {
       return { n: i + 1, c: k.name, mw: fmt(k.val) + ' MW', w: (k.val / rk0 * 100) + '%', col: k.name === me ? '#1863DC' : '#B8B8BC', fw: k.name === me ? 700 : 400, cls: 'clk', cur: 'pointer', tip, open: openFn };
     }).concat(rtot > RK.length ? [{ n: '…', c: (rtot - RK.length) + ' more', mw: '', w: '0%', col: '#FFFFFF', fw: 400, cls: '', cur: 'default', tip: '', open: () => {} }] : []);
     o.rankN = String(rtot); o.rankIll = serIll(ser('Operational MW by country').concat(ser('Target countries ranked')));
-    // ---- 2.9 addressable market (inputs from Assumptions)
+    // ---- 2.9 addressable market (inputs from Assumptions; includes undesigned Retrofits at A09 cost)
     const AV = id => num((this.recById('assumptions', id) || {})['Value used']);
-    o.addrDefaults = { cost: AV('A02') || 9, fee: AV('A03') || 1.25, reach: AV('A07') || 60, win: AV('A08') || 25 };
+    const retCost = AV('A09') || 3.5;
+    o.addrDefaults = { cost: AV('A02') || 9, fee: AV('A03') || 1.25, reach: AV('A07') || 60, win: AV('A08') || 25, retCost };
     const noDes = p => { const m = String(p['M&E designer'] || '').trim(); return !m || /^(unknown|tbc|tbd|n\/a|-|–|—|none|not stated|not published|not named)$/i.test(m); };
-    const preConst = com.concat(pl, an);
-    const openCom = com.filter(noDes), openEarly = pl.concat(an).filter(noDes);
+    const retPre = P_ret.filter(p => ['com', 'plan', 'ann'].indexOf(sk(p.Stage)) >= 0);
+    const preConst = com.concat(pl, an, retPre);
+    const openCom = com.filter(noDes), openEarly = pl.concat(an).filter(noDes), openRet = retPre.filter(noDes);
     const designedOut = preConst.filter(p => !noDes(p));
     const noItOut = preConst.filter(p => noDes(p) && num(p['IT MW']) == null);
     const out = designedOut.concat(noItOut);
-    const cIT = sum(openCom, 'IT MW'), eIT = sum(openEarly, 'IT MW');
-    o.addrMw = cIT + eIT;
+    const cIT = sum(openCom, 'IT MW'), eIT = sum(openEarly, 'IT MW'), rIT = sum(openRet, 'IT MW');
+    o.addrNewMw = cIT + eIT;
+    o.addrRetMw = rIT;
+    o.addrMw = cIT + eIT + rIT;
     const gridOnly = noItOut.filter(p => num(p[H]) != null), noMwOut = noItOut.filter(p => num(p[H]) == null);
-    o.addrScope = 'Scope: no M&E designer named, IT load known (' + fmt(cIT) + ' MW committed + ' + fmt(eIT) + ' MW early stage) = ';
-    o.addrScopeB = fmt(cIT + eIT) + ' MW IT';
+    o.addrScope = 'Scope: no M&E designer named, IT load known (' + fmt(cIT) + ' MW committed + ' + fmt(eIT) + ' MW early stage' + (rIT > 0 ? ' + ' + fmt(rIT) + ' MW retrofit @ €' + retCost + 'm/MW' : '') + ') = ';
+    o.addrScopeB = fmt(o.addrMw) + ' MW IT';
     const exclParts = [designedOut.length ? designedOut.length + ' M&E designer already named' : '', gridOnly.length ? gridOnly.length + ' grid/facility only' : '', noMwOut.length ? noMwOut.length + ' no MW' : ''].filter(Boolean).join(', ');
     o.addrScope2 = out.length ? '. ' + plural(out.length, 'pre-construction project') + ' excluded (' + exclParts + ').' : '.';
     o.hasAddrExcl = out.length > 0;
@@ -1314,7 +1325,8 @@ class Component extends DCLogic {
     const quarters = Z.quarters;
 
     const ranks = Z.ranks;
-    const mw = Z.addrMw, cons = mw*S.cost, pool = cons*S.fee/100, serv = pool*S.reach/100, win = serv*S.win/100;
+    const newMw = Z.addrNewMw != null ? Z.addrNewMw : Z.addrMw, retMwA = Z.addrRetMw || 0, retCostA = (Z.addrDefaults && Z.addrDefaults.retCost) || 3.5;
+    const cons = newMw * S.cost + retMwA * retCostA, pool = cons * S.fee / 100, serv = pool * S.reach / 100, win = serv * S.win / 100;
     const fall = [['Construction value',cons,'#D0D0D0'],['M&E design fee pool',pool,'#7FA7EC'],['Serviceable (reachable)',serv,'#1863DC'],['Realistic win',win,'#030303']].map((f,i) => ({ tip: ['What it would cost to build the in-scope projects: MW × build cost per MW.','The design fees for mechanical and electrical engineering on those projects: build value × fee %.','The part of the fee pool from developers Ethos can realistically reach.','What Ethos could expect to win at the target win rate.'][i], n:f[0], v: i===0 ? '€' + fmt(f[1]) + 'm' : '€' + f[1].toFixed(1) + 'm', w: (i===0 ? 100 : Math.max(1, f[1]/pool*60)) + '%', c:f[2] }));
     const sl = (label,key,min,max,step,txt) => ({ label, min, max, step, v:S[key], txt, set: (e) => this.setState({ [key]: Number(e.target.value) }) });
     const sliders = [sl('Build cost, € m per MW IT','cost',6,13,0.5,'€' + S.cost + 'm'), sl('M&E design fee, % of build','fee',0.8,2,0.05,S.fee.toFixed(2) + '%'), sl('Developers Ethos can reach','reach',20,100,5,S.reach + '%'), sl('Target win rate','win',5,60,5,S.win + '%')];
@@ -1337,14 +1349,14 @@ class Component extends DCLogic {
       showStageTbl: !!S.showStageTbl, stageTblTxt: S.showStageTbl ? 'Hide table' : 'View as table',
       toggleStageTbl: () => this.setState({ showStageTbl: !S.showStageTbl }),
       dlCsv: () => { if (window.ethosDownloadCsv) window.ethosDownloadCsv(); },
-      openMethod: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Method', title: 'How capacity figures are calculated', sub: 'Market size methodology', paras: ['Operational MW comes from the latest published market report rather than summing project rows, because many older operating sites are not individually listed.', 'Pipeline stages (Under construction, Committed, In planning, Announced) are summed live from the Tab 3 Project Register.', 'Headline MW uses each project’s best published power figure (IT load where known, otherwise grid connection or total facility power). Switch to IT load only for strict like-for-like server load.', 'Stalled projects are shown on their own row and excluded from the active pipeline total.'] } }); },
+      openMethod: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Method', title: 'How capacity figures are calculated', sub: 'Market size methodology', paras: ['Operational MW comes from the latest published market report rather than summing project rows, because many older operating sites are not individually listed.', 'Pipeline stages (Under construction, Committed, In planning, Announced) are summed live from the Tab 3 Project Register.', 'Headline MW uses each project’s best published power figure (IT load where known, otherwise grid connection or total facility power). Switch to IT load only for strict like-for-like server load.', 'Stalled projects are shown on their own row and excluded from the active pipeline total.', 'Major retrofits and repowerings (Build type = Retrofit) are tracked separately from net-new capacity so existing operational MW is never double-counted, while undesigned retrofit IT MW is included in Section 2.9 at the retrofit modernisation cost benchmark (A09).'] } }); },
       isMapReg: (S.mapMode || 'regions') === 'regions', isMapPin: S.mapMode === 'pins',
       mapRegCls: (S.mapMode || 'regions') === 'regions' ? 'on' : '', mapPinCls: S.mapMode === 'pins' ? 'on' : '',
       setMapReg: () => this.setState({ mapMode: 'regions' }), setMapPin: () => this.setState({ mapMode: 'pins' }),
       mapPins: Z.mapPins || [],
       regionNote: Z.regionNote,
       regionGo: Z.regionGo, qualOpen: Z.qualOpen, noMwOpen: Z.noMwOpen, regDate: Z.regDate, side: Z.side, projRows: Z.projRows, projN: Z.projN, nReports: Z.nReports, title: Z.title, op: Z.op, capex: Z.capex, vac: Z.vac, mad: Z.mad, prevTxt: Z.prevTxt, qStart: Z.qStart,
-      mvIll: Z.mvIll, mvChip: Z.mvChip, tipOp: Z.tipOp, hasFlows: Z.hasFlows, flows: Z.flows, mvAria: Z.mvAria, moves: Z.moves, hasMoreMoves: Z.hasMoreMoves, movesBtn: Z.movesBtn, toggleMoves: Z.toggleMoves, nNoMw: Z.nNoMw, noYear: Z.noYear, basisFoot: Z.basisFoot, typeFoot: Z.typeFoot, dotsAria: Z.dotsAria, sizeFoot: Z.sizeFoot,
+      hasRet: Z.hasRet, retTxt: Z.retTxt, retOpen: Z.retOpen, mvIll: Z.mvIll, mvChip: Z.mvChip, tipOp: Z.tipOp, hasFlows: Z.hasFlows, flows: Z.flows, mvAria: Z.mvAria, moves: Z.moves, hasMoreMoves: Z.hasMoreMoves, movesBtn: Z.movesBtn, toggleMoves: Z.toggleMoves, nNoMw: Z.nNoMw, noYear: Z.noYear, basisFoot: Z.basisFoot, typeFoot: Z.typeFoot, dotsAria: Z.dotsAria, sizeFoot: Z.sizeFoot,
       hasMap: Z.hasMap, regionFoot: Z.regionFoot, capexSeg: Z.capexSeg, cpm: Z.cpm, cpmSeg: Z.cpmSeg, hasCpm: Z.hasCpm, cpmOpen: Z.cpmOpen, spend: Z.spend, spendIll: Z.spendIll, pricingUpd: Z.pricingUpd, rent: Z.rent, prelet: Z.prelet, qIll: Z.qIll, qHasChart: Z.qHasChart, qIsPartialCard: Z.qIsPartialCard, qVerified: Z.qVerified, qHasVerified: Z.qHasVerified, qStatusTxt: Z.qStatusTxt, qCardTitle: Z.qCardTitle, qCardDesc: Z.qCardDesc, qCardFoot: Z.qCardFoot,
       noteMoney: Z.noteMoney, notePricing: Z.notePricing, noteAddr: Z.noteAddr, noteRealism: Z.noteRealism,
       gr: Z.gr, rankN: Z.rankN, rankIll: Z.rankIll, addrUpd: Z.addrUpd, addrScope: Z.addrScope, addrScopeB: Z.addrScopeB, addrScope2: Z.addrScope2, hasAddrExcl: Z.hasAddrExcl, addrExclOpen: Z.addrExclOpen, feeTxt: Z.feeTxt,

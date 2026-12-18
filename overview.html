@@ -201,7 +201,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-for>
 </div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266">
-<span>Not in the bar: <strong class="clk" style="color:#030303" onClick="{{ nb.openSt }}">{{ nb.stalledMw }} MW stalled</strong> (<a href="pipeline.html" onClick="{{ nb.goSt }}">{{ nb.stalledNames }}</a>) · <strong class="clk" style="color:#030303" onClick="{{ nb.openNo }}">{{ nb.noMw }}</strong> with no MW published · <span class="clk" style="" onClick="{{ nb.openUn }}">{{ nb.unknown }}</span> with stage unknown</span>
+<span>Not in the bar: <strong class="clk" style="color:#030303" onClick="{{ nb.openSt }}">{{ nb.stalledMw }} MW stalled</strong> (<a href="pipeline.html" onClick="{{ nb.goSt }}">{{ nb.stalledNames }}</a>)<sc-if value="{{ nb.hasRet }}" hint-placeholder-val="{{ false }}"> · <strong class="clk" style="color:#5925DC" onClick="{{ nb.openRet }}">{{ nb.retMw }} MW in retrofit / repowering</strong> (<a href="pipeline.html?build=Retrofit">{{ nb.retLbl }}</a>)</sc-if> · <strong class="clk" style="color:#030303" onClick="{{ nb.openNo }}">{{ nb.noMw }}</strong> with no MW published · <span class="clk" style="" onClick="{{ nb.openUn }}">{{ nb.unknown }}</span> with stage unknown</span>
 <span style="flex:1"></span>
 <span>Operational is a market figure (<button class="srcl" onClick="{{ w.colSrc }}">{{ w.colLbl }}</button>); pipeline is computed from <a href="pipeline.html">{{ projRows }} in Tab 3</a><details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">{{ w.tipOp }}</span></details></span>
 </div>
@@ -555,7 +555,9 @@ class Component extends DCLogic {
     const day = (iso, yr) => { const s = String(iso || ''); const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2})(?:\s*(UTC|GMT))?)?/.exec(s); if (!m) return s; const d = +m[3] + ' ' + MON[+m[2] - 1] + (yr ? ' ' + m[1] : ''); return m[4] ? (d + ' · ' + m[4] + (m[5] ? ' ' + m[5] : (yr ? ' UTC' : ''))) : d; };
     const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     const f = it ? 'IT MW' : 'Headline MW';
-    const by = k => P.filter(p => sk(p.Stage) === k);
+    const isRet = p => /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim());
+    const P_net = P.filter(p => !isRet(p)), P_ret = P.filter(isRet);
+    const by = k => P_net.filter(p => sk(p.Stage) === k);
     const sum = (ps, fld) => ps.reduce((a, p) => a + (_isMwE(p, fld) ? 0 : (num(p[fld]) || 0)), 0);
     const noMw = (ps, fld) => ps.filter(p => _isMwE(p, fld || f) || num(p[fld || f]) == null).length;
     const fig = id => F.find(x => x['Figure ID'] === id) || {};
@@ -608,11 +610,14 @@ class Component extends DCLogic {
     };
     const stMw = Math.round(sum(stl, 'Headline MW'));
     const nb = { stalledMw: fmt(stMw), stalledNames: stl.length ? stl.slice(0, 2).map(p => p.Project).join(', ') + (stl.length > 2 ? ' +' + (stl.length - 2) + ' more' : '') : 'none',
-                 noMw: plural(P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null).length, 'project'),
+                 noMw: plural(P_net.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null).length, 'project'),
                  unknown: plural(unk.length, 'project') };
     const list = (title, value, ps, go) => e => this.openCalc(e, { title, value, formula: 'Rows in the project register.', rows: ps.map(p => ({ label: p.ID + ' · ' + p.Project, value: num(p['Headline MW']) == null ? (p.Stage || 'no MW') : fmt(num(p['Headline MW'])) + ' MW', tab: 'Projects', id: p.ID, field: this.proofField ? this.proofField(p, 'Headline MW') : 'Headline MW' })),
       actions: go ? [{ label: 'See ' + (ps.length === 1 ? 'it' : 'these ' + ps.length + ' projects') + ' in Tab 3 →', href: 'pipeline.html', target: '_self', go: Object.assign({ page: 'Pipeline' }, go) }] : [] });
-    const noMwPs = P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null);
+    const noMwPs = P_net.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0 && num(p['Headline MW']) == null);
+    const retAct = P_ret.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0);
+    nb.hasRet = retAct.length > 0; nb.retMw = fmt(Math.round(sum(retAct, f))); nb.retLbl = plural(retAct.length, 'project');
+    nb.openRet = list('Retrofit & repowering (excluded from net-new capacity)', nb.retMw + ' MW', retAct, { btf: 'Retrofit' });
     nb.openSt = list('Stalled', nb.stalledMw + ' MW', stl, { stf: 'st' }); nb.openNo = list('No MW published', nb.noMw, noMwPs, null); nb.openUn = list('Stage unknown', nb.unknown, unk, { stf: 'un' });
     nb.goSt = () => { try { window.localStorage.setItem('mi_go', JSON.stringify({ t: Date.now(), page: 'Pipeline', stf: 'st' })); } catch (x) {} };
     return { st, qualified, qualDelta, ev, nb, projRows: P.length + ' project rows', regDate };
@@ -738,7 +743,8 @@ class Component extends DCLogic {
     // map: pipeline MW by region (under construction, committed, early stage)
     const SHORT = { 'Comunidad Valenciana': 'C. Valenciana' };
     const POS = [['arag', 197.6, 67.7], ['extremadura', 55.5, 151.4], ['madrid', 133.3, 104.6], ['catalu', 271.4, 73.8], ['la mancha', 107.1, 118.2], ['vasco', 157.1, 29.2], ['andaluc', 135.7, 203.1], ['valencia', 212, 133.2], ['galicia', 31, 21.5], ['león', 100, 62], ['navarra', 185, 36], ['murcia', 190, 178], ['asturias', 72, 14], ['cantabria', 118, 16], ['rioja', 165, 48]];
-    const live = P.filter(p => ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0);
+    const isRet1 = p => /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim());
+    const live = P.filter(p => !isRet1(p) && ['uc', 'com', 'early'].indexOf(sk(p.Stage)) >= 0);
     const rm = {}, rList = {}; live.forEach(p => { if (!p.Region) return; (rList[p.Region] = rList[p.Region] || []).push(p); if (!_isMwE(p) && num(p['Headline MW']) != null) rm[p.Region] = (rm[p.Region] || 0) + num(p['Headline MW']); });
     const totRegMw = Object.values(rm).reduce((a, b) => a + b, 0) || 1;
     o.regions = Object.keys(rm).sort((a, b) => rm[b] - rm[a]).map(r => {
@@ -1061,7 +1067,8 @@ class Component extends DCLogic {
     const f = T.f, P = this.recs('projects'), fld = it ? 'IT MW' : 'Headline MW';
     const sk = s => { s = String(s || '').toLowerCase(); if (s.indexOf('under construction') === 0) return 'uc'; if (s.indexOf('committed') === 0) return 'com'; if (s.indexOf('in planning') === 0 || s.indexOf('announced') === 0) return 'early'; return 'x'; };
     const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-GB');
-    const proj = k => P.filter(p => sk(p.Stage) === k).sort((a, b) => (this.num(b[fld]) || 0) - (this.num(a[fld]) || 0)).map(p => ({ label: p.ID + ' · ' + p.Project, value: this.num(p[fld]) == null ? 'no MW' : fmt(this.num(p[fld])) + ' MW', tab: 'Projects', id: p.ID, field: this.proofField(p, fld) }));
+    const isRetR = p => /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim());
+    const proj = k => P.filter(p => !isRetR(p) && sk(p.Stage) === k).sort((a, b) => (this.num(b[fld]) || 0) - (this.num(a[fld]) || 0)).map(p => ({ label: p.ID + ' · ' + p.Project, value: this.num(p[fld]) == null ? 'no MW' : fmt(this.num(p[fld])) + ' MW', tab: 'Projects', id: p.ID, field: this.proofField(p, fld) }));
     const fig = (id, label) => ({ label: id + ' · ' + label, value: (this.recById('figures', id) || {}).Value || 'not in the register yet', tab: 'Figures', id, field: 'Value' });
     const T_ = { op: { title: 'Operational capacity', value: '', formula: 'Market figure from the Figures tab.', rows: [fig('FIG-ES-001', 'Operational IT capacity')] },
       uc: { title: 'Under construction', value: '', formula: 'Sum of ' + fld + ' for these rows.', rows: proj('uc'), actions: [{ label: 'See these ' + proj('uc').length + ' projects in Tab 3 →', href: 'pipeline.html', target: '_self', go: { page: 'Pipeline', stf: 'uc' } }] }, com: { title: 'Committed', value: '', formula: 'Sum of ' + fld + ' for these rows.', rows: proj('com'), actions: [{ label: 'See these ' + proj('com').length + ' projects in Tab 3 →', href: 'pipeline.html', target: '_self', go: { page: 'Pipeline', stf: 'com' } }] },

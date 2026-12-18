@@ -144,6 +144,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <option value="all">All stages</option><option value="uc">Under construction</option><option value="com">Committed</option><option value="early">In planning / announced</option><option value="st">Stalled</option><option value="un">Unknown</option><option value="op">Operational</option>
 </select></label>
 <label><span class="sr-only">Filter by type</span><select class="flt-sel {{ typCls }}" value="{{ typf }}" onChange="{{ setTyp }}" aria-label="Filter by type"><option value="all">Type: all</option><sc-for list="{{ typOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label><span class="sr-only">Filter by build type</span><select class="flt-sel {{ btCls }}" value="{{ btf }}" onChange="{{ setBt }}" aria-label="Filter by build type"><option value="all">Build: all</option><option value="New build">New build</option><option value="Expansion">Expansion</option><option value="Retrofit">Retrofit</option></select></label>
 <label><span class="sr-only">Filter by region</span><select class="flt-sel {{ regCls }}" value="{{ regf }}" onChange="{{ setReg }}" aria-label="Filter by region"><option value="all">Region: all</option><sc-for list="{{ regOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
 <label><span class="sr-only">Filter by developer</span><select class="flt-sel {{ devCls }}" value="{{ devf }}" onChange="{{ setDev }}" aria-label="Filter by developer"><option value="all">Developer: all</option><sc-for list="{{ devOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
 <label><span class="sr-only">Filter by Ethos fit</span><select class="flt-sel {{ fitCls }}" value="{{ fitf }}" onChange="{{ setFit }}" aria-label="Filter by Ethos fit"><option value="all">Ethos fit: all</option><option value="5">Fit: 5 / 5</option><option value="4">Fit: 4+ / 5</option><option value="3">Fit: 3+ / 5</option><option value="2">Fit: ≤ 2 / 5</option></select></label>
@@ -161,7 +162,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </sc-if>
 
-<div style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:10px 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span><span class="lbl" style="display:block;font-size:10px">Headline under construction</span><strong class="num" style="font-size:18px">{{ ucTot }}</strong></span><span style="width:1px;height:26px;background:#E2E2E2"></span><span><span class="lbl" style="display:block;font-size:10px">Headline committed</span><strong class="num" style="font-size:18px">{{ comTot }}</strong></span><span style="font-size:12px;color:#626266">{{ headNote }}</span></div><div class="ib-leg"><span class="ib-cert c-conf"><i></i>Confirmed</span><span class="ib-cert c-rep"><i></i>Reported</span><span class="ib-cert c-sig"><i></i>Early signal</span><span class="ib-cert c-est"><i></i>Estimate</span></div></div>
+<div style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:10px 14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px"><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span><span class="lbl" style="display:block;font-size:10px">Headline under construction</span><strong class="num" style="font-size:18px">{{ ucTot }}</strong></span><span style="width:1px;height:26px;background:#E2E2E2"></span><span><span class="lbl" style="display:block;font-size:10px">Headline committed</span><strong class="num" style="font-size:18px">{{ comTot }}</strong></span><sc-if value="{{ hasRetHead }}" hint-placeholder-val="{{ false }}"><span style="width:1px;height:26px;background:#E2E2E2"></span><button type="button" onClick="{{ pickRetView }}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer" data-tip-title="Retrofit &amp; repowering" data-tip="Existing facilities undergoing major M&amp;E or cooling upgrades — excluded from net-new MW above to prevent double-counting. Click to filter."><span class="lbl" style="display:block;font-size:10px;color:#5925DC">Active retrofits</span><strong class="num" style="font-size:16px;color:#5925DC">{{ retHeadTxt }}</strong></button></sc-if><span style="font-size:12px;color:#626266">{{ headNote }}</span></div><div class="ib-leg"><span class="ib-cert c-conf"><i></i>Confirmed</span><span class="ib-cert c-rep"><i></i>Reported</span><span class="ib-cert c-sig"><i></i>Early signal</span><span class="ib-cert c-est"><i></i>Estimate</span></div></div>
 
 <sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
 <section aria-label="Project table" class="tbl-sticky" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px">
@@ -181,7 +182,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
 <tr onClick="{{ r.open }}" style="border-top:1px solid #EDEDED;cursor:pointer;background:{{ r.bg }}">
-<td class="col-pin" style="padding:9px 12px;position:sticky;left:0;background:{{ r.bgs }};min-width:250px"><span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.dot }};flex:0 0 auto"></span><span style="font-weight:600">{{ r.n }}</span><span style="color:#B54708;font-size:12px">{{ r.warn }}</span></span><span class="mono" style="display:block;font-size:11px;color:#626266;padding-left:13px">{{ r.id }} · {{ r.town }}</span></td>
+<td class="col-pin" style="padding:9px 12px;position:sticky;left:0;background:{{ r.bgs }};min-width:250px"><span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.dot }};flex:0 0 auto"></span><span style="font-weight:600">{{ r.n }}</span><sc-if value="{{ r.isRet }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:10px;padding:1px 6px;border-radius:99px;background:#F4F3FF;color:#5925DC;border:1px solid #BDB4FE;font-weight:600;white-space:nowrap">Retrofit</span></sc-if><span style="color:#B54708;font-size:12px">{{ r.warn }}</span></span><span class="mono" style="display:block;font-size:11px;color:#626266;padding-left:13px">{{ r.id }} · {{ r.town }}</span></td>
 <td style="padding:9px 8px"><button type="button" class="xref-chip sub" onClick="{{ r.pickDev }}" title="Filter Pipeline by this developer">{{ r.dev }}</button></td>
 <td style="padding:9px 8px"><button type="button" class="xref-chip sub" onClick="{{ r.pickReg }}" title="Filter Pipeline by this region">{{ r.reg }}</button></td>
 <td style="padding:9px 8px"><span style="display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:{{ r.sbg }};color:{{ r.sfg }};white-space:nowrap">{{ r.stage }}</span></td>
@@ -235,7 +236,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ col.items }}" as="p" hint-placeholder-count="4">
 <button type="button" onClick="{{ p.open }}" data-tip-title="{{ p.n }}" data-tip-meta="{{ p.mw }}" data-tip="{{ p.dev }} · {{ p.reg }} · Fit {{ p.fit }} · Online {{ p.on }}" data-tip-action="Click to open project card" style="text-align:left;background:#FFFFFF;border:1px solid #E2E2E6;border-radius:6px;padding:9px 10px;cursor:pointer;width:100%">
-<div style="font-size:13px;font-weight:600;color:#030303;line-height:1.3">{{ p.n }}</div>
+<div style="font-size:13px;font-weight:600;color:#030303;line-height:1.3">{{ p.n }}<sc-if value="{{ p.isRet }}" hint-placeholder-val="{{ false }}"> <span class="mono" style="font-size:9.5px;padding:1px 5px;border-radius:99px;background:#F4F3FF;color:#5925DC;border:1px solid #BDB4FE;font-weight:600;vertical-align:1px">Retrofit</span></sc-if></div>
 <div style="font-size:11.5px;color:#626266;margin-top:3px">{{ p.dev }} · {{ p.reg }}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px" class="mono"><strong>{{ p.mw }}</strong><span style="color:#626266">{{ p.on }}</span></div>
 </button>
@@ -277,6 +278,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span class="chip"><strong>{{ c.mw }}</strong>&#160;{{ c.b }}</span>
 <span class="chip">Online {{ c.on }}</span>
 <span class="chip">Fit {{ c.fit }}</span>
+<sc-if value="{{ c.isRet }}" hint-placeholder-val="{{ false }}"><span class="chip" style="background:#F4F3FF;color:#5925DC;border-color:#BDB4FE;font-weight:600">Retrofit / repowering</span></sc-if>
 <span class="ib-wrap"><span class="ib-cert" style="background:{{ c.cbg }};color:{{ c.cfg }};border-color:{{ c.cbd }};border-style:{{ c.cbs }}"><i style="background:{{ c.cdot }}"></i>{{ c.cert }}</span><span class="ib-orig">{{ c.orig }}</span></span>
 </div>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
@@ -395,6 +397,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dl style="display:grid;grid-template-columns:68px 1fr;gap:4px 8px;margin:10px 0 0">
 <dt style="color:#626266">Developer</dt><dd style="margin:0">{{ p.dev }}</dd>
 <dt style="color:#626266">Stage</dt><dd style="margin:0">{{ p.stage }}</dd>
+<dt style="color:#626266">Build</dt><dd style="margin:0">{{ p.bt }}</dd>
 <dt style="color:#626266">Capacity</dt><dd style="margin:0" class="mono"><strong>{{ p.mw }}</strong> {{ p.b }}</dd>
 <dt style="color:#626266">Online</dt><dd style="margin:0" class="mono">{{ p.on }}</dd>
 <dt style="color:#626266">M&amp;E</dt><dd style="margin:0">{{ p.me }}</dd>
@@ -439,7 +442,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 class Component extends DCLogic {
   constructor(p){ super(p);
     let savedW = [], savedH = []; try { savedW = JSON.parse(window.localStorage.getItem('mi_watch') || '[]'); if (!Array.isArray(savedW)) savedW = []; } catch (x) {} try { savedH = JSON.parse(window.localStorage.getItem('mi_watch_hide') || '[]'); if (!Array.isArray(savedH)) savedH = []; } catch (x) {}
-    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, watchHide:savedH, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, cardNotesExp:false, fbOpen:false, fbTitle:'', fbSub:'', fbText:'', fbUrl:'', fbCopied:false, target:null };
+    this.state = { src:null, srcY:76, srcX:24, view:'all', mode:'table', q:'', stf:'all', typf:'all', btf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', sortKey:'mw', sortDir:'desc', cmp:[], cmpOpen:false, watchUser:savedW, watchHide:savedH, copied:false, showEarly:false, showAllRows:false, showAllGantt:false, card:null, cardY:76, cardX:24, cardNotesExp:false, fbOpen:false, fbTitle:'', fbSub:'', fbText:'', fbUrl:'', fbCopied:false, target:null };
     this.applyGo('Pipeline');
     try {
       const sp = new URLSearchParams(window.location.search || '');
@@ -448,6 +451,7 @@ class Component extends DCLogic {
       if (sp.get('region')) this.state.regf = sp.get('region');
       if (sp.get('stage')) this.state.stf = sp.get('stage');
       if (sp.get('type')) this.state.typf = sp.get('type');
+      if (sp.get('build')) this.state.btf = sp.get('build');
       if (sp.get('dev')) this.state.devf = sp.get('dev');
       if (sp.get('fit')) this.state.fitf = sp.get('fit');
       if (sp.get('conf')) this.state.conff = sp.get('conf');
@@ -841,7 +845,7 @@ class Component extends DCLogic {
       return [p.ID, p.Project, this.t3Short(p.Developer, 30), p.Region || '—', town, p['Facility type'] || '', this.t3Code(p.Stage), mw == null ? 0 : Math.round(mw), mw == null ? '' : (B[p['Headline basis']] || '?'),
         y ? String(y) : '–', p['Permit / approval'] || '', p['Permit date'] ? this.dayTxt(String(p['Permit date']).slice(0, 10)) : '', p['Stage evidence'] || '',
         p['Company source'] ? this.t3Short(p['Company source'], 34) : '', p['Independent source'] ? this.t3Short(p['Independent source'], 34) : '', p.Confidence || '—', p['Conflicts and notes'] || '',
-        p['M&E designer'] ? this.t3Short(p['M&E designer'], 34) : '', Math.max(0, Math.min(5, Math.round(num(p['Ethos fit (1-5)']) || 0))), flag]; });
+        p['M&E designer'] ? this.t3Short(p['M&E designer'], 34) : '', Math.max(0, Math.min(5, Math.round(num(p['Ethos fit (1-5)']) || 0))), flag, String(p['Build type (new build / expansion / retrofit)'] || '').trim()]; });
   }
   t3Views(all) {
     const P = this.recs('projects'), byId = {}; P.forEach(p => { byId[p.ID] = p; });
@@ -934,6 +938,7 @@ class Component extends DCLogic {
     const facts = [F('Developer', p.Developer || '—', 'Developer'),
       F('Location', [...new Set([p['Town / municipality'], p.Province, p.Region].filter(Boolean))].join(', ') || '—', 'Town / municipality'),
       F('Type', p['Facility type'] || '—', 'Facility type'),
+      p['Build type (new build / expansion / retrofit)'] ? F('Build type', p['Build type (new build / expansion / retrofit)'], 'Build type (new build / expansion / retrofit)') : null,
       F('Stage', (p.Stage || '—') + (p['Stage evidence'] ? ' · ' + String(p['Stage evidence']).replace(/^Stage unchanged\s*(?:\([^)]*\))?\.?\s*/i, '').trim() : ''), 'Stage'),
       mw != null ? F('Capacity', Math.round(mw) + ' MW ' + basis + (parts.length > 1 ? ' (' + parts.join(' · ') + ')' : ''), { 'IT': 'IT MW', 'Grid (not IT)': 'Grid MW', 'IT estimated from facility': 'Facility MW' }[p['Headline basis']] || 'Headline MW') : NF('Capacity', 'MW not published'),
       this.t3Year(p['Expected online (year)']) ? F('Online', String(p['Expected online (year)']), 'Expected online (year)') : NF('Online', 'no year published'),
@@ -988,7 +993,7 @@ class Component extends DCLogic {
     const inv = this.recs('investments').find(r => String(r['Linked project IDs'] || '').indexOf(p.ID) >= 0);
     const send = g => () => { try { window.localStorage.setItem('mi_go', JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (x) {} };
     return { id: p.ID, n: p.Project, town: p['Town / municipality'] || p.Province || '', reg: p.Region || '—', stage: ST[a.s][0], sbg: ST[a.s][1], sfg: ST[a.s][2],
-      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), angle: angleTxt, hasAngle: !!angleTxt, fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—', hasOpp: !!opp, noOpp: !opp, oppAddUrl: meta.sheet && oppGid != null ? meta.sheet + oppGid : (meta.sheet || 'opportunities.html'),
+      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), angle: angleTxt, hasAngle: !!angleTxt, fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—', isRet: /^retrofit$/i.test(String(p['Build type (new build / expansion / retrofit)'] || '').trim()), hasOpp: !!opp, noOpp: !opp, oppAddUrl: meta.sheet && oppGid != null ? meta.sheet + oppGid : (meta.sheet || 'opportunities.html'),
       chk: this.dayTxt(String(p['Last checked'] || '').slice(0, 10)), facts, team, teamNote, detail: miles.length >= 2 || power.length > 0, miles, power, hasPower: power.length > 0,
       slipTxt, hasSlip: !!slipTxt, hist, hasHist: hist.length > 0, note: rawNote || 'No conflicts recorded.', noteItems, hasNotes: allNotes.length > 0, noNotes: allNotes.length === 0, hasManyNotes: allNotes.length > 1, noteCountTxt: allNotes.length + ' notes', hasNoteToggle, noteToggleTxt: notesExp ? 'Show fewer notes ▴' : ('Show all ' + allNotes.length + ' notes ▾'), noteDocs, hasNoteDocs: noteDocs.length > 0,
       rel: acc ? (acc.Company + ' · ' + (acc['Relationship stage'] || acc.Status || 'account') + ill(acc)) : 'None recorded',
@@ -1032,7 +1037,7 @@ class Component extends DCLogic {
     const S = this.state;
     const ST = { uc:['Under construction','#1863DC','#FFFFFF'], cl:['Committed · licence','#7FA7EC','#0B2A5B'], cr:['Committed · regional','#7FA7EC','#0B2A5B'], pl:['In planning','#C9D9F6','#0B2A5B'], an:['Announced','#C9D9F6','#0B2A5B'], st:['Stalled','#8A8A90','#FFFFFF'], un:['Unknown','#E2E2E2','#3A3A3F'], op:['Operational','#030303','#FFFFFF'] };
     const grp = { uc:'uc', cl:'com', cr:'com', pl:'early', an:'early', st:'st', un:'un', op:'op' };
-    const all = this.data().map(a => ({ id:a[0], n:a[1], dev:a[2], reg:a[3], town:a[4], type:a[5], s:a[6], mw:a[7], b:a[8], on:a[9], permit:a[10], pd:a[11], ev:a[12], cs:a[13], is:a[14], conf:a[15], note:a[16], me:a[17], fit:a[18], flag:a[19] }));
+    const all = this.data().map(a => ({ id:a[0], n:a[1], dev:a[2], reg:a[3], town:a[4], type:a[5], s:a[6], mw:a[7], b:a[8], on:a[9], permit:a[10], pd:a[11], ev:a[12], cs:a[13], is:a[14], conf:a[15], note:a[16], me:a[17], fit:a[18], flag:a[19], bt:a[20]||'', isRet:/^retrofit$/i.test(a[20]||'') }));
     const IS = cert => ({ Confirmed: { bg:'#ECFDF3', fg:'#067647', bd:'#A6F4C5', bs:'solid', dot:'#12B76A' }, Reported: { bg:'#EFF8FF', fg:'#175CD3', bd:'#B2DDFF', bs:'solid', dot:'#1863DC' }, 'Early signal': { bg:'#FFFAEB', fg:'#B54708', bd:'#FEDF89', bs:'solid', dot:'#F79009' }, Estimate: { bg:'#F4F3FF', fg:'#5925DC', bd:'#BDB4FE', bs:'dashed', dot:'#7A5AF8' } }[cert] || { bg:'#F4F4F5', fg:'#3A3A3F', bd:'#D0D0D4', bs:'solid', dot:'#8A8A90' });
     const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
     all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.fc = r._fc || {}; x.mwCert = r._mw_cert || ''; x.onCert = x.fc['Expected online (year)'] || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.mwEarly = x.early || x.mwCert === 'Estimate'; });
@@ -1040,7 +1045,8 @@ class Component extends DCLogic {
     const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip, new30 = VW.new30 || [];
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const isPrio = p => (p.fit || 0) >= 4 && isOpen(p) && !p.early && p.s !== 'st' && p.s !== 'op';
-    const V = [['all','All projects',all.length,p=>true],['priority','★ Ethos Priority',all.filter(isPrio).length,isPrio],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',new30.length,p=>new30.indexOf(p.id)>=0],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
+    const retAll = all.filter(p => p.isRet);
+    const V = [['all','All projects',all.length,p=>true],['priority','★ Ethos Priority',all.filter(isPrio).length,isPrio],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',new30.length,p=>new30.indexOf(p.id)>=0]].concat(retAll.length ? [['retrofit','Retrofits & upgrades',retAll.length,p=>p.isRet]] : []).concat([['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]]);
     const cur = V.find(v => v[0]===S.view) || V[0];
     const views = V.map(v => { const on = v[0]===S.view; const pri = v[0]==='priority'; return { name:v[1], n:v[2], bg: on?(pri?'#1863DC':'#030303'):(pri?'#F4F7FE':'#FFFFFF'), fg: on?'#FFFFFF':(pri?'#0B3C8C':'#030303'), bd: on?(pri?'#1863DC':'#030303'):(pri?'#9DBBF0':'#D0D0D0'), pick: () => this.setState({ view:v[0], card:null }) }; });
     const M = [['table','Table'],['map','Map'],['timeline','Timeline'],['board','Stage board']];
@@ -1052,12 +1058,13 @@ class Component extends DCLogic {
     let list = all.filter(cur[3])
       .filter(p => S.stf==='all' || grp[p.s]===S.stf)
       .filter(p => S.typf==='all' || normT(p.type)===S.typf)
+      .filter(p => S.btf==='all' || String(p.bt || '').toLowerCase()===String(S.btf).toLowerCase())
       .filter(p => S.regf==='all' || p.reg===S.regf)
       .filter(p => S.devf==='all' || p.dev===S.devf)
       .filter(p => S.fitf==='all' || (S.fitf==='2' ? (p.fit||0) <= 2 : (p.fit||0) >= Number(S.fitf)))
       .filter(p => S.conff==='all' || p.conf===S.conff)
       .filter(p => !q || (p.n+' '+p.dev+' '+p.town+' '+p.reg+' '+p.id).toLowerCase().indexOf(q) >= 0);
-    const hasFilters = !!(q || S.stf!=='all' || S.typf!=='all' || S.regf!=='all' || S.devf!=='all' || S.fitf!=='all' || S.conff!=='all');
+    const hasFilters = !!(q || S.stf!=='all' || S.typf!=='all' || S.btf!=='all' || S.regf!=='all' || S.devf!=='all' || S.fitf!=='all' || S.conff!=='all');
     const stOrd = { uc:1, cl:2, cr:3, pl:4, an:5, op:6, st:7, un:8 };
     const cfOrd = { High:3, Medium:2, Low:1 };
     const skey = S.sortKey || ((S.view==='open' || S.view==='priority') ? 'fit' : 'mw'), sdir = S.sortDir === 'asc' ? 1 : -1;
@@ -1078,10 +1085,15 @@ class Component extends DCLogic {
     const fitTxt = f => '●'.repeat(f) + '○'.repeat(5-f);
     const cc = { High:'#12B76A', Medium:'#F79009', Low:'#B42318' };
     const earlyAll = all.filter(p => p.early || p.mwEarly || p.onCert === 'Estimate');
-    const baseUc = Math.round(all.filter(p => p.s==='uc' && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
-    const earlyUc = Math.round(all.filter(p => p.s==='uc' && p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
-    const baseCom = Math.round(all.filter(p => (p.s==='cl'||p.s==='cr') && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
-    const earlyCom = Math.round(all.filter(p => (p.s==='cl'||p.s==='cr') && p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
+    const baseUc = Math.round(all.filter(p => !p.isRet && p.s==='uc' && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
+    const earlyUc = Math.round(all.filter(p => !p.isRet && p.s==='uc' && p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
+    const baseCom = Math.round(all.filter(p => !p.isRet && (p.s==='cl'||p.s==='cr') && !p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
+    const earlyCom = Math.round(all.filter(p => !p.isRet && (p.s==='cl'||p.s==='cr') && p.mwEarly).reduce((a,p) => a + (p.mw||0), 0));
+    const retActAll = all.filter(p => p.isRet && ['uc','cl','cr','pl','an'].indexOf(p.s) >= 0 && (S.showEarly || !p.mwEarly));
+    const retActMw = Math.round(retActAll.reduce((a,p) => a + (p.mw||0), 0));
+    const hasRetHead = retActAll.length > 0;
+    const retHeadTxt = retActMw.toLocaleString('en-GB') + ' MW (' + retActAll.length + ')';
+    const pickRetView = () => this.setState({ btf: S.btf === 'Retrofit' ? 'all' : 'Retrofit', card: null });
     const ucTot = (S.showEarly ? baseUc + earlyUc : baseUc).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyUc ? ' (+' + earlyUc + ' early)' : '');
     const comTot = (S.showEarly ? baseCom + earlyCom : baseCom).toLocaleString('en-GB') + ' MW' + (S.showEarly && earlyCom ? ' (+' + earlyCom + ' early)' : '');
     const headNote = S.showEarly ? ('Including ' + earlyAll.length + ' early signal / estimate project' + (earlyAll.length===1?'':'s') + ' (' + (earlyUc + earlyCom) + ' MW in UC/Committed)') : ('Confirmed & Reported only · ' + earlyAll.length + ' early signal / estimate' + (earlyAll.length===1?'':'s') + ' excluded from totals');
@@ -1089,7 +1101,7 @@ class Component extends DCLogic {
     const hasMoreRows = list.length > ROW_CAP, rowCapNote = 'Showing ' + listVis.length + ' of ' + list.length + ' matching projects', rowCapBtn = S.showAllRows ? 'Show first ' + ROW_CAP : 'Show all ' + list.length;
     const toggleRows = () => this.setState({ showAllRows: !S.showAllRows });
     const fTag = c => c === 'Estimate' ? { has: true, t: 'Est.', bg: '#F4F3FF', fg: '#5925DC', bd: '#BDB4FE', bs: 'dashed' } : (c === 'Early signal' ? { has: true, t: 'Sig.', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' } : { has: false, t: '', bg: '', fg: '', bd: '', bs: 'solid' });
-    const rows = listVis.map(p => { const cs = IS(p.cert); const mt = fTag(p.mwCert), ot = fTag(p.onCert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', hasMwTag: mt.has && !!p.mw, mwTag: mt.t, mwTagBg: mt.bg, mwTagFg: mt.fg, mwTagBd: mt.bd, mwTagBs: mt.bs, on:p.on, hasOnTag: ot.has && p.on && p.on !== '–', onTag: ot.t, onTagBg: ot.bg, onTagFg: ot.fg, onTagBd: ot.bd, onTagBs: ot.bs, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, pickDev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ devf: S.devf === p.dev ? 'all' : p.dev }); }, pickReg: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ regf: S.regf === p.reg ? 'all' : p.reg }); }, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
+    const rows = listVis.map(p => { const cs = IS(p.cert); const mt = fTag(p.mwCert), ot = fTag(p.onCert); const rbg = S.card===p.id ? '#EEF3FD' : (p.cert==='Estimate' ? '#FAF9FF' : (p.cert==='Early signal' ? '#FFFCF5' : '#FFFFFF')); return { id:p.id, n:p.n, isRet:p.isRet, town:p.town, dev:p.dev, reg:p.reg, stage:ST[p.s][0], sbg:ST[p.s][1], sfg:ST[p.s][2], mw: p.mw ? p.mw.toLocaleString('en-GB') : '–', b: p.mw ? (p.b || '?') : 'no MW', hasMwTag: mt.has && !!p.mw, mwTag: mt.t, mwTagBg: mt.bg, mwTagFg: mt.fg, mwTagBd: mt.bd, mwTagBs: mt.bs, on:p.on, hasOnTag: ot.has && p.on && p.on !== '–', onTag: ot.t, onTagBg: ot.bg, onTagFg: ot.fg, onTagBd: ot.bd, onTagBs: ot.bs, me: p.me ? p.me : 'Unknown', mec: p.me ? '#030303' : (isOpen(p) ? '#B54708' : '#8A8A90'), mew: isOpen(p) ? 700 : 400, fit: fitTxt(p.fit), conf:p.conf, cc: cc[p.conf], cert:p.cert, orig:p.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, chk: p.chk, dot: p.flag==='chg'||p.flag==='new' ? '#1863DC' : (p.flag==='rev' ? '#B54708' : 'transparent'), warn: p.flag==='conf' ? '⚠' : '', bg: rbg, bgs: rbg, pickDev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ devf: S.devf === p.dev ? 'all' : p.dev }); }, pickReg: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ regf: S.regf === p.reg ? 'all' : p.reg }); }, open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card:p.id }) }; });
     const TG = this.t3Gantt(all, ST), GANTT_CAP = 40, gantt = S.showAllGantt ? TG.gantt : TG.gantt.slice(0, GANTT_CAP);
     const hasMoreGantt = TG.gantt.length > GANTT_CAP, ganttCapNote = 'Showing ' + gantt.length + ' of ' + TG.gantt.length + ' scheduled projects', ganttCapBtn = S.showAllGantt ? 'Show first ' + GANTT_CAP : 'Show all ' + TG.gantt.length;
     const toggleGantt = () => this.setState({ showAllGantt: !S.showAllGantt });
@@ -1102,12 +1114,12 @@ class Component extends DCLogic {
       const ps = list.filter(p => grp[p.s] === d[0]);
       const mwSum = Math.round(ps.reduce((a, p) => a + (p.mw || 0), 0));
       return { name: d[1], col: d[2], n: ps.length, mw: mwSum.toLocaleString('en-GB') + ' MW',
-        items: ps.slice(0, 20).map(p => ({ n: p.n, dev: p.dev || '—', reg: p.reg || '—', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : 'no MW', on: p.on || '—', fit: p.fit + '/5', open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card: p.id }) })) };
+        items: ps.slice(0, 20).map(p => ({ n: p.n, isRet: p.isRet, dev: p.dev || '—', reg: p.reg || '—', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : 'no MW', on: p.on || '—', fit: p.fit + '/5', open: (e) => this.pop(e, 'aside[aria-label="Project card"]', 'cardY', 'cardX', { card: p.id }) })) };
     });
     const cmpIds = S.cmp || [];
     const cmpItems = cmpIds.map(id => {
       const p = all.find(x => x.id === id); if (!p) return null;
-      return { id: p.id, n: p.n, dev: p.dev || '—', reg: p.reg || '—', stage: ST[p.s] ? ST[p.s][0] : '', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : '—', b: p.mw ? (p.b || '') : '', on: p.on || '—', me: p.me || 'Unknown', fit: fitTxt(p.fit), cert: p.cert, rm: () => this.setState({ cmp: cmpIds.filter(x => x !== id) }) };
+      return { id: p.id, n: p.n, dev: p.dev || '—', reg: p.reg || '—', stage: ST[p.s] ? ST[p.s][0] : '', bt: p.bt || 'Not stated', mw: p.mw ? p.mw.toLocaleString('en-GB') + ' MW' : '—', b: p.mw ? (p.b || '') : '', on: p.on || '—', me: p.me || 'Unknown', fit: fitTxt(p.fit), cert: p.cert, rm: () => this.setState({ cmp: cmpIds.filter(x => x !== id) }) };
     }).filter(Boolean);
     const inWatch = watch.indexOf(c.id) >= 0, inCmp = cmpIds.indexOf(c.id) >= 0;
     const toggleWatch = () => {
@@ -1132,6 +1144,7 @@ class Component extends DCLogic {
     if (S.q) afChips.push({ label: 'Search: "' + S.q + '"', clear: () => this.setState({ q:'' }) });
     if (S.stf !== 'all') afChips.push({ label: 'Stage: ' + (ST_LBL[S.stf] || S.stf), clear: () => this.setState({ stf:'all' }) });
     if (S.typf !== 'all') afChips.push({ label: 'Type: ' + S.typf, clear: () => this.setState({ typf:'all' }) });
+    if (S.btf !== 'all') afChips.push({ label: 'Build: ' + S.btf, clear: () => this.setState({ btf:'all' }) });
     if (S.regf !== 'all') afChips.push({ label: 'Region: ' + S.regf, clear: () => this.setState({ regf:'all' }) });
     if (S.devf !== 'all') afChips.push({ label: 'Developer: ' + S.devf, clear: () => this.setState({ devf:'all' }) });
     if (S.fitf !== 'all') afChips.push({ label: 'Fit: ' + (S.fitf==='2' ? '≤2/5' : S.fitf + '+/5'), clear: () => this.setState({ fitf:'all' }) });
@@ -1140,7 +1153,7 @@ class Component extends DCLogic {
     if (window.ethosSyncUrl) window.ethosSyncUrl({
       view: S.view !== 'all' ? S.view : '', mode: S.mode !== 'table' ? S.mode : '',
       region: S.regf !== 'all' ? S.regf : '', stage: S.stf !== 'all' ? S.stf : '',
-      type: S.typf !== 'all' ? S.typf : '', dev: S.devf !== 'all' ? S.devf : '',
+      type: S.typf !== 'all' ? S.typf : '', build: S.btf !== 'all' ? S.btf : '', dev: S.devf !== 'all' ? S.devf : '',
       fit: S.fitf !== 'all' ? S.fitf : '', conf: S.conff !== 'all' ? S.conff : '',
       early: S.showEarly ? '1' : '', q: S.q || '',
       sort: S.sortKey && S.sortKey !== 'mw' ? S.sortKey : '', dir: S.sortDir && S.sortDir !== 'desc' ? S.sortDir : '',
@@ -1158,12 +1171,12 @@ class Component extends DCLogic {
     const copyFb = () => { try { if (navigator.clipboard) navigator.clipboard.writeText((S.fbTitle || 'Register feedback') + '\n\n' + fbFullBody); } catch (x) {} this.setState({ fbCopied: true }); setTimeout(() => this.setState({ fbCopied: false }), 1800); };
     const fbMailHref = 'mailto:mail@davidchukwuemeka.com?subject=' + encodeURIComponent('[Ethos MI] ' + (S.fbTitle || 'Register feedback')) + '&body=' + encodeURIComponent(fbFullBody);
     return this.wire({ afChips, hasAf: afChips.length > 0, copyViewLink, views, modes, rows, gantt, boardCols, hasMoreRows, rowCapNote, rowCapBtn, toggleRows, hasMoreGantt, ganttCapNote, ganttCapBtn, toggleGantt, c,
-      q:S.q, stf:S.stf, typf:S.typf, regf:S.regf, devf:S.devf, fitf:S.fitf, conff:S.conff,
+      q:S.q, stf:S.stf, typf:S.typf, btf:S.btf, regf:S.regf, devf:S.devf, fitf:S.fitf, conff:S.conff,
       typOpts, regOpts, devOpts, hasFilters,
-      typCls: S.typf!=='all' ? 'act' : '', regCls: S.regf!=='all' ? 'act' : '', devCls: S.devf!=='all' ? 'act' : '', fitCls: S.fitf!=='all' ? 'act' : '', confCls: S.conff!=='all' ? 'act' : '',
-      setTyp: (e) => this.setState({ typf: e.target.value }), setReg: (e) => this.setState({ regf: e.target.value }), setDev: (e) => this.setState({ devf: e.target.value }),
+      typCls: S.typf!=='all' ? 'act' : '', btCls: S.btf!=='all' ? 'act' : '', regCls: S.regf!=='all' ? 'act' : '', devCls: S.devf!=='all' ? 'act' : '', fitCls: S.fitf!=='all' ? 'act' : '', confCls: S.conff!=='all' ? 'act' : '',
+      setTyp: (e) => this.setState({ typf: e.target.value }), setBt: (e) => this.setState({ btf: e.target.value }), setReg: (e) => this.setState({ regf: e.target.value }), setDev: (e) => this.setState({ devf: e.target.value }),
       setFit: (e) => this.setState({ fitf: e.target.value }), setConf: (e) => this.setState({ conff: e.target.value }),
-      resetFilters: () => this.setState({ q:'', stf:'all', typf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', view:'all', showEarly:false }),
+      resetFilters: () => this.setState({ q:'', stf:'all', typf:'all', btf:'all', regf:'all', devf:'all', fitf:'all', conff:'all', view:'all', showEarly:false }),
       sortBy, sArr, sCls,
       cmpBtnTxt: 'Compare (' + cmpItems.length + ')', cmpOpen: !!S.cmpOpen, cmpCount: cmpItems.length, hasCmp: cmpItems.length > 0, noCmp: cmpItems.length === 0, cmpItems,
       openCmp: () => this.setState({ cmpOpen: true }), closeCmp: () => this.setState({ cmpOpen: false }), clearCmp: () => this.setState({ cmp: [] }),
@@ -1174,7 +1187,7 @@ class Component extends DCLogic {
       copyTxt: S.copied ? 'Copied ✓' : 'Copy link', copyCardLink,
       openFullProof: (e) => { this.setState({ card: null }); this.openRec(e, c.id); },
       showEarly: S.showEarly, earlyN: earlyAll.length,
-      toggleEarly: () => this.setState({ showEarly: !S.showEarly }), ucTot, comTot, headNote,
+      toggleEarly: () => this.setState({ showEarly: !S.showEarly }), ucTot, comTot, headNote, hasRetHead, retHeadTxt, pickRetView,
       shown: list.length + ' of ' + all.length + ' shown',
       setQ: (e) => this.setState({ q: e.target.value }), setSt: (e) => this.setState({ stf: e.target.value }),
       isTable: S.mode==='table', isTimeline: S.mode==='timeline', isBoard: S.mode==='board', isMap: S.mode==='map',

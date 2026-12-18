@@ -319,12 +319,13 @@
         (L.outPipe != null ? pct(L.outPipe) + ' of pipeline MW is outside it.' : '') + '</p>';
     }
     var maxPipe = Math.max.apply(null, L.regions.map(function (r) { return r.pipe; }).concat([1]));
-    h += sub('MW by region: operational and pipeline', hubTxt + capTable('loc-reg', ['Region', 'Projects', 'Operational MW', 'Pipeline MW', 'Share of operational', 'Share of pipeline'], L.regions.map(function (r) {
+    h += sub('MW by region: operational and pipeline', hubTxt + capTable('loc-reg', (L.opSites < 3 ? ['Region', 'Projects', 'Pipeline MW', 'Share of pipeline'] : ['Region', 'Projects', 'Operational MW', 'Pipeline MW', 'Share of operational', 'Share of pipeline']), L.regions.map(function (r) {
       var so = L.opTotal ? r.op / L.opTotal * 100 : 0, sp = L.pipeTotal ? r.pipe / L.pipeTotal * 100 : 0;
       var isHub = L.hub && L.hub.name === r.name;
       var bar = function (v, c) { return '<div style="display:flex;align-items:center;gap:8px;min-width:120px"><div class="bar-track" style="flex:1"><div class="bar-fill' + (c ? ' ' + c : '') + '" style="width:' + Math.max(0, Math.min(100, v)) + '%"></div></div><span class="num" style="font-size:12px">' + pct(v) + '</span></div>'; };
-      return '<tr><td><b>' + esc(r.name) + '</b>' + (isHub ? ' <span class="chip brand">Main hub</span>' : '') + '</td><td class="num">' + r.n + '</td><td class="num">' + (r.op ? esc(T.fmtMw(r.op)) : '—') +
-        '</td><td class="num">' + (r.pipe ? esc(T.fmtMw(r.pipe)) : '—') + '</td><td>' + bar(so, 'ok') + '</td><td>' + bar(sp, '') + '</td></tr>';
+      return '<tr><td><b>' + esc(r.name) + '</b>' + (isHub ? ' <span class="chip brand">Main hub</span>' : '') + '</td><td class="num">' + r.n + '</td>' +
+        (L.opSites < 3 ? '' : '<td class="num">' + (r.op ? esc(T.fmtMw(r.op)) : '—') + '</td>') +
+        '<td class="num">' + (r.pipe ? esc(T.fmtMw(r.pipe)) : '—') + '</td>' + (L.opSites < 3 ? '' : '<td>' + bar(so, 'ok') + '</td>') + '<td>' + bar(sp, '') + '</td></tr>';
     })) + note('Pipeline is every stage other than operational, leaving out rejected, withdrawn and stalled projects. ' + (L.opSites < 3 ? 'Only ' + L.opSites + (L.opSites === 1 ? ' operational site is' : ' operational sites are') + ' recorded, so the operational split is thin. ' : '') +
       (L.noMw ? L.noMw + ' live projects have no published MW and are not in these totals. ' : '') + 'Basis: ' + M.N + ' project records, register as of ' + esc(T.fmtDate(CTX.asof)) + '.'));
     if (L.years.length) {
@@ -441,14 +442,17 @@
       '<button type="button" class="sbtn" data-open-trend="' + esc(r['Trend ID']) + '">Full detail →</button></div></div>';
   }
 
-  function implRows(col, label, emptyMsg) {
+  function implRows(col, label, emptyMsg, noneMsg) {
     var rows = sortedTrends();
     if (!rows.length) return empty('No trends recorded yet for ' + COUNTRY + '. Research is scheduled; trends appear here once reviewed.');
-    return '<div class="tbl-wrap"><table class="dt"><thead><tr><th style="cursor:default">Trend</th><th style="cursor:default">' + esc(label) + '</th></tr></thead><tbody>' + rows.map(function (r) {
+    var withVal = rows.filter(function (r) { return implText(r, col); }), blank = rows.length - withVal.length;
+    var muted = function (m) { return '<p style="margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.45">' + esc(m) + '</p>'; };
+    if (!withVal.length) return muted(noneMsg);
+    return '<div class="tbl-wrap"><table class="dt"><thead><tr><th style="cursor:default">Trend</th><th style="cursor:default">' + esc(label) + '</th></tr></thead><tbody>' + withVal.map(function (r) {
       var t = implText(r, col);
       return '<tr><td style="min-width:200px"><span class="chip brand">' + esc(r['Trend area'] || 'Trend') + '</span><div style="font-weight:600;margin-top:4px">' + esc(r.Title) + '</div></td>' +
-        '<td style="min-width:260px">' + (t ? esc(t) : '<span style="color:var(--mute)">' + esc(emptyMsg) + '</span>') + '</td></tr>';
-    }).join('') + '</tbody></table></div>';
+        '<td style="min-width:260px">' + esc(t) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' + (blank ? muted(blank + (blank === 1 ? ' more trend pending review.' : ' more trends pending review.')) : '');
   }
 
   function designFacts() {
@@ -515,7 +519,7 @@
 
     var meTxt = pt('T10-ME-DESIGN'), facts = designFacts();
     h += '<div class="sec" id="sec-7-3" style="scroll-margin-top:84px"><div class="sec-hd"><h2>7.3 What it means for M&amp;E design</h2><p>How each trend changes the mechanical and electrical design brief</p></div>' +
-      (meTxt ? '<div class="spot"><p>' + esc(meTxt) + '</p></div>' : '') + implRows('M&E design implication', 'Design implication', 'Implication pending review') +
+      (meTxt ? '<div class="spot"><p>' + esc(meTxt) + '</p></div>' : '') + implRows('M&E design implication', 'Design implication', 'Implication pending review', 'Design implications for each trend appear here once reviewed. The calculated design facts below are live.') +
       (facts.length ? '<div style="margin-top:14px"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="lbl">Design facts</span>' + CALC + '</div>' +
         '<div class="cards-3">' + facts.map(function (f) {
           return '<div class="tcard"><div class="lbl">' + esc(f[0]) + '</div><h3>' + esc(f[1]) + '</h3><p>' + esc(f[2]) + '</p>' +
@@ -524,7 +528,7 @@
 
     var etTxt = pt('T10-ETHOS');
     h += '<div class="sec" id="sec-7-4" style="scroll-margin-top:84px"><div class="sec-hd"><h2>7.4 What it means for Ethos</h2><p>Where each trend opens work for Ethos</p></div>' +
-      (etTxt ? '<div class="spot"><p>' + esc(etTxt) + '</p></div>' : '') + implRows('Ethos implication', 'Implication for Ethos', 'Implication pending review') +
+      (etTxt ? '<div class="spot"><p>' + esc(etTxt) + '</p></div>' : '') + implRows('Ethos implication', 'Implication for Ethos', 'Implication pending review', 'Business implications for each trend appear here once reviewed.') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="sbtn" href="opportunities.html">Tab 13 Opportunities and tenders →</a><a class="sbtn" href="clients.html">Tab 10 Clients and prospects →</a></div></div>';
 
     h += '<div class="sec" id="sec-7-5" style="scroll-margin-top:84px"><div class="sec-hd"><h2>7.5 Latest signals</h2><p>News tagged to a trend area by keyword, newest first</p></div><div id="news-wrap">' + newsHtml() + '</div></div>';

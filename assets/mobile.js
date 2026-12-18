@@ -18,6 +18,7 @@
     invest: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     policy: '<path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>',
     clients: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    trends: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
     risks: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
     opportunities: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     commercial: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
@@ -34,6 +35,7 @@
     if (/invest/.test(s)) return 'invest';
     if (/policy|planning/.test(s)) return 'policy';
     if (/client|prospect/.test(s)) return 'clients';
+    if (/trend/.test(s)) return 'trends';
     if (/risk/.test(s)) return 'risks';
     if (/opportunit|tender/.test(s)) return 'opportunities';
     if (/commercial/.test(s)) return 'commercial';
@@ -42,7 +44,7 @@
   }
   var SHORT = {
     overview: 'Overview', market: 'Market', pipeline: 'Pipeline', energy: 'Energy', invest: 'Invest',
-    policy: 'Policy', clients: 'Clients', risks: 'Risks', opportunities: 'Opps', commercial: 'Plan',
+    policy: 'Policy', clients: 'Clients', trends: 'Trends', risks: 'Risks', opportunities: 'Opps', commercial: 'Plan',
     sources: 'Sources', all: 'All tabs'
   };
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[k] || ICON.other) + '</svg>'; }

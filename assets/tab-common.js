@@ -74,6 +74,8 @@
         var rules = rowsOf(ch, 'rec-policyrules');
         var accounts = rowsOf(ch, 'rec-accounts');
         var risks = rowsOf(ch, 'rec-risks');
+        var trends = rowsOf(ch, 'rec-trends');
+        var trenditems = rowsOf(ch, 'rec-trenditems');
         var tenders = rowsOf(ch, 'rec-tenders');
         var opps = rowsOf(ch, 'rec-opportunities');
         var scores = rowsOf(ch, 'rec-scores');
@@ -95,7 +97,7 @@
           asof: (d.meta && d.meta.asof) || '',
           sheetUrl: (d.meta && d.meta.sheetUrl) || '',
           projects: projects, investments: investments, figures: figures, rules: rules,
-          accounts: accounts, risks: risks, tenders: tenders, opps: opps,
+          accounts: accounts, risks: risks, trends: trends, trenditems: trenditems, tenders: tenders, opps: opps,
           scores: scores, scorerubric: scorerubric, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
           byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText,
           _srcLoaded: sources.length > 0

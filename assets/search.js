@@ -187,7 +187,7 @@
     /* accounts, risks, tenders, opportunities, scores (Tabs 7, 12, 13, 15) */
     rowsOf(ch, 'rec-accounts').forEach(function (a) {
       if (!a.Company || String(a['Data status'] || '').toLowerCase() === 'illustrative') return;
-      var d = { type: 'project', kind: 'Account', title: a.Company, country: a.Country || '', tab: 7, url: U('clients.html', H({ find: a.Company })),
+      var d = { type: 'project', kind: 'Account', title: a.Company, country: a.Country || '', tab: 10, url: U('clients.html', H({ find: a.Company })),
         meta: [a['Account ID'], 'Sourced account', 'Tab 10'], val: '', badge: { t: 'Account', c: 'ok' }, pri: 0.92 };
       d.code = cc(d.country);
       add(d, [F('Company', a.Company, 12), F('ID', a['Account ID'], 6, 1), F('Notes', a.Notes, 4)]);
@@ -195,10 +195,24 @@
     rowsOf(ch, 'rec-risks').forEach(function (r) {
       if (!r.Title) return;
       var sc = (parseInt(r['Likelihood (1-3)'], 10) || 1) * (parseInt(r['Impact (1-3)'], 10) || 1);
-      var d = { type: 'grid', kind: 'Risk', title: r.Title, country: r.Country || '', tab: 12, url: U('risks.html', H({ find: r.Title })),
+      var d = { type: 'grid', kind: 'Risk', title: r.Title, country: r.Country || '', tab: 9, url: U('risks.html', H({ find: r.Title })),
         meta: [r['Risk ID'], 'Score ' + sc + '/9', r.Trend, r['Linked IDs']].filter(Boolean), val: '', badge: sc >= 9 ? { t: 'Critical', c: 'warn' } : { t: 'Risk', c: 'plain' }, pri: 0.94 };
       d.code = cc(d.country);
       add(d, [F('Risk', r.Title, 12), F('ID', r['Risk ID'], 6, 1), F('Why', r.Why, 5), F('Linked', r['Linked IDs'], 4), F('Notes', r.Notes, 3)]);
+    });
+    rowsOf(ch, 'rec-trends').forEach(function (r) {
+      if (!r.Title || /illustrat/i.test(r['Data status'] || '')) return;
+      var d = { type: 'grid', kind: 'Trend', title: r.Title, country: r.Country || '', tab: 7, url: U('trends.html', H({ find: r['Trend ID'] })),
+        meta: [r['Trend ID'], r['Trend area'], r.Direction, r['Linked IDs']].filter(Boolean), val: '', badge: { t: 'Trend', c: 'plain' }, pri: 0.93 };
+      d.code = cc(d.country);
+      add(d, [F('Trend', r.Title, 12), F('ID', r['Trend ID'], 6, 1), F('Area', r['Trend area'], 5), F('What is happening', r['What is happening'], 5), F('Key figure', r['Key figure'], 4), F('Linked', r['Linked IDs'], 4), F('M&E implication', r['M&E design implication'], 3), F('Ethos implication', r['Ethos implication'], 3), F('Notes', r.Notes, 2)]);
+    });
+    rowsOf(ch, 'rec-trenditems').forEach(function (r) {
+      if (!r.Name || /illustrat/i.test(r['Data status'] || '')) return;
+      var d = { type: 'grid', kind: r.Kind || 'Trend item', title: r.Name, country: r.Country || '', tab: 7, url: U('trends.html', H({ find: r['Item ID'] })), ext: /^https?:/.test(r['Source URL'] || '') ? r['Source URL'] : '',
+        meta: [r['Item ID'], r['Company / operator'], r.Location, r['As of'] ? 'as of ' + fmtDate(r['As of']) : ''].filter(Boolean), val: '', badge: r.Status ? { t: r.Status, c: 'plain' } : null, pri: 0.93 };
+      d.code = cc(d.country);
+      add(d, [F('Name', r.Name, 12), F('ID', r['Item ID'], 6, 1), F('Kind', r.Kind, 5), F('Operator', r['Company / operator'], 6), F('Location', r.Location, 5), F('Area', r['Trend area'], 4), F('Status', r.Status, 3), F('Notes', r.Notes, 2)]);
     });
     rowsOf(ch, 'rec-tenders').forEach(function (t) {
       if (!t.Title) return;

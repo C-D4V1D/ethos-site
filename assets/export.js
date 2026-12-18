@@ -4,7 +4,7 @@
 (function () {
   var FILE = (location.pathname.split('/').pop() || 'overview.html');
   var TABS = { 'overview.html': [1, 'Overview', 'Overview'], 'market-size.html': [2, 'Market size', 'MarketSize'], 'pipeline.html': [3, 'Project pipeline', 'Pipeline'],
-    'energy.html': [4, 'Energy and grid', 'Energy'], 'investment.html': [5, 'Investment', 'Investment'], 'policy.html': [6, 'Policy and planning', 'Policy'], 'clients.html': [10, 'Clients and prospects', 'Clients'], 'risks.html': [9, 'Risks', 'Risks'], 'opportunities.html': [13, 'Opportunities and tenders', 'Opportunities'], 'commercial.html': [15, 'Commercial plan and signals', 'Commercial'], 'sources.html': [16, 'Sources, gaps and change log', 'Sources'] };
+    'energy.html': [4, 'Energy and grid', 'Energy'], 'investment.html': [5, 'Investment', 'Investment'], 'policy.html': [6, 'Policy and planning', 'Policy'], 'clients.html': [10, 'Clients and prospects', 'Clients'], 'risks.html': [9, 'Risks', 'Risks'], 'trends.html': [7, 'Trends', 'Trends'], 'opportunities.html': [13, 'Opportunities and tenders', 'Opportunities'], 'commercial.html': [15, 'Commercial plan and signals', 'Commercial'], 'sources.html': [16, 'Sources, gaps and change log', 'Sources'] };
   var T = TABS[FILE] || [0, document.title, 'Page'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var ILL = /illustrat|to confirm|values to add|placeholder/i, MARK = /^\s*(illustrative|placeholder)/i;
@@ -186,6 +186,8 @@
       var SRC = rowsOf(ch, 'src-').filter(function (s) { return s['Source ID'] && s.Title; });
       var ACC = rowsOf(ch, 'rec-accounts').filter(inC);
       var RSK = rowsOf(ch, 'rec-risks').filter(inC);
+      var notIll = function (r) { return !/illustrat/i.test(r['Data status'] || ''); };
+      var TRD = rowsOf(ch, 'rec-trends').filter(inC), TRI = rowsOf(ch, 'rec-trenditems').filter(inC);
       var TND = rowsOf(ch, 'rec-tenders').filter(inC);
       var OPP = rowsOf(ch, 'rec-opportunities').filter(inC);
       var SCO = rowsOf(ch, 'rec-scores').filter(inC);
@@ -199,8 +201,9 @@
       if (n === 2) reg.push(objTable('Market data series', SER.filter(function (r) { return tabsIn(r['Page section']).indexOf(2) >= 0; }), { drop: ['Country'] }));
       if (n === 4) reg.push(objTable('Energy data series', SER.filter(function (r) { return tabsIn(r['Page section']).indexOf(4) >= 0; }), { drop: ['Country'] }));
       if (n === 6) reg.push(objTable('Policy and planning rules', PR));
-      if (n === 7) { reg.push(objTable('Priority accounts', ACC)); reg.push(objTable('Linked Spain investments', INV)); }
-      if (n === 12) reg.push(objTable('Spain risk register', RSK));
+      if (n === 10) { reg.push(objTable('Priority accounts', ACC)); reg.push(objTable('Linked Spain investments', INV)); }
+      if (n === 9) reg.push(objTable('Spain risk register', RSK));
+      if (n === 7) { reg.push(objTable('Trends', TRD.filter(notIll))); reg.push(objTable('Trend evidence items', TRI.filter(notIll))); }
       if (n === 13) { reg.push(objTable('Open public tenders', TND)); reg.push(objTable('Priority project pursuits', OPP)); }
       if (n === 15) {
         reg.push(objTable('Country attractiveness scores', SCO));
@@ -224,9 +227,13 @@
       FIG.forEach(function (f) { ids[f['Figure ID']] = 1; });
       var want = {}; FIG.forEach(function (f) { String(f['Source ID'] || '').split(/[;,\s]+/).forEach(function (s) { if (s) want[s] = 1; }); });
       if (n === 4 || n === 6) (n === 4 ? GN.concat(PR) : PR).forEach(function (g) { if (g['Rule ID']) ids[g['Rule ID']] = 1; String(g['Source ID'] || '').split(/[;,\s]+/).forEach(function (s) { if (s) want[s] = 1; }); });
-      if (n === 5 || n === 7) INV.forEach(function (g) { if (g['Investment ID']) ids[g['Investment ID']] = 1; String(g['Source IDs'] || '').split(/[;,\s]+/).forEach(function (s) { if (/^S\d+/.test(s)) want[s] = 1; }); });
-      if (n === 7) ACC.forEach(function (a) { if (a['Account ID']) ids[a['Account ID']] = 1; });
-      if (n === 12) {
+      if (n === 5 || n === 10) INV.forEach(function (g) { if (g['Investment ID']) ids[g['Investment ID']] = 1; String(g['Source IDs'] || '').split(/[;,\s]+/).forEach(function (s) { if (/^S\d+/.test(s)) want[s] = 1; }); });
+      if (n === 10) ACC.forEach(function (a) { if (a['Account ID']) ids[a['Account ID']] = 1; });
+      if (n === 7) {
+        TRD.forEach(function (r) { if (r['Trend ID']) ids[r['Trend ID']] = 1; String(r['Linked IDs'] || '').split(/[;,\s]+/).forEach(function (id) { if (/^S\d+/.test(id)) want[id] = 1; }); });
+        TRI.forEach(function (r) { if (r['Item ID']) ids[r['Item ID']] = 1; if (/^S\d+/.test(r['Source ID'] || '')) want[r['Source ID']] = 1; });
+      }
+      if (n === 9) {
         var allFig = rowsOf(ch, 'rec-figures').filter(inC);
         RSK.forEach(function (r) {
           if (r['Risk ID']) ids[r['Risk ID']] = 1;
@@ -282,7 +289,7 @@
       var pg = page();
       if (n === 16) pg.tables = [];   /* the register tables below are the complete versions of these page tables */
       var kpiT = pg.kpis.length ? { name: 'Key figures', cols: ['Figure', 'Value', 'Detail', 'Section'], rows: pg.kpis.map(function (k) { return [k.label, k.value, k.note, k.section]; }) } : null;
-      var main = (n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 12 || n === 13 || n === 15) ? (reg[0] || pg.tables[0] || kpiT) : n === 16 ? objTable('Sources', used) : n === 2 ? (pg.tables.filter(function (t) { return /location/i.test(t.name); })[0] || pg.tables[0]) : kpiT;
+      var main = (n === 3 || n === 4 || n === 5 || n === 6 || n === 7 || n === 9 || n === 10 || n === 13 || n === 15) ? (reg[0] || pg.tables[0] || kpiT) : n === 16 ? objTable('Sources', used) : n === 2 ? (pg.tables.filter(function (t) { return /location/i.test(t.name); })[0] || pg.tables[0]) : kpiT;
       var asof = meta.asof || '';
       return { country: country, code: code, tab: n, tabName: T[1], slug: T[2], asof: asof, asofDate: asof.slice(0, 10), past: !!window.ETHOS_ASOF && !window.ETHOS_ASOF_MISSING,
         generated: new Date(), url: location.origin + location.pathname, view: (window.Ethos && Ethos.tools && Ethos.tools.viewLink) ? Ethos.tools.viewLink() : location.href,
@@ -717,8 +724,10 @@
     }
     TX.filter(function (t) { return used.indexOf(t) < 0 && !/^tab \d+\s*·/i.test(t.title) && !/identity/i.test(t.label) && t.items.some(function (it) { return !residue(it); }); }).forEach(function (t, i) { if (!i) section('On the page', BRIEF ? 'Further detail' : 'What the page says', null, 30); bullets(t); });
     d.page.tables.forEach(function (t) { table(t, 'Table'); });
-    if (!d.page.tables.length && (d.tab === 12 || d.tab === 13 || d.tab === 15)) {
+    if (!d.page.tables.length && (d.tab === 7 || d.tab === 9 || d.tab === 13 || d.tab === 15)) {
       var pk = {
+        'Trends': ['Trend ID', 'Trend area', 'Title', 'What is happening', 'Direction', 'Data status'],
+        'Trend evidence items': ['Item ID', 'Kind', 'Name', 'Company / operator', 'Status', 'Live from'],
         'Spain risk register': ['Risk ID', 'Category', 'Title', 'Likelihood (1-3)', 'Impact (1-3)', 'Escalate?'],
         'Open public tenders': ['Tender ID', 'Title', 'Portal', 'Value (\u20AC)', 'Closes', 'Bid / no-bid'],
         'Priority project pursuits': ['Opportunity ID', 'Project ID', 'Title on page', 'Next step', 'Data status'],

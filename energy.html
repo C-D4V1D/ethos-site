@@ -8,8 +8,8 @@
 <link rel="preload" as="font" href="/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
-<link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218x">
+<link rel="modulepreload" href="/assets/dc-lite.js?v=20261218y">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218y">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources"></script>
 
 
@@ -861,10 +861,10 @@ class Component extends DCLogic {
     const ck = { mw:S.mw, pue:S.pue, wue:S.wue, ren:S.ren, hr:S.hr, srap:S.srap, res,
       setMw:(e)=>this.setState({ mw:num(e)||0 }), setPue:(e)=>this.setState({ pue:num(e)||0 }), setWue:(e)=>this.setState({ wue:num(e)||0 }), setRen:(e)=>this.setState({ ren:num(e)||0 }), setHr:(e)=>this.setState({ hr:num(e)||0 }), setSrap:(e)=>this.setState({ srap: !!(e && e.target ? e.target.checked : !S.srap) }) };
     const o = this.wire({ scens, scen:SC[S.scen], bars, pviews, pnote, funnel, fviews, fnote, tl, dl, layers, nodes, nd, nodeOpen: S.node!==null, closeNode: () => this.setState({ node:null }), ck, t4:T,
-      inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: 'Tab 4 · Energy and grid', paras: ['Sections 4.1–4.3 cover national power demand, renewable generation mix, wholesale electricity prices, and solar/hybrid PPAs backed by grid-operator and regulator releases.', 'Section 4.4 tracks data-centre grid access permits (granted vs actually in service), congested substation nodes on the interactive map, and competitive demand tenders.', 'Click any underlined figure, chart bar, substation pin, or source badge to inspect its exact quote and primary TSO/regulator document in this panel.', 'Sections 4.5–4.6 cover on-site power, storage, water stress, and the interactive decree compliance quick-check (indicative guide — legal decree texts in Tab 6 govern).'], actions: [{ label: 'Open Tab 6 Policy & planning →', href: 'policy.html', target: '_self' }, { label: 'Open Tab 16 Sources →', href: 'sources.html', target: '_self' }] } }); } });
+      inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second guide · Tab 4 Energy and grid', items: [{ head: 'Power fundamentals (4.1–4.3)', accent: '#1863DC', badges: [{ t: 'T1 Primary', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' }], body: 'National electricity demand, renewable generation mix, wholesale spot/forward prices, and solar or hybrid PPA benchmarks — backed directly by TSO and regulator releases.' },{ head: 'Grid access vs. actually in service (4.4)', accent: '#F79009', body: 'Granted permits are not live power. Explore the interactive substation node map to see saturated nodes, access disputes, and competitive demand-capacity tenders.' },{ head: 'Click any number, pin, or badge for proof', accent: '#12B76A', body: 'Every underlined figure, chart bar, substation pin, and source button opens its exact quote and official grid-operator or regulator document here.' },{ head: 'On-site power, water & quick check (4.5–4.6)', accent: '#9244E6', body: 'Test whether a project passes efficiency, water, and hourly-matching thresholds with the interactive quick check (indicative guide — official legal rules in Tab 6 govern).' }], actions: [{ label: 'Open Tab 6 Policy & planning →', href: 'policy.html', target: '_self' }, { label: 'Open Tab 16 Sources →', href: 'sources.html', target: '_self' }] } }); } });
     tl.forEach(t => { t.os = o.sr[t.sid] || (() => {}); });
     nd.os = o.sr[nd.sid] || (() => {});
     return o;
   }
 }</script>
-<script type="module" src="/assets/dc-lite.js?v=20261216p"></script></body></html>
+<script type="module" src="/assets/dc-lite.js?v=20261218y"></script></body></html>

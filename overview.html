@@ -8,8 +8,8 @@
 <link rel="preload" as="font" href="/assets/fonts/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
-<link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218x">
+<link rel="modulepreload" href="/assets/dc-lite.js?v=20261218y">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218y">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -1206,7 +1206,7 @@ class Component extends DCLogic {
       itBg: it ? '#030303' : '#FFFFFF', itFg: it ? '#FFFFFF' : '#030303',
       setHead: () => this.setState({ basis: 'head' }), setIt: () => this.setState({ basis: 'it' }),
       evOpen: !!this.state.ev, evTop: (this.state.evY || 76) + 'px', evLeft: (this.state.evX || 24) + 'px', close: () => this.setState({ ev: null }), o_score: open('score'),
-      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second executive brief', paras: ['Top to bottom: the 60-second executive brief, market & pipeline totals, regional spread, priority score, recent changes, top openings and risks, data health, and upcoming statutory dates.', 'Click any underlined figure, bar, or change item to inspect its exact source quote, calculation breakdown, and change history in this panel.', 'Switch between Headline MW and IT load only in section 1.2 to compare mixed-basis permits against pure IT capacity. Early signals and estimates are excluded from Confirmed headline totals.', 'Internal Ethos footprint counts are badged "Public sources" (verified group figures) or "Internal input pending" where private local counts are NDA-protected. Use i tooltips for plain-English definitions and Ctrl K to search across all tabs.'], actions: [{ label: 'Open Tab 16 Sources & change log →', href: 'sources.html', target: '_self' }] } }); }
+      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second guide · Tab 1 Overview', items: [{ head: 'Start at the top, drill down anywhere', accent: '#1863DC', body: 'Read top to bottom for the 60-second executive brief, market & pipeline totals, priority score, recent changes, top openings and risks, data health, and next statutory dates.' },{ head: 'Every figure opens its proof', accent: '#12B76A', badges: [{ t: 'Confirmed', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' }, { t: 'Reported', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' }, { t: 'Early signal', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' }], body: 'Click any underlined number, score bar, or change item to open its exact source quote, calculation breakdown, and change history. Only Confirmed and Reported values count in headline totals.' },{ head: 'Headline MW vs. IT load only', accent: '#9244E6', body: 'Toggle between Headline MW and IT load only in section 1.2 to compare mixed-basis permits against pure server-hall IT load. Retrofits stay separate from net-new capacity.' },{ head: 'Ethos footprint & quick navigation', accent: '#F79009', badges: [{ t: 'Public sources', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' }, { t: 'Ctrl K', bg: '#111113', fg: '#FFFFFF', bd: '#3A3A3F', bs: 'solid' }], body: 'Public group counts are badged Public sources where NDA-protected local figures are private. Tap any i icon for plain-English definitions or press Ctrl K to search every tab.' }], actions: [{ label: 'Open Tab 16 Sources & change log →', href: 'sources.html', target: '_self' }] } }); }
     });
   }
   EV() {
@@ -1225,4 +1225,4 @@ class Component extends DCLogic {
     };
   }
 }</script>
-<script type="module" src="/assets/dc-lite.js?v=20261216p"></script></body></html>
+<script type="module" src="/assets/dc-lite.js?v=20261218y"></script></body></html>

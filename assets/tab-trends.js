@@ -915,19 +915,45 @@
         T.openHelpDrawer({
           label: 'Help',
           title: 'How to read this page',
-          sub: 'Tab 7 · Trends',
-          paras: [
-            'Start with the 7.1 Trend board: one row per trend showing its direction, supporting evidence volume, and strongest key figure. Each section below presents the charts first with full project tables folded underneath.',
-            'Click any underlined figure to inspect the exact project records behind it, click any chart dot or project name to open that campus in Tab 3, and click any evidence badge to open its linked record or source.',
-            'Confirmed and Reported figures drive all headline totals. Early-signal and estimated MW are shown dashed for early visibility and excluded from headline totals, matching Tab 3.',
-            'Sources: ' + ns + ' distinct source ' + (ns === 1 ? 'reference' : 'references') + ' behind the project records and digital-infrastructure items shown on this page.'
+          sub: '60-second guide · Tab 7 Trends',
+          items: [
+            {
+              head: 'Start with 7.1 Trend board, then explore charts',
+              accent: '#1863DC',
+              badges: [
+                { t: '↑ growing', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' },
+                { t: '→ steady', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' },
+                { t: '↓ fading', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' }
+              ],
+              body: 'One row per trend showing direction, evidence volume, and key figure. Sections 7.2–7.6 put the charts up front with full project tables folded neatly underneath.'
+            },
+            {
+              head: 'Calculated metrics vs. Written findings',
+              accent: '#9244E6',
+              badges: [
+                { t: 'Calculated', bg: '#F4F3FF', fg: '#5925DC', bd: '#D6BBFB', bs: 'solid' },
+                { t: 'Written judgement', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' },
+                { t: 'Sourced', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' }
+              ],
+              body: 'Calculated figures update live from Tab 3 projects and Tab 6 rules. Written narratives and M&E implications are drafted from live evidence and reviewed before publishing.'
+            },
+            {
+              head: 'Every number & dot is interactive',
+              accent: '#12B76A',
+              body: 'Click any underlined figure for the exact project rows behind it, any dot or campus name to open it in Tab 3, and any policy badge to jump straight to that rule in Tab 6.'
+            },
+            {
+              head: 'MW certainty follows Tab 3',
+              accent: '#F79009',
+              badges: [
+                { t: 'Confirmed', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' },
+                { t: 'Reported', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' },
+                { t: 'Early signal', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' },
+                { t: 'Estimate', bg: '#F4F3FF', fg: '#5925DC', bd: '#BDB4FE', bs: 'dashed' }
+              ],
+              body: 'Headline totals count Confirmed and Reported MW only (excluding retrofits). Early-signal MW is shown dashed for visibility. Backed by ' + ns + ' distinct source ' + (ns === 1 ? 'reference' : 'references') + '.'
+            }
           ],
-          extraHtml: '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
-            '<span class="chip brand">Calculated</span>' +
-            '<span class="chip info">Written judgement</span>' +
-            '<span class="chip srcd">Sourced</span>' +
-            certChip('Confirmed') + certChip('Reported') + certChip('Early signal') + certChip('Estimate') +
-            '</div>',
           actions: [{ label: 'Open Tab 16 Sources & change log →', href: 'sources.html' }],
           stamp: CTX && CTX.asof ? ('Register as of ' + CTX.asof) : ''
         });

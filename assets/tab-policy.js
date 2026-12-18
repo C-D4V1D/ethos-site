@@ -439,12 +439,34 @@
       T.openHelpDrawer({
         label: 'Help',
         title: 'How to read this page',
-        sub: 'Tab 6 · Policy and planning',
-        paras: [
-          'Top to bottom: key statutory counts and active legal status, M&E design implications, the chronological compliance timeline (6.1), and the complete filterable rules register (6.2).',
-          'Click any KPI card, spotlight theme card, timeline milestone, or rule row to filter the table or inspect the exact legal requirement, verified quote, M&E design impact, and Ethos advisory scope.',
-          'Every rule is backed by a primary official gazette, regulator, or grid-operator source. Click any source badge (e.g. S34) to inspect its metadata and open the official text.',
-          'Deadlines highlight upcoming statutory cut-offs; active court challenges are tracked live and linked to Tab 9 Risks. Rules remain legally binding unless formally suspended.'
+        sub: '60-second guide · Tab 6 Policy and planning',
+        items: [
+          {
+            head: 'Status badges & statutory deadlines',
+            accent: '#1863DC',
+            badges: [
+              { t: 'In force', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' },
+              { t: 'Deadline', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' },
+              { t: 'Optional', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' }
+            ],
+            body: 'Track binding decrees, regional fast-track laws, and upcoming compliance cut-offs in 6.1 (Timeline) and 6.2 (Full register). Click any KPI or spotlight card to filter the table instantly.'
+          },
+          {
+            head: 'Every rule links to M&E design impact',
+            accent: '#9244E6',
+            body: 'Click any timeline milestone or rule row to see what it changes for MEP/cooling design, where it creates Ethos advisory scope, and its verified legal quote.'
+          },
+          {
+            head: '100% primary legal sources',
+            accent: '#12B76A',
+            badges: [{ t: 'T1 Primary', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' }],
+            body: 'Every rule cites an official gazette, regulator, or grid-operator text. Click any source badge (e.g. S34) to inspect metadata and open the official document directly.'
+          },
+          {
+            head: 'Active court challenges & repeal watch',
+            accent: '#D92D20',
+            body: 'Legal appeals and suspension requests are tracked live and cross-linked to Tab 9 Risks. All rules remain legally binding unless formally suspended or repealed.'
+          }
         ],
         actions: [{ label: 'Open Tab 16 Sources & methodology →', href: 'sources.html' }],
         stamp: CTX && CTX.asof ? ('Register as of ' + CTX.asof) : ''

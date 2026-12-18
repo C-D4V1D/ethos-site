@@ -380,13 +380,24 @@
     var label = opts.label || 'Help';
     var title = opts.title || 'How to read this page';
     var sub = opts.sub || '';
+    var items = opts.items || [];
     var paras = opts.paras || [];
     var extraHtml = opts.extraHtml || '';
     var actions = opts.actions || [];
     var stamp = opts.stamp || '';
+    var itemsHtml = items.length ? ('<div class="ev-cards">' + items.map(function (it) {
+      var bs = (it.badges || []).map(function (b) {
+        return '<span class="ev-cp" style="background:' + esc(b.bg || '#FFFFFF') + ';color:' + esc(b.fg || '#3A3A3F') + ';border:1px ' + esc(b.bs || 'solid') + ' ' + esc(b.bd || '#D0D0D4') + '">' + esc(b.t || '') + '</span>';
+      }).join('');
+      return '<div class="ev-card" style="border-left-color:' + esc(it.accent || '#030303') + '">' +
+        '<div class="ev-ch">' + esc(it.head || '') + '</div>' +
+        (bs ? '<div class="ev-cb">' + bs + '</div>' : '') +
+        '<div class="ev-ct">' + esc(it.body || '') + '</div></div>';
+    }).join('') + '</div>') : '';
     var h = '<div class="ev-dhd"><span class="lbl">' + esc(label) + '</span><button type="button" class="ev-x" aria-label="Close panel">✕</button></div>' +
       '<div class="ev-dbd"><h3>' + esc(title) + '</h3>' +
       (sub ? '<div class="ev-dsub">' + esc(sub) + '</div>' : '') +
+      itemsHtml +
       paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       extraHtml +
       (actions.length ? '<div class="ev-acts" style="margin-top:18px;border-top:0;padding-top:0">' + actions.map(function (a, i) {

@@ -203,7 +203,7 @@
     return h + '</div>';
   }
   function nav() {
-    return '<nav class="t7-nav t8-nav" aria-label="Sections">' + SECS.map(function (s, i) { return '<a class="chip' + (i === 0 ? ' on' : '') + '" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') + '<a class="chip" href="#sec-read">How to read</a></nav>';
+    return '<nav class="t7-nav t8-nav" aria-label="Sections">' + SECS.map(function (s, i) { return '<a class="chip' + (i === 0 ? ' on' : '') + '" href="#' + s[0] + '">' + esc(s[1]) + '</a>'; }).join('') + '</nav>';
   }
 
   /* ---------- area board ---------- */
@@ -470,8 +470,8 @@
     root.innerHTML =
       '<div class="pg-hd t7-hd t8-hd"><div><div class="lbl">Tab 8 · Delivery environment · ' + esc(COUNTRY) + ' ' + upd() + '</div>' +
       '<h1 class="t7-h1">' + esc(headline()) + '</h1>' + (proofLine() ? '<p class="t7-sub1">' + proofLine() + '</p>' : '') + '</div>' +
-      '<div class="pg-acts"><a class="sbtn" href="#sec-read">How to read</a><button type="button" class="sbtn" id="btn-copy">Copy view link</button><button type="button" class="sbtn" id="btn-csv">Download CSV</button><button type="button" class="sbtn pri" id="btn-suggest">+ Suggest evidence</button></div></div>' +
-      '<div id="t8-banner"></div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans() + readCard();
+      '<div class="pg-acts-col"><div class="pg-acts"><button type="button" class="sbtn" id="btn-copy">Copy view link</button><button type="button" class="sbtn" id="btn-csv">Download CSV</button><button type="button" class="sbtn pri" id="btn-suggest">+ Suggest evidence</button></div><button type="button" class="pg-help" id="btn-help">How to read this page</button></div></div>' +
+      '<div id="t8-banner"></div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans();
     spy();
   }
   function spy() {
@@ -493,6 +493,49 @@
       if (t.closest('#btn-csv')) { csvCost(); return; }
       if (t.closest('#btn-csv-firms')) { csvFirms(); return; }
       if ((b = t.closest('#btn-copy'))) { T.copyText(location.href, b, '✓ Link copied'); return; }
+      if (t.closest('#btn-help') && T.openHelpDrawer) {
+        T.openHelpDrawer({
+          label: 'Help',
+          title: 'How to read this page',
+          sub: '60-second guide · Tab 8 Delivery environment',
+          items: [
+            {
+              head: 'Ratings compare against Europe',
+              accent: '#1863DC',
+              badges: [
+                { t: 'Easier', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' },
+                { t: 'Similar', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' },
+                { t: 'Harder', bg: '#FEF3F2', fg: '#B42318', bd: '#FECDCA', bs: 'solid' },
+                { t: 'Not yet assessed', bg: '#F4F4F5', fg: '#52525B', bd: '#D4D4D8', bs: 'dashed' }
+              ],
+              body: 'Every delivery area in 8.1 is rated relative to the European average. Ratings are written from verified evidence on this tab and reviewed before publishing.'
+            },
+            {
+              head: 'Calculated vs. Researched figures',
+              accent: '#12B76A',
+              badges: [
+                { t: 'Calculated', bg: '#F4F3FF', fg: '#5925DC', bd: '#D6BBFB', bs: 'solid' },
+                { t: 'Sourced', bg: '#ECFDF3', fg: '#067647', bd: '#A6F4C5', bs: 'solid' }
+              ],
+              body: 'Calculated figures come straight from register records (Tab 3 projects, firms, and rules). Researched benchmarks carry their own source and date — click any number to inspect the records behind it.'
+            },
+            {
+              head: 'Zero guesses where research is open',
+              accent: '#9244E6',
+              badges: [{ t: 'Being researched', bg: '#EFF8FF', fg: '#175CD3', bd: '#B2DDFF', bs: 'solid' }],
+              body: 'Being researched means the register has a queued row waiting for a verified source. Nothing displays until found and checked, so gaps are never filled with a guess.'
+            },
+            {
+              head: 'MW follows Tab 3 rules',
+              accent: '#F79009',
+              body: 'Contractor and market MW totals count Confirmed and Reported MW only; early-signal and estimated MW are excluded from headline totals.'
+            }
+          ],
+          actions: [{ label: 'Open Tab 16 Sources & gaps →', href: 'sources.html' }],
+          stamp: CTX && CTX.asof ? ('Register as of ' + CTX.asof) : ''
+        });
+        return;
+      }
       if (t.closest('#btn-suggest') && T.openFeedbackModal) { T.openFeedbackModal({ title: 'Suggest delivery evidence', sub: 'Share a source on build costs, equipment lead times, skilled labour, contractors, codes or permit rules for verification.', placeholder: 'What it shows, figure and unit, date, and where it is published...' }); return; }
       if ((b = t.closest('a[href^="#sec-"]'))) { e.preventDefault(); var id = b.getAttribute('href').slice(1), el = document.getElementById(id); if (id === 'sec-read' && el) el.open = true; goSec(id); }
     });

@@ -9,7 +9,7 @@
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
 <link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261217f6">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218a">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -237,7 +237,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div class="kpi">
 <span class="lbl">Active accounts<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Companies in Spain where Ethos has a live opportunity or contact we are working.</span></details></span>
 <span class="num" style="font-size:28px;font-weight:700">{{ accounts.n }} <span class="mono" style="font-size:12px;font-weight:400">{{ accounts.dTxt }}</span></span>
-<span style="font-size:12px;color:#3A3A3F">New: <a href="pipeline.html">{{ accounts.newest }}</a></span>
+<span style="font-size:12px;color:#3A3A3F">New: <a href="clients.html" onClick="{{ accounts.openNewest }}">{{ accounts.newest }}</a></span>
 <sc-if value="{{ accounts.ill }}" hint-placeholder-val="{{ true }}"><span class="chip" style="border-style:dashed;align-self:flex-start">Illustrative count</span></sc-if>
 <span style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="upd"><span class="ud"></span>{{ accounts.upd }}</span><button onClick="{{ o_accounts }}" style="border:0;background:none;padding:0;font-size:12px;color:#1863DC">Source →</button></span>
 </div>
@@ -288,9 +288,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <sc-for list="{{ changes }}" as="c" hint-placeholder-count="5">
 <li style="display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #F0F0F0">
 <span class="mono" style="font-size:11px;color:#626266;padding-top:2px">{{ c.d }}</span>
-<span><span style="display:block;font-size:14px;font-weight:600">{{ c.t }}</span>
+<span><button type="button" class="clk" onClick="{{ c.openRec }}" style="border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:#030303;text-align:left;cursor:pointer;display:block">{{ c.t }}</button>
 <span style="display:block;font-size:13px;margin-top:2px"><s style="color:#8A8A90">{{ c.from }}</s> → <strong>{{ c.to }}</strong></span>
-<span style="display:block;font-size:12px;color:#626266;margin-top:2px"><sc-if value="{{ c.isS }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ c.os }}">{{ c.src }}</button></sc-if><sc-if value="{{ c.notS }}" hint-placeholder-val="{{ false }}"><a href="{{ c.url }}">{{ c.src }}</a></sc-if> · <a href="{{ c.th }}">{{ c.tab }}</a></span></span>
+<span style="display:block;font-size:12px;color:#626266;margin-top:2px"><sc-if value="{{ c.isS }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ c.os }}">{{ c.src }}</button></sc-if><sc-if value="{{ c.hasExtUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.src }}</a></sc-if><sc-if value="{{ c.isPlainSrc }}" hint-placeholder-val="{{ false }}"><span>{{ c.src }}</span></sc-if> · <a href="{{ c.th }}">{{ c.tab }}</a></span></span>
 </li>
 </sc-for>
 </ol>
@@ -308,7 +308,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <span class="num" style="font-size:22px;font-weight:700">{{ o.n }}</span>
 <span><a href="pipeline.html" onClick="{{ o.open }}" class="clk" style="display:block;font-size:15px;font-weight:600;color:#030303">{{ o.t }} →</a>
 <span style="display:block;font-size:13px;color:#3A3A3F;margin-top:3px">{{ o.why }}</span>
-<span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><span class="chip">{{ o.mw }}</span><span class="chip">Next: {{ o.next }}</span><span class="chip">{{ o.owner }} · {{ o.due }}</span><sc-if value="{{ o.hasPipe }}" hint-placeholder-val="{{ false }}"><a class="xref-chip" href="{{ o.pipeHref }}">Pipeline →</a></sc-if></span></span>
+<span style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><span class="chip">{{ o.mw }}</span><sc-if value="{{ o.hasNext }}" hint-placeholder-val="{{ true }}"><span class="chip">Next: {{ o.next }}</span></sc-if><sc-if value="{{ o.hasOwnerDue }}" hint-placeholder-val="{{ false }}"><span class="chip">{{ o.ownerDue }}</span></sc-if><sc-if value="{{ o.hasPipe }}" hint-placeholder-val="{{ false }}"><a class="xref-chip" href="{{ o.pipeHref }}">Pipeline →</a></sc-if></span></span>
 </li>
 </sc-for>
 </ol>
@@ -335,8 +335,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section class="card" aria-label="Ethos footprint">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><span class="chip" style="border-style:dashed">{{ fp.chip }}</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">
-<div><div class="num" style="font-size:26px;font-weight:700">{{ fp.a }}</div><div style="font-size:12px;color:#626266">projects delivered or live</div></div>
-<div><div class="num" style="font-size:26px;font-weight:700">{{ fp.b }}</div><div style="font-size:12px;color:#626266">clients served</div></div>
+<div><div class="num" style="font-size:26px;font-weight:700">{{ fp.a }}</div><div style="font-size:12px;color:#626266">{{ fp.aLbl }}</div></div>
+<div><div class="num" style="font-size:26px;font-weight:700">{{ fp.b }}</div><div style="font-size:12px;color:#626266">{{ fp.bLbl }}</div></div>
 <div><div style="font-size:15px;font-weight:600;margin-top:6px">{{ fp.c }}</div><div style="font-size:12px;color:#626266">local office or partner</div></div>
 </div>
 <div style="font-size:12px;color:#626266;margin-top:12px">Ethos: 19 EMEA countries delivered (<button class="srcl" onClick="{{ sr.S28 }}">company profile</button>). Spain figures await internal data.</div>
@@ -356,7 +356,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <section class="card" aria-label="Next dates">
 <div class="lbl">1.10 Next 3 dates<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
 <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
-<sc-for list="{{ dates }}" as="d" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px"><span class="mono" style="font-size:12px;font-weight:700">{{ d.d }}</span><span style="font-size:13px">{{ d.t }} <sc-if value="{{ d.ill }}" hint-placeholder-val="{{ false }}"><span class="chip" style="border-style:dashed">Illustrative</span></sc-if></span></li></sc-for>
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:baseline"><span class="mono" style="font-size:12px;font-weight:700;color:{{ d.dateCol }}">{{ d.d }}</span><span style="font-size:13px"><sc-if value="{{ d.hasAct }}" hint-placeholder-val="{{ false }}"><a href="{{ d.href }}" onClick="{{ d.open }}" style="color:#030303;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">{{ d.t }}</a></sc-if><sc-if value="{{ d.noAct }}" hint-placeholder-val="{{ true }}"><span>{{ d.t }}</span></sc-if> <sc-if value="{{ d.isToday }}" hint-placeholder-val="{{ false }}"><span class="chip" style="border-color:#F79009;background:#FFFAEB;color:#B54708;font-weight:600">Today</span></sc-if> <sc-if value="{{ d.ill }}" hint-placeholder-val="{{ false }}"><span class="chip" style="border-style:dashed">Illustrative</span></sc-if></span></li></sc-for>
 </ol>
 </section>
 </div>
@@ -377,13 +377,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dl style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;margin:14px 0 0;font-size:13px">
 <dt style="color:#626266">Basis</dt><dd style="margin:0">{{ ev.basis }}</dd>
 <dt style="color:#626266">As of</dt><dd style="margin:0">{{ ev.asof }}</dd>
-<dt style="color:#626266">Source</dt><dd style="margin:0"><sc-if value="{{ ev.isS }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ ev.os }}">{{ ev.source }}</button></sc-if><sc-if value="{{ ev.notS }}" hint-placeholder-val="{{ false }}"><a href="{{ ev.url }}">{{ ev.source }}</a></sc-if> <span class="chip">{{ ev.tier }}</span></dd>
+<dt style="color:#626266">Source</dt><dd style="margin:0"><sc-if value="{{ ev.isS }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ ev.os }}">{{ ev.source }}</button></sc-if><sc-if value="{{ ev.hasSafeUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ ev.url }}" target="{{ ev.urlTarget }}" rel="noopener">{{ ev.source }}</a></sc-if><sc-if value="{{ ev.isPlainSrc }}" hint-placeholder-val="{{ false }}"><span>{{ ev.source }}</span></sc-if> <sc-if value="{{ ev.hasTier }}" hint-placeholder-val="{{ true }}"><span class="chip">{{ ev.tier }}</span></sc-if></dd>
 <dt style="color:#626266">Confidence</dt><dd style="margin:0">{{ ev.conf }}</dd>
 <dt style="color:#626266">Method</dt><dd style="margin:0">{{ ev.method }}</dd>
 <dt style="color:#626266">History</dt><dd style="margin:0" class="mono">{{ ev.hist }}</dd>
 </dl>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266">{{ ev.note }}</div>
-<a href="{{ ev.rows }}" onClick="{{ ev.openRows }}" style="display:inline-block;margin-top:12px;font-size:13px;font-weight:600">Open all rows behind this figure →</a>
+<sc-if value="{{ ev.hasRows }}" hint-placeholder-val="{{ true }}"><a href="{{ ev.rows }}" target="{{ ev.rowsTarget }}" rel="noopener" onClick="{{ ev.openRows }}" style="display:inline-block;margin-top:12px;font-size:13px;font-weight:600">{{ ev.rowsLbl }}</a></sc-if>
 </aside>
 </sc-if>
 <sc-if value="{{ gapsOpen }}" hint-placeholder-val="{{ false }}">
@@ -592,7 +592,7 @@ class Component extends DCLogic {
       early: { rows: 'pipeline.html', title: 'Early stage', value: fmt(eaT) + ' MW', basis: it ? 'IT load only' : bases(ea), asof: regDate, source: 'Project register, Tab 3 (' + ea.length + ' rows)',
                url: 'pipeline.html', tier: 'Per row', conf: 'Low: announcements and filings, nothing approved',
                method: 'In planning (' + fmt(sum(pl, f)) + ') + Announced (' + fmt(sum(an, f)) + '). Kept apart from committed, as DC Byte does with early-stage supply', hist: histTxt('Planning or announced'),
-               note: ea.map(p => p.Project + ': ' + (num(p[f]) == null ? 'no MW' : fmt(num(p[f])) + ' MW ' + (it ? 'IT' : bshort(p['Headline basis']))) + ', ' + String(p.Stage).toLowerCase()).join('; ') + '.' }
+               note: (function(){ const s = ea.slice().sort((a,b)=>(num(b[f])||0)-(num(a[f])||0)); const top5 = s.slice(0,5).map(p => p.Project + ' (' + (num(p[f]) == null ? 'no MW' : fmt(num(p[f])) + ' MW ' + (it ? 'IT' : bshort(p['Headline basis']))) + ', ' + String(p.Stage).toLowerCase() + ')'); return top5.join('; ') + (s.length > 5 ? '; plus ' + (s.length - 5) + ' smaller sites — open rows below for full list.' : '.'); })() }
     };
     const stMw = Math.round(sum(stl, 'Headline MW'));
     const nb = { stalledMw: fmt(stMw), stalledNames: stl.length ? stl.slice(0, 2).map(p => p.Project).join(', ') + (stl.length > 2 ? ' +' + (stl.length - 2) + ' more' : '') : 'none',
@@ -613,7 +613,7 @@ class Component extends DCLogic {
   recs(t) { return (this.reg().rec || {})[t] || []; }
   recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID', marketseries: 'Series ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
   setting(key, dflt) { const r = this.recs('settings').find(x => x.Key === key); return r ? r.Value : dflt; }
-  tabOfId(id) { id = String(id); return /^ES-\d/.test(id) ? 'projects' : /^FIG-/.test(id) ? 'figures' : /^R\d/.test(id) ? 'policyrules' : /^INV-/.test(id) ? 'investments' : /^A\d/.test(id) ? 'assumptions' : ''; }
+  tabOfId(id) { id = String(id || ''); return /^[A-Z]{2}-\d/.test(id) ? 'projects' : /^FIG-/.test(id) ? 'figures' : /^SER-/.test(id) ? 'marketseries' : /^R\d/.test(id) ? 'policyrules' : /^INV-/.test(id) ? 'investments' : /^A\d/.test(id) ? 'assumptions' : /^TND-/.test(id) ? 'tenders' : /^ACC-/.test(id) ? 'accounts' : /^N-[A-Z]{2}-/.test(id) ? 'gridnodes' : ''; }
   // Fill a register text template: {ID.Field|fmt}, {calc:key|fmt}, {link:ID|label}, **bold**. Returns segments for the page.
   tpl(t, calcs) {
     const fmtv = (v, f) => { const n = this.num(v);
@@ -642,7 +642,9 @@ class Component extends DCLogic {
   srcClick(id, fb) { const k = id && this.SRC()[id] ? id : fb; return e => this.pop(e, '.scard', 'srcY', 'srcX', { src: k }); }
   // Proof panel: opened from links already on the page
   inspData() { const R = this.reg(); return { live: R.live, meta: R.meta || { asof: R.asof }, rec: Object.assign({}, R.rec, { projects: R.rec.projects }), src: R.src || {}, ev: R.ev || {}, changes: R.changes || [] }; }
-  openRec(e, id) { if (e && e.preventDefault) e.preventDefault(); const tab = { projects: 'Projects', figures: 'Figures', policyrules: 'PolicyRules', investments: 'Investments' }[this.tabOfId(id)] || 'Projects'; this.setState({ target: { kind: 'record', tab, id } }); }
+  openRec(e, id, forceTab) { if (e && e.preventDefault) e.preventDefault(); const tab = forceTab || { projects: 'Projects', figures: 'Figures', marketseries: 'MarketSeries', policyrules: 'PolicyRules', investments: 'Investments', tenders: 'Tenders', accounts: 'Accounts', gridnodes: 'GridNodes', assumptions: 'Assumptions' }[this.tabOfId(id)] || 'Projects'; this.setState({ target: { kind: 'record', tab, id } }); }
+  safeHref(u) { const s = String(u || '').trim(); return (/^https?:\/\//.test(s) || /^[a-z0-9._-]+\.html(?:[?#].*)?$/i.test(s)) ? s : ''; }
+  clipWord(str, max) { const s = String(str || '').replace(/\s+/g, ' ').trim(); if (s.length <= max) return s; const cut = s.slice(0, max); const sp = cut.lastIndexOf(' '); return (sp > max * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:\-–—·]+$/, '') + '…'; }
   openCalc(e, t) { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: Object.assign({ kind: 'calc' }, t) }); }
   T1(it, LC) {
     const R = this.reg(), today = String(R.asof || '').slice(0, 10), num = x => this.num(x);
@@ -671,7 +673,7 @@ class Component extends DCLogic {
     o.sc = { v: cur == null ? '—' : fmt(cur, 1), delta: dv == null ? '' : (dv > 0 ? '▲ ' : dv < 0 ? '▼ ' : '') + fmt(Math.abs(dv), 1) + ' since ' + MONS[+ref.Date.slice(5, 7) - 1],
              pts: ov.map((s, i) => Math.round(i * 300 / Math.max(1, ov.length - 1)) + ',' + Math.round(22 - (hi > lo ? (num(s.Score) - lo) / (hi - lo) * 18 : 9))).join(' '),
              aria: 'Score history: ' + ov.map(s => fmt(num(s.Score), 1)).join(', '), upd: 'Updated ' + this.dayTxt(lastD), ill: SC.some(s => /illustrative/i.test(s['Data status'] || '')) };
-    o.parts = parts.map(p => ({ name: p.Part, v: fmt(num(p.Score), 1), pct: (num(p.Score) / 5 * 100) + '%', reason: p.Reason || '' }));
+    o.parts = parts.map(p => ({ name: p.Part, v: fmt(num(p.Score), 1), pct: (num(p.Score) / 5 * 100) + '%', reason: p.Reason || '', date: p.Date || lastD, status: p['Data status'] || '' }));
     o.side = (o.sc.v) + ' · ' + (C.Status || '') + ' · ' + this.dayTxt(today, false);
     // headline lines (PageText templates, numbers live)
     const PT = id => (R.pagetext || []).find(x => x['Text ID'] === id) || {};
@@ -693,14 +695,19 @@ class Component extends DCLogic {
     const amt = r => num(r['Amount (€ m)']) || 0, capT = invH.reduce((a, r) => a + amt(r), 0), buildT = invB.reduce((a, r) => a + amt(r), 0);
     const aws = invH.slice().sort((a, b) => amt(b) - amt(a))[0] || this.recById('investments', 'INV-ES-001') || {}; const endY = /(\d{4})\s*$/.exec(aws['Investment period'] || '');
     o.capex = { v: '€' + fmt(capT / 1000, 1) + 'bn', aws: '€' + fmt(amt(aws) / 1000, 1) + 'bn' + (endY ? ' to ' + endY[1] : ''), build: '€' + fmt(buildT / 1000, 1) + 'bn', upd: 'Updated ' + this.dayTxt(maxDate(inv.map(r => r['Last checked']))), invH, invB, capT, buildT };
-    const TD = this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && (!t.Closes || t.Closes >= today)), lastUpd = this.addDays(today, -cad);
+    const allTenders = this.recs('tenders');
+    const TD = allTenders.filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && (!t.Closes || t.Closes >= today)), lastUpd = this.addDays(today, -cad);
+    const tdUpd = maxDate([].concat(allTenders.map(t => t['Last checked']), allTenders.map(t => t['Added on']))) || today;
     o.tenders = { n: String(TD.length), d: TD.filter(t => (t['Added on'] || '') > lastUpd).length, soon: TD.filter(t => t.Closes && t.Closes >= today && t.Closes <= this.addDays(today, 30)).length,
-                  ill: TD.some(t => /illustrative/i.test(t['Data status'] || '')), upd: 'Updated ' + this.dayTxt(TD.length ? maxDate(TD.map(t => t['Added on'])) : today) };
-    o.tenders.dTxt = o.tenders.d ? '▲ ' + o.tenders.d : ''; o.tenders.soonTxt = TD.length ? o.tenders.soon + ' close within 30 days' : 'Live tender feed pending';
+                  ill: TD.some(t => /illustrative/i.test(t['Data status'] || '')), upd: 'Updated ' + this.dayTxt(tdUpd) };
+    o.tenders.dTxt = o.tenders.d ? '▲ ' + o.tenders.d : '';
+    o.tenders.soonTxt = TD.length ? (o.tenders.soon === 1 ? '1 closes within 30 days' : o.tenders.soon + ' close within 30 days') : 'No open tenders in scope';
     const AC = this.recs('accounts').filter(a => /^active/i.test(a.Status || '')), newest = AC.slice().sort((a, b) => (a['Added on'] || '') < (b['Added on'] || '') ? 1 : -1)[0] || {};
     const np = newest['Linked project IDs'] ? this.recById('projects', String(newest['Linked project IDs']).split(/[,; ]+/)[0]) : null;
+    const acUpd = maxDate([].concat(AC.map(a => a['Last checked']), AC.map(a => a['Last reviewed']), AC.map(a => a['Added on']))) || today;
     o.accounts = { n: String(AC.length), d: AC.filter(a => (a['Added on'] || '') > lastUpd).length, newest: (newest.Company || '—') + (np && np['Town / municipality'] ? ' (' + np['Town / municipality'] + ')' : ''),
-                   ill: AC.some(a => /illustrative/i.test(a['Data status'] || '')), upd: 'Updated ' + this.dayTxt(maxDate(AC.map(a => a['Added on']))) };
+                   openNewest: newest['Account ID'] ? (e => this.openRec(e, newest['Account ID'], 'Accounts')) : (() => {}),
+                   ill: AC.some(a => /illustrative/i.test(a['Data status'] || '')), upd: 'Updated ' + this.dayTxt(acUpd) };
     o.accounts.dTxt = o.accounts.d ? '▲ ' + o.accounts.d : '';
     // map: pipeline MW by region (under construction, committed, early stage)
     const SHORT = { 'Comunidad Valenciana': 'C. Valenciana' };
@@ -754,21 +761,36 @@ class Component extends DCLogic {
     const srcByUrl = {}; Object.values(R.src || {}).forEach(s => { if (s.URL) srcByUrl[s.URL] = s; });
     const catOf = tab => tab === 'MarketSeries' ? 'Figures' : tab;
     o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures' || c.Tab === 'MarketSeries').length, inv: ch.filter(c => c.Tab === 'Investments').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };
+    const cleanSrcLbl = (sObj, rawU) => {
+      const dom = /^https?:\/\//.test(rawU || '') ? String(rawU).replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : '';
+      if (sObj) {
+        let ttl = String(sObj.Title || '').replace(/\s*\((?:page )?cited by [^)]+\)\s*$/i, '').trim();
+        if (!ttl || ttl.length < 4) ttl = sObj.Publisher || dom || sObj['Source ID'] || 'Register source';
+        if (dom && ttl.toLowerCase() === String(sObj.Publisher || '').toLowerCase()) ttl = ttl + ' (' + dom + ')';
+        const parts = [this.clipWord(ttl, 52)];
+        if (sObj.Tier) parts.push(sObj.Tier);
+        return parts.join(' · ');
+      }
+      return dom || 'Register update';
+    };
     o.allChanges = ch.map(c => { const T = TABS[c.Tab], r = this.recById(T[2], c['Item ID']) || {}, s = srcByUrl[c['Source URL']];
       const isNew = c.Field === 'New record';
       const isMs = c.Tab === 'MarketSeries';
       const rName = isMs ? (r.Series ? (r.Series + (r.Key ? ' — ' + r.Key : '')) : c['Item ID']) : (r[T[3]] || c['Item ID']);
       const msT4 = isMs && /^T4/i.test(String(r['Page section'] || ''));
+      const rawUrl = this.safeHref(c['Source URL']);
       return { cat: catOf(c.Tab), d: this.dayTxt(c.Date, false), t: (isNew ? 'New: ' : '') + rName + (isNew ? '' : ' · ' + c.Field),
-               from: isNew ? 'not tracked' : (normVal(c['Old value']) || 'not recorded'), to: isNew ? (c.Tab === 'Investments' ? '€' + fmt(amt(r)) + ' m' : 'added') : (normVal(c['New value']) || 'cleared'),
-               src: s ? (s.Title || '').slice(0, 60) + ' · ' + (s.Tier || '') : (c['Source URL'] ? String(c['Source URL']).replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'source not recorded'),
-               url: c['Source URL'] || '#', tab: msT4 ? 'Tab 4' : (isMs ? 'Tab 2' : T[0]), th: msT4 ? 'energy.html' : T[1] }; });
+               openRec: e => this.openRec(e, c['Item ID'], c.Tab),
+               from: isNew ? 'not tracked' : this.clipWord(normVal(c['Old value']) || 'not recorded', 75),
+               to: isNew ? (c.Tab === 'Investments' ? '€' + fmt(amt(r)) + ' m' : 'added') : this.clipWord(normVal(c['New value']) || 'cleared', 90),
+               src: cleanSrcLbl(s, rawUrl),
+               url: rawUrl, tab: msT4 ? 'Tab 4' : (isMs ? 'Tab 2' : T[0]), th: msT4 ? 'energy.html' : T[1] }; });
     o.changes = o.allChanges.slice(0, 5);
     o.chUpd = 'Updated ' + this.dayTxt(R.asof || maxDate(ch.map(c => c.Date)) || today);
     // opportunities and risks (register rows, text through templates)
     const rk = v => { const n = num(v); return n == null ? 999 : n; };
     const OP = this.recs('opportunities').filter(x => /^open/i.test(x.Status || '')).sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
-    o.opps = OP.map((x, i) => ({ n: String(num(x['Rank on overview']) != null ? num(x['Rank on overview']) : (i + 1)), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: x['Next step'] || '', owner: x.Owner || '', due: x.Due || '', id: x['Project ID'], hasPipe: !!x['Project ID'], pipeHref: x['Project ID'] ? ('pipeline.html?card=' + encodeURIComponent(x['Project ID'])) : 'pipeline.html', open: e => this.openRec(e, x['Project ID']) }));
+    o.opps = OP.map((x, i) => { const ow = String(x.Owner || '').trim(), du = String(x.Due || '').trim(), nx = String(x['Next step'] || '').trim(); return { n: String(num(x['Rank on overview']) != null ? num(x['Rank on overview']) : (i + 1)), t: this.plain(x['Title on page']), why: this.plain(x['Why now']), mw: this.plain(x['Tag on page']), next: nx, hasNext: !!nx, owner: ow, due: du, hasOwnerDue: !!(ow || du), ownerDue: [ow, du].filter(Boolean).join(' · '), id: x['Project ID'], hasPipe: !!x['Project ID'], pipeHref: x['Project ID'] ? ('pipeline.html?card=' + encodeURIComponent(x['Project ID'])) : 'pipeline.html', open: e => this.openRec(e, x['Project ID']) }; });
     o.oppIll = OP.some(x => /illustrative/i.test(x['Data status'] || '')); o.oppUpd = 'Updated ' + this.dayTxt(maxDate(OP.map(x => x['Last reviewed'])));
     const RK = this.recs('risks').sort((a, b) => rk(a['Rank on overview']) - rk(b['Rank on overview'])).slice(0, 3);
     const LV = ['', 'Low', 'Medium', 'High'], ORD = ['', 'first', 'second', 'third'];
@@ -780,7 +802,8 @@ class Component extends DCLogic {
     o.riskUpd = 'Updated ' + this.dayTxt(maxDate(RK.map(k => k['Last reviewed'])));
     // Ethos footprint
     const fpAsOf = C['Ethos footprint as of'] || '';
-    o.fp = { a: C['Ethos projects delivered'] || '—', b: C['Ethos clients served'] || '—', c: C['Ethos local office or partner'] || '—', st: stale(fpAsOf) ? 'ud st' : 'ud',
+    const fpA = C['Ethos projects delivered'] || '—', fpB = C['Ethos clients served'] || '—';
+    o.fp = { a: fpA, aLbl: num(fpA) === 1 ? 'project delivered or live' : 'projects delivered or live', b: fpB, bLbl: num(fpB) === 1 ? 'client served' : 'clients served', c: C['Ethos local office or partner'] || '—', st: stale(fpAsOf) ? 'ud st' : 'ud',
              upd: (stale(fpAsOf) ? 'Stale · ' : '') + 'Updated ' + this.dayTxt(fpAsOf), chip: /to confirm/i.test(C['Ethos footprint status'] || '') ? 'To confirm' : (C['Ethos footprint status'] || '') };
     // data health (live counts, targets from Settings)
     const FG = this.recs('figures'), t1 = FG.filter(f => srcTier(String(f['Source ID'] || '').split(/[ ,(]/)[0]) === 'T1').length;
@@ -840,12 +863,20 @@ class Component extends DCLogic {
       sheetUrl
     };
     // next 3 dates
-    const ND = [{ d: this.addDays(today, cad), t: 'Next scheduled update of this page', ill: false }];
-    this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || '') }));
-    this.recs('policyrules').filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r['Deadline / date'] || '') && r['Deadline / date'] >= today).forEach(r => ND.push({ d: r['Deadline / date'], t: r.Rule + ' (' + r['Rule ID'] + ')', ill: false }));
-    P.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p['Construction start date'] || '') && p['Construction start date'] >= today).forEach(p => ND.push({ d: p['Construction start date'], t: p.Project + ': construction start', ill: false }));
-    inv.forEach(v => [['Planned start', 'planned start'], ['Decision date', 'decision date'], ['Planned completion', 'planned completion']].forEach(k => { const d = v[k[0]]; if (/^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= today) ND.push({ d, t: v.Title + ': ' + k[1], ill: false }); }));
-    o.dates = ND.sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 3).map(x => ({ d: this.dayTxt(x.d), t: x.t, ill: x.ill }));
+    const ND = [{ d: this.addDays(today, cad), t: 'Next scheduled update of this page', ill: false, href: '', tab: '', id: '' }];
+    this.recs('tenders').filter(t => /^open/i.test(t.Status || '') && !/^no$/i.test(String(t['Matches Ethos scope'] || '').trim()) && t.Closes >= today).forEach(t => ND.push({ d: t.Closes, t: 'Tender closes: ' + t.Title, ill: /illustrative/i.test(t['Data status'] || ''), href: 'opportunities.html', tab: 'Tenders', id: t['Tender ID'] || '' }));
+    this.recs('policyrules').filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r['Deadline / date'] || '') && r['Deadline / date'] >= today).forEach(r => ND.push({ d: r['Deadline / date'], t: r.Rule + ' (' + r['Rule ID'] + ')', ill: false, href: 'policy.html', tab: 'PolicyRules', id: r['Rule ID'] || '' }));
+    P.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p['Construction start date'] || '') && p['Construction start date'] >= today).forEach(p => ND.push({ d: p['Construction start date'], t: p.Project + ': construction start', ill: false, href: 'pipeline.html', tab: 'Projects', id: p.ID || '' }));
+    inv.forEach(v => [['Planned start', 'planned start'], ['Decision date', 'decision date'], ['Planned completion', 'planned completion']].forEach(k => { const d = v[k[0]]; if (/^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= today) ND.push({ d, t: v.Title + ': ' + k[1], ill: false, href: 'investment.html', tab: 'Investments', id: v['Investment ID'] || '' }); }));
+    o.dates = ND.sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 3).map(x => {
+      const hasAct = !!(x.id && x.tab);
+      const isToday = x.d === today;
+      return {
+        d: this.dayTxt(x.d), t: x.t, ill: x.ill, isToday, dateCol: isToday ? '#B54708' : '#030303',
+        hasAct, noAct: !hasAct, href: x.href || '#',
+        open: hasAct ? (e => this.openRec(e, x.id, x.tab)) : (() => {}),
+      };
+    });
     o.projRows = P.length + ' project rows';
     // typed facts turned into register reads (PageText templates, fallback = today's text)
     const pt = (id, fb, c) => { const x = (R.pagetext || []).find(y => y['Text ID'] === id) || {}, t = x.Template || x['Current text']; return t ? this.plain(t, c || {}) : fb; };
@@ -870,9 +901,13 @@ class Component extends DCLogic {
     const f46 = F('FIG-ES-046');
     const satPct = f46.Value != null && f46.Value !== '' ? String(f46.Value) + '%' : 'most';
     const bCalcs = { qualMw: qualMwS + ' MW', ucMw: ucMwS + ' MW', comMw: comMwS + ' MW', top1: r0 ? r0.full : 'Aragón', top1Mw: r0 ? r0.mw : '', top2: r1 ? r1.full : 'Madrid', top2Mw: r1 ? r1.mw : '', openPrioN: String(openPrioN), openAllN: String(openAllN), gridGranted: o.grid.v, gridTrans: o.grid.t, satPct };
+    let oppBrief = pt('T1-BRIEF-OPP', openPrioN + ' high-fit (4–5/5) confirmed or reported projects still have no public M&E designer' + (openAllN !== openPrioN ? (' (' + openAllN + ' open across all fit tiers)') : '') + '.', bCalcs);
+    if (openPrioN === openAllN) {
+      oppBrief = oppBrief.replace(/\s*\(\s*\d+\s+open(?:\s+in\s+total|\s+across\s+all\s+fit\s+tiers)?\s*\)/i, '');
+    }
     o.brief = {
       cap: pt('T1-BRIEF-CAP', qualMwS + ' MW qualified (' + ucMwS + ' MW under construction, ' + comMwS + ' MW committed); ' + (r0 ? r0.full + ' (' + r0.mw + ')' : 'Aragón') + (r1 ? ' and ' + r1.full + ' (' + r1.mw + ')' : '') + ' lead.', bCalcs),
-      opp: pt('T1-BRIEF-OPP', openPrioN + ' high-fit (4–5/5) confirmed or reported projects still have no public M&E designer (' + openAllN + ' open across all fit tiers).', bCalcs),
+      opp: oppBrief,
       grid: pt('T1-BRIEF-GRID', o.grid.v + ' of grid access granted (' + o.grid.t + ' on transmission), yet ' + (f36v === 0 ? '0 MW' : (f36v != null ? fmt(f36v) + ' MW' : 'none')) + ' is connected on transmission and ' + satPct + ' of nodes are saturated.', bCalcs)
     };
     o.f = { f1, f8, f10, f27, f36, pue, load, share, aws, TD, AC, SC, ov };
@@ -894,28 +929,53 @@ class Component extends DCLogic {
   evT1(T) {
     const f = T.f, num = x => this.num(x), R = this.reg();
     const fmt = (n, d) => n == null ? '—' : Number(n).toLocaleString('en-GB', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
-    const histOf = (id, field) => { const h = (R.changes || []).filter(c => c['Item ID'] === id && c.Field === field).sort((a, b) => a.Date < b.Date ? -1 : 1).map(c => this.dayTxt(c.Date, false) + ' ' + (c['Old value'] ? c['Old value'] + ' → ' : '') + c['New value']);
-      return h.length ? h.join(' · ') : 'No change recorded since the figure was added'; };
-    const sid = id => (R.src || {})[id] || {};
-    const sheet = tab => { const m = R.meta || {}; return m.sheet && (m.gid || {})[tab] != null ? m.sheet + m.gid[tab] : '#'; };
-    const twh = f.share == null ? null : num(f.f1.Value) * f.pue * (f.load / 100) * 8760 / 1e6;
-    return {
-      grid: { rows: 'energy.html', title: 'Grid access granted to data centres', value: T.grid.v, basis: 'Grid connection', asof: f.f8['As of'] || '', source: f.f8.Source || sid(f.f8['Source ID']).Title || '', url: f.f8['Source URL'] || '', tier: T.grid.tier,
-              conf: (f.f8.Confidence || 'Medium') + ': statement; transmission part from REE (FIG-ES-027)', method: (f.f8.Scope || '') + ' (FIG-ES-008); ' + T.grid.t + ' on transmission (FIG-ES-027)', hist: histOf('FIG-ES-008', 'Value'),
-              note: (function () { const raw = f.f36.Value; if (raw == null || raw === '') return '"0 in service" is being checked against its source (Review RV-0284) before it is shown as a register figure.'; const n = num(raw); if (n === 0) return 'None of the transmission access is in service yet (FIG-ES-036). MW in service is tracked in Tab 4.'; return fmt(n) + ' MW of the transmission access is in service (FIG-ES-036). MW in service is tracked in Tab 4.'; })() },
-      share: { rows: f.f10['Source URL'] || '#', title: 'Data centre share of national electricity', value: T.share.v, basis: 'Estimate', asof: (f.f10['As of'] || '') + ' demand, ' + (f.f1['As of'] || '') + ' capacity', source: (f.f10.Source || 'REE') + ': ' + fmt(num(f.f10.Value)) + ' GWh national demand', url: f.f10['Source URL'] || '', tier: (sid(f.f10['Source ID']).Tier || 'T1') + ' input',
-               conf: (this.recById('figures', 'FIG-ES-013') || {}).Confidence ? (this.recById('figures', 'FIG-ES-013').Confidence + ': estimate, no official figure published') : 'Low: estimate, no official figure published', method: fmt(num(f.f1.Value)) + ' MW IT × PUE ' + f.pue + ' × ' + f.load + '% average load × 8,760 h ≈ ' + fmt(twh, 1) + ' TWh ÷ ' + fmt(num(f.f10.Value) / 1000, 1) + ' TWh', hist: 'Recalculated whenever an input changes',
-               note: 'Replace with an official figure when REE or the ministry publishes one. PUE (A01) and average load (A04) are page-wide assumptions.' + (this.recById('figures', 'FIG-ES-013') ? ' Cross-check: FIG-ES-013 estimates ' + this.recById('figures', 'FIG-ES-013').Value + ' ' + (this.recById('figures', 'FIG-ES-013').Unit || '') + ', a higher share; under review.' : '') },
-      capex: { rows: 'investment.html', title: 'Announced capex', value: T.capex.v, basis: 'Announced, not spent', asof: T.capex.upd.replace('Updated ', ''), source: 'Investment register (Tab 5), ' + T.capex.invH.length + ' investments', url: f.aws['Company source'] || f.aws['Independent source'] || '', tier: 'T1 for AWS',
-               conf: 'Medium: each row approved in the Review tab with a quote from its source', method: 'Sum of investments counted in the headline total in Tab 5; ' + T.capex.build + ' of it pays for building named campuses', hist: 'Register total: ' + T.capex.v,
-               note: 'Includes ' + (f.aws.Investor || 'AWS') + '’s ' + T.capex.aws + ' programme. Acquisitions not yet loaded.' },
-      tenders: { rows: sheet('Tenders'), title: 'Open relevant tenders', value: T.tenders.n, basis: 'Count', asof: T.tenders.upd.replace('Updated ', ''), source: 'Tenders tab (register)', url: sheet('Tenders'), tier: '—', conf: T.tenders.ill ? 'Illustrative: placeholder rows in the Tenders tab' : 'From the Tenders tab',
-                 method: 'Open tenders in the Tenders tab that match Ethos scope', hist: T.tenders.dTxt ? T.tenders.dTxt + ' since the last update' : 'No new tenders since the last update', note: f.TD.map(t => t.Title + ' (closes ' + this.dayTxt(t.Closes) + ')').join('; ') },
-      accounts: { rows: sheet('Accounts'), title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Accounts tab (register)', url: sheet('Accounts'), tier: '—', conf: T.accounts.ill ? 'Illustrative: placeholder rows in the Accounts tab' : 'From the Accounts tab',
-                  method: 'Companies with a live opportunity or contact', hist: T.accounts.dTxt ? T.accounts.dTxt + ' since the last update' : 'No new accounts since the last update', note: 'Newest: ' + T.accounts.newest },
-      score: { rows: sheet('Scores'), title: 'Priority score', value: T.sc.v + ' / 5 · ' + ((this.recs('countries')[0] || {}).Status || ''), basis: 'Weighted score', asof: T.sc.upd.replace('Updated ', ''), source: 'Scores tab (register)', url: sheet('Scores'), tier: '—', conf: T.sc.ill ? 'Illustrative' : 'Scored from the register',
-               method: 'Average of five parts: ' + T.parts.map(p => p.name.toLowerCase() + ' ' + p.v).join(', '), hist: f.ov.map(s => fmt(num(s.Score), 1)).join(' → '), note: 'Each part will carry its own one-line reason and data link.' }
+    const histOf = (id, field) => {
+      const h = (R.changes || []).filter(c => c['Item ID'] === id && c.Field === field).sort((a, b) => a.Date < b.Date ? -1 : 1).map(c => {
+        const ov = String(c['Old value'] || '').trim(), nv = String(c['New value'] || '').trim();
+        const on = num(ov), nn = num(nv);
+        if (on && nn && Math.abs(on / nn - 1000) < 0.01) return this.dayTxt(c.Date, false) + ' ' + ov + ' MW → ' + nv + ' GW (unit rescaled)';
+        if (on && nn && Math.abs(nn / on - 1000) < 0.01) return this.dayTxt(c.Date, false) + ' ' + ov + ' GW → ' + nv + ' MW (unit rescaled)';
+        return this.dayTxt(c.Date, false) + ' ' + (ov ? ov + ' → ' : '') + nv;
+      });
+      return h.length ? h.join(' · ') : 'No change recorded since the figure was added';
     };
+    const sid = id => (R.src || {})[id] || {};
+    const awsSid0 = String(f.aws['Source IDs'] || '').split(/[,; ]+/)[0];
+    const capexUrl = this.safeHref(f.aws['Company source']) || this.safeHref(f.aws['Independent source']) || this.safeHref(sid(awsSid0).URL) || 'investment.html';
+    const twh = f.share == null ? null : num(f.f1.Value) * f.pue * (f.load / 100) * 8760 / 1e6;
+    const partPage = { Pipeline: ['pipeline.html', 'Tab 3 Project pipeline'], Investment: ['investment.html', 'Tab 5 Investment'], Grid: ['energy.html', 'Tab 4 Energy and grid'], Policy: ['policy.html', 'Tab 6 Policy and planning'], 'Ethos fit': ['commercial.html', 'Tab 15 Commercial plan'] };
+    const out = {
+      grid: { rows: 'energy.html', title: 'Grid access granted to data centres', value: T.grid.v, basis: 'Grid connection', asof: f.f8['As of'] || '', source: f.f8.Source || sid(f.f8['Source ID']).Title || '', url: this.safeHref(f.f8['Source URL']), tier: T.grid.tier,
+              conf: (f.f8.Confidence || 'Medium') + ': statement; transmission part from REE (FIG-ES-027)', method: (f.f8.Scope || '') + ' (FIG-ES-008); ' + T.grid.t + ' on transmission (FIG-ES-027)', hist: histOf('FIG-ES-008', 'Value'),
+              note: (function () { const raw = f.f36.Value; if (raw == null || raw === '') return '"0 in service" is being checked against its source before it is shown as a register figure.'; const n = num(raw); if (n === 0) return 'None of the transmission access is in service yet (FIG-ES-036). MW in service is tracked in Tab 4.'; return fmt(n) + ' MW of the transmission access is in service (FIG-ES-036). MW in service is tracked in Tab 4.'; })() },
+      share: { rows: this.safeHref(f.f10['Source URL']) || 'energy.html', title: 'Data centre share of national electricity', value: T.share.v, basis: 'Estimate', asof: (f.f10['As of'] || '') + ' demand, ' + (f.f1['As of'] || '') + ' capacity', source: (f.f10.Source || 'REE') + ': ' + fmt(num(f.f10.Value)) + ' GWh national demand', url: this.safeHref(f.f10['Source URL']), tier: (sid(f.f10['Source ID']).Tier || 'T1') + ' input',
+               conf: (this.recById('figures', 'FIG-ES-013') || {}).Confidence ? (this.recById('figures', 'FIG-ES-013').Confidence + ': estimate, no official figure published') : 'Low: estimate, no official figure published', method: fmt(num(f.f1.Value)) + ' MW IT × PUE ' + f.pue + ' × ' + f.load + '% average load × 8,760 h ≈ ' + fmt(twh, 1) + ' TWh ÷ ' + fmt(num(f.f10.Value) / 1000, 1) + ' TWh', hist: 'Recalculated whenever an input changes',
+               note: 'Replace with an official figure when REE or the ministry publishes one. PUE (A01) and average load (A04) are page-wide assumptions.' + (this.recById('figures', 'FIG-ES-013') ? ' Cross-check: FIG-ES-013 estimates ' + this.recById('figures', 'FIG-ES-013').Value + ' ' + (this.recById('figures', 'FIG-ES-013').Unit || '') + ' (SpainDC).' : '') },
+      capex: { rows: 'investment.html', title: 'Announced capex', value: T.capex.v, basis: 'Announced, not spent', asof: T.capex.upd.replace('Updated ', ''), source: 'Investment register (Tab 5), ' + T.capex.invH.length + ' investments', url: capexUrl, tier: 'T1 for AWS',
+               conf: 'Medium: each row verified against its source in Review', method: 'Sum of investments counted in the headline total in Tab 5; ' + T.capex.build + ' is build value of named campuses', hist: 'Register total: ' + T.capex.v,
+               note: 'Includes ' + (f.aws.Investor || 'AWS') + '’s ' + T.capex.aws + ' programme. Headline total excludes non-additive pledges & stalled deals (see Tab 5 for full breakdown).' },
+      tenders: { rows: 'opportunities.html', rowsLbl: 'Open tenders in Tab 13 →', title: 'Open relevant tenders', value: T.tenders.n, basis: 'Count', asof: T.tenders.upd.replace('Updated ', ''), source: 'Tab 13 Opportunities & tenders', url: 'opportunities.html', tier: '', conf: T.tenders.ill ? 'Illustrative: placeholder rows in Tenders' : 'Live from Tenders register',
+                 method: 'Open tenders matching Ethos M&E / engineering scope with future closing dates', hist: T.tenders.dTxt ? T.tenders.dTxt + ' since the last update' : 'No new tenders in the last 7 days', note: f.TD.length ? f.TD.map(t => t.Title + ' (closes ' + this.dayTxt(t.Closes) + ')').join('; ') : 'No currently open tenders matching Ethos scope.' },
+      accounts: { rows: 'clients.html', rowsLbl: 'Open accounts in Tab 7 →', title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Tab 7 Clients & prospects', url: 'clients.html', tier: '', conf: T.accounts.ill ? 'Illustrative: placeholder rows in Accounts' : 'Live from Accounts register',
+                  method: 'Developers and operators with an active Spanish pipeline or opportunity', hist: T.accounts.dTxt ? T.accounts.dTxt + ' since the last update' : 'No new accounts in the last 7 days', note: 'Newest added: ' + T.accounts.newest },
+      score: { rows: 'commercial.html', rowsLbl: 'Open full scorecard in Tab 15 →', title: 'Priority score', value: T.sc.v + ' / 5 · ' + ((this.recs('countries')[0] || {}).Status || ''), basis: 'Equal-weight average of 5 parts', asof: T.sc.upd.replace('Updated ', ''), source: 'Tab 15 Commercial plan (Scores)', url: 'commercial.html', tier: '', conf: T.sc.ill ? 'Illustrative' : 'Scored from live register',
+               method: T.parts.map(p => p.name + ' ' + p.v).join(' · '), hist: f.ov.map(s => fmt(num(s.Score), 1)).join(' → '), note: 'Click any individual bar (Pipeline, Investment, Grid, Policy, or Ethos fit) to inspect its specific scoring rationale and underlying tab.' }
+    };
+    T.parts.forEach(p => {
+      const pp = partPage[p.name] || ['commercial.html', 'Tab 15 Commercial plan'];
+      out['score_' + p.name] = {
+        rows: pp[0], rowsLbl: 'Inspect underlying data in ' + pp[1] + ' →',
+        title: 'Priority score · ' + p.name, value: p.v + ' / 5',
+        basis: '20% equal-weight component of Overall (' + T.sc.v + ' / 5)',
+        asof: this.dayTxt(p.date || '') || T.sc.upd.replace('Updated ', ''),
+        source: pp[1], url: pp[0], tier: '',
+        conf: /illustrative/i.test(p.status || '') ? 'Illustrative' : 'Scored from live register',
+        method: p.reason || ('Rated ' + p.v + ' / 5 from current register evidence.'),
+        hist: 'Overall score: ' + T.sc.v + ' / 5',
+        note: 'All 5 pillars are scored 1–5 and averaged equally to produce Spain’s overall Focus score. Open ' + pp[1] + ' to see the full underlying records.'
+      };
+    });
+    return out;
   }
   // Headline MW is calculated, so its proof is the field it was taken from
   proofField(p, f) { if (f !== 'Headline MW') return f; return { 'IT': 'IT MW', 'Grid (not IT)': 'Grid MW', 'IT estimated from facility': 'Facility MW' }[p['Headline basis']] || f; }
@@ -931,8 +991,8 @@ class Component extends DCLogic {
       grid: { title: 'Grid access granted to data centres', value: T.grid.v, formula: 'The figures behind this number.', rows: [fig('FIG-ES-008', 'All networks'), fig('FIG-ES-027', 'Transmission network'), fig('FIG-ES-036', 'In service (transmission)')] },
       share: { title: 'Data centre share of electricity', value: T.share.v, formula: 'Operational IT × PUE × average load × 8,760 h ÷ national demand.', rows: [fig('FIG-ES-001', 'Operational IT capacity'), { label: 'A01 · PUE', value: String(f.pue), tab: 'Assumptions', id: 'A01', field: 'Value used' }, { label: 'A04 · Average load', value: f.load + '%', tab: 'Assumptions', id: 'A04', field: 'Value used' }, fig('FIG-ES-010', 'National demand, GWh')] },
       capex: { title: 'Announced capex', value: T.capex.v, formula: 'Sum of Amount (€ m) for investments counted in the headline total.', rows: T.capex.invH.slice().sort((a, b) => this.num(b['Amount (€ m)']) - this.num(a['Amount (€ m)'])).map(r => ({ label: r['Investment ID'] + ' · ' + r.Title, value: '€' + fmt(this.num(r['Amount (€ m)'])) + ' m', tab: 'Investments', id: r['Investment ID'], field: 'Amount (€ m)' })), actions: [{ label: 'See these ' + T.capex.invH.length + ' investments in Tab 5 →', href: 'investment.html', target: '_self', go: { page: 'Investment' } }] },
-      tenders: { title: 'Open relevant tenders', value: T.tenders.n, formula: 'Open rows in the Tenders tab.', rows: f.TD.map(t => ({ label: t['Tender ID'] + ' · ' + t.Title, value: 'closes ' + this.dayTxt(t.Closes), tab: 'Tenders', id: t['Tender ID'] })) },
-      accounts: { title: 'Active accounts', value: T.accounts.n, formula: 'Active rows in the Accounts tab.', rows: f.AC.map(a => ({ label: a['Account ID'] + ' · ' + a.Company, value: 'added ' + this.dayTxt(a['Added on']), tab: 'Accounts', id: a['Account ID'] })) } };
+      tenders: { title: 'Open relevant tenders', value: T.tenders.n, formula: 'Open rows in the Tenders tab matching Ethos scope.', rows: f.TD.map(t => ({ label: t['Tender ID'] + ' · ' + t.Title, value: 'closes ' + this.dayTxt(t.Closes), tab: 'Tenders', id: t['Tender ID'] })), actions: [{ label: 'Open all tenders in Tab 13 →', href: 'opportunities.html', target: '_self' }] },
+      accounts: { title: 'Active accounts', value: T.accounts.n, formula: 'Active rows in the Accounts tab.', rows: f.AC.map(a => ({ label: a['Account ID'] + ' · ' + a.Company, value: 'added ' + this.dayTxt(a['Added on']), tab: 'Accounts', id: a['Account ID'] })), actions: [{ label: 'Open all accounts in Tab 7 →', href: 'clients.html', target: '_self' }] } };
     const t = T_[key]; if (t && !t.value && LC) { const st = LC.st.find(x => x[3] === key); t.value = st ? fmt(st[1]) + ' MW' : ''; }
     return t || null;
   }
@@ -958,7 +1018,7 @@ class Component extends DCLogic {
     Object.keys(SR).forEach(k => { if (SR[k][4]) U2S[SR[k][4]] = k; });
     const sr = {}; Object.keys(SR).forEach(k => { sr[k] = (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:k }); });
     const walk = (v, d) => { if (!v || typeof v !== 'object' || d > 5) return; if (Array.isArray(v)) { v.forEach(x => walk(x, d+1)); return; }
-      ['url','u'].forEach(f => { if (typeof v[f] === 'string') { const k = U2S[v[f]]; v.sid = k || ''; v.isS = !!k; v.notS = !k; v.os = k ? sr[k] : (() => {}); } });
+      ['url','u'].forEach(f => { if (typeof v[f] === 'string') { const k = U2S[v[f]]; const safe = this.safeHref(v[f]); v.sid = k || ''; v.isS = !!k; v.notS = !k; v.hasSafeUrl = !k && !!safe; v.hasExtUrl = !k && /^https?:\/\//.test(safe); v.isPlainSrc = !k && !safe; v.os = k ? sr[k] : (() => {}); } });
       Object.keys(v).forEach(k => { if (typeof v[k] === 'object') walk(v[k], d+1); }); };
     walk(o, 0);
     const k = this.state.src, x = k ? SR[k] : SR.S01;
@@ -979,7 +1039,7 @@ class Component extends DCLogic {
     const stages = st.map((s,i) => ({ name: s[0], mw: s[1].toLocaleString('en-GB'), sub: s[2], col: cols[i], tip: TIPS[s[3]], open: open(s[3]) }));
     stages.forEach((x, i) => { const rr = this.rowsFor(st[i][3], T, LC, it); x.rows = e => { if (e && e.stopPropagation) e.stopPropagation(); if (rr) this.openCalc(e, rr); }; });
     const stBar = { op: stages[0], uc: stages[1], com: stages[2], early: stages[3] };
-    const parts = T.parts.map(p => Object.assign({}, p, { tip: p.reason || ('Score for ' + p.name + ' out of 5.'), open: open('score') }));
+    const parts = T.parts.map(p => Object.assign({}, p, { tip: p.reason || ('Score for ' + p.name + ' out of 5.'), open: open('score_' + p.name) }));
     const waffle = T.waffle;
     const selR = this.state.selReg, hovR = this.state.hoverReg;
     const regions = T.regions.map(r => {
@@ -1022,8 +1082,17 @@ class Component extends DCLogic {
     const risks = T.risks;
     const health = T.health;
     const qualified = LC.qualified;
-    const ev = Object.assign({}, this.state.ev ? E[this.state.ev] : E.op);
-    const evRows = this.rowsFor(this.state.ev || 'op', T, LC, it); ev.openRows = e => { if (evRows) this.openCalc(e, evRows); };
+    const evKey = this.state.ev || 'op';
+    const ev = Object.assign({}, E[evKey] || E.op);
+    ev.url = this.safeHref(ev.url);
+    ev.rows = this.safeHref(ev.rows);
+    ev.urlTarget = /^https?:\/\//.test(ev.url) ? '_blank' : '_self';
+    ev.rowsTarget = /^https?:\/\//.test(ev.rows) ? '_blank' : '_self';
+    ev.hasTier = !!(ev.tier && ev.tier !== '—');
+    ev.hasRows = !!ev.rows;
+    ev.rowsLbl = ev.rowsLbl || 'Open all rows behind this figure →';
+    const evRows = this.rowsFor(evKey, T, LC, it);
+    ev.openRows = e => { if (evRows) this.openCalc(e, evRows); };
     const briefOpen = this.state.briefOpen !== false;
     const toggleBrief = () => { const nxt = !briefOpen; try { window.localStorage.setItem('mi_exec_brief', nxt ? '1' : '0'); } catch (x) {} this.setState({ briefOpen: nxt }); };
     return this.wire({

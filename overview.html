@@ -773,7 +773,7 @@ class Component extends DCLogic {
     o.regionNote = (o.hasMap ? 'Bubble = pipeline MW (headline basis), positions approximate' : 'Pipeline MW by region (headline basis)') + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
     // what changed: core + research fields incl. MarketSeries, newest-first with exact sheet-order & timestamp tie-breaking
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Facility MW, Grid MW, Expected online (year), Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
-    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], MarketSeries: ['Tab 2 / 4', 'market-size.html', 'marketseries', 'Series'], PolicyRules: ['Tab 4.5', 'energy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
+    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], MarketSeries: ['Tab 2 / 4', 'market-size.html', 'marketseries', 'Series'], PolicyRules: ['Tab 6', 'policy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
     const normVal = v => { const x = String(v == null ? '' : v).trim(); return (!x || x === '—' || x === '-' || /^not recorded$/i.test(x)) ? '' : x; };
     // Consolidate same-(Tab, Item ID, Field) edits inside the update window into one net change:
     // cancels out reverted round-trips (e.g. blank -> bad -> blank) so only real net changes appear in 1.5

@@ -214,6 +214,20 @@
       d.code = cc(d.country);
       add(d, [F('Name', r.Name, 12), F('ID', r['Item ID'], 6, 1), F('Kind', r.Kind, 5), F('Operator', r['Company / operator'], 6), F('Location', r.Location, 5), F('Area', r['Trend area'], 4), F('Status', r.Status, 3), F('Notes', r.Notes, 2)]);
     });
+    rowsOf(ch, 'rec-deliveryfactors').forEach(function (r) {
+      var nm = r.Area || r.Title; if (!nm || /illustrat/i.test(r['Data status'] || '')) return;
+      var d = { type: 'grid', kind: 'Delivery factor', title: nm, country: r.Country || '', tab: 8, url: U('delivery.html', H({ find: r['Factor ID'] })),
+        meta: [r['Factor ID'], r.Rating].filter(Boolean), val: '', badge: r.Rating ? { t: r.Rating, c: 'plain' } : null, pri: 0.93 };
+      d.code = cc(d.country);
+      add(d, [F('Area', nm, 12), F('ID', r['Factor ID'], 6, 1), F('Rating', r.Rating, 4), F('What it means', r['What it means'], 4), F('Key figure', r['Key figure'], 4)]);
+    });
+    rowsOf(ch, 'rec-firms').forEach(function (r) {
+      if (!r.Name || /illustrat/i.test(r['Data status'] || '')) return;
+      var d = { type: 'grid', kind: 'Firm', title: r.Name, country: r.Country || '', tab: 8, url: U('delivery.html', H({ find: r['Firm ID'] })),
+        meta: [r['Firm ID'], r['Firm type']].filter(Boolean), val: '', badge: null, pri: 0.93 };
+      d.code = cc(d.country);
+      add(d, [F('Name', r.Name, 12), F('ID', r['Firm ID'], 6, 1), F('Type', r['Firm type'], 5)]);
+    });
     rowsOf(ch, 'rec-tenders').forEach(function (t) {
       if (!t.Title) return;
       var d = { type: 'project', kind: 'Tender', title: t.Title, country: t.Country || '', tab: 13, url: U('opportunities.html', H({ find: t.Title })), ext: /^https?:/.test(t['Source URL'] || '') ? t['Source URL'] : '',

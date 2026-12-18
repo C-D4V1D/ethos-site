@@ -9,7 +9,7 @@
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
 <link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218g">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218x">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -56,11 +56,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
-<script defer src="/assets/mobile.js?v=20261216p"></script>
+<script defer src="/assets/mobile.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/site.css?v=20261216p">
 <script defer src="/assets/site.js?v=20261218a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
-<script defer src="/assets/search.js?v=20261216p"></script>
+<script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
 <script defer src="/assets/tools.js?v=20261216p"></script>
 </head><body data-country="ES">
@@ -80,7 +80,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div class="lbl" style="margin:16px 10px 6px">Context</div>
 <a class="nav" href="policy.html">6 Policy and planning</a>
 <a class="nav" href="trends.html">7 Trends</a>
-<a class="nav" href="#">8 Delivery environment</a>
+<a class="nav" href="delivery.html">8 Delivery environment</a>
 <a class="nav" href="risks.html">9 Risks</a>
 <div class="lbl" style="margin:16px 10px 6px">Companies</div>
 <a class="nav" href="clients.html">10 Clients and prospects</a>
@@ -638,9 +638,9 @@ class Component extends DCLogic {
     'Policy and stability': { short: 'how stable and helpful the rules are', page: ['policy.html', 'Tab 6 Policy and planning'], what: 'Whether the rules create design work (data-centre rules, efficiency or renewable rules, compliance deadlines) and whether they are stable (points off for a live legal or political challenge, more for a ban).' },
     'Ability to win': { short: 'how well placed Ethos is to win', page: ['commercial.html', 'Tab 15 Commercial plan'], what: 'How well placed Ethos is: local presence, its track record in the country, and how crowded the field of M&E designers is. The average of the three.' }
   }; }
-  recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID', marketseries: 'Series ID', trends: 'Trend ID', trenditems: 'Item ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
+  recById(tab, id) { const col = { projects: 'ID', figures: 'Figure ID', policyrules: 'Rule ID', investments: 'Investment ID', assumptions: 'Assumption ID', opportunities: 'Opportunity ID', risks: 'Risk ID', tenders: 'Tender ID', accounts: 'Account ID', marketseries: 'Series ID', trends: 'Trend ID', trenditems: 'Item ID', deliveryfactors: 'Factor ID', firms: 'Firm ID' }[tab]; return this.recs(tab).find(r => r[col] === id) || null; }
   setting(key, dflt) { const r = this.recs('settings').find(x => x.Key === key); return r ? r.Value : dflt; }
-  tabOfId(id) { id = String(id || ''); return /^[A-Z]{2}-\d/.test(id) ? 'projects' : /^FIG-/.test(id) ? 'figures' : /^SER-/.test(id) ? 'marketseries' : /^R\d/.test(id) ? 'policyrules' : /^INV-/.test(id) ? 'investments' : /^A\d/.test(id) ? 'assumptions' : /^TND-/.test(id) ? 'tenders' : /^ACC-/.test(id) ? 'accounts' : /^N-[A-Z]{2}-/.test(id) ? 'gridnodes' : /^TRD-/.test(id) ? 'trends' : /^TI-/.test(id) ? 'trenditems' : ''; }
+  tabOfId(id) { id = String(id || ''); return /^[A-Z]{2}-\d/.test(id) ? 'projects' : /^FIG-/.test(id) ? 'figures' : /^SER-/.test(id) ? 'marketseries' : /^R\d/.test(id) ? 'policyrules' : /^INV-/.test(id) ? 'investments' : /^A\d/.test(id) ? 'assumptions' : /^TND-/.test(id) ? 'tenders' : /^ACC-/.test(id) ? 'accounts' : /^N-[A-Z]{2}-/.test(id) ? 'gridnodes' : /^TRD-/.test(id) ? 'trends' : /^TI-/.test(id) ? 'trenditems' : /^DLV-/.test(id) ? 'deliveryfactors' : /^FRM-/.test(id) ? 'firms' : ''; }
   // Fill a register text template: {ID.Field|fmt}, {calc:key|fmt}, {link:ID|label}, **bold**. Returns segments for the page.
   tpl(t, calcs) {
     const fmtv = (v, f) => { const n = this.num(v);
@@ -669,7 +669,7 @@ class Component extends DCLogic {
   srcClick(id, fb) { const k = id && this.SRC()[id] ? id : fb; return e => this.pop(e, '.scard', 'srcY', 'srcX', { src: k }); }
   // Proof panel: opened from links already on the page
   inspData() { const R = this.reg(); return { live: R.live, meta: R.meta || { asof: R.asof }, rec: Object.assign({}, R.rec, { projects: R.rec.projects }), src: R.src || {}, ev: R.ev || {}, changes: R.changes || [] }; }
-  openRec(e, id, forceTab) { if (e && e.preventDefault) e.preventDefault(); const tab = forceTab || { projects: 'Projects', figures: 'Figures', marketseries: 'MarketSeries', policyrules: 'PolicyRules', investments: 'Investments', tenders: 'Tenders', accounts: 'Accounts', gridnodes: 'GridNodes', assumptions: 'Assumptions', trends: 'Trends', trenditems: 'TrendItems' }[this.tabOfId(id)] || 'Projects'; this.setState({ target: { kind: 'record', tab, id } }); }
+  openRec(e, id, forceTab) { if (e && e.preventDefault) e.preventDefault(); const tab = forceTab || { projects: 'Projects', figures: 'Figures', marketseries: 'MarketSeries', policyrules: 'PolicyRules', investments: 'Investments', tenders: 'Tenders', accounts: 'Accounts', gridnodes: 'GridNodes', assumptions: 'Assumptions', trends: 'Trends', trenditems: 'TrendItems', deliveryfactors: 'DeliveryFactors', firms: 'Firms' }[this.tabOfId(id)] || 'Projects'; this.setState({ target: { kind: 'record', tab, id } }); }
   safeHref(u) { const s = String(u || '').trim(); return (/^https?:\/\//.test(s) || /^[a-z0-9._-]+\.html(?:[?#].*)?$/i.test(s)) ? s : ''; }
   clipWord(str, max) { const s = String(str || '').replace(/\s+/g, ' ').trim(); if (s.length <= max) return s; const cut = s.slice(0, max); const sp = cut.lastIndexOf(' '); return (sp > max * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:\-–—·]+$/, '') + '…'; }
   openCalc(e, t) { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: Object.assign({ kind: 'calc' }, t) }); }

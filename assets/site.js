@@ -533,7 +533,7 @@
       return window.EthosExport.csv();
     }
     var s = document.createElement('script');
-    s.src = '/assets/export.js?v=20261218pdf';
+    s.src = '/assets/export.js?v=20261218x';
     s.onload = function () { if (window.EthosExport) window.EthosExport.csv(); };
     document.head.appendChild(s);
   };

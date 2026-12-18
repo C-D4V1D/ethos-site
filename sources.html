@@ -37,11 +37,11 @@ input[type=range]{width:100%;accent-color:#030303}
 .scard{position:fixed;top:76px;right:24px;width:380px;max-height:calc(100vh - 92px);overflow-y:auto;max-width:calc(100vw - 40px);background:#FFFFFF;border:1px solid #030303;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;box-sizing:border-box;z-index:80}
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
-<script defer src="/assets/mobile.js?v=20261216p"></script>
+<script defer src="/assets/mobile.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/site.css?v=20261216p">
 <script defer src="/assets/site.js?v=20261218a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
-<script defer src="/assets/search.js?v=20261216p"></script>
+<script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
 <script defer src="/assets/tools.js?v=20261216p"></script>
 </head><body data-country="ES">
@@ -60,7 +60,7 @@ input[type=range]{width:100%;accent-color:#030303}
 <div class="lbl" style="margin:16px 10px 6px">Context</div>
 <a class="nav" href="policy.html">6 Policy and planning</a>
 <a class="nav" href="trends.html">7 Trends</a>
-<a class="nav" href="#">8 Delivery environment</a>
+<a class="nav" href="delivery.html">8 Delivery environment</a>
 <a class="nav" href="risks.html">9 Risks</a>
 <div class="lbl" style="margin:16px 10px 6px">Companies</div>
 <a class="nav" href="clients.html">10 Clients and prospects</a>
@@ -367,7 +367,7 @@ class Component extends DCLogic {
   src0(){ return []; }
   renderVals() {
     const S = this.state;
-    const TAB = { '1':'overview.html', '2':'market-size.html', '3':'pipeline.html', '4':'energy.html', '5':'investment.html', '6':'energy.html#s45', '16':'sources.html' };
+    const TAB = { '1':'overview.html', '2':'market-size.html', '3':'pipeline.html', '4':'energy.html', '5':'investment.html', '6':'energy.html#s45', '8':'delivery.html', '16':'sources.html' };
     const all = this.src().map(a => ({ id:a[0], title:a[1], pub:a[2], type:a[3], tier:a[4] || 'T2', url:a[5], lang:a[6]==='es'?'Spanish':'English', date:a[7], acc:a[8], ls:a[9], used:a[10], note:a[11], origin: a[12] || (a[4]==='T1'?'Primary':(a[4]==='T3'?'Tracker / Community':'Secondary')) }));
     const lc = s => s.indexOf('Working')===0 ? '#12B76A' : (s.indexOf('No URL')===0 ? '#B42318' : '#D0D0D0');
     const lsShort = s => s.indexOf('Working')===0 ? 'Working' : (s.indexOf('No URL')===0 ? 'No link' : 'Not re-checked');

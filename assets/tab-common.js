@@ -76,6 +76,8 @@
         var risks = rowsOf(ch, 'rec-risks');
         var trends = rowsOf(ch, 'rec-trends');
         var trenditems = rowsOf(ch, 'rec-trenditems');
+        var deliveryfactors = rowsOf(ch, 'rec-deliveryfactors'), firms = rowsOf(ch, 'rec-firms');   // Tab 8 (18 Dec 2026)
+        var marketseries = rowsOf(ch, 'rec-marketseries'), assumptions = rowsOf(ch, 'rec-assumptions');
         var tenders = rowsOf(ch, 'rec-tenders');
         var opps = rowsOf(ch, 'rec-opportunities');
         var scores = rowsOf(ch, 'rec-scores');
@@ -92,6 +94,11 @@
         rules.forEach(function (r) { if (r['Rule ID']) byRule[r['Rule ID']] = r; });
         sources.forEach(function (s) { if (s['Source ID']) bySrc[s['Source ID']] = s; });
         pagetext.forEach(function (pt) { if (pt['Text ID']) byPageText[pt['Text ID']] = pt; });
+        var byAny = {};   // other register IDs usable in {ID.Field} tokens (Tab 8, 18 Dec 2026)
+        marketseries.forEach(function (r) { if (r['Series ID']) byAny[r['Series ID']] = r; });
+        deliveryfactors.forEach(function (r) { if (r['Factor ID']) byAny[r['Factor ID']] = r; });
+        firms.forEach(function (r) { if (r['Firm ID']) byAny[r['Firm ID']] = r; });
+        assumptions.forEach(function (r) { if (r['Assumption ID']) byAny[r['Assumption ID']] = r; });
 
         var ctx = {
           meta: d.meta || {},
@@ -99,8 +106,9 @@
           sheetUrl: (d.meta && d.meta.sheetUrl) || '',
           projects: projects, investments: investments, figures: figures, rules: rules,
           accounts: accounts, risks: risks, trends: trends, trenditems: trenditems, tenders: tenders, opps: opps,
+          deliveryfactors: deliveryfactors, firms: firms, marketseries: marketseries, assumptions: assumptions,
           countries: countries, scores: scores, scorerubric: scorerubric, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
-          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText, byEv: {},
+          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText, byAny: byAny, byEv: {},
           _srcLoaded: sources.length > 0, _evLoaded: false
         };
         if (window.Ethos && Ethos.fillAsof) Ethos.fillAsof(ctx.asof);
@@ -150,7 +158,7 @@
       if (dot < 0) return expr;
       var id = ref.slice(0, dot).trim();
       var field = ref.slice(dot + 1).trim();
-      var rec = ctx.byFig[id] || ctx.byRule[id] || ctx.byProj[id];
+      var rec = ctx.byFig[id] || ctx.byRule[id] || ctx.byProj[id] || (ctx.byAny && ctx.byAny[id]);
       if (!rec) return '';
       var raw = rec[field];
       if (raw == null || String(raw).trim() === '') return 'not published';

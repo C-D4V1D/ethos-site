@@ -330,12 +330,12 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <line x1="0" y1="50" x2="300" y2="50" stroke="#030303"></line>
 <line x1="{{ cpm.med }}" y1="6" x2="{{ cpm.med }}" y2="54" stroke="#030303" stroke-width="2"></line>
 <sc-for list="{{ cpm.dots }}" as="c" hint-placeholder-count="3"><circle cx="{{ c.x }}" cy="{{ c.y }}" r="6" fill="{{ c.c }}" onClick="{{ c.open }}" data-tip-title="{{ c.name }}" data-tip-meta="{{ c.val }}" data-tip="{{ c.desc }}" data-tip-action="Click to inspect investment" style="cursor:pointer"></circle></sc-for>
-<text x="0" y="70" font-size="10" font-family="Space Mono">€0m</text><text x="276" y="70" font-size="10" font-family="Space Mono">€15m</text>
+<text x="0" y="70" font-size="10" font-family="Space Mono">€0m</text><text x="268" y="70" font-size="10" font-family="Space Mono">€15m+</text>
 </svg><span class="mono" style="position:absolute;left:{{ cpm.lp }};top:62px;font-size:10px;line-height:1">{{ cpm.lo }}</span><span class="mono" style="position:absolute;left:{{ cpm.hp }};top:62px;font-size:10px;line-height:1">{{ cpm.hi }}</span></div>
 <div style="font-size:12px;color:#3A3A3F;line-height:1.45"><sc-for list="{{ cpmSeg }}" as="g" hint-placeholder-count="3"><sc-if value="{{ g.isT }}" hint-placeholder-val="{{ true }}"><span>{{ g.t }}</span></sc-if><sc-if value="{{ g.isM }}" hint-placeholder-val="{{ false }}"><span style="color:#8A8A90">{{ g.t }}</span></sc-if><sc-if value="{{ g.isL }}" hint-placeholder-val="{{ false }}"><a href="{{ g.href }}" onClick="{{ g.open }}">{{ g.t }}</a></sc-if><sc-if value="{{ g.isS }}" hint-placeholder-val="{{ false }}"><button class="srcl" onClick="{{ g.open }}">{{ g.t }}</button></sc-if></sc-for><sc-if value="{{ hasCpm }}" hint-placeholder-val="{{ true }}"> · <button class="srcl" onClick="{{ cpmOpen }}">View breakdown →</button></sc-if></div></div>
 <div><div class="lbl">Construction spend by year <sc-if value="{{ spendIll }}" hint-placeholder-val="{{ true }}"><span class="chip ill">Illustrative</span></sc-if></div>
 <div style="display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:8px;border-bottom:1px solid #030303">
-<sc-for list="{{ spend }}" as="b" hint-placeholder-count="6"><div style="flex:1;height:{{ b.h }};background:{{ b.bg }};cursor:help" data-tip-title="Estimated spend · {{ b.y }}" data-tip="Illustrative annual construction spend curve based on project start and expected online dates."></div></sc-for>
+<sc-for list="{{ spend }}" as="b" hint-placeholder-count="6"><div style="flex:1;height:{{ b.h }};background:{{ b.bg }};cursor:help" data-tip-title="Construction spend index · {{ b.y }}" data-tip="{{ b.tip }}"></div></sc-for>
 </div>
 <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;margin-top:4px"><sc-for list="{{ spend }}" as="b" hint-placeholder-count="6"><span>{{ b.y }}</span></sc-for></div>
 <div style="font-size:12px;color:#3A3A3F;margin-top:4px">Hatched = estimated from start and online dates</div></div>
@@ -349,17 +349,38 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">Vacancy</div><div class="clk num" style="font-size:24px;font-weight:700" onClick="{{ vac.proof }}">{{ vac.mad }} <span style="font-size:14px;font-weight:400">Madrid</span></div><div style="font-size:12px;color:#3A3A3F">Barcelona {{ vac.bcn }} · {{ vac.other }}</div><div class="mono" style="font-size:11px;color:#626266;margin-top:6px"><button class="srcl" onClick="{{ vac.open }}">{{ vac.pub }}</button> · {{ vac.asof }} · {{ vac.tier }}</div></div>
 <div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">Live vs occupied, Madrid</div><div class="clk num" style="font-size:24px;font-weight:700" onClick="{{ mad.proof }}">{{ mad.v }}</div><div style="display:flex;height:8px;margin-top:6px"><div style="width:{{ mad.occW }};background:#030303"></div><div style="width:{{ mad.freeW }};background:#D0D0D0"></div></div><div class="mono" style="font-size:11px;color:#626266;margin-top:6px"><button class="srcl" onClick="{{ mad.open }}">{{ mad.pub }}</button> · {{ mad.asof }} · {{ mad.tier }}</div></div>
 <div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">Rent, € per kW per month<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">What tenants pay each month for every kilowatt of server power they rent. Wholesale is big halls for one tenant (cheaper per kW); retail is racks for many customers.</span></details></div>
-<div style="font-size:12px;margin-top:6px">Wholesale</div><div style="position:relative;height:8px;background:#F4F4F4"><div style="position:absolute;left:{{ rent.wl }};width:{{ rent.ww }};height:8px;background:#030303"></div></div>
-<div style="font-size:12px;margin-top:6px">Retail</div><div style="position:relative;height:8px;background:#F4F4F4"><div style="position:absolute;left:{{ rent.rl }};width:{{ rent.rw }};height:8px;background:#7FA7EC"></div></div>
-<div class="mono" style="font-size:11px;color:#626266;margin-top:6px">{{ rent.txt }}</div><sc-if value="{{ rent.ill }}" hint-placeholder-val="{{ true }}"><span class="chip ill" style="margin-top:6px">Illustrative</span></sc-if></div>
-<div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">Pre-let, under construction<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The share of space being built that is already rented before it opens. A high figure means strong demand.</span></details></div><div class="num" style="font-size:24px;font-weight:700">{{ prelet.v }}</div><div style="font-size:12px;color:#3A3A3F">Colocation projects only</div><sc-if value="{{ prelet.ill }}" hint-placeholder-val="{{ true }}"><span class="chip ill" style="margin-top:6px">Illustrative</span></sc-if></div>
+<sc-if value="{{ rent.hasW }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;margin-top:6px;display:flex;justify-content:space-between"><span>Wholesale</span><span class="mono" style="font-weight:600">{{ rent.wTxt }}</span></div><div style="position:relative;height:8px;background:#F4F4F4;margin-top:3px"><div style="position:absolute;left:{{ rent.wl }};width:{{ rent.ww }};height:8px;background:#030303"></div></div></sc-if>
+<sc-if value="{{ rent.noW }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#626266;margin-top:6px">Wholesale: awaiting public disclosure (monitored)</div></sc-if>
+<sc-if value="{{ rent.hasR }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;margin-top:8px;display:flex;justify-content:space-between"><span>Retail</span><span class="mono" style="font-weight:600">{{ rent.rTxt }}</span></div><div style="position:relative;height:8px;background:#F4F4F4;margin-top:3px"><div style="position:absolute;left:{{ rent.rl }};width:{{ rent.rw }};height:8px;background:#7FA7EC"></div></div></sc-if>
+<sc-if value="{{ rent.noR }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#626266;margin-top:6px">Retail: awaiting public disclosure (monitored)</div></sc-if>
+<div class="mono" style="font-size:11px;color:#626266;margin-top:8px"><sc-if value="{{ rent.hasWSrc }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ rent.wOpen }}">{{ rent.wPub }}</button></sc-if><sc-if value="{{ rent.hasBothSrc }}" hint-placeholder-val="{{ true }}"> · </sc-if><sc-if value="{{ rent.hasRSrc }}" hint-placeholder-val="{{ true }}"><button class="srcl" onClick="{{ rent.rOpen }}">{{ rent.rPub }}</button></sc-if><sc-if value="{{ rent.noAny }}" hint-placeholder-val="{{ false }}">Queued for automated research</sc-if></div></div>
+<div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">Pre-let, under construction<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The share of space being built that is already rented before it opens. A high figure means strong demand.</span></details></div>
+<sc-if value="{{ prelet.hasV }}" hint-placeholder-val="{{ true }}"><div class="clk num" style="font-size:24px;font-weight:700" onClick="{{ prelet.proof }}">{{ prelet.v }}</div><div style="font-size:12px;color:#3A3A3F">{{ prelet.sub }}</div><div class="mono" style="font-size:11px;color:#626266;margin-top:6px"><button class="srcl" onClick="{{ prelet.open }}">{{ prelet.pub }}</button> · {{ prelet.asof }} · {{ prelet.tier }}</div></sc-if>
+<sc-if value="{{ prelet.noV }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:600;color:#3A3A3F;margin-top:8px">Not publicly disclosed</div><div style="font-size:12px;color:#626266;margin-top:4px;line-height:1.45">Monitored via Q-Fill; will populate automatically when a verified market report publishes this figure.</div></sc-if></div>
 </div>
-<div style="margin-top:16px"><div class="lbl">New supply vs take-up, MW per quarter<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">New supply is capacity that opened in the quarter. Take-up is capacity that tenants rented. If take-up keeps beating supply, the market is short of space.</span></details></div>
+<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="lbl">New supply vs take-up, MW per quarter<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">New supply is capacity that opened in the quarter. Take-up is capacity that tenants rented. Only verified public quarterly points are plotted; unverified quarters are never padded with placeholders.</span></details></div><span class="mono" style="font-size:11px;color:#626266">{{ qStatusTxt }}</span></div>
+<sc-if value="{{ qHasChart }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:flex-end;gap:14px;height:110px;margin-top:8px;border-bottom:1px solid #030303">
-<sc-for list="{{ quarters }}" as="q" hint-placeholder-count="6"><div style="flex:1;display:flex;gap:3px;align-items:flex-end;height:110px"><div style="flex:1;background:#1863DC;height:{{ q.s }}"></div><div style="flex:1;background:#030303;height:{{ q.t }}"></div></div></sc-for>
+<sc-for list="{{ quarters }}" as="q" hint-placeholder-count="4"><div style="flex:1;display:flex;gap:3px;align-items:flex-end;height:110px"><div style="flex:1;background:#1863DC;height:{{ q.s }}" title="New supply {{ q.q }}: {{ q.sLbl }}"></div><div style="flex:1;background:#030303;height:{{ q.t }}" title="Take-up {{ q.q }}: {{ q.tLbl }}"></div></div></sc-for>
 </div>
-<div style="display:flex;gap:14px;margin-top:4px"><sc-for list="{{ quarters }}" as="q" hint-placeholder-count="6"><span class="mono" style="flex:1;text-align:center;font-size:11px">{{ q.q }}</span></sc-for></div>
-<div style="display:flex;gap:14px;margin-top:8px;font-size:12px"><span><span style="display:inline-block;width:10px;height:10px;background:#1863DC;margin-right:4px"></span>New supply</span><span><span style="display:inline-block;width:10px;height:10px;background:#030303;margin-right:4px"></span>Take-up</span><sc-if value="{{ qIll }}" hint-placeholder-val="{{ true }}"><span class="chip ill">Illustrative series</span></sc-if></div>
+<div style="display:flex;gap:14px;margin-top:4px"><sc-for list="{{ quarters }}" as="q" hint-placeholder-count="4"><span class="mono" style="flex:1;text-align:center;font-size:11px">{{ q.q }}</span></sc-for></div>
+<div style="display:flex;gap:14px;margin-top:8px;font-size:12px"><span><span style="display:inline-block;width:10px;height:10px;background:#1863DC;margin-right:4px"></span>New supply</span><span><span style="display:inline-block;width:10px;height:10px;background:#030303;margin-right:4px"></span>Take-up</span></div>
+</sc-if>
+<sc-if value="{{ qIsPartialCard }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:10px;padding:14px 16px;background:#FAFAFA;border:1px solid #E2E2E2;border-radius:6px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="font-size:13px;font-weight:600;color:#030303">{{ qCardTitle }}</span>
+<span class="chip" style="border-color:#B2DDFF;background:#EFF8FF;color:#175CD3;font-weight:600">Monitored in Q-Fill</span>
+</div>
+<div style="font-size:12.5px;color:#3A3A3F;margin-top:6px;line-height:1.5">{{ qCardDesc }}</div>
+<sc-if value="{{ qHasVerified }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+<sc-for list="{{ qVerified }}" as="v" hint-placeholder-count="2"><button type="button" class="chip" onClick="{{ v.open }}" style="background:#FFFFFF;border-color:#D0D0D0;cursor:pointer;font-family:'Space Mono',monospace;font-size:11.5px;color:#030303">{{ v.label }} · <strong>{{ v.val }}</strong></button></sc-for>
+</div>
+</sc-if>
+<div style="font-size:11.5px;color:#626266;margin-top:8px">{{ qCardFoot }}</div>
+</div>
+</sc-if>
 </div>
 <div class="foot"><span>{{ notePricing }}</span></div>
 </section>
@@ -418,7 +439,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </table>
 </section>
 <section class="card" aria-label="Pipeline realism">
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div><div class="lbl">Pipeline realism<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Out of all capacity announced in past years, how much actually got a permit and how much got built. It helps judge how much of today's early-stage pipeline to believe.</span></details></div><h2 class="sec">How much announced MW gets built?</h2></div><sc-if value="{{ realIll }}" hint-placeholder-val="{{ true }}"><span class="chip ill">Illustrative</span></sc-if></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div><div class="lbl">Pipeline realism<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Shows how tracked pipeline capacity progresses from announcement to permits, construction, or stall. Uses live register ratios today and automatically upgrades to multi-year historical conversion cohorts once four quarters of Changelog history exist.</span></details></div><h2 class="sec">How much announced MW gets built?</h2></div><span class="chip" style="border-color:#B2DDFF;background:#EFF8FF;color:#175CD3;font-weight:600">{{ realBadge }}</span></div>
 <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
 <sc-for list="{{ real }}" as="x" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:180px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px"><span>{{ x.t }}</span><div style="height:16px;background:{{ x.c }};width:{{ x.w }}"></div><span class="mono">{{ x.v }}</span></div></sc-for>
 </div>
@@ -427,7 +448,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 
 <footer style="font-size:12px;color:#626266;display:flex;gap:16px;flex-wrap:wrap">
-<span>Every chart: view as table, download CSV, copy link, method.</span><span>Dashed chip = illustrative placeholder.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }}</span>
+<span>Every chart: view as table, download CSV, copy link, method.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }}</span>
 </footer>
 </div>
 </main>
@@ -572,7 +593,7 @@ class Component extends DCLogic {
       const body = m[1];
       if (body.indexOf('link:') === 0) { const [id, label] = body.slice(5).split('|'); out.push({ isT: false, isB: false, isL: true, isS: false, t: label || id, href: 'pipeline.html', open: e => this.openRec(e, id) }); return; }
       if (body.indexOf('src:') === 0) { const [id, label] = body.slice(4).split('|'); out.push({ isT: false, isB: false, isL: false, isS: true, t: label || id, href: '', open: e => { if (this.pop) this.pop(e, '.scard', 'srcY', 'srcX', { src: id }); } }); return; }
-      if (body.indexOf('go:') === 0) { const [href, label] = body.slice(3).split('|'); const lab = String(label || href); out.push({ isT: false, isB: false, isL: true, isS: false, t: lab.charAt(0) === '=' ? String(calcs[lab.slice(1)]) : lab, href, open: () => {} }); return; }
+      if (body.indexOf('go:') === 0) { const [rawHref, label] = body.slice(3).split('|'); const href = String(rawHref || '').replace(/\.dc\.html$/i, '.html').toLowerCase(); const lab = String(label || href); out.push({ isT: false, isB: false, isL: true, isS: false, t: lab.charAt(0) === '=' ? String(calcs[lab.slice(1)]) : lab, href, open: () => {} }); return; }
       const [ref, f] = body.split('|');
       let v;
       if (ref.indexOf('calc:') === 0) v = calcs[ref.slice(5)];
@@ -846,7 +867,7 @@ class Component extends DCLogic {
     const itCnt = ps => { const k = ps.filter(p => num(p[fld]) != null).length; return k ? k + ' of ' + ps.length + ' with IT MW' : 'no IT MW published'; };
     const stlSum = stl.length ? stl.slice(0, 2).map(short).join(', ') + (stl.length > 2 ? ' +' + (stl.length - 2) + ' more' : '') + ' · click MW for reasons' : 'none';
     const LDEF = [
-      ['Operational', opv, 'Operational (market figure)', '#030303', 'market figure', occ != null && va ? 'Madrid only: ' + fmt(occ) + ' leased · ' + fmt(num(va[1])) + ' available' : ''],
+      ['Operational', opv, 'Operational (market figure)', '#030303', 'market figure', (live != null && vacMw != null) ? ('Madrid (C&W): ' + fmt(live - vacMw, 1) + ' leased · ' + fmt(vacMw, 1) + ' vacant (' + fmt(live) + ' MW live)') : ''],
       ['Under construction', sum(uc, fld), 'Under construction', '#1863DC', cnt(uc), onl(uc)],
       ['Committed', sum(com, fld), 'Committed', '#7FA7EC', cnt(com), it ? itCnt(com) : bases(com)],
       ['In planning', sum(pl, fld), 'In planning', '#C9D9F6', cnt(pl), it ? itCnt(pl) : bases(pl)],
@@ -925,7 +946,7 @@ class Component extends DCLogic {
     const nst = LP.filter(p => num(p[H]) != null && !/^(IT|Grid \(not IT\)|IT estimated from facility)$/.test(p['Headline basis'] || ''));
     const est = LP.filter(p => /estimated/i.test(p['Headline basis'] || ''));
     o.basisFoot = 'Grid MW is never converted to IT' + (nst.length ? ' · ' + plural(nst.length, 'project') + ' with basis not stated (' + nst.slice(0, 2).map(p => short(p) + ' ' + fmt(num(p[H])) + ' MW').join(', ') + (nst.length > 2 ? ' +' + (nst.length - 2) + ' more' : '') + ')' : '')
-      + (est.length ? ' · IT estimated from facility MW ÷ PUE for ' + plural(est.length, 'project') : '');
+      + (est.length ? ' · IT estimated from facility MW ÷ PUE for ' + plural(est.length, 'project') : '') + ' · Columns sum only projects publishing each metric';
     // ---- 2.3 facility type (headline)
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const TYR = ser('Facility types').slice().sort((a, b) => (num(a.Value) || 0) - (num(b.Value) || 0)).map(x => normT(x.Key)).filter(Boolean);
@@ -934,7 +955,8 @@ class Component extends DCLogic {
     const TS = TY.map(t => { const ps = LP.filter(p => normT(p['Facility type']) === t); return { t, ps, u: sum(ps.filter(p => sk(p.Stage) === 'uc'), H), c: sum(ps.filter(p => sk(p.Stage) === 'com'), H), e: sum(ps.filter(p => ['plan', 'ann'].indexOf(sk(p.Stage)) >= 0), H) }; });
     const tmax = Math.max(1, ...TS.map(x => x.u + x.c + x.e)) * 1.1;
     const dens = LP.filter(p => normT(p['Facility type']) === 'AI / HPC').map(p => num(p['Design rack density (kW per rack)'])).filter(v => v != null);
-    const EXTRA = { 'Hyperscale self-build': x => 'campuses: ' + x.ps.length, 'Wholesale colocation': () => PTX('T2-TYPE-PRELET', 'pre-let: n/a'), 'Retail colocation': x => 'sites: ' + x.ps.length, 'AI / HPC': () => 'kW/rack: ' + (dens.length ? fmt(Math.max(...dens)) : '–') };
+    const _preRow = ser('Pre-let, under construction (colocation)').find(x => /^sourced$/i.test(x['Data status'] || '') && num(x.Value) != null);
+    const EXTRA = { 'Hyperscale self-build': x => 'campuses: ' + x.ps.length, 'Wholesale colocation': () => _preRow ? ('pre-let: ' + fmt(num(_preRow.Value)) + '%') : PTX('T2-TYPE-PRELET', 'pre-let: n/a'), 'Retail colocation': x => 'sites: ' + x.ps.length, 'AI / HPC': () => 'kW/rack: ' + (dens.length ? fmt(Math.max(...dens)) : '–') };
     const TSvis = TS.some(x => x.ps.length) ? TS.filter(x => x.ps.length) : TS;
     o.typesRaw = TSvis.map(x => ({ open: calc(x.t, fmt(x.u + x.c + x.e) + ' MW', 'Under construction + committed + early stage, headline MW.', x.ps, H), name: x.t, n: x.ps.length ? cnt(x.ps.map(p => Object.assign({}, p, { [fld]: p[H] }))) : '0 tagged', wu: (x.u / tmax * 100) + '%', wc: (x.c / tmax * 100) + '%', we: (x.e / tmax * 100) + '%', extra: (EXTRA[x.t] || (() => '–'))(x) }));
     const SHT = { 'AI / HPC': 'AI', 'Enterprise': 'enterprise', 'Edge': 'edge', 'Sovereign / public': 'sovereign' };
@@ -1012,8 +1034,9 @@ class Component extends DCLogic {
     const vs = CPM.map(c => c.v).sort((a, b) => a - b), med = vs.length ? (vs.length % 2 ? vs[(vs.length - 1) / 2] : (vs[vs.length / 2 - 1] + vs[vs.length / 2]) / 2) : null;
     const bandR = ser('Capex per MW IT, European range'), blo = num((bandR.find(x => x.Key === 'low') || {}).Value), bhi = num((bandR.find(x => x.Key === 'high') || {}).Value);
     const bsrc = (bandR[0] || {})['Source ID'] || '';
-    o.cpm = { dots: CPM.map((c, i) => ({ x: Math.min(296, Math.round(c.v * 20)), y: i % 2 ? 22 : 30, c: c.b === 'IT' ? '#1863DC' : '#7FA7EC',
-        name: c.name, val: '~€' + fmt(c.v, 1) + 'm/MW', desc: 'Published investment divided by ' + (c.b === 'IT' ? 'IT server MW' : (c.b === 'grid' ? 'grid connection MW' : 'stated MW')) + '. Grey shaded band = normal EMEA range.',
+    const hiOutN = CPM.filter(c => c.v > 15).length;
+    o.cpm = { dots: CPM.map((c, i) => ({ x: Math.min(292, Math.round(c.v * 20)), y: c.v > 15 ? (16 + (i % 3) * 11) : (i % 2 ? 22 : 32), c: c.v > 15 ? '#B54708' : (c.b === 'IT' ? '#1863DC' : '#7FA7EC'),
+        name: c.name, val: '~€' + fmt(c.v, 1) + 'm/MW', desc: 'Published investment divided by ' + (c.b === 'IT' ? 'IT server MW' : (c.b === 'grid' ? 'grid connection MW' : 'stated MW')) + (c.v > 15 ? '. Above €15m/MW because multi-year announcements include IT/server equipment or later phases.' : '. Grey shaded band = normal EMEA shell-and-core range.'),
         tip: c.name + ': ~€' + fmt(c.v, 1) + 'm/MW' + (c.b === 'IT' ? ' IT' : c.b === 'grid' ? ' grid' : ''),
         open: e => c.p ? this.openRec(e, c.p.ID) : this.openCalc(e, { title: c.name, value: '~€' + fmt(c.v, 1) + 'm/MW', formula: 'Announced capex ÷ published MW.', rows: [{ label: c.r.ID + ' · ' + c.name, value: '~€' + fmt(c.v, 1) + 'm/MW', tab: 'Investments', id: c.r.ID, field: 'Amount (€ m)' }] }) })),
       med: med == null ? -10 : Math.round(med * 20),
@@ -1027,23 +1050,74 @@ class Component extends DCLogic {
     o.cpmSeg = (CPM.length
       ? [seg(plural(CPM.length, 'project') + ' · median €' + fmt(med, 1) + 'm/MW (range €' + fmt(vs[0], 1) + '–€' + fmt(vs[vs.length - 1], 1) + 'm)')]
       : [seg('No projects publish both capex and MW yet')])
-      .concat(blo == null ? [] : [seg(' · grey band = '), sbt((src(bsrc).Publisher || 'benchmark') + ' EMEA', bsrc), seg(' €' + blo + '–' + bhi + 'm/MW IT')]);
+      .concat(blo == null ? [] : [seg(' · grey band = '), sbt((src(bsrc).Publisher || 'benchmark') + ' EMEA', bsrc), seg(' €' + blo + '–' + bhi + 'm/MW IT')])
+      .concat(hiOutN ? [seg(' · amber dots at €15m+ include IT/server spend')] : []);
     o.noteMoney = PTX('T2-NOTE-MONEY', 'Announced capex reflects multi-year commitments, not spent funds; see Tab 5 for investor-type and regional splits.');
     o.notePricing = PTX('T2-NOTE-PRICING', 'Pricing and vacancy figures draw mainly on market reports; wholesale vs retail revenue splits await licensed data.');
     o.noteAddr = PTX('T2-NOTE-ADDR', 'Defaults use Savills EMEA build costs and UK M&E fee benchmarks; adjust reach and win rate to test scenarios.');
     o.noteRealism = PTX('T2-NOTE-REALISM', 'Built from the change log once four quarters of history exist, used to discount early-stage pipeline.');
     const CS = ser('Construction spend by year').sort((a, b) => a.Key < b.Key ? -1 : 1);
-    o.spend = CS.map(x => ({ h: (num(x.Value) || 0) + '%', bg: /^yes/i.test(x.Estimated || '') ? 'repeating-linear-gradient(45deg,#030303 0 4px,#FFFFFF 4px 8px)' : '#030303', y: x.Key }));
+    o.spend = CS.map(x => ({ h: (num(x.Value) || 0) + '%', bg: /^yes/i.test(x.Estimated || '') ? 'repeating-linear-gradient(45deg,#030303 0 4px,#FFFFFF 4px 8px)' : '#030303', y: x.Key, tip: x.Key + ': ' + fmt(num(x.Value), 1) + '% of peak construction spend (' + (src(x['Source ID']).Publisher || 'SpainDC / Pb7') + (x['Source ID'] ? ', ' + x['Source ID'] : '') + ').' }));
     o.spendIll = serIll(CS);
-    // ---- 2.7 pricing series
-    const sv = (s, k) => num((ser(s).find(x => x.Key === k) || {}).Value);
-    const rx = v => Math.max(0, Math.min(100, (v - 80) / 200 * 100));
-    const wl = sv('Rent, wholesale', 'low'), wh = sv('Rent, wholesale', 'high'), rl = sv('Rent, retail', 'low'), rh = sv('Rent, retail', 'high');
-    o.rent = { wl: rx(wl) + '%', ww: (rx(wh) - rx(wl)) + '%', rl: rx(rl) + '%', rw: (rx(rh) - rx(rl)) + '%', txt: '€' + fmt(wl) + '–' + fmt(wh) + ' · €' + fmt(rl) + '–' + fmt(rh), ill: serIll(ser('Rent, wholesale').concat(ser('Rent, retail'))) };
-    const PRE = ser('Pre-let, under construction (colocation)'); o.prelet = { v: fmt(num((PRE[0] || {}).Value)) + '%', ill: serIll(PRE) };
-    const SU = ser('New supply per quarter'), TU = ser('Take-up per quarter'), qmax = Math.max(1, ...SU.concat(TU).map(x => num(x.Value) || 0)) * 1.1;
-    o.quarters = SU.map(s => { const t = TU.find(x => x.Key === s.Key) || {}; return { q: s.Key, s: ((num(s.Value) || 0) / qmax * 110) + 'px', t: ((num(t.Value) || 0) / qmax * 110) + 'px' }; });
-    o.qIll = serIll(SU.concat(TU));
+    // ---- 2.7 pricing series (zero-illustrative: only verified sourced data shown; graceful intelligent empty states)
+    const isSourced = x => x && /^sourced|confirmed$/i.test(String(x['Data status'] || '').trim()) && num(x.Value) != null;
+    const svRow = (s, k) => { const r = ser(s).find(x => x.Key === k); return isSourced(r) ? r : null; };
+    const rx = v => Math.max(0, Math.min(100, (v - 80) / 230 * 100));
+    const wlR = svRow('Rent, wholesale', 'low'), whR = svRow('Rent, wholesale', 'high'), rlR = svRow('Rent, retail', 'low'), rhR = svRow('Rent, retail', 'high');
+    const wl = wlR ? num(wlR.Value) : null, wh = whR ? num(whR.Value) : null, rl = rlR ? num(rlR.Value) : null, rh = rhR ? num(rhR.Value) : null;
+    const wSid = (wlR && wlR['Source ID']) || (whR && whR['Source ID']) || '', rSid = (rlR && rlR['Source ID']) || (rhR && rhR['Source ID']) || '';
+    const wSb = wSid ? srcBtn(wSid) : { pub: '', open: () => {} }, rSb = rSid ? srcBtn(rSid) : { pub: '', open: () => {} };
+    const hasW = wl != null && wh != null, hasR = rl != null && rh != null;
+    o.rent = {
+      hasW, noW: !hasW, hasR, noR: !hasR, noAny: !hasW && !hasR,
+      wl: hasW ? rx(wl) + '%' : '0%', ww: hasW ? Math.max(4, rx(wh) - rx(wl)) + '%' : '0%', wTxt: hasW ? ('€' + fmt(wl) + '–' + fmt(wh)) : '',
+      rl: hasR ? rx(rl) + '%' : '0%', rw: hasR ? Math.max(4, rx(rh) - rx(rl)) + '%' : '0%', rTxt: hasR ? ('€' + fmt(rl) + '–' + fmt(rh)) : '',
+      hasWSrc: !!(hasW && wSid), wPub: wSb.pub || wSid, wOpen: wSb.open,
+      hasRSrc: !!(hasR && rSid), rPub: rSb.pub || rSid, rOpen: rSb.open,
+      hasBothSrc: !!(hasW && wSid && hasR && rSid),
+      ill: false
+    };
+    const preR = ser('Pre-let, under construction (colocation)').find(isSourced) || null;
+    const preSb = preR && preR['Source ID'] ? srcBtn(preR['Source ID']) : { pub: '', tier: '', open: () => {} };
+    o.prelet = preR ? {
+      hasV: true, noV: false, v: fmt(num(preR.Value)) + '%',
+      sub: 'Madrid colocation under construction',
+      pub: preSb.pub || preR['Source ID'] || 'Market report', asof: months(preR['As of'] || ''), tier: preSb.tier || 'T2',
+      open: preSb.open, proof: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'value', tab: 'MarketSeries', id: preR['Series ID'], field: 'Value', shown: fmt(num(preR.Value)) + '%' } }); },
+      ill: false
+    } : { hasV: false, noV: true, v: '—', sub: '', pub: '', asof: '', tier: '', open: () => {}, proof: () => {}, ill: false };
+    const SU = ser('New supply per quarter'), TU = ser('Take-up per quarter');
+    const qKeys = [...new Set(SU.concat(TU).map(x => x.Key).filter(Boolean))];
+    const qAll = qKeys.map(k => {
+      const sr0 = SU.find(x => x.Key === k), tr0 = TU.find(x => x.Key === k);
+      const sv0 = isSourced(sr0) ? num(sr0.Value) : null, tv0 = isSourced(tr0) ? num(tr0.Value) : null;
+      return { q: k, sv: sv0, tv: tv0, sr: isSourced(sr0) ? sr0 : null, tr: isSourced(tr0) ? tr0 : null };
+    });
+    const qSourced = qAll.filter(x => x.sv != null || x.tv != null);
+    const qmax = Math.max(1, ...qSourced.map(x => Math.max(x.sv || 0, x.tv || 0))) * 1.15;
+    o.qHasChart = qSourced.length >= 3;
+    o.qIsPartialCard = !o.qHasChart;
+    o.quarters = qSourced.map(x => ({
+      q: x.q,
+      s: x.sv != null ? Math.max(4, Math.round(x.sv / qmax * 105)) + 'px' : '0px',
+      t: x.tv != null ? Math.max(4, Math.round(x.tv / qmax * 105)) + 'px' : '0px',
+      sLbl: x.sv != null ? (fmt(x.sv) + ' MW') : 'not disclosed',
+      tLbl: x.tv != null ? (fmt(x.tv) + ' MW') : 'not disclosed'
+    }));
+    o.qVerified = [];
+    qSourced.forEach(x => {
+      if (x.sr) o.qVerified.push({ label: x.q + ' new supply', val: fmt(x.sv) + ' MW', open: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'value', tab: 'MarketSeries', id: x.sr['Series ID'], field: 'Value', shown: fmt(x.sv) + ' MW' } }); } });
+      if (x.tr) o.qVerified.push({ label: x.q + ' take-up', val: fmt(x.tv) + ' MW', open: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'value', tab: 'MarketSeries', id: x.tr['Series ID'], field: 'Value', shown: fmt(x.tv) + ' MW' } }); } });
+    });
+    o.qHasVerified = o.qVerified.length > 0;
+    const totalQSlots = SU.length + TU.length;
+    o.qStatusTxt = o.qHasChart ? ('Showing ' + qSourced.length + ' verified quarters') : (o.qVerified.length ? (o.qVerified.length + ' of ' + totalQSlots + ' quarterly points publicly disclosed') : 'No open quarterly series published yet');
+    o.qCardTitle = o.qVerified.length ? ('Partial quarterly disclosure (' + o.qVerified.length + ' verified prints)') : 'Quarterly colocation series not publicly disclosed';
+    o.qCardDesc = o.qVerified.length
+      ? 'Full quarterly supply and take-up breakdowns for ' + me + ' are largely gated inside licensed broker trackers (CBRE, DC Byte, JLL). Rather than padding missing quarters with illustrative estimates, only verified public prints are shown below.'
+      : 'No open quarterly colocation supply or take-up series is currently published for ' + me + '. Use annual operational growth (Section 2.8) and the confirmed pipeline (Section 2.1) for capacity trends.';
+    o.qCardFoot = 'Monitored automatically via Q-Fill · Full grouped bar chart activates automatically once 3+ quarters are sourced.';
+    o.qIll = false;
     // ---- 2.8 growth and ranking
     const OH = ser('Operational MW, history').map(x => [+x.Key, num(x.Value)]).concat([[yr0, opv]]).sort((a, b) => a[0] - b[0]);
     const FC = ser('Operational MW, forecast'), fv = k => num((FC.find(x => new RegExp(k).test(x.Key)) || {}).Value), fy = +((FC[0] || {}).Key || String(yr0 + 4)).slice(0, 4);
@@ -1066,18 +1140,23 @@ class Component extends DCLogic {
     // ---- 2.9 addressable market (inputs from Assumptions)
     const AV = id => num((this.recById('assumptions', id) || {})['Value used']);
     o.addrDefaults = { cost: AV('A02') || 9, fee: AV('A03') || 1.25, reach: AV('A07') || 60, win: AV('A08') || 25 };
-    const inScope = com.concat(pl, an), itK = inScope.filter(p => num(p['IT MW']) != null), out = inScope.filter(p => num(p['IT MW']) == null);
-    const cIT = sum(com, 'IT MW'), eIT = sum(pl.concat(an), 'IT MW');
+    const noDes = p => { const m = String(p['M&E designer'] || '').trim(); return !m || /^(unknown|tbc|tbd|n\/a|-|–|—|none|not stated|not published|not named)$/i.test(m); };
+    const preConst = com.concat(pl, an);
+    const openCom = com.filter(noDes), openEarly = pl.concat(an).filter(noDes);
+    const designedOut = preConst.filter(p => !noDes(p));
+    const noItOut = preConst.filter(p => noDes(p) && num(p['IT MW']) == null);
+    const out = designedOut.concat(noItOut);
+    const cIT = sum(openCom, 'IT MW'), eIT = sum(openEarly, 'IT MW');
     o.addrMw = cIT + eIT;
-    const gridOnly = out.filter(p => num(p[H]) != null), noMwOut = out.filter(p => num(p[H]) == null);
-    o.addrScope = 'Scope: not yet designed, IT load known (' + fmt(cIT) + ' MW committed + ' + fmt(eIT) + ' MW early stage) = ';
+    const gridOnly = noItOut.filter(p => num(p[H]) != null), noMwOut = noItOut.filter(p => num(p[H]) == null);
+    o.addrScope = 'Scope: no M&E designer named, IT load known (' + fmt(cIT) + ' MW committed + ' + fmt(eIT) + ' MW early stage) = ';
     o.addrScopeB = fmt(cIT + eIT) + ' MW IT';
-    const exclParts = [gridOnly.length ? gridOnly.length + ' grid/facility only' : '', noMwOut.length ? noMwOut.length + ' no MW' : ''].filter(Boolean).join(', ');
-    o.addrScope2 = out.length ? '. ' + plural(out.length, 'project') + ' excluded (' + exclParts + ').' : '.';
+    const exclParts = [designedOut.length ? designedOut.length + ' M&E designer already named' : '', gridOnly.length ? gridOnly.length + ' grid/facility only' : '', noMwOut.length ? noMwOut.length + ' no MW' : ''].filter(Boolean).join(', ');
+    o.addrScope2 = out.length ? '. ' + plural(out.length, 'pre-construction project') + ' excluded (' + exclParts + ').' : '.';
     o.hasAddrExcl = out.length > 0;
-    o.addrExclOpen = e => this.openCalc(e, { title: 'Excluded from IT fee model', value: plural(out.length, 'project'),
-      formula: 'Committed or early-stage projects without published IT MW (grid/facility MW only, or no MW published).',
-      rows: out.map(p => ({ label: p.ID + ' · ' + short(p) + ' (' + (p.Stage || '') + ')', value: num(p[H]) == null ? 'no MW' : fmt(num(p[H])) + ' MW ' + bsh(p['Headline basis']), tab: 'Projects', id: p.ID, field: H })),
+    o.addrExclOpen = e => this.openCalc(e, { title: 'Excluded from open M&E fee model', value: plural(out.length, 'project'),
+      formula: 'Committed or early-stage projects excluded because an M&E designer is already appointed or no IT MW is published.',
+      rows: out.map(p => ({ label: p.ID + ' · ' + short(p) + ' (' + (p.Stage || '') + ')', value: !noDes(p) ? ('M&E: ' + String(p['M&E designer']).split(/[;(,]/)[0].trim().slice(0, 22)) : (num(p[H]) == null ? 'no IT MW' : fmt(num(p[H])) + ' MW ' + bsh(p['Headline basis'])), tab: 'Projects', id: p.ID, field: !noDes(p) ? 'M&E designer' : H })),
       actions: [{ label: 'See projects in Tab 3 →', href: 'pipeline.html', target: '_self', go: { page: 'Pipeline' } }] });
     o.addrUpd = 'Inputs set ' + this.dayTxt(maxDate(['A02', 'A03', 'A07', 'A08'].map(i => (this.recById('assumptions', i) || {}).Date)));
     o.feeTxt = fmt(o.addrDefaults.fee, 2) + '%';
@@ -1096,9 +1175,25 @@ class Component extends DCLogic {
     const q = sum(uc, H) + sum(com, H), qMad = sum(uc.concat(com).filter(p => isMad(p.Region)), H);
     xcalc.outMad = q ? Math.round((q - qMad) / q * 100) + '%' : '—';
     o.title = this.plain(PT('T2-TITLE'), xcalc);
-    // ---- pipeline realism (series)
-    const RL = ser('Pipeline realism, announced 2021–23'), RC = ['#C9D9F6', '#7FA7EC', '#1863DC', '#8A8A90'];
-    o.real = RL.map((x, i) => ({ t: x.Key, w: (num(x.Value) || 0) + '%', v: fmt(num(x.Value)) + '%', c: RC[i % 4] })); o.realIll = serIll(RL);
+    // ---- pipeline realism (uses Sourced historical cohorts when available, else live Register Stage Funnel)
+    const RL = ser('Pipeline realism, announced 2021–23').filter(isSourced), RC = ['#C9D9F6', '#7FA7EC', '#1863DC', '#8A8A90'];
+    if (RL.length >= 3) {
+      o.real = RL.map((x, i) => ({ t: x.Key, w: (num(x.Value) || 0) + '%', v: fmt(num(x.Value)) + '%', c: RC[i % 4] }));
+      o.realBadge = 'Historical cohort';
+    } else {
+      const pipeAll = LP.concat(stl);
+      const totPipeMw = Math.max(1, sum(pipeAll, H));
+      const permMw = sum(uc.concat(com), H), ucMwR = sum(uc, H), stMwR = sum(stl, H);
+      const rp = v => Math.round(v / totPipeMw * 100);
+      o.real = [
+        { t: 'Tracked pipeline (' + pipeAll.length + ' sites)', w: '100%', v: '100%', c: '#C9D9F6' },
+        { t: 'Approved / committed+ (' + uc.concat(com).length + ')', w: rp(permMw) + '%', v: rp(permMw) + '%', c: '#7FA7EC' },
+        { t: 'Under construction (' + uc.length + ')', w: rp(ucMwR) + '%', v: rp(ucMwR) + '%', c: '#1863DC' },
+        { t: 'Stalled or withdrawn (' + stl.length + ')', w: rp(stMwR) + '%', v: rp(stMwR) + '%', c: '#8A8A90' }
+      ];
+      o.realBadge = 'Live register funnel';
+    }
+    o.realIll = false;
     o.side = T1.side;
     return o;
   }
@@ -1191,10 +1286,10 @@ class Component extends DCLogic {
       regionNote: Z.regionNote,
       regionGo: Z.regionGo, qualOpen: Z.qualOpen, noMwOpen: Z.noMwOpen, regDate: Z.regDate, side: Z.side, projRows: Z.projRows, projN: Z.projN, nReports: Z.nReports, title: Z.title, op: Z.op, capex: Z.capex, vac: Z.vac, mad: Z.mad, prevTxt: Z.prevTxt, qStart: Z.qStart,
       mvIll: Z.mvIll, mvChip: Z.mvChip, tipOp: Z.tipOp, hasFlows: Z.hasFlows, flows: Z.flows, mvAria: Z.mvAria, moves: Z.moves, hasMoreMoves: Z.hasMoreMoves, movesBtn: Z.movesBtn, toggleMoves: Z.toggleMoves, nNoMw: Z.nNoMw, noYear: Z.noYear, basisFoot: Z.basisFoot, typeFoot: Z.typeFoot, dotsAria: Z.dotsAria, sizeFoot: Z.sizeFoot,
-      hasMap: Z.hasMap, regionFoot: Z.regionFoot, capexSeg: Z.capexSeg, cpm: Z.cpm, cpmSeg: Z.cpmSeg, hasCpm: Z.hasCpm, cpmOpen: Z.cpmOpen, spend: Z.spend, spendIll: Z.spendIll, pricingUpd: Z.pricingUpd, rent: Z.rent, prelet: Z.prelet, qIll: Z.qIll,
+      hasMap: Z.hasMap, regionFoot: Z.regionFoot, capexSeg: Z.capexSeg, cpm: Z.cpm, cpmSeg: Z.cpmSeg, hasCpm: Z.hasCpm, cpmOpen: Z.cpmOpen, spend: Z.spend, spendIll: Z.spendIll, pricingUpd: Z.pricingUpd, rent: Z.rent, prelet: Z.prelet, qIll: Z.qIll, qHasChart: Z.qHasChart, qIsPartialCard: Z.qIsPartialCard, qVerified: Z.qVerified, qHasVerified: Z.qHasVerified, qStatusTxt: Z.qStatusTxt, qCardTitle: Z.qCardTitle, qCardDesc: Z.qCardDesc, qCardFoot: Z.qCardFoot,
       noteMoney: Z.noteMoney, notePricing: Z.notePricing, noteAddr: Z.noteAddr, noteRealism: Z.noteRealism,
       gr: Z.gr, rankN: Z.rankN, rankIll: Z.rankIll, addrUpd: Z.addrUpd, addrScope: Z.addrScope, addrScopeB: Z.addrScopeB, addrScope2: Z.addrScope2, hasAddrExcl: Z.hasAddrExcl, addrExclOpen: Z.addrExclOpen, feeTxt: Z.feeTxt,
-      xcUpd: Z.xcUpd, xc0: Z.xc[0], xc1: Z.xc[1], xc2: Z.xc[2], xc3: Z.xc[3], real: Z.real, realIll: Z.realIll,
+      xcUpd: Z.xcUpd, xc0: Z.xc[0], xc1: Z.xc[1], xc2: Z.xc[2], xc3: Z.xc[3], real: Z.real, realIll: Z.realIll, realBadge: Z.realBadge,
       inspOpen: !!this.state.target, target: this.state.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null })
     });
   }

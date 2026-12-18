@@ -1114,7 +1114,7 @@ class Component extends DCLogic {
     o.qStatusTxt = o.qHasChart ? ('Showing ' + qSourced.length + ' verified quarters') : (o.qVerified.length ? (o.qVerified.length + ' of ' + totalQSlots + ' quarterly points publicly disclosed') : 'No open quarterly series published yet');
     o.qCardTitle = o.qVerified.length ? ('Partial quarterly disclosure (' + o.qVerified.length + ' verified prints)') : 'Quarterly colocation series not publicly disclosed';
     o.qCardDesc = o.qVerified.length
-      ? 'Full quarterly supply and take-up breakdowns for ' + me + ' are largely gated inside licensed broker trackers (CBRE, DC Byte, JLL). Rather than padding missing quarters with illustrative estimates, only verified public prints are shown below.'
+      ? 'Full quarterly supply and take-up breakdowns for ' + me + ' are largely gated inside licensed broker trackers (CBRE, DC Byte, JLL). Rather than estimating missing quarters, only verified public prints are shown below.'
       : 'No open quarterly colocation supply or take-up series is currently published for ' + me + '. Use annual operational growth (Section 2.8) and the confirmed pipeline (Section 2.1) for capacity trends.';
     o.qCardFoot = 'Monitored automatically via Q-Fill · Full grouped bar chart activates automatically once 3+ quarters are sourced.';
     o.qIll = false;

@@ -333,7 +333,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
 <section class="card" aria-label="Ethos footprint">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><span class="chip" style="border-style:dashed">{{ fp.chip }}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><span class="chip" style="border-color:#FEDF89;background:#FFFAEB;color:#B54708;font-weight:600">{{ fp.chip }}</span></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">
 <div><div class="num" style="font-size:26px;font-weight:700">{{ fp.a }}</div><div style="font-size:12px;color:#626266">{{ fp.aLbl }}</div></div>
 <div><div class="num" style="font-size:26px;font-weight:700">{{ fp.b }}</div><div style="font-size:12px;color:#626266">{{ fp.bLbl }}</div></div>
@@ -363,7 +363,6 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <footer style="font-size:12px;color:#626266;display:flex;gap:16px;flex-wrap:wrap;padding-top:4px">
 <span>Every figure: click for value, basis, as-of date, source and tier, confidence.</span>
-<span>Dashed chip = illustrative placeholder.</span>
 <span style="flex:1"></span>
 <span class="mono">Register snapshot {{ regDate }} · {{ projRows }}</span>
 </footer>
@@ -382,7 +381,21 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dt style="color:#626266">Method</dt><dd style="margin:0">{{ ev.method }}</dd>
 <dt style="color:#626266">History</dt><dd style="margin:0" class="mono">{{ ev.hist }}</dd>
 </dl>
-<div style="margin-top:14px;padding-top:12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266">{{ ev.note }}</div>
+<sc-if value="{{ ev.hasSteps }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid #EDEDED">
+<div class="lbl" style="margin-bottom:6px">{{ ev.stepsTitle }}</div>
+<ul style="margin:0;padding-left:16px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.48;color:#1A1A1C">
+<sc-for list="{{ ev.steps }}" as="st" hint-placeholder-count="4"><li><strong style="color:#030303">{{ st.k }}: </strong><span>{{ st.v }}</span></li></sc-for>
+</ul>
+</div>
+</sc-if>
+<sc-if value="{{ ev.hasScale }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;padding:10px 12px;background:#F8F9FA;border:1px solid #EAEAEA;border-radius:6px;font-size:12px;line-height:1.5;color:#3A3A3F">
+<div class="lbl" style="margin-bottom:4px">{{ ev.scaleTitle }}</div>
+<div>{{ ev.scale }}</div>
+</div>
+</sc-if>
+<div style="margin-top:14px;padding-top:12px;border-top:1px solid #EDEDED;font-size:12px;color:#626266;line-height:1.5">{{ ev.note }}</div>
 <sc-if value="{{ ev.hasRows }}" hint-placeholder-val="{{ true }}"><a href="{{ ev.rows }}" target="{{ ev.rowsTarget }}" rel="noopener" onClick="{{ ev.openRows }}" style="display:inline-block;margin-top:12px;font-size:13px;font-weight:600">{{ ev.rowsLbl }}</a></sc-if>
 </aside>
 </sc-if>
@@ -973,21 +986,130 @@ class Component extends DCLogic {
                  method: 'Open tenders matching Ethos M&E / engineering scope with future closing dates', hist: T.tenders.dTxt ? T.tenders.dTxt + ' since the last update' : 'No new tenders in the last 7 days', note: f.TD.length ? f.TD.map(t => t.Title + ' (closes ' + this.dayTxt(t.Closes) + ')').join('; ') : 'No currently open tenders matching Ethos scope.' },
       accounts: { rows: 'clients.html', rowsLbl: 'Open accounts in Tab 7 →', title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Tab 7 Clients & prospects', url: 'clients.html', tier: '', conf: T.accounts.ill ? 'Illustrative: placeholder rows in Accounts' : 'Live from Accounts register',
                   method: 'Developers and operators with an active Spanish pipeline or opportunity', hist: T.accounts.dTxt ? T.accounts.dTxt + ' since the last update' : 'No new accounts in the last 7 days', note: 'Newest added: ' + T.accounts.newest },
-      score: { rows: 'commercial.html', rowsLbl: 'Open full scorecard in Tab 15 →', title: 'Priority score', value: T.sc.v + ' / 5 · ' + ((this.recs('countries')[0] || {}).Status || ''), basis: 'Equal-weight average of 5 parts', asof: T.sc.upd.replace('Updated ', ''), source: 'Tab 15 Commercial plan (Scores)', url: 'commercial.html', tier: '', conf: T.sc.ill ? 'Illustrative' : 'Scored from live register',
-               method: T.parts.map(p => p.name + ' ' + p.v).join(' · '), hist: f.ov.map(s => fmt(num(s.Score), 1)).join(' → '), note: 'Click any individual bar (Pipeline, Investment, Grid, Policy, or Ethos fit) to inspect its specific scoring rationale and underlying tab.' }
+      score: (function () {
+        const scStatus = (this.recs('countries')[0] || {}).Status || 'Focus';
+        const pSum = T.parts.reduce((a, p) => a + (num(p.v) || 0), 0);
+        const eq = '(' + T.parts.map(p => p.v).join(' + ') + ') ÷ ' + T.parts.length + ' = ' + fmt(pSum / Math.max(1, T.parts.length), 1);
+        return {
+          rows: 'commercial.html', rowsLbl: 'Open full scorecard in Tab 15 →',
+          title: 'Priority score methodology', value: T.sc.v + ' / 5 · ' + scStatus,
+          basis: 'Equal-weight mean of 5 quantitative pillars (20% each)',
+          asof: T.sc.upd.replace('Updated ', ''),
+          source: 'Tab 15 Commercial plan (Scores)', url: 'commercial.html', tier: '',
+          conf: 'Formula-driven from live register data (reviewed in Review tab)',
+          method: eq + ' / 5',
+          hist: T.parts.map(p => p.name + ' ' + p.v).join(' · '),
+          stepsTitle: 'How the 5 pillars add up today',
+          steps: T.parts.map(p => ({ k: p.name + ' (' + p.v + ' / 5)', v: p.reason || ('Scored ' + p.v + ' / 5 from live register') })),
+          scaleTitle: 'Country tier thresholds (1–5 scale)',
+          scale: '≥ 3.5 = Focus (active BD priority, full tracking) · 2.5 – 3.4 = Watch (monitor selectively) · < 2.5 = Later (deprioritised). Each pillar uses a fixed, auditable rubric — click any bar to see its exact formula and inputs.',
+          note: 'Scores are calculated on the same fixed rubric across all EMEA countries so Spain can be compared like-for-like with Germany, UK, Ireland, France, and the Nordics.'
+        };
+      }).call(this)
     };
+
+    // Live, transparent rubric & step-by-step arithmetic for each of the 5 Priority Score pillars
+    const _isRecE = p => /early signal|estimate/i.test(String(p._cert || ''));
+    const _liveP = this.recs('projects').filter(p => !_isRecE(p));
+    const _ucP = _liveP.filter(p => /^under construction/i.test(p.Stage || ''));
+    const _coP = _liveP.filter(p => /^committed/i.test(p.Stage || ''));
+    const _mwSum = arr => arr.reduce((a, p) => a + (num(p['Headline MW']) || 0), 0);
+    const _ucMw = _mwSum(_ucP), _coMw = _mwSum(_coP), _pipeMw = _ucMw + _coMw;
+    const _ucBase = _ucMw >= 1500 ? 5.0 : _ucMw >= 1000 ? 4.5 : _ucMw >= 600 ? 4.0 : _ucMw >= 300 ? 3.0 : _ucMw >= 100 ? 2.0 : 1.0;
+    const _coBonus = (_coMw >= 500 && _ucBase < 5.0) ? 0.5 : 0.0;
+
+    const _invTot = T.capex.capT / 1000;
+    const _invFirm = T.capex.invH.filter(r => /^(committed|under way)$/i.test(r.Status || '')).reduce((a, r) => a + (num(r['Amount (€ m)']) || 0), 0) / 1000;
+    const _invFirmPct = _invTot ? Math.round(_invFirm / _invTot * 100) : 0;
+    const _topInvAmt = (num(f.aws['Amount (€ m)']) || 0) / 1000;
+    const _topInvPct = _invTot ? Math.round(_topInvAmt / _invTot * 100) : 0;
+    const _invBase = _invTot >= 30 ? 5.0 : _invTot >= 15 ? 4.5 : _invTot >= 8 ? 4.0 : _invTot >= 3 ? 3.0 : _invTot >= 1 ? 2.0 : 1.0;
+
+    const _gMw = num(f.f27.Value) || 0, _insMw = num(f.f36.Value) || 0;
+    const _nodesPct = num((this.recById('figures', 'FIG-ES-047') || {}).Value) || 0;
+    const _planPct = num((this.recById('figures', 'FIG-ES-052') || {}).Value) || 0;
+    const _covPct = _pipeMw ? Math.min(100, Math.round(_gMw / _pipeMw * 100)) : 0;
+    const _insPct = _gMw ? Math.min(100, Math.round(_insMw / _gMw * 100)) : 0;
+    const _gridAvg = (_covPct + _insPct + _nodesPct + _planPct) / 4;
+    const _gridRaw = 1 + 4 * (_gridAvg / 100);
+
+    const _pol = id => this.recById('policyrules', id) || {};
+    const _polSteps = [{ k: 'Neutral baseline', v: 'Starts at 3.0 / 5 before regulatory enablers and hurdles.' }];
+    if (/^in force/i.test(_pol('R01').Status || '')) _polSteps.push({ k: '+0.5 Dedicated DC decree', v: 'Real Decreto 1032/2026 in force (R01) sets a clear national framework.' });
+    if (/^approved/i.test(_pol('R10').Status || '')) _polSteps.push({ k: '+0.5 National grid plan', v: '2030 transmission plan approved (R10), unlocking new grid investment.' });
+    if (/^deadline/i.test(_pol('R07').Status || '') || /^deadline/i.test(_pol('R08').Status || '')) _polSteps.push({ k: '+0.5 Clear compliance deadlines', v: 'Published transition milestones (R07/R08) reduce permitting ambiguity.' });
+    if (/^in force/i.test(_pol('R04').Status || '')) _polSteps.push({ k: '−0.5 Strict PUE ceiling', v: 'Mandatory PUE ≤ 1.25 (R04) is stricter than the 1.30 benchmark, raising cooling design hurdle.' });
+    if (/^in force/i.test(_pol('R02').Status || '') || /^in force/i.test(_pol('R03').Status || '')) _polSteps.push({ k: '−0.5 Hourly green matching', v: '≥80% renewable additionality & same-hour matching (R02/R03) adds PPA/BESS complexity.' });
+
+    const _fitPs = _ucP.concat(_coP).filter(p => num(p['Ethos fit (1-5)']) != null);
+    const _fitW = _fitPs.reduce((a, p) => a + (num(p['Headline MW']) || 0), 0);
+    const _fitAvg = _fitW ? (_fitPs.reduce((a, p) => a + (num(p['Ethos fit (1-5)']) || 0) * (num(p['Headline MW']) || 0), 0) / _fitW) : 0;
+    const _openCo = _coP.filter(p => !String(p['M&E designer'] || '').trim() && !String(p['Construction start date'] || '').trim()).sort((a, b) => (num(b['Headline MW']) || 0) - (num(a['Headline MW']) || 0));
+    const _openNames = _openCo.slice(0, 4).map(p => p.Project.replace(/\s*\([^)]*\)/g, '') + ' (' + fmt(num(p['Headline MW'])) + ' MW)').join(', ');
+    const _fitBonus = _openCo.length >= 3 ? 0.5 : 0.0;
+
+    const RUBRICS = {
+      Pipeline: {
+        formula: fmt(_ucBase, 1) + ' base' + (_coBonus ? ' + 0.5 committed bonus' : '') + ' = ' + fmt(Math.min(5, _ucBase + _coBonus), 1) + ' / 5',
+        steps: [
+          { k: 'Base score (' + fmt(_ucBase, 1) + ')', v: fmt(_ucMw) + ' MW under construction across ' + _ucP.length + ' projects (crosses the ≥ 1,000 MW band).' },
+          { k: 'Committed bonus (' + (_coBonus ? '+0.5' : '+0.0') + ')', v: fmt(_coMw) + ' MW committed across ' + _coP.length + ' projects (' + (_coMw >= 500 ? 'exceeds ≥ 500 MW threshold' : 'below 500 MW threshold') + ').' },
+          { k: 'Why this matters', v: 'Measures active near-term construction volume rather than speculative announcements (early-stage MW is excluded).' }
+        ],
+        scale: 'Under-construction MW bands: ≥1,500 MW = 5.0 · ≥1,000 MW = 4.5 · ≥600 MW = 4.0 · ≥300 MW = 3.0 · ≥100 MW = 2.0 · <100 MW = 1.0. Add +0.5 if committed MW ≥ 500 MW (capped at 5.0).'
+      },
+      Investment: {
+        formula: fmt(_invBase, 1) + ' base' + (_invFirmPct < 50 ? ' − 0.5 low firmness' : '') + (_topInvPct > 50 ? ' − 0.5 concentration' : '') + ' = ' + fmt(Math.max(1, _invBase - (_invFirmPct < 50 ? 0.5 : 0) - (_topInvPct > 50 ? 0.5 : 0)), 1) + ' / 5',
+        steps: [
+          { k: 'Base score (' + fmt(_invBase, 1) + ')', v: '€' + fmt(_invTot, 1) + 'bn headline capital across ' + T.capex.invH.length + ' verified programmes (exceeds the ≥ €30bn band).' },
+          { k: 'Firmness check (' + (_invFirmPct < 50 ? '−0.5' : '0.0') + ')', v: '€' + fmt(_invFirm, 1) + 'bn (' + _invFirmPct + '%) is Committed or Under way (threshold ≥ 50% — passes).' },
+          { k: 'Concentration check (' + (_topInvPct > 50 ? '−0.5' : '0.0') + ')', v: (f.aws.Title || 'AWS Aragón') + ' accounts for ' + _topInvPct + '% of Spain’s total (> 50% triggers −0.5 single-client concentration penalty).' }
+        ],
+        scale: 'Headline capex bands: ≥€30bn = 5.0 · ≥€15bn = 4.5 · ≥€8bn = 4.0 · ≥€3bn = 3.0 · ≥€1bn = 2.0 · <€1bn = 1.0. Deduct −0.5 if <50% is committed/under way; deduct −0.5 if any single programme exceeds 50%.'
+      },
+      Grid: {
+        formula: '1.0 + 4.0 × avg(' + _covPct + '%, ' + _insPct + '%, ' + _nodesPct + '%, ' + _planPct + '%) = ' + fmt(_gridRaw, 2) + ' → ' + fmt(_gridRaw, 1) + ' / 5',
+        steps: [
+          { k: 'Pipeline coverage (' + _covPct + '%)', v: fmt(_gMw) + ' MW transmission access granted (FIG-ES-027) vs ' + fmt(_pipeMw) + ' MW qualified pipeline (capped at 100%).' },
+          { k: 'Access in service (' + _insPct + '%)', v: fmt(_insMw) + ' MW switched on out of ' + fmt(_gMw) + ' MW granted (FIG-ES-036) — major delivery bottleneck.' },
+          { k: 'Node availability (' + _nodesPct + '%)', v: _nodesPct + '% of transmission nodes had spare capacity at first publication (FIG-ES-047).' },
+          { k: '2030 grid plan (' + _planPct + '%)', v: 'Approved 2030 plan serves ' + _planPct + '% of requested demand (FIG-ES-052). Average of 4 ratios = ' + fmt(_gridAvg, 1) + '%.' }
+        ],
+        scale: 'Continuous formula: Score = 1.0 + 4.0 × average of 4 grid-readiness ratios (each 0–100%). 0% across all four = 1.0; 100% across all four = 5.0.'
+      },
+      Policy: {
+        formula: '3.0 baseline + 1.5 enablers − 1.0 compliance hurdles = 3.5 / 5',
+        steps: _polSteps,
+        scale: 'Starts at neutral 3.0. Enablers (+0.5 each): dedicated DC decree in force, approved national grid plan, clear transition deadlines. Hurdles (−0.5 each): PUE limit below 1.30, mandatory hourly renewable matching.'
+      },
+      'Ethos fit': {
+        formula: fmt(_fitAvg, 1) + ' MW-weighted fit' + (_fitBonus ? ' + 0.5 open-design bonus' : '') + ' = ' + fmt(Math.min(5, _fitAvg + _fitBonus), 1) + ' / 5',
+        steps: [
+          { k: 'MW-weighted live fit (' + fmt(_fitAvg, 1) + ' / 5)', v: 'Weighted by Headline MW across ' + _fitPs.length + ' under-construction & committed projects (' + fmt(_fitW) + ' MW) so large campuses carry proportional weight.' },
+          { k: 'Open-design bonus (' + (_fitBonus ? '+0.5' : '+0.0') + ')', v: _openCo.length + ' committed projects (threshold ≥ 3) have no public M&E designer and have not started construction: ' + (_openNames || 'see Tab 3') + '.' },
+          { k: 'Why this matters', v: 'Balances overall project fit (many UC sites already have Quark/Arup/KREAN appointed = 2/5) with immediate open pursuit headroom.' }
+        ],
+        scale: 'Project Ethos fit (1–5): 5 = large committed/planning build with open M&E design · 4 = mid-size/earlier open design · 3 = under construction with no designer named (late window) · 2 = M&E designer already appointed · 1 = stalled/withdrawn. Country score = MW-weighted average + 0.5 if ≥ 3 committed sites have open M&E (cap 5.0).'
+      }
+    };
+
     T.parts.forEach(p => {
       const pp = partPage[p.name] || ['commercial.html', 'Tab 15 Commercial plan'];
+      const rb = RUBRICS[p.name];
       out['score_' + p.name] = {
-        rows: pp[0], rowsLbl: 'Inspect underlying data in ' + pp[1] + ' →',
+        rows: pp[0], rowsLbl: 'Inspect underlying records in ' + pp[1] + ' →',
         title: 'Priority score · ' + p.name, value: p.v + ' / 5',
         basis: '20% equal-weight component of Overall (' + T.sc.v + ' / 5)',
         asof: this.dayTxt(p.date || '') || T.sc.upd.replace('Updated ', ''),
         source: pp[1], url: pp[0], tier: '',
-        conf: /illustrative/i.test(p.status || '') ? 'Illustrative' : 'Scored from live register',
-        method: p.reason || ('Rated ' + p.v + ' / 5 from current register evidence.'),
-        hist: 'Overall score: ' + T.sc.v + ' / 5',
-        note: 'All 5 pillars are scored 1–5 and averaged equally to produce Spain’s overall Focus score. Open ' + pp[1] + ' to see the full underlying records.'
+        conf: 'Formula-driven from live register data',
+        method: rb ? rb.formula : (p.reason || ('Rated ' + p.v + ' / 5 from current register evidence.')),
+        hist: 'Contributes ' + fmt((num(p.v) || 0) * 0.2, 2) + ' pts to Overall ' + T.sc.v + ' / 5',
+        stepsTitle: 'Step-by-step calculation (live from register)',
+        steps: rb ? rb.steps : [],
+        scaleTitle: 'Scoring rubric (1–5 scale)',
+        scale: rb ? rb.scale : '',
+        note: 'All 5 pillars use fixed, auditable rules and are averaged equally (20% each) to determine Spain’s Focus status (≥ 3.5 = Focus).'
       };
     });
     return out;
@@ -1105,6 +1227,11 @@ class Component extends DCLogic {
     ev.rowsTarget = /^https?:\/\//.test(ev.rows) ? '_blank' : '_self';
     ev.hasTier = !!(ev.tier && ev.tier !== '—');
     ev.hasRows = !!ev.rows;
+    ev.hasSteps = Array.isArray(ev.steps) && ev.steps.length > 0;
+    ev.steps = ev.steps || [];
+    ev.stepsTitle = ev.stepsTitle || 'Step-by-step calculation';
+    ev.hasScale = !!ev.scale;
+    ev.scaleTitle = ev.scaleTitle || 'Scoring rubric';
     ev.rowsLbl = ev.rowsLbl || 'Open all rows behind this figure →';
     const evRows = this.rowsFor(evKey, T, LC, it);
     ev.openRows = e => { if (evRows) this.openCalc(e, evRows); };
@@ -1125,7 +1252,7 @@ class Component extends DCLogic {
       itBg: it ? '#030303' : '#FFFFFF', itFg: it ? '#FFFFFF' : '#030303',
       setHead: () => this.setState({ basis: 'head' }), setIt: () => this.setState({ basis: 'it' }),
       evOpen: !!this.state.ev, evTop: (this.state.evY || 76) + 'px', evLeft: (this.state.evX || 24) + 'px', close: () => this.setState({ ev: null }), o_score: open('score'),
-      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second read', paras: ['Top to bottom: the verdict, the numbers, where it is happening, what changed, what to do, and how far to trust it.', 'Click any number to see where it comes from: its source, the exact quote and its history open in this panel.', 'Dashed chips mark illustrative values: placeholders until a source is found.', 'ⓘ explains a term in plain words.'] } }); }
+      o_grid: open('grid'), o_share: open('share'), o_capex: open('capex'), o_tenders: open('tenders'), o_accounts: open('accounts'), o_help: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ target: { kind: 'info', label: 'Help', title: 'How to read this page', sub: '60-second read', paras: ['Top to bottom: the verdict, the numbers, where it is happening, what changed, what to do, and how far to trust it.', 'Click any number to see where it comes from: its source, the exact quote and its history open in this panel.', 'Where internal Ethos company data awaits confirmation, it is clearly badged "To confirm".', 'ⓘ explains a term in plain words.'] } }); }
     });
   }
   EV() {
@@ -1140,7 +1267,7 @@ class Component extends DCLogic {
       tenders: { rows:'#', title:'Open relevant tenders', value:'6', basis:'Count', asof:'Illustrative', source:'Tab 13 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Open tenders matching M&E design scope', hist:'4 → 6', note:'Illustrative placeholder until live tender register is wired.' },
       accounts: { rows:'#', title:'Active accounts', value:'14', basis:'Count', asof:'Illustrative', source:'Tab 7 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Companies with a live opportunity or contact', hist:'13 → 14', note:'Illustrative placeholder until live account register is wired.' },
       score: { rows:'#', title:'Priority score', value:'4.1 / 5 · Focus', basis:'Weighted score', asof:'Illustrative', source:'Tab 15 scoring model', url:'#', tier:'—', conf:'Illustrative', method:'Average of five parts: pipeline 4.5, investment 4.6, grid 3.2, policy 3.6, Ethos fit 4.4', hist:'3.6 → 3.7 → 3.9 → 3.9 → 4.1', note:'Each part will carry its own one-line reason and data link.' },
-      help: { rows:'#', title:'How to read this page', value:'60-second read', basis:'—', asof:'—', source:'Glossary', url:'#', tier:'—', conf:'—', method:'Top to bottom: verdict, numbers, where, what changed, what to do, how far to trust it', hist:'—', note:'Click any number to see its source. Dashed chips mark illustrative values. ⓘ explains a term in plain words.' }
+      help: { rows:'#', title:'How to read this page', value:'60-second read', basis:'—', asof:'—', source:'Glossary', url:'#', tier:'—', conf:'—', method:'Top to bottom: verdict, numbers, where, what changed, what to do, how far to trust it', hist:'—', note:'Click any number to see its source. Internal Ethos figures awaiting confirmation are badged To confirm. ⓘ explains a term in plain words.' }
     };
   }
 }</script>

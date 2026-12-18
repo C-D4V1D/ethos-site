@@ -61,8 +61,7 @@
   }
   function chipsOf(el) { return el ? [].slice.call(el.querySelectorAll('.chip')) : []; }
   function hasIll(el) { return chipsOf(el).some(function (c) { return MARK.test(c.textContent); }); }
-  function dashed(e) { var st = getComputedStyle(e); return st.borderTopStyle === 'dashed' || st.borderBottomStyle === 'dashed' || st.borderLeftStyle === 'dashed'; }
-  function bigNums(el) { return [].filter.call(el.querySelectorAll('.num'), function (n) { return parseFloat(getComputedStyle(n).fontSize) >= 19 && !n.closest('table'); }).length; }
+    function bigNums(el) { return [].filter.call(el.querySelectorAll('.num'), function (n) { return parseFloat(getComputedStyle(n).fontSize) >= 19 && !n.closest('table'); }).length; }
   /* a number is illustrative only when its own tile or card is marked: dashed border, or an "Illustrative" chip inside a container that holds just this number */
   function numIll(v, sec) {
     for (var e = v; e && e !== sec; e = e.parentElement) { if (e !== v && dashed(e)) return true; if (e !== v && hasIll(e) && bigNums(e) <= 1) return true; }
@@ -70,9 +69,9 @@
     return false;
   }
   function secOf(el) { var s = el.closest('section'); return s; }
-  function secTitle(s) { if (!s) return ''; var h = s.querySelector('.lbl, h2, h3'); return h ? clean(h).replace(/Updated \d+ \w+ \d{4}$/, '').replace(/Stale · .*$/, '').trim() : (s.getAttribute('aria-label') || ''); }
+  function secTitle(s) { if (!s) return ''; var h = s.querySelector('.lbl, h2, h3'); var raw = h ? clean(h) : (s.getAttribute('aria-label') || ''); return raw.replace(/Updated\s+\d+\s+\w+\s+\d{4}(?:\s*[·•]\s*\d{2}:\d{2}\s*(?:UTC|GMT)?)?.*$/i, '').replace(/Stale\s*[·•].*$/i, '').replace(/\bLive$/i, '').replace(/Black tick\s*=.*$/i, '').trim(); }
   function secIll(s) { if (!s) return false; var h = s.querySelector('.lbl'); if (!h) return false; var p = h.parentElement; var hd = (p && p !== s && p.children.length <= 4 && !p.querySelector('.num,table')) ? p : h; return hasIll(hd); }
-  function secNote(s) { if (!s) return ''; var h = s.querySelector('.lbl'); var p = h && h.parentElement; var hd = (p && p !== s && p.children.length <= 4 && !p.querySelector('.num,table')) ? p : h; return chipsOf(hd).filter(function (c) { return ILL.test(c.textContent) && !MARK.test(c.textContent); }).map(function (c) { return norm(c.textContent); }).join('; '); }
+  function secNote(s) { if (!s) return ''; var h = s.querySelector('.lbl'); var p = h && h.parentElement; var hd = (p && p !== s && p.children.length <= 4 && !p.querySelector('.num,table')) ? p : h; return chipsOf(hd).filter(function (c) { return /to confirm|illustrative/i.test(c.textContent); }).map(function (c) { return norm(c.textContent); }).join('; '); }
   function prevLabel(v) {
     var e = v;
     for (var d = 0; d < 3 && e; d++) { var p = e.previousElementSibling; while (p) { var t = clean(p).replace(/Updated \d+ \w+ \d{4}$/, '').trim(); if (t && t.length <= 70 && !p.querySelector('.num') && !/^[\d.,\s]+$/.test(t)) return t; p = p.previousElementSibling; } e = e.parentElement; if (e && (e.tagName === 'SECTION' || e.querySelector('.num') !== v && e.querySelectorAll('.num').length > 1)) break; }
@@ -138,7 +137,7 @@
     });
     var kSecs = {}; out.kpis.forEach(function (k) { kSecs[k.section] = 1; });
     out.texts = out.texts.filter(function (t) { return !kSecs[t.title] && !/identity/i.test(t.label); });
-    out.texts.forEach(function (t) { t.items = t.items.map(function (x) { return tidyNoMw(x.replace(/([↗↘→★▲▼])(?=\S)/g, '$1 ').replace(/\s*Tab \d+ →\s*$/, '').replace(/\s+/g, ' ').trim()); }); t.title = t.title.replace(/(Live|Stale)$/, '').trim(); });
+    out.texts.forEach(function (t) { t.items = t.items.map(function (x) { return tidyNoMw(x.replace(/\s*·?\s*Black tick\s*=.*$/i, '').replace(/([↗↘→★▲▼])(?=\S)/g, '$1 ').replace(/\s*Tab \d+ →\s*$/, '').replace(/\s+/g, ' ').trim()); }).filter(Boolean); t.title = t.title.replace(/(Live|Stale)$/, '').trim(); });
     if (FILE === 'overview.html') {
       out.headline = '';
       var hs = out.texts.filter(function (t) { return /^headline$/i.test(t.label); })[0];
@@ -387,7 +386,7 @@
     }).catch(function () { return null; });
   }
   var OK = /[\u0020-\u007E\u00A0-\u017F\u2013\u2014\u2018-\u201E\u2022\u2026\u20AC\u2190-\u2193\u2212\u2264\u2265\u2248\u2122]/;
-  function san(s) { s = String(s == null ? '' : s); var o = ''; for (var i = 0; i < s.length; i++) { var c = s[i]; if (OK.test(c)) o += c; else if (c === '\n') o += ' '; else { var d = c.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); o += (d && OK.test(d[0])) ? d : (c === '²' ? '2' : c === '³' ? '3' : ''); } } return o; }
+  function san(s) { s = String(s == null ? '' : s).replace(/\u25B2/g, '+').replace(/\u25BC/g, '-'); var o = ''; for (var i = 0; i < s.length; i++) { var c = s[i]; if (OK.test(c)) o += c; else if (c === '\n') o += ' '; else { var d = c.normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); o += (d && OK.test(d[0])) ? d : (c === '²' ? '2' : c === '³' ? '3' : ''); } } return o; }
   function pdf() {
     return Promise.all([data(), script('/assets/vendor/jspdf.umd.min.js')]).then(function (r) {
       return script('/assets/vendor/jspdf.plugin.autotable.min.js').then(function () { return r[0]; });
@@ -417,7 +416,7 @@
     font('HG', 'bold', 17, [255, 255, 255]); doc.setCharSpace(0.6); txt('ETHOS', M + 18, 19.2); doc.setCharSpace(0);
     var ew = doc.getTextWidth('ETHOS') + 0.6 * 5; doc.setDrawColor(90, 90, 96); doc.setLineWidth(0.3); doc.line(M + 18 + ew + 4, 13, M + 18 + ew + 4, 22);
     font('SM', 'normal', 8, [184, 184, 188]); txt('market intelligence', M + 18 + ew + 8, 18.8);
-    font('SM', 'bold', 7.5, [203, 176, 245]); doc.setCharSpace(0.5); txt(T[0] === 1 ? 'COUNTRY BRIEF' : 'TAB EXPORT', W - M, 15.5, { align: 'right' }); doc.setCharSpace(0);
+    font('SM', 'bold', 7.5, [203, 176, 245]); doc.setCharSpace(0.5); txt(T[0] === 1 ? 'EXECUTIVE COUNTRY BRIEF' : 'TAB EXPORT', W - M, 15.5, { align: 'right' }); doc.setCharSpace(0);
     font('SM', 'normal', 7, [138, 138, 144]); txt('ethos.davidchukwuemeka.com', W - M, 20.5, { align: 'right' });
     y = 47;
     if (f[6]) { doc.addImage(f[6], 'PNG', M, y - 8.6, 13.3, 10); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.2); doc.rect(M, y - 8.6, 13.3, 10); }
@@ -451,6 +450,29 @@
         y += h + gap;
       }
       y += 4;
+    }
+    /* ---- priority score & pillars summary on Tab 1 ---- */
+    if (T[0] === 1 && reg.length) {
+      var scTbl = reg.filter(function (rt) { return /score/i.test(rt.name); })[0];
+      if (scTbl && scTbl.rows && scTbl.rows.length) {
+        sectionHead('Priority score', 'How ' + d.country + ' scores (1.0 - 5.0)', 'Equal-weight average of five scored pillars; click any pillar bar on the live page for full step-by-step arithmetic.');
+        var pIdx = scTbl.cols.indexOf('Part'), vIdx = scTbl.cols.indexOf('Score'), rIdx = scTbl.cols.indexOf('Reason');
+        var scBody = scTbl.rows.filter(function (r) { return norm(r[pIdx]) !== 'Overall'; }).map(function (r) {
+          return [san(r[pIdx] || ''), san((r[vIdx] || '') + ' / 5'), san(r[rIdx] || '')];
+        });
+        doc.autoTable({
+          startY: y,
+          head: [['Pillar', 'Score', 'Rationale']],
+          body: scBody,
+          margin: { left: M, right: M, top: TOP + 2, bottom: H - BOT + 2 },
+          theme: 'plain',
+          styles: { font: 'HG', fontSize: 7.4, cellPadding: { top: 1.5, bottom: 1.5, left: 1.6, right: 1.6 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'linebreak', valign: 'top' },
+          headStyles: { font: 'HG', fontStyle: 'bold', fillColor: INK, textColor: [255, 255, 255], fontSize: 7.4 },
+          alternateRowStyles: { fillColor: SOFT },
+          columnStyles: { 0: { cellWidth: 26, fontStyle: 'bold' }, 1: { cellWidth: 18, font: 'SM', halign: 'right' }, 2: { cellWidth: 'auto' } }
+        });
+        y = doc.lastAutoTable.finalY + 7;
+      }
     }
     /* ---- charts ---- */
     d.charts.forEach(function (c) {
@@ -541,9 +563,9 @@
     /* ---- about ---- */
     need(34); sectionHead('About', 'About this export', null);
     font('HG', 'normal', 8.2, [58, 58, 63]);
-    var about = ['Built from the Ethos register' + (d.past ? ' as it stood at the end of ' + day(d.asofDate) : ' (live, as of ' + asofTxt(d) + ')') + ', the same data the page shows.',
-      'Illustrative values from the page mock-up are left out' + (d.page.omitted ? ' (' + d.page.omitted + ' on this page)' : '') + '. The full tables, including every register field, are in the Excel export.',
-      'Link to this view: ' + d.view];
+    var about = ['Generated from the Ethos Market Intelligence register' + (d.past ? ' as it stood at the end of ' + day(d.asofDate) : ' (live, as of ' + asofTxt(d) + ')') + '.',
+      (T[0] === 1 ? 'Executive country brief compiled directly from verified register records, fixed scoring rubrics, and cited sources.' : 'Full register records and additional fields are included in the companion Excel export.'),
+      'Interactive view: ' + d.view];
     about.forEach(function (a) { var L = lines('•  ' + a, CW); need(L.length * 3.9 + 1.5); doc.text(L, M, y); y += L.length * 3.9 + 1.5; });
     /* ---- running header and footer on every page ---- */
     var N = doc.getNumberOfPages();

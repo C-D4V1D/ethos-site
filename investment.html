@@ -46,6 +46,75 @@ input[type=range]{width:100%;accent-color:#030303}
 .rowb{border:0;background:none;padding:0;font:inherit;text-align:left;color:#030303;font-weight:600;cursor:pointer}
 .rowb:hover{color:#1863DC;text-decoration:underline}
 .clk{cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}.clk:hover{color:#1863DC;text-decoration-color:#1863DC}
+/* ===== Tab 5 v2 layout (18 Dec 2026) ===== */
+.i5-sec{scroll-margin-top:132px}
+.i5-dek{margin:8px 0 0;font-size:16px;line-height:1.5;color:#3A3A3F;max-width:760px}
+.i5-dek .clk{font-weight:700;color:#030303}
+.i5-nav{position:sticky;top:64px;z-index:30;background:#FFFFFF;border:1px solid #030303;border-radius:6px;padding:8px 12px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.i5-nav .lbl{margin-right:6px}
+.i5-nav a{color:#030303;font-size:13px;padding:5px 9px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.i5-nav a:hover{background:#EDEDED;text-decoration:none}
+.i5-nav a b{font-family:'Space Mono',monospace;font-size:11px;font-weight:400;color:#626266;margin-right:5px}
+.i5-ban{background:#F5F8FF;border:1px solid #C9D9F6;border-radius:6px;padding:0;font-size:13px}
+.i5-ban>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.i5-ban>summary::-webkit-details-marker{display:none}
+.i5-ban>summary .go{margin-left:auto;color:#1863DC;font-size:12px}
+.i5-ban[open]>summary .go{font-size:0}.i5-ban[open]>summary .go:after{content:'Hide';font-size:12px}
+.i5-ban table{width:100%;border-collapse:collapse;font-size:12px}
+.i5-ban td,.i5-ban th{padding:6px 10px;border-top:1px solid #DCE6F8;text-align:left;vertical-align:top}
+.i5-ban th{font-weight:600;color:#626266;background:#EEF3FC}
+.i5-bw{max-height:340px;overflow:auto;border-top:1px solid #C9D9F6}
+.i5-stack{display:flex;height:30px;border-radius:4px;overflow:hidden;background:#EDEDED;margin-top:12px}
+.i5-stack.sm{height:18px;margin-top:10px}
+.i5-seg{display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;min-width:3px;cursor:pointer;box-shadow:inset -1px 0 0 #FFFFFF;overflow:hidden;white-space:nowrap}
+.i5-seg:hover{filter:brightness(.92)}
+.i5-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12px;color:#3A3A3F}
+.i5-leg span{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.i5-leg i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.i5-leg em{font-style:normal;font-family:'Space Mono',monospace;font-size:11px;color:#626266}
+.i5-lrow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-top:1px solid #F0F0F0;cursor:pointer}
+.i5-lrow:first-child{border-top:0}
+.i5-lrow i{width:10px;height:10px;border-radius:2px;display:block}
+.i5-lrow .v{font-family:'Space Mono',monospace;font-size:12px;text-align:right;white-space:nowrap}
+.i5-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.i5-reg{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:28px;align-items:start;margin-top:12px}
+.i5-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:50px;gap:4px}
+.i5-tile{border-radius:4px;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;line-height:1.15;overflow:hidden;box-sizing:border-box}
+.i5-tile b{font-family:'Space Mono',monospace;font-size:10px;font-weight:700}
+.i5-tile.on{cursor:pointer}.i5-tile.on:hover{outline:2px solid #030303;outline-offset:-2px}
+.i5-mapk{display:flex;align-items:center;gap:6px;font-size:11px;color:#626266;margin-top:8px}
+.i5-mapk i{display:inline-block;width:90px;height:8px;border-radius:2px;background:linear-gradient(90deg,#E3ECFB,#1863DC,#0B2A5B)}
+.i5-brow{display:grid;grid-template-columns:150px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:4px 0}
+.i5-brow .t{display:block;height:10px;border-radius:2px;background:#EDEDED}
+.i5-brow .t i{display:block;height:10px;border-radius:2px;background:#1863DC}
+.i5-brow .v{font-family:'Space Mono',monospace;font-size:12px;text-align:right;white-space:nowrap}
+.i5-cols{display:flex;align-items:flex-end;gap:10px;height:172px;margin-top:14px;padding:0 4px}
+.i5-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;cursor:pointer;min-width:0}
+.i5-col span{font-family:'Space Mono',monospace;font-size:11px;white-space:nowrap}
+.i5-col i{display:block;width:70%;max-width:56px;background:#1863DC;border-radius:3px 3px 0 0}
+.i5-col b{display:block;align-self:stretch;text-align:center;border-top:1px solid #D0D0D0;padding-top:4px;margin-top:-4px;font-family:'Space Mono',monospace;font-size:11px;font-weight:400;color:#626266}
+.i5-col:hover i{background:#0B2A5B}
+.i5-strip{position:relative;margin:24px 6px 0;border-bottom:1px solid #D0D0D0}
+.i5-dot{position:absolute;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1863DC;border:2px solid #FFFFFF;box-shadow:0 0 0 1px #1863DC;cursor:pointer;box-sizing:border-box}
+.i5-dot:hover{background:#0B2A5B;box-shadow:0 0 0 1px #0B2A5B}
+.i5-med{position:absolute;top:-4px;bottom:-6px;border-left:2px dashed #030303}
+.i5-med em{position:absolute;top:-16px;left:4px;font-style:normal;font-family:'Space Mono',monospace;font-size:10px;white-space:nowrap}
+.i5-ax{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;color:#626266;margin:4px 6px 0}
+.i5-mini{display:block;height:4px;border-radius:2px;background:#EDEDED;margin-top:5px;margin-left:auto;width:96px}
+.i5-mini i{display:block;height:4px;border-radius:2px;background:#1863DC;margin-left:auto}
+.i5-cnt{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;padding:1px 6px;border-radius:99px;border:1px solid #030303;margin:0 3px 3px 0;white-space:nowrap}
+.i5-cnt.no{border:1px dashed #B8B8BC;color:#626266}
+.i5-muted{font-size:12px;color:#626266}
+.i5-muted a{font-size:12px}
+.i5-gl{list-style:none;margin:12px 0 0;padding:0;font-size:12px}
+.i5-gl li{display:grid;grid-template-columns:minmax(0,1fr) 90px 72px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #F0F0F0;cursor:pointer}
+.i5-gl li .t{height:6px;border-radius:2px;background:#EDEDED}.i5-gl li .t i{display:block;height:6px;border-radius:2px;background:#F79009}
+.i5-gl li .v{font-family:'Space Mono',monospace;text-align:right;white-space:nowrap}
+.clim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+@media (min-width:900px){.clim-grid:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.clim-grid:has(>:nth-child(5):last-child)>*{grid-column:span 2}.clim-grid:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}}
+@media (max-width:1099px){.i5-nav{top:0}.i5-reg{grid-template-columns:minmax(0,1fr)}.i5-map{max-width:340px}}
+@media (max-width:760px){.i5-2{grid-template-columns:minmax(0,1fr)}.i5-nav{position:static}.i5-brow{grid-template-columns:100px minmax(0,1fr) 108px}.i5-dek{font-size:15px}.i5-gl li{grid-template-columns:minmax(0,1fr) 60px 70px}}
+@media print{.i5-nav,.i5-ban{display:none}.i5-sec{break-inside:avoid}}
 </style>
 
 <style>
@@ -136,7 +205,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <section aria-label="Tab header" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
 <div><div class="lbl">Tab 5 · Investment · who is putting money into data centres, how much and when<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
-<h1 style="margin:6px 0 0;font-size:34px;font-weight:700;letter-spacing:-.01em;cursor:pointer" onClick="{{ h1Open }}">{{ h1 }}</h1></div>
+<h1 style="margin:6px 0 0;font-size:34px;font-weight:700;letter-spacing:-.01em;cursor:pointer" onClick="{{ h1Open }}">{{ h1 }}</h1>
+<sc-if value="{{ hasDek }}" hint-placeholder-val="{{ true }}"><p class="i5-dek"><sc-for list="{{ dek }}" as="d" hint-placeholder-count="4"><sc-if value="{{ d.isT }}" hint-placeholder-val="{{ true }}">{{ d.t }}</sc-if><sc-if value="{{ d.isV }}" hint-placeholder-val="{{ false }}"><span class="clk" onClick="{{ d.open }}" data-tip-title="{{ d.tt }}" data-tip="{{ d.tip }}" data-tip-action="Click to see the investments behind this figure">{{ d.v }}</span></sc-if></sc-for></p></sc-if></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{ dlCsv }}">Download CSV</button><button type="button" class="btn" onClick="{{ openProposeInv }}" style="background:#030303;color:#FFFFFF;border-color:#030303" data-tip-title="Suggest an investment" data-tip="Submit a missing data-centre investment, JV, or M&A deal for verification.">+ Suggest investment</button></div>
 </section>
 
@@ -144,11 +214,30 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
 <div class="card"><div class="lbl">{{ k.l }}<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">{{ k.tip }}</span></details></div>
 <div class="clk num" style="font-size:30px;font-weight:700;margin-top:8px" onClick="{{ k.open }}">{{ k.v }}</div>
-<div style="font-size:12px;color:#626266;margin-top:4px">{{ k.s }}</div></div>
+<div style="font-size:12px;color:#626266;margin-top:4px">{{ k.s }}<sc-if value="{{ k.hasX }}" hint-placeholder-val="{{ false }}"> · <span class="clk" onClick="{{ k.xOpen }}">{{ k.x }}</span></sc-if></div></div>
 </sc-for>
 </section>
 
-<section aria-label="5.1 Investment register" class="card" style="padding:0">
+<section aria-label="Where the money stands" class="card i5-sec" id="inv-stands">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><div class="lbl">Where the money stands<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The headline total ({{ headBn }}) split by the status of each investment, from rumoured to under way. Click a block to see the investments behind it.</span></details></div><span class="i5-muted">Width = share of the headline total</span></div>
+<div class="i5-stack" role="group" aria-label="{{ stAria }}"><sc-for list="{{ stSegs }}" as="s" hint-placeholder-count="4"><span class="i5-seg" style="width:{{ s.w }};background:{{ s.bg }};color:{{ s.fg }}" onClick="{{ s.open }}" data-tip-title="{{ s.n }}" data-tip-meta="{{ s.v }} · {{ s.pc }}" data-tip="{{ s.cnt }} in the headline total." data-tip-action="Click to see these investments">{{ s.lab }}</span></sc-for></div>
+<div class="i5-leg"><sc-for list="{{ stSegs }}" as="s" hint-placeholder-count="4"><span onClick="{{ s.open }}"><i style="background:{{ s.bg }};box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"></i>{{ s.n }} <em>{{ s.v }} · {{ s.cnt }}</em></span></sc-for></div>
+<div class="foot"><span>{{ stFoot }}</span></div>
+</section>
+
+<sc-if value="{{ hasBan }}" hint-placeholder-val="{{ false }}">
+<details class="i5-ban" aria-label="Recent changes">
+<summary><span class="chip" style="border-color:#1863DC;color:#1863DC;background:#FFFFFF">New since {{ ban.since }}</span><span><strong>{{ ban.n }}</strong> approved {{ ban.nw }} to <strong>{{ ban.inv }}</strong> {{ ban.iw }} in the last 14 days</span><span class="go">Show changes</span></summary>
+<div class="i5-bw"><table><thead><tr><th>Date</th><th>Investment</th><th>Field</th><th>New value</th><th>Source</th></tr></thead><tbody>
+<sc-for list="{{ ban.rows }}" as="c" hint-placeholder-count="5"><tr><td class="mono" style="white-space:nowrap">{{ c.d }}</td><td><button class="rowb" style="font-weight:600;font-size:12px" onClick="{{ c.openInv }}">{{ c.t }}</button> <span class="mono" style="font-size:10px;color:#626266">{{ c.id }}</span></td><td>{{ c.f }}</td><td><span class="clk" onClick="{{ c.open }}">{{ c.v }}</span></td><td style="white-space:nowrap"><sc-if value="{{ c.hasHref }}" hint-placeholder-val="{{ true }}"><a href="{{ c.href }}" target="_blank" rel="noopener">Open ↗</a></sc-if><sc-if value="{{ c.noHref }}" hint-placeholder-val="{{ false }}"><span class="i5-muted">—</span></sc-if></td></tr></sc-for>
+</tbody></table>
+<sc-if value="{{ ban.hasMore }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 10px;font-size:12px;color:#626266">{{ ban.more }} · <a href="sources.html">Open the change log in Tab 16 →</a></div></sc-if></div>
+</details>
+</sc-if>
+
+<nav class="i5-nav" aria-label="Sections of this tab"><span class="lbl">On this tab</span><a href="#inv-register"><b>5.1</b>Register</a><a href="#inv-summaries"><b>5.2</b>Summaries</a><a href="#inv-region"><b>·</b>By region</a><a href="#inv-gap"><b>·</b>Delivery gap</a><a href="#inv-ma"><b>·</b>M&amp;A</a><a href="#inv-climate"><b>5.3</b>Investment climate</a><a href="#inv-ethos"><b>→</b>For Ethos</a></nav>
+
+<section aria-label="5.1 Investment register" class="card i5-sec" id="inv-register" style="padding:0">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
 <div><div class="lbl">5.1</div><h2 class="sec">Investment register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">One row per verified investment commitment or announcement. Click any row to inspect full details, linked campuses, and verified source quotes.</span></details></h2></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input aria-label="Search investments" placeholder="Search investor, deal, region..." value="{{ q }}" onInput="{{ setQ }}" style="border:1px solid #D0D0D0;border-radius:4px;padding:6px 10px;font:inherit;font-size:12px;min-width:190px"><sc-if value="{{ hasFilt }}" hint-placeholder-val="{{ false }}"><button class="flt-reset" onClick="{{ resetFilt }}">Reset</button></sc-if><div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sfilt }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="border:1px solid {{ f.bd }};background:{{ f.bg }};color:{{ f.fg }};border-radius:4px;padding:6px 10px;font-size:12px">{{ f.n }} <span class="mono" style="font-size:11px;opacity:.8">{{ f.c }}</span></button></sc-for></div><button type="button" class="ib-tog" role="switch" aria-checked="{{ showEarly }}" onClick="{{ toggleEarly }}" style="height:30px;font-size:11.5px"><span class="sw" aria-hidden="true"></span><span>Include early signals &amp; estimates ({{ earlyN }})</span></button><button type="button" class="copy-btn" onClick="{{ copyViewLink }}" title="Copy a direct link to this filtered view">Copy view link</button></div></div>
@@ -160,70 +249,81 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div></div>
 </sc-if>
 <div class="tbl-wrap tbl-sticky">
-<table style="width:100%;min-width:1060px;border-collapse:collapse;font-size:13px">
+<table style="width:100%;min-width:900px;border-collapse:collapse;font-size:13px">
 <thead><tr style="background:#F7F7F7;text-align:left">
 <th style="padding:10px 12px 10px 20px;font-weight:600"><button class="th-sort" onClick="{{ sort.t }}">Investment <span class="sa">{{ sa.t }}</span></button></th>
-<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.type }}">Investor type <span class="sa">{{ sa.type }}</span></button></th>
+<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.type }}">Investor and deal <span class="sa">{{ sa.type }}</span></button></th>
 <th style="padding:10px 8px;font-weight:600;text-align:right"><button class="th-sort" onClick="{{ sort.amt }}" style="margin-left:auto">Amount (€ m) <span class="sa">{{ sa.amt }}</span></button></th>
-<th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.kind }}">Kind of deal <span class="sa">{{ sa.kind }}</span></button></th>
 <th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.st }}">Status <span class="sa">{{ sa.st }}</span></button></th>
 <th style="padding:10px 8px;font-weight:600"><button class="th-sort" onClick="{{ sort.reg }}">Region <span class="sa">{{ sa.reg }}</span></button></th>
-<th style="padding:10px 8px;font-weight:600;white-space:nowrap">In totals<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">H = counted in the headline announced total. B = counted in the data-centre build value. A programme figure or a memorandum is counted in H only.</span></details></th>
+<th style="padding:10px 8px;font-weight:600;white-space:nowrap">Counted in<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Headline = counted in the headline announced total. Build = counted in the data-centre build value. A programme figure or a memorandum counts in the headline only. Hover "Not counted" to see why.</span></details></th>
 <th style="padding:10px 8px;font-weight:600">Projects (Tab 3)</th>
 <th style="padding:10px 20px 10px 8px;font-weight:600">Source</th>
 </tr></thead>
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
 <tr style="border-top:1px solid #EDEDED;cursor:pointer" onClick="{{ r.open }}">
-<td style="padding:10px 12px 10px 20px"><button class="rowb" onClick="{{ r.openStop }}">{{ r.t }}</button><div style="font-size:12px;color:#626266;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span>{{ r.inv }} · <span class="mono" style="font-size:11px">{{ r.id }}</span></span><span class="ib-wrap"><span class="ib-cert" style="background:{{ r.cbg }};color:{{ r.cfg }};border-color:{{ r.cbd }};border-style:{{ r.cbs }}"><i style="background:{{ r.cdot }}"></i>{{ r.cert }}</span><span class="ib-orig">{{ r.orig }}</span></span></div></td>
-<td style="padding:10px 8px">{{ r.type }}</td>
-<td style="padding:10px 8px;text-align:right;white-space:nowrap" class="num"><strong class="clk" style="" onClick="{{ r.proofStop }}">{{ r.amt }}</strong><sc-if value="{{ r.hasAmtTag }}" hint-placeholder-val="{{ false }}"> <span class="mono" style="font-size:10px;border:1px {{ r.amtTagBs }} {{ r.amtTagBd }};background:{{ r.amtTagBg }};color:{{ r.amtTagFg }};border-radius:99px;padding:0 5px">{{ r.amtTag }}</span></sc-if></td>
-<td style="padding:10px 8px">{{ r.kind }}</td>
-<td style="padding:10px 8px"><span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;background:{{ r.sbg }};color:{{ r.sfg }}">{{ r.st }}</span></td>
+<td style="padding:10px 12px 10px 20px"><button class="rowb" onClick="{{ r.openStop }}">{{ r.t }}</button><div style="font-size:12px;color:#626266;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="mono" style="font-size:11px">{{ r.id }}</span><span class="ib-wrap"><span class="ib-cert" style="background:{{ r.cbg }};color:{{ r.cfg }};border-color:{{ r.cbd }};border-style:{{ r.cbs }}"><i style="background:{{ r.cdot }}"></i>{{ r.cert }}</span><span class="ib-orig">{{ r.orig }}</span></span></div></td>
+<td style="padding:10px 8px"><div>{{ r.inv }}</div><div style="font-size:12px;color:#626266;margin-top:2px">{{ r.type }} · {{ r.kind }}</div></td>
+<td style="padding:10px 8px;text-align:right;white-space:nowrap" class="num"><strong class="clk" style="" onClick="{{ r.proofStop }}">{{ r.amt }}</strong><sc-if value="{{ r.hasAmtTag }}" hint-placeholder-val="{{ false }}"> <span class="mono" style="font-size:10px;border:1px {{ r.amtTagBs }} {{ r.amtTagBd }};background:{{ r.amtTagBg }};color:{{ r.amtTagFg }};border-radius:99px;padding:0 5px">{{ r.amtTag }}</span></sc-if><span class="i5-mini" aria-hidden="true"><i style="width:{{ r.amtW }}"></i></span></td>
+<td style="padding:10px 8px"><span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;background:{{ r.sbg }};color:{{ r.sfg }};white-space:nowrap">{{ r.st }}</span></td>
 <td style="padding:10px 8px"><sc-if value="{{ r.hasRegLink }}" hint-placeholder-val="{{ true }}"><a class="xref-chip sub" href="{{ r.regHref }}" onClick="{{ r.stop }}" title="Open this region in Pipeline">{{ r.reg }} →</a></sc-if><sc-if value="{{ r.noRegLink }}" hint-placeholder-val="{{ false }}">{{ r.reg }}</sc-if></td>
-<td style="padding:10px 8px" class="mono"><span style="color:{{ r.hc }}">{{ r.ht }}</span> <span style="color:{{ r.bc }}">{{ r.bt }}</span></td>
-<td style="padding:10px 8px;font-size:12px"><a class="xref-chip" href="{{ r.projHref }}" onClick="{{ r.stop }}" title="Open linked projects in Pipeline">{{ r.proj }} →</a></td>
-<td style="padding:10px 20px 10px 8px"><button class="srcl mono" onClick="{{ r.osStop }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px">{{ r.sid }} · {{ r.tier }}</button></td>
+<td style="padding:10px 8px"><sc-if value="{{ r.inH }}" hint-placeholder-val="{{ true }}"><span class="i5-cnt" data-tip-title="Counted in the headline" data-tip="This investment is part of the headline announced total.">Headline</span></sc-if><sc-if value="{{ r.inB }}" hint-placeholder-val="{{ false }}"><span class="i5-cnt" data-tip-title="Counted in the build value" data-tip="This investment pays for building a named data-centre campus.">Build</span></sc-if><sc-if value="{{ r.inNone }}" hint-placeholder-val="{{ false }}"><span class="i5-cnt no" data-tip-title="Not counted in the totals" data-tip="{{ r.whyTxt }}">Not counted</span></sc-if></td>
+<td style="padding:10px 8px;font-size:12px"><sc-if value="{{ r.hasProj }}" hint-placeholder-val="{{ true }}"><a class="xref-chip" href="{{ r.projHref }}" onClick="{{ r.stop }}" title="{{ r.projTitle }}">{{ r.projTxt }} →</a></sc-if><sc-if value="{{ r.noProj }}" hint-placeholder-val="{{ false }}"><span class="i5-muted" data-tip-title="Not linked to a Tab 3 project yet" data-tip="No matching project record yet. The link searches Tab 3 for this investor.">Not linked · <a href="{{ r.projHref }}" onClick="{{ r.stop }}">search Tab 3 →</a></span></sc-if></td>
+<td style="padding:10px 20px 10px 8px"><button class="srcl mono" onClick="{{ r.osStop }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px;white-space:nowrap">{{ r.sid }} · {{ r.tier }}</button></td>
 </tr>
 </sc-for>
 </tbody>
-<tfoot><tr style="border-top:2px solid #030303;background:#F7F7F7"><td style="padding:10px 12px 10px 20px;font-weight:700">Total shown</td><td></td><td style="padding:10px 8px;text-align:right" class="num"><strong class="clk" style="" onClick="{{ shownOpen }}">{{ shownTot }}</strong></td><td colspan="6" style="padding:10px 8px;font-size:12px;color:#626266">{{ shownN }}</td></tr></tfoot>
+<tfoot><tr style="border-top:2px solid #030303;background:#F7F7F7"><td style="padding:10px 12px 10px 20px;font-weight:700">Total shown</td><td></td><td style="padding:10px 8px;text-align:right" class="num"><strong class="clk" style="" onClick="{{ shownOpen }}">{{ shownTot }}</strong></td><td colspan="5" style="padding:10px 8px;font-size:12px;color:#626266">{{ shownN }}</td></tr></tfoot>
 </table>
 </div>
 </section>
 
-<section aria-label="5.2 Summaries" style="display:flex;flex-direction:column;gap:14px">
+<section aria-label="5.2 Summaries" class="i5-sec" id="inv-summaries" style="display:flex;flex-direction:column;gap:14px">
 <div><div class="lbl">5.2</div><h2 class="sec">Summaries built from the register<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Every summary chart and metric below calculates live from the verified investments above and updates automatically as deals change.</span></details></h2></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px">
-<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
-<div class="card"><div class="lbl">{{ b.l }}<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">{{ b.tip }}</span></details></div>
-<div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
-<sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
-<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13px;cursor:pointer" onClick="{{ i.open }}" data-tip-title="{{ i.n }}" data-tip-meta="{{ i.v }}" data-tip="{{ b.l }} · Calculated from the investment register above." data-tip-action="Click to inspect the matching deals"><span>{{ i.n }}</span><span class="bart" style="display:block"><span class="bar" style="display:block;width:{{ i.w }}"></span></span><span class="clk num mono" style="font-size:12px;text-align:right">{{ i.v }}</span></div>
-</sc-for></div>
-<div class="foot" style="margin-top:12px"><span>{{ b.foot }}</span></div>
-</div>
-</sc-for>
+
+<div class="card i5-sec" id="inv-region"><div class="lbl">By region<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Headline amounts by region. On the map, a darker tile means more money. Click a tile or a bar to see the investments behind it.</span></details></div>
+<div class="i5-reg" style="{{ regGrid }}">
+<sc-if value="{{ hasMap }}" hint-placeholder-val="{{ true }}"><div><div class="i5-map" role="group" aria-label="{{ mapAria }}"><sc-for list="{{ tiles }}" as="t" hint-placeholder-count="17"><div class="i5-tile {{ t.cls }}" style="grid-column:{{ t.gc }};grid-row:{{ t.gr }};background:{{ t.bg }};color:{{ t.fg }}" onClick="{{ t.open }}" data-tip-title="{{ t.n }}" data-tip-meta="{{ t.meta }}" data-tip="{{ t.tip }}"><span>{{ t.s }}</span><b>{{ t.v }}</b></div></sc-for></div>
+<div class="i5-mapk"><span>Less</span><i></i><span>More money</span></div></div></sc-if>
+<div><sc-for list="{{ regBars }}" as="i" hint-placeholder-count="5"><div class="i5-brow" onClick="{{ i.open }}" data-tip-title="{{ i.n }}" data-tip-meta="{{ i.v }}" data-tip="{{ i.tip }}" data-tip-action="Click to see these investments"><span>{{ i.n }}</span><span class="t"><i style="width:{{ i.w }};background:{{ i.c }}"></i></span><span class="v clk">{{ i.v }}</span></div></sc-for>
+<div class="foot"><span>{{ regFoot }}</span></div></div>
+</div></div>
+
+<div class="i5-2">
+<div class="card"><div class="lbl">By investor type<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Headline amounts by kind of investor, with share of the total. Click a block or a row to see the investments.</span></details></div>
+<div class="i5-stack sm" role="group" aria-label="{{ typeAria }}"><sc-for list="{{ typeSegs }}" as="s" hint-placeholder-count="5"><span class="i5-seg" style="width:{{ s.w }};background:{{ s.bg }};color:{{ s.fg }}" onClick="{{ s.open }}" data-tip-title="{{ s.n }}" data-tip-meta="{{ s.v }}" data-tip="{{ s.cnt }}" data-tip-action="Click to see these investments">{{ s.lab }}</span></sc-for></div>
+<div style="margin-top:10px"><sc-for list="{{ typeSegs }}" as="s" hint-placeholder-count="5"><div class="i5-lrow" onClick="{{ s.open }}"><i style="background:{{ s.bg }}"></i><span>{{ s.n }} <span class="i5-muted">· {{ s.cnt }}</span></span><span class="v clk">{{ s.v }}</span></div></sc-for></div>
+<div class="foot"><span>{{ typeFoot }}</span></div></div>
+
+<div class="card"><div class="lbl">By year<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Year of the latest decision or announcement for each investment in the headline total, from the first year with a recorded investment.</span></details></div>
+<sc-if value="{{ hasYears }}" hint-placeholder-val="{{ true }}"><div class="i5-cols" role="group" aria-label="{{ yearAria }}"><sc-for list="{{ yearCols }}" as="y" hint-placeholder-count="3"><div class="i5-col" onClick="{{ y.open }}" data-tip-title="{{ y.y }}" data-tip-meta="{{ y.v }}" data-tip="{{ y.tip }}" data-tip-action="Click to see these investments"><span class="clk">{{ y.v }}</span><i style="height:{{ y.h }}"></i><b>{{ y.y }}</b></div></sc-for></div></sc-if>
+<div class="foot"><span>{{ yearFoot }}</span></div></div>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px">
-<div class="card"><div class="lbl">Top investors<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Ranked by amount in the register. A company with several rows is added up.</span></details></div>
-<ol style="margin:10px 0 0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{ top }}" as="t" hint-placeholder-count="5"><li><span style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span><a class="xref-chip sub" href="{{ t.pipeHref }}" title="View investor projects in Pipeline">{{ t.n }} →</a> <span style="color:#626266">· {{ t.k }}</span></span><span class="clk num mono" style="font-size:12px" onClick="{{ t.open }}">{{ t.v }}</span></span></li></sc-for>
-</ol></div>
+<div class="i5-2">
+<div class="card"><div class="lbl">Top investors<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Ranked by amount in the headline total. A company with several rows is added up. The name opens its projects in Tab 3; the amount opens the rows behind it.</span></details></div>
+<div style="margin-top:8px"><sc-for list="{{ top }}" as="t" hint-placeholder-count="5"><div class="i5-brow" style="cursor:default"><span style="display:flex;gap:6px;align-items:center;min-width:0"><span class="mono" style="font-size:11px;color:#626266">{{ t.r }}</span><a class="xref-chip sub" href="{{ t.pipeHref }}" title="View this investor's projects in Pipeline" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.n }} →</a></span><span class="t" data-tip-title="{{ t.n }}" data-tip="{{ t.k }}"><i style="width:{{ t.w }}"></i></span><span class="v clk" onClick="{{ t.open }}">{{ t.v }}</span></div></sc-for></div>
+<div class="foot"><span>{{ topFoot }}</span></div></div>
 
-<div class="card"><div class="lbl">Average deal size<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Median is the middle row when all amounts are sorted, so one very large programme does not distort it. The mean is shown for comparison.</span></details></div>
-<dl style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 12px;margin:12px 0 0;font-size:13px">
+<div class="card"><div class="lbl">Deal sizes<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Each dot is one investment in the headline total, placed on a log scale so small and very large deals both show. The dashed line is the median: the middle deal when all amounts are sorted, so one very large programme does not distort it.</span></details></div>
+<sc-if value="{{ hasStrip }}" hint-placeholder-val="{{ true }}"><div class="i5-strip" style="height:{{ stripH }}" role="group" aria-label="{{ stripAria }}"><span class="i5-med" style="left:{{ medL }}"><em>median</em></span><sc-for list="{{ dots }}" as="d" hint-placeholder-count="8"><span class="i5-dot" style="left:{{ d.l }};top:{{ d.t }}" onClick="{{ d.open }}" data-tip-title="{{ d.n }}" data-tip-meta="{{ d.v }}" data-tip="{{ d.tip }}" data-tip-action="Click to see the source of this amount"></span></sc-for></div>
+<div class="i5-ax"><span>{{ small }}</span><span>{{ big }}</span></div></sc-if>
+<dl style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;margin:14px 0 0;font-size:13px">
 <dt style="color:#626266">Median</dt><dd style="margin:0" class="num"><strong class="clk" style="" onClick="{{ medOpen }}">{{ med }}</strong></dd>
-<dt style="color:#626266">Mean</dt><dd style="margin:0" class="num"><span class="clk" style="" onClick="{{ meanOpen }}">{{ mean }}</span></dd>
-<dt style="color:#626266">Largest</dt><dd style="margin:0"><span class="clk" style="" onClick="{{ bigOpen }}">{{ big }}</span></dd>
-<dt style="color:#626266">Smallest</dt><dd style="margin:0"><span class="clk" style="" onClick="{{ smallOpen }}">{{ small }}</span></dd>
+<dt style="color:#626266">Mean</dt><dd style="margin:0" class="num"><span class="clk" style="" onClick="{{ meanOpen }}">{{ mean }}</span> <span class="i5-muted">{{ meanNote }}</span></dd>
+<dt style="color:#626266">Largest</dt><dd style="margin:0"><span class="clk" style="" onClick="{{ bigOpen }}">{{ bigTxt }}</span></dd>
+<dt style="color:#626266">Smallest</dt><dd style="margin:0"><span class="clk" style="" onClick="{{ smallOpen }}">{{ smallTxt }}</span></dd>
 </dl></div>
+</div>
 
-<div class="card"><div class="lbl">Investment vs delivery gap<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Money announced or committed for which no construction start is recorded yet. A large gap means much of the announced money is still to be turned into building work, which is when design contracts are let.</span></details></div>
+<div class="i5-2">
+<div class="card i5-sec" id="inv-gap"><div class="lbl">Investment vs delivery gap<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Money announced or committed for which no construction start is recorded yet. A large gap means much of the announced money is still to be turned into building work, which is when design contracts are let.</span></details></div>
 <div class="clk num" style="font-size:28px;font-weight:700;margin-top:10px" onClick="{{ gapOpen }}">{{ gap }}</div>
-<div style="font-size:13px;color:#3A3A3F;margin-top:6px">{{ gapTxt }}</div>
-<ul style="margin:10px 0 0;padding-left:18px;font-size:12px;color:#626266"><sc-for list="{{ gapList }}" as="g" hint-placeholder-count="5"><li>{{ g }}</li></sc-for></ul>
+<div style="font-size:13px;color:#3A3A3F;margin-top:4px">{{ gapTxt }}</div>
+<div class="i5-stack sm" role="group" aria-label="{{ gapAria }}"><sc-for list="{{ gapSegs }}" as="s" hint-placeholder-count="3"><span class="i5-seg" style="width:{{ s.w }};background:{{ s.bg }};color:{{ s.fg }}" onClick="{{ s.open }}" data-tip-title="{{ s.n }}" data-tip-meta="{{ s.v }}" data-tip="{{ s.cnt }}" data-tip-action="Click to see these investments">{{ s.lab }}</span></sc-for></div>
+<div class="i5-leg"><sc-for list="{{ gapSegs }}" as="s" hint-placeholder-count="3"><span onClick="{{ s.open }}"><i style="background:{{ s.bg }}"></i>{{ s.n }} <em>{{ s.v }}</em></span></sc-for></div>
+<ul class="i5-gl"><sc-for list="{{ gapRows }}" as="g" hint-placeholder-count="5"><li onClick="{{ g.open }}" data-tip-title="{{ g.t }}" data-tip="{{ g.tip }}"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.inv }} <span class="i5-muted">· {{ g.st }}</span></span><span class="t"><i style="width:{{ g.w }}"></i></span><span class="v clk">{{ g.v }}</span></li></sc-for></ul>
 </div>
 
 <div class="card"><div class="lbl">New entrants, last 12 months<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Investors whose first data-centre investment in this market falls in the last 12 months. Calculated from two researched register fields: first investment date in this country, and how they entered.</span></details></div>
@@ -231,16 +331,16 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <div style="font-size:12px;color:#626266;margin-top:6px">{{ entEmpty }}</div></div>
 </div>
 
-<div class="card"><div class="lbl">Mergers and acquisitions<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Tracked acquisitions of data-centre operators, development platforms, or engineering firms. Reported separately from capital-expenditure build announcements above. Click any deal value to inspect its source.</span></details></div>
+<div class="card i5-sec" id="inv-ma"><div class="lbl">Mergers and acquisitions<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Tracked acquisitions of data-centre operators, development platforms, or engineering firms. Reported separately from capital-expenditure build announcements above. Click any deal value to inspect its source.</span></details></div>
 <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:10px">
 <thead><tr style="text-align:left;color:#626266"><th style="padding:6px 8px 6px 0;font-weight:600">Date</th><th style="padding:6px 8px;font-weight:600">Buyer</th><th style="padding:6px 8px;font-weight:600">Bought</th><th style="padding:6px 8px;font-weight:600">Seller</th><th style="padding:6px 8px;font-weight:600">Value</th><th style="padding:6px 0 6px 8px;font-weight:600">Source</th></tr></thead>
 <tbody><sc-for list="{{ ma }}" as="m" hint-placeholder-count="5"><tr style="border-top:1px solid #EDEDED"><td style="padding:7px 8px 7px 0;white-space:nowrap" class="mono">{{ m.d }}</td><td style="padding:7px 8px;font-weight:600">{{ m.b }}</td><td style="padding:7px 8px">{{ m.w }}</td><td style="padding:7px 8px">{{ m.s }}</td><td style="padding:7px 8px;white-space:nowrap" class="num"><span class="clk" style="" onClick="{{ m.open }}">{{ m.v }}</span></td><td style="padding:7px 0 7px 8px;white-space:nowrap"><sc-if value="{{ m.isS }}" hint-placeholder-val="{{ true }}"><button class="srcl mono" onClick="{{ m.os }}" style="font-size:10px;border:1px solid #1863DC;border-radius:2px;padding:0 4px">{{ m.sid }} · {{ m.tier }}</button></sc-if></td></tr></sc-for></tbody>
 </table></div>
 </section>
 
-<section aria-label="5.3 Investment climate" class="card">
+<section aria-label="5.3 Investment climate" class="card i5-sec" id="inv-climate">
 <div class="lbl">5.3</div><h2 class="sec">Investment climate<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">National conditions that affect any investor: foreign investment flows, credit rating, tax, public incentives and limits on foreign ownership.</span></details></h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">
+<div class="clim-grid">
 <sc-for list="{{ clim }}" as="c" hint-placeholder-count="5">
 <div style="border:1px solid #E2E2E2;border-radius:6px;padding:14px"><div class="lbl">{{ c.l }}</div>
 <div class="clk" style="font-size:20px;font-weight:700;margin-top:6px" onClick="{{ c.open }}">{{ c.v }}</div>
@@ -253,7 +353,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </section>
 
-<section aria-label="What this means for Ethos" class="card" style="border-color:#030303">
+<section aria-label="What this means for Ethos" class="card i5-sec" id="inv-ethos" style="border-color:#030303">
 <div class="lbl">For Ethos<span class="chip" style="margin-left:8px;border-color:#BDB4FE;background:#F4F3FF;color:#5925DC;font-weight:600">Modeled estimate</span></div>
 <h2 class="sec">Design fee pool behind the money<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Estimated addressable mechanical and electrical (M&E) design fee pool derived from counted campus build capital multiplied by the benchmark engineering fee rate. Modeled estimate, not a win forecast.</span></details></h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
@@ -451,7 +551,7 @@ class Component extends DCLogic {
     return { pct: String(A['Value used'] || ''), fee: [
       { l: 'Build value counted', v: bn(buildT), s: 'From 5.1, ' + B.length + ' investments', open: this.ivCalc('Build value counted', bn(buildT), 'Sum of Amount (€ m) for investments counted in the build value.', brows) },
       { l: 'Fee assumption (A03)', v: '≈' + A['Value used'], s: 'Services engineering on large projects', open: this.ivProof('Assumptions', 'A03', 'Value used') },
-      { l: 'Design fee pool', v: '≈' + eur(pool), s: 'Spread over the build years of each campus', open: this.ivCalc('Design fee pool', '≈' + eur(pool), 'Build value counted × A03 fee assumption (' + A['Value used'] + ').', [{ label: 'Build value counted', value: bn(buildT) }, { label: 'A03 · ' + (A.Assumption || ''), value: String(A['Value used']), tab: 'Assumptions', id: 'A03', field: 'Value used' }]) } ] };
+      { l: 'Design fee pool', v: '≈' + eur(pool), s: 'Over the build period of the ' + B.length + ' counted campus' + (B.length === 1 ? '' : 'es') + '; not a win forecast', open: this.ivCalc('Design fee pool', '≈' + eur(pool), 'Build value counted × A03 fee assumption (' + A['Value used'] + ').', [{ label: 'Build value counted', value: bn(buildT) }, { label: 'A03 · ' + (A.Assumption || ''), value: String(A['Value used']), tab: 'Assumptions', id: 'A03', field: 'Value used' }]) } ] };
   }
   ivOpenFirst() {
     const PR = id => this.recById('projects', id), TEAM = ['Architect', 'M&E designer', 'Structural engineer', 'Main contractor', 'Project manager'];
@@ -462,7 +562,11 @@ class Component extends DCLogic {
   }
   ivSide() { const SC = this.recs('scores').filter(s => s.Part === 'Overall').sort((a, b) => a.Date < b.Date ? -1 : 1), C = this.recs('countries')[0] || {}, v = SC.length ? this.num(SC[SC.length - 1].Score) : null;
     return (v == null ? '—' : v.toFixed(1)) + ' · ' + (C.Status || '') + ' · ' + this.dayTxt(String(this.reg().asof || '').slice(0, 10), false); }
-  componentDidMount(){ this.loadReg(); this.listenGo('Investment'); }
+  componentDidMount(){ this.loadReg(); this.listenGo('Investment'); this.loadChg(); }
+  // Approved register changes (same export the Changelog uses); filtered to this page's investments in renderVals
+  loadChg() { try { fetch('/data/changes-core.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.chunks) return; this._chgAll = [].concat.apply([], Object.keys(d.chunks).sort().map(k => Array.isArray(d.chunks[k]) ? d.chunks[k] : []));
+    this.setState({ chgN: this._chgAll.length }); }).catch(() => {}); } catch (x) {} }
   // ===== end Tab 5 wiring =====
   anchor(e){ try { const ev = (e && e.nativeEvent) || e; let el = ev && (ev.target || ev.currentTarget); if (el && el.nodeType === 3) el = el.parentElement; return (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : null; } catch (x) { return null; } }
   pop(e, sel, yk, xk, extra){
@@ -523,7 +627,8 @@ class Component extends DCLogic {
     const sfilt = SF.map(f => { const on = S.sf===f[0]; return { n:f[1], c: f[0]==='all' ? all.length : all.filter(x => x.st===f[0]).length, bg:on?'#030303':'#FFFFFF', fg:on?'#FFFFFF':'#030303', bd:on?'#030303':'#D0D0D0', pick: () => this.setState({ sf:f[0] }) }; });
     const q = String(S.q || '').trim().toLowerCase(); const list = all.filter(x => S.sf==='all' || x.st===S.sf).filter(x => S.regf==='all' || x.reg===S.regf).filter(x => !q || (x.t+' '+x.inv+' '+x.type+' '+x.kind+' '+x.st+' '+x.reg+' '+(x.town||'')+' '+(x.proj||'')).toLowerCase().indexOf(q) >= 0).slice().sort((a,b) => { const d = S.sortDir==='asc' ? 1 : -1; const k = S.sortBy || 'amt'; if (k==='amt') return ((a.amt||0) - (b.amt||0)) * d; return String(a[k]||'').localeCompare(String(b[k]||'')) * d; }); const mkSort = k => () => this.setState({ sortBy: k, sortDir: (S.sortBy===k && S.sortDir==='asc') ? 'desc' : (S.sortBy===k ? 'asc' : (k==='amt' ? 'desc' : 'asc')) }); const sort = { t:mkSort('t'), type:mkSort('type'), amt:mkSort('amt'), kind:mkSort('kind'), st:mkSort('st'), reg:mkSort('reg') }; const sa = {}; ['t','type','amt','kind','st','reg'].forEach(k => { sa[k] = S.sortBy===k ? (S.sortDir==='asc' ? '↑' : '↓') : '↕'; });
     const aTag = c => c === 'Estimate' ? { has: true, t: 'Est.', bg: '#F4F3FF', fg: '#5925DC', bd: '#BDB4FE', bs: 'dashed' } : (c === 'Early signal' ? { has: true, t: 'Sig.', bg: '#FFFAEB', fg: '#B54708', bd: '#FEDF89', bs: 'solid' } : { has: false, t: '', bg: '', fg: '', bd: '', bs: 'solid' });
-    const rows = list.map(x => { const cs = IS(x.cert); const at = aTag(x.amtCert); const isMultiReg = !x.reg || /^(all spain|multiple|national|spain|—|-)$/i.test(String(x.reg).trim()); const firstId = (/ES-\d+/i.exec(String(x.proj || '')) || [])[0]; const projHref = firstId ? ('pipeline.html?card=' + encodeURIComponent(firstId)) : ('pipeline.html?q=' + encodeURIComponent(x.inv || x.t)); const regHref = isMultiReg ? 'pipeline.html' : ('pipeline.html?region=' + encodeURIComponent(x.reg)); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), hasAmtTag: at.has, amtTag: at.t, amtTagBg: at.bg, amtTagFg: at.fg, amtTagBd: at.bd, amtTagBs: at.bs, kind:x.kind, st:x.st, sbg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[0], sfg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[1], reg:x.reg, hasRegLink:!isMultiReg, noRegLink:isMultiReg, regHref, projHref, stop: e => { if (e && e.stopPropagation) e.stopPropagation(); }, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, sid:x.src, tier:(SR[x.src]||['','','',''])[3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), proofStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); proof(x.id, 'Amount (€ m)')(e); }, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), osStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }); }, open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }), openStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }); } }; });
+    const amtMax = Math.max.apply(null, all.map(x => x.amt || 0).concat([1]));
+    const rows = list.map(x => { const cs = IS(x.cert); const at = aTag(x.amtCert); const isMultiReg = !x.reg || /^(all spain|multiple|national|spain|—|-)$/i.test(String(x.reg).trim()); const firstId = (/ES-\d+/i.exec(String(x.proj || '')) || [])[0]; const projHref = firstId ? ('pipeline.html?card=' + encodeURIComponent(firstId)) : ('pipeline.html?q=' + encodeURIComponent(x.inv || x.t)); const regHref = isMultiReg ? 'pipeline.html' : ('pipeline.html?region=' + encodeURIComponent(x.reg)); return { id:x.id, t:x.t, inv:x.inv, type:x.type, amt:Math.round(x.amt).toLocaleString('en-GB'), hasAmtTag: at.has, amtTag: at.t, amtTagBg: at.bg, amtTagFg: at.fg, amtTagBd: at.bd, amtTagBs: at.bs, kind:x.kind, st:x.st, sbg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[0], sfg:(STC[x.st]||['#E2E2E2','#3A3A3F'])[1], reg:x.reg, hasRegLink:!isMultiReg, noRegLink:isMultiReg, regHref, projHref, stop: e => { if (e && e.stopPropagation) e.stopPropagation(); }, hc: x.h?'#030303':'#D0D0D0', bc: x.b?'#030303':'#D0D0D0', ht: x.h?'H':'—', bt: x.b?'B':'', proj:x.proj, inH: x.h, inB: x.b, inNone: !x.h && !x.b, whyTxt: x.why || 'Not counted in the headline total or the build value.', amtW: Math.max(2, Math.round((x.amt || 0) / amtMax * 100)) + '%', hasProj: !!firstId, noProj: !firstId, projTxt: (() => { const ids = String(x.proj || '').match(/ES-\d+/gi) || []; return ids.slice(0, 2).join(', ') + (ids.length > 2 ? ' +' + (ids.length - 2) : ''); })(), projTitle: 'Open ' + (String(x.proj || '').match(/ES-\d+/gi) || []).join(', ') + ' in Pipeline', sid:x.src, tier:(SR[x.src]||['','','',''])[3], cert:x.cert, orig:x.orig, cbg:cs.bg, cfg:cs.fg, cbd:cs.bd, cbs:cs.bs, cdot:cs.dot, proof: proof(x.id, 'Amount (€ m)'), proofStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); proof(x.id, 'Amount (€ m)')(e); }, os: (e) => this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }), osStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.pop(e, '.scard', 'srcY', 'srcX', { src:x.src, inv:null }); }, open: (e) => this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }), openStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.pop(e, '.icard', 'invY', 'invX', { inv:x.id, src:null }); } }; });
     const grp = (keyf, l) => { const m = {}; l.forEach(x => { const k = keyf(x); m[k] = (m[k]||0) + x.amt; }); return Object.keys(m).map(k => [k, m[k]]).sort((a,b) => b[1]-a[1]); };
     const mk = (pairs, tot, pct, kf) => { const mx = Math.max.apply(null, pairs.map(p => p[1]).concat([1])); return pairs.map(p => ({ n:p[0], w: Math.max(1, Math.round(p[1]/mx*100)) + '%', v: eur(p[1]) + (pct ? ' · ' + Math.round(p[1]/tot*100) + '%' : ''), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments in this group.', H.filter(x => kf(x) === p[0])) })); };
     const JN = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join('');
@@ -564,9 +669,86 @@ class Component extends DCLogic {
     const nDated = all.filter(x => x.first).length;
     const entEmpty = entrants.length ? '' : (nDated ? 'No new investor entered in the last 12 months.'
       : 'Entry dates are being verified across tracked investors.');
+    // ===== Tab 5 v2 view model (18 Dec 2026): charts and layout; every figure still comes from H / B / all above =====
+    const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const money = v => v >= 1000 ? bn(v) : eur(v);
+    const nInv = k => k + (k === 1 ? ' investment' : ' investments');
+    const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const hexMix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), Bc = p(b); return '#' + A.map((v, i) => Math.round(v + (Bc[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+    const ramp = t => t <= .5 ? hexMix('#E3ECFB', '#1863DC', t * 2) : hexMix('#1863DC', '#0B2A5B', (t - .5) * 2);
+    // header: the finding behind the headline
+    const regsH = grp(x => x.reg, H), r1 = regsH[0];
+    const nsAmt = sum(notStarted), gapSh = pc(nsAmt, headT);
+    const gapCalc = calc('Investment vs delivery gap', eur(nsAmt), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured (no construction start recorded). Share of headline: ' + gapSh + '%.', notStarted);
+    const dek = [];
+    if (r1 && headT) dek.push({ t: r1[0] + ' holds ' }, { v: pc(r1[1], headT) + '%', tt: r1[0], tip: money(r1[1]) + ' of the ' + bn(headT) + ' headline total.', open: calc(r1[0], eur(r1[1]), 'Sum of Amount (€ m) for headline investments in ' + r1[0] + ', as a share of the headline total.', H.filter(x => x.reg === r1[0])) }, { t: ' of the money' + (K.topNames ? ', led by ' + K.topNames : '') + '. ' });
+    if (notStarted.length && headT) dek.push({ v: gapSh + '%', tt: 'No construction start yet', tip: eur(nsAmt) + ' across ' + nInv(notStarted.length) + ' announced or committed.', open: gapCalc }, { t: ' has no construction start recorded yet.' });
+    dek.forEach(d => { d.isV = !!d.v; d.isT = !d.v; });
+    // key figure 1: why some tracked investments are left out
+    const notH = all.filter(x => H.indexOf(x) < 0);
+    kpis.forEach(k => { k.hasX = false; });
+    if (notH.length) { kpis[0].hasX = true; kpis[0].x = notH.length + ' not counted: why'; kpis[0].xOpen = this.ivCalc('Not in the headline total', notH.length + ' of ' + all.length, 'Tracked investments left out of the headline total, with the reason recorded in the register.' + (S.showEarly ? '' : ' Early signals and estimates are also left out unless "Include early signals" is on in 5.1.'), notH.map(x => ({ label: x.id + ' · ' + x.t, value: x.why || (x.amtEarly && !S.showEarly ? 'Early signal or estimate' : 'Not counted in the headline'), tab: 'Investments', id: x.id, field: 'Why not counted' }))); }
+    // where the headline stands, by status (one stacked bar; replaces the status card)
+    const stAll = stOrder.concat([...new Set(H.map(x => x.st))].filter(s => s && stOrder.indexOf(s) < 0));
+    const stSegs = stAll.map(s => [s, H.filter(x => x.st === s)]).map(p => [p[0], sum(p[1]), p[1]]).filter(p => p[1] > 0).map(p => { const c = ({ Paused: ['#F97066', '#FFFFFF'], Stalled: ['#B8B8BC', '#030303'], Withdrawn: ['#B8B8BC', '#030303'] })[p[0]] || STC[p[0]] || ['#E2E2E2', '#3A3A3F'], w = headT ? p[1] / headT * 100 : 0;
+      return { n: p[0], w: w.toFixed(2) + '%', bg: c[0], fg: c[1], lab: w >= 9 ? Math.round(w) + '%' : '', v: money(p[1]), pc: Math.round(w) + '%', cnt: nInv(p[2].length), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments with status ' + p[0] + '.', p[2]) }; });
+    // region: tile map (shown only when most of the money matches the tile layout) + bars
+    const TILES = [['Galicia', 1, 1], ['Asturias', 2, 1], ['Cantabria', 3, 1], ['País Vasco', 4, 1], ['Navarra', 5, 1], ['Castilla y León', 3, 2], ['La Rioja', 4, 2], ['Aragón', 5, 2], ['Cataluña', 6, 2], ['Extremadura', 2, 3], ['Madrid', 3, 3], ['Castilla-La Mancha', 4, 3], ['Comunitat Valenciana', 5, 3], ['Illes Balears', 6, 3], ['Andalucía', 2, 4, 2], ['Región de Murcia', 4, 4], ['Canarias', 1, 5]];
+    const SHORT = { 'Castilla y León': 'Castilla y León', 'Castilla-La Mancha': 'C.-La Mancha', 'Comunitat Valenciana': 'Valencia', 'Región de Murcia': 'Murcia', 'Illes Balears': 'Baleares', 'País Vasco': 'País Vasco' };
+    const ALIAS = { catalonia: 'Cataluña', catalunya: 'Cataluña', 'basque country': 'País Vasco', euskadi: 'País Vasco', 'comunidad de madrid': 'Madrid', 'community of madrid': 'Madrid', valencia: 'Comunitat Valenciana', 'valencian community': 'Comunitat Valenciana', 'comunidad valenciana': 'Comunitat Valenciana', murcia: 'Región de Murcia', 'balearic islands': 'Illes Balears', baleares: 'Illes Balears', 'canary islands': 'Canarias', 'castile and leon': 'Castilla y León', 'castile and león': 'Castilla y León', 'castile-la mancha': 'Castilla-La Mancha', 'castilla la mancha': 'Castilla-La Mancha', navarre: 'Navarra', andalusia: 'Andalucía', 'principado de asturias': 'Asturias' };
+    const tileOf = nm => { const f = fold(nm); const t = TILES.find(z => fold(z[0]) === f); if (t) return t[0]; const a = Object.keys(ALIAS).find(k => fold(k) === f); return a ? ALIAS[a] : null; };
+    const mapAmt = {}; regsH.forEach(r => { const t = tileOf(r[0]); if (t) mapAmt[t] = (mapAmt[t] || 0) + r[1]; });
+    const mapped = Object.keys(mapAmt).reduce((a, k) => a + mapAmt[k], 0), mxShare = Math.max.apply(null, Object.keys(mapAmt).map(k => mapAmt[k] / (headT || 1)).concat([0.0001]));
+    const hasMap = headT > 0 && mapped / headT >= 0.6;
+    const tiles = TILES.map(t => { const a = mapAmt[t[0]] || 0, s = headT ? a / headT : 0, k = a ? Math.sqrt(s / mxShare) : 0, rows = H.filter(x => tileOf(x.reg) === t[0]);
+      return { n: t[0], s: SHORT[t[0]] || t[0], gc: t[1] + (t[3] ? ' / span ' + t[3] : ''), gr: String(t[2]), bg: a ? ramp(0.18 + k * 0.82) : '#F4F4F5', fg: a && k > 0.45 ? '#FFFFFF' : (a ? '#0B2A5B' : '#8A8A90'), v: a ? money(a) : '', cls: a ? 'on' : '',
+        meta: a ? money(a) + ' · ' + Math.round(s * 100) + '% of headline' : 'No investment recorded', tip: a ? nInv(rows.length) + ' in the headline total.' : 'No headline investment is recorded in this region yet.',
+        open: a ? calc(t[0], eur(a), 'Sum of Amount (€ m) for headline investments in this region.', rows) : (() => {}) }; });
+    const regBars = regsH.map((p, i) => ({ n: p[0], w: Math.max(1, Math.round(p[1] / (regsH[0][1] || 1) * 100)) + '%', c: i === 0 ? '#0B2A5B' : '#1863DC', v: money(p[1]) + ' · ' + pc(p[1], headT) + '%', tip: nInv(H.filter(x => x.reg === p[0]).length) + ' · ' + pc(p[1], headT) + '% of the headline total.', open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments in this group.', H.filter(x => x.reg === p[0])) }));
+    // investor type: one 100% bar + legend rows
+    const TYC = ['#0B2A5B', '#1863DC', '#5B8DEF', '#9DBAF2', '#C9D9F6', '#7A5AF8', '#BDB4FE', '#B8B8BC'];
+    const typeSegs = grp(x => x.type || 'Type not stated', H).map((p, i) => { const w = headT ? p[1] / headT * 100 : 0, rows = H.filter(x => (x.type || 'Type not stated') === p[0]), bg = TYC[Math.min(i, TYC.length - 1)];
+      return { n: p[0], w: w.toFixed(2) + '%', bg, fg: i < 3 ? '#FFFFFF' : '#0B2A5B', lab: w >= 12 ? Math.round(w) + '%' : '', v: money(p[1]) + ' · ' + Math.round(w) + '%', cnt: nInv(rows.length), open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments by this kind of investor.', rows) }; });
+    // year: columns from the first year with data
+    const yShown = yrs.slice(lead), yMax = Math.max.apply(null, yShown.map(p => p[1]).concat([1]));
+    const yearCols = yShown.map(p => ({ y: p[0], v: p[1] ? money(p[1]) : '—', h: (p[1] ? Math.max(3, Math.round(p[1] / yMax * 118)) : 0) + 'px', tip: nInv(H.filter(x => String(x.yr) === p[0]).length) + ' decided or announced in ' + p[0] + '.', open: calc(p[0], eur(p[1]), 'Sum of Amount (€ m) for headline investments of this year.', H.filter(x => String(x.yr) === p[0])) }));
+    // top investors with bars
+    top.forEach((t, i) => { t.r = String(i + 1); t.w = Math.max(2, Math.round(this.num(String(t.v).replace(/[^\d.]/g, '')) / (this.num(String(top[0].v).replace(/[^\d.]/g, '')) || 1) * 100)) + '%'; });
+    const top5 = top.reduce((a, t) => a + (this.num(String(t.v).replace(/[^\d.]/g, '')) || 0), 0);
+    // deal sizes: log-scale strip
+    const lo = amts.length ? Math.max(1, amts[0]) : 1, hi = amts.length ? Math.max(lo, amts[amts.length - 1]) : 1, L = v => hi > lo ? (Math.log(Math.max(v, lo)) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * 100 : 50;
+    const lanes = []; const dots = H.slice().sort((a, b) => a.amt - b.amt).map(x => { const l = L(x.amt); let ln = 0; while (lanes[ln] != null && l - lanes[ln] < 3.5 && ln < 5) ln++; lanes[ln] = l;
+      return { l: l.toFixed(2) + '%', t: (4 + ln * 14) + 'px', n: x.t, v: eur(x.amt), tip: x.inv + ' · ' + x.st, open: proof(x.id, 'Amount (€ m)') }; });
+    // delivery gap: started / not started / held
+    const started = H.filter(x => /^(under way|completed)$/i.test(x.st)), held = H.filter(x => started.indexOf(x) < 0 && notStarted.indexOf(x) < 0);
+    const gapSegs = [['Construction started', started, '#1863DC', '#FFFFFF'], ['No construction start yet', notStarted, '#F79009', '#FFFFFF'], ['Paused or other', held, '#FEE4E2', '#B42318']].map(g => [g[0], sum(g[1]), g[1], g[2], g[3]]).filter(g => g[1] > 0).map(g => { const w = headT ? g[1] / headT * 100 : 0;
+      return { n: g[0], w: w.toFixed(2) + '%', bg: g[3], fg: g[4], lab: w >= 12 ? Math.round(w) + '%' : '', v: money(g[1]) + ' · ' + Math.round(w) + '%', cnt: nInv(g[2].length), open: calc(g[0], eur(g[1]), 'Sum of Amount (€ m) for headline investments in this group.', g[2]) }; });
+    const nsMax = Math.max.apply(null, notStarted.map(x => x.amt).concat([1]));
+    const gapRows = notStarted.slice().sort((a, b) => b.amt - a.amt).map(x => ({ inv: x.inv, t: x.t, st: x.st, v: eur(x.amt), w: Math.max(2, Math.round(x.amt / nsMax * 100)) + '%', tip: x.id + ' · ' + (x.reg || 'region not stated'), open: e => this.pop(e, '.icard', 'invY', 'invX', { inv: x.id, src: null }) }));
+    // what changed: approved register changes to these investments in the last 14 days
+    const IDS = {}; all.forEach(x => { IDS[x.id] = x; });
+    const chEnd = new Date((ASOF || new Date().toISOString().slice(0, 10)) + 'T23:59:59Z'), chStart = new Date(chEnd.getTime() - 14 * 864e5);
+    const chg = (this._chgAll || []).filter(c => c && c.Tab === 'Investments' && IDS[c['Item ID']] && (() => { const d = new Date(String(c.Date || '').slice(0, 10) + 'T12:00:00Z'); return d >= chStart && d <= chEnd; })())
+      .sort((a, b) => String(b.Date).localeCompare(String(a.Date)));
+    const BAN_N = 30;
+    const ban = { n: chg.length, nw: chg.length === 1 ? 'change' : 'changes', inv: new Set(chg.map(c => c['Item ID'])).size, since: this.dayTxt(chStart.toISOString().slice(0, 10), false),
+      rows: chg.slice(0, BAN_N).map(c => { const x = IDS[c['Item ID']], href = /^https:\/\//.test(String(c['Source URL'] || '')) ? c['Source URL'] : '', nv = String(c['New value'] == null ? '' : c['New value']);
+        return { d: this.dayTxt(String(c.Date).slice(0, 10), false), id: c['Item ID'], t: x.t, f: c.Field || '', v: nv.length > 90 ? nv.slice(0, 88) + '…' : (nv || '—'), href, hasHref: !!href, noHref: !href,
+          open: this.ivProof('Investments', c['Item ID'], c.Field), openInv: e => this.pop(e, '.icard', 'invY', 'invX', { inv: c['Item ID'], src: null }) }; }),
+      hasMore: chg.length > BAN_N, more: 'Showing the latest ' + BAN_N + ' of ' + chg.length };
+    ban.iw = ban.inv === 1 ? 'investment' : 'investments';
+    const v2 = { hasDek: dek.length > 0, dek, headBn: bn(headT), stSegs, stAria: 'Headline total by status: ' + stSegs.map(s => s.n + ' ' + s.v).join('; '), stFoot: bars[0].foot,
+      hasBan: chg.length > 0, ban,
+      hasMap, tiles, mapAria: 'Map of regions shaded by headline investment: ' + regBars.map(b => b.n + ' ' + b.v).join('; '), regGrid: hasMap ? '' : 'grid-template-columns:minmax(0,1fr)', regBars, regFoot: bars[3].foot,
+      typeSegs, typeAria: 'Headline total by investor type: ' + typeSegs.map(s => s.n + ' ' + s.v).join('; '), typeFoot: bars[1].foot,
+      hasYears: yShown.length > 0, yearCols, yearAria: 'Headline investment by year: ' + yearCols.map(y => y.y + ' ' + y.v).join('; '), yearFoot: bars[2].foot || (yShown.length ? 'From ' + yShown[0][0] + ', the first year with a recorded investment.' : 'No dated investment yet.'),
+      topFoot: top.length && headT ? 'The top ' + top.length + ' hold ' + pc(top5, headT) + '% of the headline total.' : '',
+      hasStrip: H.length > 1, dots, stripH: (Math.max(1, lanes.length) * 14 + 10) + 'px', medL: L(med).toFixed(2) + '%', stripAria: 'Deal sizes on a log scale from ' + eur(lo) + ' to ' + eur(hi) + ', median ' + eur(med),
+      meanNote: n && med && headT / n > 2 * med ? '(pulled up by the largest deals)' : '',
+      gapSegs, gapAria: 'Headline total by construction start: ' + gapSegs.map(s => s.n + ' ' + s.v).join('; '), gapRows };
     return this.wire({ showEarly: S.showEarly, earlyN: earlyAll.length, toggleEarly: () => this.setState({ showEarly: !S.showEarly }), regDate: this.dayTxt(this.reg().asof || ''), side: this.ivSide(), nrows: all.length, feePct: FEE.pct, openNames: EO.names, ofPre: EO.pre, ofPost: EO.post, openFirstOpen: OF.open,
       inspOpen: !!S.target, target: S.target, inspD: this.inspData(), closeInsp: () => this.setState({ target: null }),
-      h1Open: kpis[0].open, h1: bn(headT) + ' announced across ' + H.length + ' investments', kpis, sfilt, rows, shownTot: Math.round(sum(list)).toLocaleString('en-GB'), shownOpen: calc('Total shown', eur(sum(list)), 'Sum of Amount (€ m) for the investments in the table (current filter).', list), shownN: list.length + ' of ' + all.length + ' investments', bars, top, med: eur(med), mean: eur(headT/n), medOpen: calc('Median', eur(med), 'Middle value of the sorted headline amounts (mean of the two middle ones when the count is even).', H), meanOpen: calc('Mean', eur(headT/n), 'Headline total ÷ number of headline investments (' + n + ').', H), big: bigX.inv + ' · ' + eur(bigX.amt), small: smX.inv + ' · ' + eur(smX.amt), bigOpen: calc('Largest', eur(bigX.amt), 'Largest amount among headline investments.', [bigX]), smallOpen: calc('Smallest', eur(smX.amt), 'Smallest amount among headline investments.', [smX]),
+      h1Open: kpis[0].open, h1: bn(headT) + ' announced across ' + H.length + (H.length === 1 ? ' investment' : ' investments'), kpis, sfilt, rows, shownTot: Math.round(sum(list)).toLocaleString('en-GB'), shownOpen: calc('Total shown', eur(sum(list)), 'Sum of Amount (€ m) for the investments in the table (current filter).', list), shownN: list.length + ' of ' + all.length + ' investments', bars, top, med: eur(med), mean: eur(n ? headT/n : 0), medOpen: calc('Median', eur(med), 'Middle value of the sorted headline amounts (mean of the two middle ones when the count is even).', H), meanOpen: calc('Mean', eur(headT/n), 'Headline total ÷ number of headline investments (' + n + ').', H), big: bigX ? eur(bigX.amt) : '—', small: smX ? eur(smX.amt) : '—', bigTxt: bigX ? bigX.inv + ' · ' + eur(bigX.amt) : '—', smallTxt: smX ? smX.inv + ' · ' + eur(smX.amt) : '—', bigOpen: calc('Largest', bigX ? eur(bigX.amt) : '—', 'Largest amount among headline investments.', bigX ? [bigX] : []), smallOpen: calc('Smallest', smX ? eur(smX.amt) : '—', 'Smallest amount among headline investments.', smX ? [smX] : []), ...v2,
       gap: eur(sum(notStarted)), gapOpen: calc('Investment vs delivery gap', eur(sum(notStarted)), 'Sum of Amount (€ m) for headline investments with status Announced, Committed or Rumoured (no construction start recorded). Share of headline: ' + Math.round(sum(notStarted)/headT*100) + '%.', notStarted), gapTxt: Math.round(sum(notStarted)/headT*100) + '% of the headline has no construction start recorded.', gapList: notStarted.sort((a,b)=>b.amt-a.amt).map(i => i.inv + ' · ' + eur(i.amt) + ' · ' + i.st), ma, clim, fee,
       invOpen: !!S.inv, ic, entrants, entEmpty, closeInv: () => this.setState({ inv:null }), q: S.q || '', setQ: e => this.setState({ q: e && e.target ? e.target.value : '' }), hasFilt: S.sf !== 'all' || S.regf !== 'all' || !!String(S.q||'').trim() || !!S.showEarly, resetFilt: () => this.setState({ sf:'all', regf:'all', q:'', showEarly:false }),
       ...(() => {

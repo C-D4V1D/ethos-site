@@ -79,13 +79,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <a class="nav" href="investment.html">5 Investment</a>
 <div class="lbl" style="margin:16px 10px 6px">Context</div>
 <a class="nav" href="policy.html">6 Policy and planning</a>
-<a class="nav" href="#">10 Trends</a>
-<a class="nav" href="#">11 Delivery environment</a>
-<a class="nav" href="risks.html">12 Risks</a>
+<a class="nav" href="#">7 Trends</a>
+<a class="nav" href="#">8 Delivery environment</a>
+<a class="nav" href="risks.html">9 Risks</a>
 <div class="lbl" style="margin:16px 10px 6px">Companies</div>
-<a class="nav" href="clients.html">7 Clients and prospects</a>
-<a class="nav" href="#">8 Stakeholders</a>
-<a class="nav" href="#">9 Competitors</a>
+<a class="nav" href="clients.html">10 Clients and prospects</a>
+<a class="nav" href="#">11 Stakeholders</a>
+<a class="nav" href="#">12 Competitors</a>
 <div class="lbl" style="margin:16px 10px 6px">Action</div>
 <a class="nav" href="opportunities.html">13 Opportunities and tenders</a>
 <a class="nav" href="#">14 Routes to market</a>
@@ -315,7 +315,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 
 <section class="card" aria-label="Top risks">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><a href="risks.html" class="mono" style="font-size:11px;color:#1863DC">All risks (Tab 12) →</a></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.7 Top risks<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Things that could slow the market or hurt Ethos. The small 3×3 grid shows how likely each risk is (up) and how much damage it would do (across): the further up and right the dark square, the more serious.</span></details><span class="upd"><span class="ud"></span>{{ riskUpd }}</span></span><a href="risks.html" class="mono" style="font-size:11px;color:#1863DC">All risks (Tab 9) →</a></div>
 <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{ risks }}" as="k" hint-placeholder-count="3">
 <li style="display:grid;grid-template-columns:40px minmax(0,1fr) 92px;gap:12px;align-items:center;border:1px solid #E2E2E2;border-radius:6px;padding:12px">
@@ -1010,7 +1010,7 @@ class Component extends DCLogic {
                note: 'Includes ' + (f.aws.Investor || 'AWS') + '’s ' + T.capex.aws + ' programme. Headline total excludes non-additive pledges & stalled deals (see Tab 5 for full breakdown).' },
       tenders: { rows: 'opportunities.html', rowsLbl: 'Open tenders in Tab 13 →', title: 'Open relevant tenders', value: T.tenders.n, basis: 'Count', asof: T.tenders.upd.replace('Updated ', ''), source: 'Tab 13 Opportunities & tenders', url: 'opportunities.html', tier: '', conf: T.tenders.ill ? 'Illustrative: placeholder rows in Tenders' : 'Live from Tenders register',
                  method: 'Open tenders matching Ethos M&E / engineering scope with future closing dates', hist: T.tenders.dTxt ? T.tenders.dTxt + ' since the last update' : 'No new tenders in the last 7 days', note: f.TD.length ? f.TD.map(t => t.Title + ' (closes ' + this.dayTxt(t.Closes) + ')').join('; ') : 'No currently open tenders matching Ethos scope.' },
-      accounts: { rows: 'clients.html', rowsLbl: 'Open accounts in Tab 7 →', title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Tab 7 Clients & prospects', url: 'clients.html', tier: '', conf: T.accounts.ill ? 'Illustrative: placeholder rows in Accounts' : 'Live from Accounts register',
+      accounts: { rows: 'clients.html', rowsLbl: 'Open accounts in Tab 10 →', title: 'Active accounts', value: T.accounts.n, basis: 'Count', asof: T.accounts.upd.replace('Updated ', ''), source: 'Tab 10 Clients & prospects', url: 'clients.html', tier: '', conf: T.accounts.ill ? 'Illustrative: placeholder rows in Accounts' : 'Live from Accounts register',
                   method: 'Developers and operators with an active Spanish pipeline or opportunity', hist: T.accounts.dTxt ? T.accounts.dTxt + ' since the last update' : 'No new accounts in the last 7 days', note: 'Newest added: ' + T.accounts.newest },
       score: (function () {
         const focus = T.sc.focus || 3.5, tier = num(T.sc.v) >= focus ? 'Focus' : 'Watch';
@@ -1070,7 +1070,7 @@ class Component extends DCLogic {
       share: { title: 'Data centre share of electricity', value: T.share.v, formula: 'Operational IT × PUE × average load × 8,760 h ÷ national demand.', rows: [fig('FIG-ES-001', 'Operational IT capacity'), { label: 'A01 · PUE', value: String(f.pue), tab: 'Assumptions', id: 'A01', field: 'Value used' }, { label: 'A04 · Average load', value: f.load + '%', tab: 'Assumptions', id: 'A04', field: 'Value used' }, fig('FIG-ES-010', 'National demand, GWh')] },
       capex: { title: 'Announced capex', value: T.capex.v, formula: 'Sum of Amount (€ m) for investments counted in the headline total.', rows: T.capex.invH.slice().sort((a, b) => this.num(b['Amount (€ m)']) - this.num(a['Amount (€ m)'])).map(r => ({ label: r['Investment ID'] + ' · ' + r.Title, value: '€' + fmt(this.num(r['Amount (€ m)'])) + ' m', tab: 'Investments', id: r['Investment ID'], field: 'Amount (€ m)' })), actions: [{ label: 'See these ' + T.capex.invH.length + ' investments in Tab 5 →', href: 'investment.html', target: '_self', go: { page: 'Investment' } }] },
       tenders: { title: 'Open relevant tenders', value: T.tenders.n, formula: 'Open rows in the Tenders tab matching Ethos scope.', rows: f.TD.map(t => ({ label: t['Tender ID'] + ' · ' + t.Title, value: 'closes ' + this.dayTxt(t.Closes), tab: 'Tenders', id: t['Tender ID'] })), actions: [{ label: 'Open all tenders in Tab 13 →', href: 'opportunities.html', target: '_self' }] },
-      accounts: { title: 'Active accounts', value: T.accounts.n, formula: 'Active rows in the Accounts tab.', rows: f.AC.map(a => ({ label: a['Account ID'] + ' · ' + a.Company, value: 'added ' + this.dayTxt(a['Added on']), tab: 'Accounts', id: a['Account ID'] })), actions: [{ label: 'Open all accounts in Tab 7 →', href: 'clients.html', target: '_self' }] } };
+      accounts: { title: 'Active accounts', value: T.accounts.n, formula: 'Active rows in the Accounts tab.', rows: f.AC.map(a => ({ label: a['Account ID'] + ' · ' + a.Company, value: 'added ' + this.dayTxt(a['Added on']), tab: 'Accounts', id: a['Account ID'] })), actions: [{ label: 'Open all accounts in Tab 10 →', href: 'clients.html', target: '_self' }] } };
     const t = T_[key]; if (t && !t.value && LC) { const st = LC.st.find(x => x[3] === key); t.value = st ? fmt(st[1]) + ' MW' : ''; }
     return t || null;
   }
@@ -1206,7 +1206,7 @@ class Component extends DCLogic {
       share: { rows:'https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-cantabria.pdf', title:'Data centre share of national electricity', value:'~1.3%', basis:'Estimate', asof:'2025 demand, Sep 2026 capacity', source:'REE: 269,753 GWh national demand 2025', url:'https://www.ree.es/sites/default/files/07_SALA_PRENSA/Documentos/2026/np-cantabria.pdf', tier:'T1 input', conf:'Low: estimate, no official figure published', method:'425 MW IT × PUE 1.3 × 70% average load × 8,760 h ≈ 3.4 TWh ÷ 269.8 TWh', hist:'first estimate', note:'Replace with an official figure when REE or the ministry publishes one. PUE 1.3 is the page-wide assumption set in Tab 2.' },
       capex: { rows:'investment.html', title:'Announced capex', value:'€61.5bn', basis:'Announced, not spent', asof:'2 Dec 2026', source:'Investment register (Tab 5), 10 investments', url:'https://www.lamoncloa.gob.es/lang/en/gobierno/news/paginas/2026/20260302-wmc-amazon-investment.aspx', tier:'T1 for AWS', conf:'Medium: each row approved in the Review tab with a quote from its source', method:'Sum of investments counted in the headline total in Tab 5; €24.8bn of it pays for building named campuses', hist:'€38bn+ placeholder → €61.5bn register total (2 Dec)', note:'Includes AWS’s €33.7bn programme to 2035 and the €3bn Mora memorandum. Acquisitions not yet loaded.' },
       tenders: { rows:'#', title:'Open relevant tenders', value:'6', basis:'Count', asof:'Illustrative', source:'Tab 13 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Open tenders matching M&E design scope', hist:'4 → 6', note:'Illustrative placeholder until live tender register is wired.' },
-      accounts: { rows:'#', title:'Active accounts', value:'14', basis:'Count', asof:'Illustrative', source:'Tab 7 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Companies with a live opportunity or contact', hist:'13 → 14', note:'Illustrative placeholder until live account register is wired.' },
+      accounts: { rows:'#', title:'Active accounts', value:'14', basis:'Count', asof:'Illustrative', source:'Tab 10 register (not built)', url:'#', tier:'—', conf:'Illustrative', method:'Companies with a live opportunity or contact', hist:'13 → 14', note:'Illustrative placeholder until live account register is wired.' },
       score: { rows:'#', title:'Priority score', value:'4.1 / 5 · Focus', basis:'Weighted score', asof:'Illustrative', source:'Tab 15 scoring model', url:'#', tier:'—', conf:'Illustrative', method:'Weighted total of five parts: open opportunity, market momentum, grid deliverability, policy and stability, ability to win', hist:'—', note:'Each part carries its own one-line reason and the rules it uses.' },
       help: { rows:'#', title:'How to read this page', value:'60-second read', basis:'—', asof:'—', source:'Glossary', url:'#', tier:'—', conf:'—', method:'Top to bottom: verdict, numbers, where, what changed, what to do, how far to trust it', hist:'—', note:'Click any number to see its source. Internal Ethos figures awaiting confirmation are badged To confirm. ⓘ explains a term in plain words.' }
     };

@@ -91,7 +91,7 @@
 
     var sectorDc = T.getPageText('T15-SECTOR-DC', CTX, 'Target hyperscalers, colocation builders and infrastructure funds across Madrid and Aragón where grid capacity is secured but M&E design teams remain open.');
     var sectorEn = T.getPageText('T15-SECTOR-ENERGY', CTX, 'Target DC operators, IPPs and grid-constrained campuses with on-site BESS for 80% hourly renewable matching, private substation design and flexible-access readiness.');
-    var campPlan = T.getPageText('T15-CAMPAIGN-PLAN', CTX, 'Lead outreach around RD 1032/2026 May 2027 compliance readiness and waterless AI cooling briefs, paired with direct calls to open-M&E developers from Tab 7.');
+    var campPlan = T.getPageText('T15-CAMPAIGN-PLAN', CTX, 'Lead outreach around RD 1032/2026 May 2027 compliance readiness and waterless AI cooling briefs, paired with direct calls to open-M&E developers from Tab 10.');
     var groupAngle = T.getPageText('T15-GROUP-ANGLE', CTX, 'Position one Ethos Group team in Spain: Ethos Engineering for M&E and power, Hanley Pepper for civil and structural, 3DEC for digital BIM, MEPCO for commissioning and SimStudio for thermal CFD.');
 
     var news = CTX.news.slice().sort(function (a, b) {
@@ -177,7 +177,7 @@
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<a class="chip lnk" href="policy.html">RD 1032/2026: PUE ≤ 1.25 &amp; BESS →</a>' +
             '<a class="chip lnk" href="risks.html">Waterless cooling vs Aragón scrutiny →</a>' +
-            '<a class="chip lnk" href="clients.html">Open M&amp;E developers (Tab 7) →</a>' +
+            '<a class="chip lnk" href="clients.html">Open M&amp;E developers (Tab 10) →</a>' +
           '</div></div></div></div></div>';
 
     /* 15.3 Sector & Campaign Plan (backed by PageText T15-SECTOR-DC, T15-SECTOR-ENERGY, T15-CAMPAIGN-PLAN) */
@@ -185,7 +185,7 @@
       '<div class="cards-3">' +
       '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Sector 1 · Data centres</span><span class="chip brand">Core focus</span></div>' +
         '<h3>Hyperscale &amp; AI campuses</h3><p>' + esc(sectorDc) + '</p>' +
-        '<div class="tcard-foot"><a href="clients.html">Target accounts (Tab 7) →</a></div></div>' +
+        '<div class="tcard-foot"><a href="clients.html">Target accounts (Tab 10) →</a></div></div>' +
       '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Sector 2 · Energy &amp; grid</span><span class="chip srcd">Growth angle</span></div>' +
         '<h3>BESS, substations &amp; hourly matching</h3><p>' + esc(sectorEn) + '</p>' +
         '<div class="tcard-foot"><a href="energy.html">Grid &amp; nodes (Tab 4) →</a></div></div>' +

@@ -95,7 +95,7 @@
 
     var h = '';
     h += '<div class="pg-hd"><div>' +
-      '<div class="pg-kicker"><span class="lbl">Tab 12 · Spain</span><span class="chip srcd">' + esc(kickerParts.join(' · ')) + '</span>' +
+      '<div class="pg-kicker"><span class="lbl">Tab 9 · Spain</span><span class="chip srcd">' + esc(kickerParts.join(' · ')) + '</span>' +
       '<span class="upd"><i class="ud"></i>Updated ' + esc(T.fmtDate(CTX.asof)) + '</span></div>' +
       '<h1>Risks</h1>' +
       '<p class="pg-sub">Grid congestion, statutory compliance, court appeals, and inland water headwinds facing Spain\'s data-centre build-out — mapped to affected projects, rules, escalation flags, and practical watch signals.</p>' +
@@ -146,7 +146,7 @@
 
     var summaryBox = '<div class="card" style="display:flex;flex-direction:column;gap:10px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-        '<div class="lbl">12.1 Executive risk posture</div><span class="chip srcd">Synced from register</span></div>' +
+        '<div class="lbl">9.1 Executive risk posture</div><span class="chip srcd">Synced from register</span></div>' +
       '<h2 style="margin:0;font-size:18px">Compounding bottlenecks shape Spain delivery risk</h2>' +
       '<p style="margin:0;font-size:13.5px;line-height:1.58;color:var(--ink2)">' + esc(summaryText) + '</p>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)">' +
@@ -157,7 +157,7 @@
     h += '<div class="sec"><div class="hm-wrap">' + hmHtml + summaryBox + '</div></div>';
 
     /* 12.2 Filterable Risk Register */
-    h += '<div class="sec"><div class="sec-hd"><h2>12.2 Spain risk register</h2><p>Every risk links to affected Spain projects, policy rules, escalation status, and Ethos mitigation / watch signals</p></div>' +
+    h += '<div class="sec"><div class="sec-hd"><h2>9.2 Spain risk register</h2><p>Every risk links to affected Spain projects, policy rules, escalation status, and Ethos mitigation / watch signals</p></div>' +
       '<div class="toolbar">' +
       '<input type="search" class="tb-in" id="f-q" placeholder="Search risks, categories, mitigations, projects (e.g. ES-018, water, SRAP, AWS)..." value="' + esc(state.q) + '">' +
       '<button type="button" class="fchip' + (state.status === 'all' ? ' on' : '') + '" data-ds="all">All (' + risks.length + ')</button>' +

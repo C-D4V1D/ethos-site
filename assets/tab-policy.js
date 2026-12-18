@@ -115,7 +115,7 @@
       '<div class="kpi err-accent" data-tip-title="Active court challenge" data-tip="SpainDC and operators have challenged Real Decreto 1032/2026 at the Spanish Supreme Court. Until an injunction is granted, all rules remain legally in force.">' +
         '<div class="lbl">Supreme Court status</div><div class="kpi-val" style="font-size:22px;padding-top:4px">Appeals admitted</div>' +
         '<div class="kpi-sub">Admitted 2 Dec 2026 against RD 1032/2026; precautionary suspension pending</div>' +
-        '<div class="kpi-foot"><a href="risks.html">View linked risk (Tab 12) →</a></div></div>' +
+        '<div class="kpi-foot"><a href="risks.html">View linked risk (Tab 9) →</a></div></div>' +
       '</div>';
 
     /* M&E Design Impact Spotlight (wired to PageText T6-POLICY-SUMMARY) */

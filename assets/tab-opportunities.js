@@ -109,7 +109,7 @@
       '<div class="kpi warn-accent" data-tip-title="Open M&E designer pursuits" data-tip="Tracked opportunities where no M&E designer is yet named in the project register — prime direct BD outreach targets.">' +
         '<div class="lbl">M&amp;E designer open</div><div class="kpi-val">' + openMeOpps.length + ' <span style="font-size:15px;font-weight:500;color:var(--mute)">of ' + opps.length + '</span></div>' +
         '<div class="kpi-sub">Tracked opportunities with no M&amp;E designer publicly named yet</div>' +
-        '<div class="kpi-foot"><a href="clients.html">See developers (Tab 7) →</a></div></div>' +
+        '<div class="kpi-foot"><a href="clients.html">See developers (Tab 10) →</a></div></div>' +
       '</div>';
 
     /* Search & Filter Toolbar */

@@ -188,7 +188,7 @@
     rowsOf(ch, 'rec-accounts').forEach(function (a) {
       if (!a.Company || String(a['Data status'] || '').toLowerCase() === 'illustrative') return;
       var d = { type: 'project', kind: 'Account', title: a.Company, country: a.Country || '', tab: 7, url: U('clients.html', H({ find: a.Company })),
-        meta: [a['Account ID'], 'Sourced account', 'Tab 7'], val: '', badge: { t: 'Account', c: 'ok' }, pri: 0.92 };
+        meta: [a['Account ID'], 'Sourced account', 'Tab 10'], val: '', badge: { t: 'Account', c: 'ok' }, pri: 0.92 };
       d.code = cc(d.country);
       add(d, [F('Company', a.Company, 12), F('ID', a['Account ID'], 6, 1), F('Notes', a.Notes, 4)]);
     });

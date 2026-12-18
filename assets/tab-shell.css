@@ -25,10 +25,11 @@ button{font:inherit;cursor:pointer}
 
 /* Page header */
 .pg-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pg-hd>div:first-child{flex:1 1 380px;min-width:0}
 .pg-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .pg-hd h1{margin:0 0 6px;font-size:28px;line-height:1.18;letter-spacing:-.02em;font-weight:700}
 .pg-sub{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5;max-width:780px}
-.pg-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px}
+.pg-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:0 0 auto;padding-top:4px}
 
 /* Buttons & pills */
 .sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #D0D0D4;background:#FFFFFF;color:var(--ink);border-radius:5px;padding:7px 11px;font-size:12.5px;font-weight:600;text-decoration:none;line-height:1.2;white-space:nowrap}
@@ -316,9 +317,12 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 }
 
 /* ===== Tab 7 Trends v3 (t7-) ===== */
-.t7-hd{align-items:flex-start}
-.t7-h1{font-size:34px;line-height:1.15;letter-spacing:-.015em;max-width:880px;margin:6px 0 10px}
-.t7-sub1{max-width:860px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.t7-hd{align-items:flex-start;flex-wrap:nowrap}
+.t7-hd>div:first-child{flex:1 1 auto;min-width:0}
+.t7-hd .pg-acts{flex:0 0 auto;flex-wrap:nowrap}
+.t7-h1{font-size:32px;line-height:1.15;letter-spacing:-.015em;max-width:740px;margin:6px 0 10px}
+.t7-sub1{max-width:740px;font-size:15px;line-height:1.55;color:var(--ink2)}
+@media (max-width:960px){.t7-hd{flex-wrap:wrap}.t7-hd .pg-acts{flex-wrap:wrap}}
 .t7-clk{all:unset;cursor:pointer;border-bottom:1px dotted #8A8A90;color:inherit;font:inherit;line-height:inherit}
 .t7-clk:hover,.t7-clk:focus-visible{border-bottom-color:var(--blue);color:var(--blue);outline:none}
 .kpi-val .t7-clk{border-bottom-width:2px}

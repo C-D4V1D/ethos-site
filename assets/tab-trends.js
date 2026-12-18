@@ -790,7 +790,6 @@
     var h = '<div class="pg-hd t7-hd"><div><div class="pg-kicker"><span class="lbl">Tab 7 · Trends · ' + esc(COUNTRY) + '</span>' +
       '<span class="chip ' + (fnd ? 'srcd' : 'info') + '">' + (fnd ? (fnd + ' of ' + (TR.length || AREAS.length) + ' findings reviewed') : ('Live data · ' + rated + ' of ' + (TR.length || AREAS.length) + ' rated')) + '</span>' + upd() + '</div>' +
       '<h1 class="t7-h1">' + esc(headline()) + '</h1><p class="pg-sub t7-sub1">' + proofLine() + '</p></div><div class="pg-acts">' +
-      '<a class="sbtn" href="#sec-read" data-openread="1">How to read this page</a>' +
       '<button type="button" class="sbtn" onclick="ethosCopyViewLink(event)">Copy view link</button>' +
       '<button type="button" class="sbtn" id="btn-csv" data-tip-title="Download CSV" data-tip="One row per project with every trend field this page uses: density, cooling and its class, heat reuse, renewable supply, target PUE, region, stage, MW and its certainty.">Download CSV</button>' +
       '<button type="button" class="sbtn pri" id="btn-suggest">+ Suggest signal</button></div></div>';

@@ -9,7 +9,7 @@
 <link rel="preload" as="font" href="/assets/fonts/i7dPIFZifjKcF5UAWdDRYEF8RQ.woff2" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/assets/preact.module.js">
 <link rel="modulepreload" href="/assets/dc-lite.js?v=20261216p">
-<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218d">
+<link rel="modulepreload" href="/assets/dc-inspector.js?v=20261218e">
 <script src="/assets/reg-loader.js?v=20261216p" data-preload="core,sources,history,changesCore"></script>
 
 
@@ -899,8 +899,19 @@ class Component extends DCLogic {
   t3SplitNotes(raw) {
     const cleaned = this.t3CleanUrls(String(raw || '').replace(/\s+/g, ' ').trim());
     if (!cleaned) return [];
-    const TAG_RX = /\s+(?=(?:Online|MW|IT|Facility|Grid|Capex|Pending|Substation|Older figures|Regional press note|Stage|Permit|Water use|Water|Power|Dates|Site area|Site|Phasing|Rack density|Slippage|Buildings|Campus buildings|Campus total|Battery storage|Connection capacity|Connection voltage|Floor area|On-site generation|Build type|Reason|Source|Tracker|Works|DC Blueprint|Note)\s*:)/gi;
-    let parts = cleaned.replace(/;\s+/g, '\n').replace(TAG_RX, '\n').split('\n').map(x => x.trim()).filter(Boolean);
+    let parts = [cleaned];
+    if (cleaned.length > 220) {
+      const sents = []; let cur = '', depth = 0;
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i]; cur += ch;
+        if (ch === '(') depth++; else if (ch === ')' && depth > 0) depth--;
+        if (depth === 0 && /[.!?]/.test(ch) && (i + 1 >= cleaned.length || /\s/.test(cleaned[i + 1]))) {
+          if (cur.trim().length >= 30) { sents.push(cur.trim()); cur = ''; }
+        }
+      }
+      if (cur.trim()) { if (sents.length && cur.trim().length < 30) sents[sents.length - 1] += ' ' + cur.trim(); else sents.push(cur.trim()); }
+      if (sents.length > 1) parts = sents;
+    }
     if (parts.length === 1 && cleaned.length > 180) {
       parts = cleaned.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(x => x.trim()).filter(Boolean);
     }
@@ -968,8 +979,9 @@ class Component extends DCLogic {
     const ptAngle = (R.pagetext || []).find(x => x['Text ID'] === 'T3-ANGLE-' + p.ID);
     const angleTxt = ptAngle ? this.plain(ptAngle.Template || ptAngle['Current text'] || '').replace(/(\d+)\.0(\s*MW)/gi, '$1$2') : '';
     const rawNote = String(p['Conflicts and notes'] || '').trim();
-    const allNotes = this.t3SplitNotes(rawNote);
-    const noteDocs = this.t3ExtractUrls(rawNote).slice(0, 3);
+    const dig = p._notes_digest && Array.isArray(p._notes_digest.items) && p._notes_digest.items.length ? p._notes_digest : null;
+    const allNotes = dig ? dig.items.map(it => ({ hasTag: !!it.tag, tag: it.tag || '', text: it.text || '' })) : this.t3SplitNotes(rawNote);
+    const noteDocs = (dig && Array.isArray(dig.docs) ? dig.docs : this.t3ExtractUrls(rawNote)).slice(0, 3);
     const notesExp = !!this.state.cardNotesExp;
     const noteItems = notesExp ? allNotes : allNotes.slice(0, 3);
     const hasNoteToggle = allNotes.length > 3;

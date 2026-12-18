@@ -164,7 +164,7 @@
   }
 
   /* ---------- register data for this tab ---------- */
-  function strip(r, drop) { var o = {}; Object.keys(r).forEach(function (k) { if (k === '_row' || (drop && drop.indexOf(k) >= 0)) return; var kk = k === '_cert' ? 'Certainty' : (k === '_orig' ? 'Source origin' : k); o[kk] = r[k]; }); return o; }
+  function strip(r, drop) { var o = {}; Object.keys(r).forEach(function (k) { if (k === '_row' || k === '_notes_digest' || k === '_mw_cert' || k === '_fc' || (drop && drop.indexOf(k) >= 0)) return; var kk = k === '_cert' ? 'Certainty' : (k === '_orig' ? 'Source origin' : k); o[kk] = r[k]; }); return o; }
   function objTable(name, list, opts) {
     list = list.map(function (r) { return strip(r, opts && opts.drop); }); if (!list.length) return null;
     var cols = []; list.forEach(function (r) { Object.keys(r).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); });

@@ -82,6 +82,7 @@
         var scorerubric = rowsOf(ch, 'rec-scorerubric');
         var eventsmedia = rowsOf(ch, 'rec-eventsmedia');
         var sources = rowsOf(ch, 'src-');
+        var countries = rowsOf(ch, 'rec-countries');
         var news = rowsOf(ch, 'news-');
         var pagetext = rowsOf(ch, 'pagetext-');
 
@@ -98,9 +99,9 @@
           sheetUrl: (d.meta && d.meta.sheetUrl) || '',
           projects: projects, investments: investments, figures: figures, rules: rules,
           accounts: accounts, risks: risks, trends: trends, trenditems: trenditems, tenders: tenders, opps: opps,
-          scores: scores, scorerubric: scorerubric, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
-          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText,
-          _srcLoaded: sources.length > 0
+          countries: countries, scores: scores, scorerubric: scorerubric, eventsmedia: eventsmedia, sources: sources, news: news, pagetext: pagetext,
+          byProj: byProj, byFig: byFig, byRule: byRule, bySrc: bySrc, byPageText: byPageText, byEv: {},
+          _srcLoaded: sources.length > 0, _evLoaded: false
         };
         if (window.Ethos && Ethos.fillAsof) Ethos.fillAsof(ctx.asof);
         return ctx;
@@ -319,10 +320,84 @@
     return '';
   }
 
+
+  function ensureEvidence(ctx) {
+    if (!ctx) return Promise.resolve(ctx);
+    if (ctx._evLoaded) return Promise.resolve(ctx);
+    if (ctx._evP) return ctx._evP;
+    var loader = window.EthosReg && EthosReg.evidence ? EthosReg.evidence() : fetch('/data/evidence.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('evidence HTTP ' + r.status);
+      return r.json();
+    });
+    ctx._evP = loader.then(function (d) {
+      var ch = (d && d.chunks) || {};
+      ctx.byEv = ctx.byEv || {};
+      Object.keys(ch).forEach(function (k) {
+        if (k.indexOf('ev-') === 0 && ch[k] && typeof ch[k] === 'object') {
+          Object.keys(ch[k]).forEach(function (ek) { ctx.byEv[ek] = ch[k][ek]; });
+        }
+      });
+      ctx._evLoaded = true;
+      return ctx;
+    }).catch(function () {
+      ctx._evP = null;
+      return ctx;
+    });
+    return ctx._evP;
+  }
+
+  function getEvidenceQuote(ctx, tab, id, preferredFields) {
+    var rec = ctx && ctx.byEv && ctx.byEv[tab + '|' + id];
+    if (!rec || typeof rec !== 'object') return '';
+    var keys = (preferredFields || []).concat(Object.keys(rec));
+    for (var i = 0; i < keys.length; i++) {
+      var v = rec[keys[i]];
+      if (Array.isArray(v) && v[3]) {
+        var q = String(v[3]).replace(/^\[Derived estimate\]\s*/i, '').trim();
+        if (q && !/^NotebookLM synthesis/i.test(q) && q.length >= 12) return q;
+      }
+    }
+    return '';
+  }
+
+  function infoTip(text, alignRight) {
+    return '<details class="tw' + (alignRight ? ' r' : '') + '"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">' + esc(text) + '</span></details>';
+  }
+
+  function openFeedbackModal(opts) {
+    opts = opts || {};
+    var title = opts.title || 'Suggest an update';
+    var sub = opts.sub || 'Share a regulatory update, missing decree, or correction for verification.';
+    var placeholder = opts.placeholder || 'Rule/decree name, effective date, requirement summary, and context...';
+    var bodyHtml = '<p style="margin:0 0 12px;font-size:13px;color:var(--ink2);line-height:1.5">' + esc(sub) + '</p>' +
+      '<div style="display:flex;flex-direction:column;gap:10px;font-size:13px">' +
+      '<label style="display:flex;flex-direction:column;gap:4px;font-weight:600">Details<textarea id="ev-fb-txt" rows="4" placeholder="' + esc(placeholder) + '" style="border:1px solid #D0D0D4;border-radius:4px;padding:8px 10px;font:inherit;font-weight:400;resize:vertical"></textarea></label>' +
+      '<label style="display:flex;flex-direction:column;gap:4px;font-weight:600">Official source URL (optional)<input id="ev-fb-url" type="url" placeholder="https://..." style="border:1px solid #D0D0D4;border-radius:4px;padding:7px 10px;font:inherit;font-weight:400"></label>' +
+      '</div>';
+    function buildBody() {
+      var t = (document.getElementById('ev-fb-txt') || {}).value || '';
+      var u = (document.getElementById('ev-fb-url') || {}).value || '';
+      return t + (u ? '\nSource URL: ' + u : '') + '\nPage: ' + location.href;
+    }
+    openModal({
+      kicker: 'Register feedback',
+      title: title,
+      bodyHtml: bodyHtml,
+      actions: [
+        { label: 'Copy details', onClick: function (ev, btn) { copyText(title + '\n\n' + buildBody(), btn, 'Copied ✓'); } },
+        { label: 'Send by email →', pri: true, onClick: function () {
+          location.href = 'mailto:mail@davidchukwuemeka.com?subject=' + encodeURIComponent('[Ethos MI] ' + title) + '&body=' + encodeURIComponent(buildBody());
+        } }
+      ]
+    });
+  }
+
   window.EthosTab = {
     esc: esc, fmtDate: fmtDate, fmtDM: fmtDM, daysUntil: daysUntil,
     num: num, fmtMw: fmtMw, fmtEurM: fmtEurM, fmtEur: fmtEur,
-    loadReg: loadReg, ensureSources: ensureSources, resolveTokens: resolveTokens, getPageText: getPageText,
+    loadReg: loadReg, ensureSources: ensureSources, ensureEvidence: ensureEvidence, getEvidenceQuote: getEvidenceQuote,
+    infoTip: infoTip, openFeedbackModal: openFeedbackModal,
+    resolveTokens: resolveTokens, getPageText: getPageText,
     openModal: openModal, closeModal: closeModal, openSourceModal: openSourceModal,
     downloadCsv: downloadCsv, copyText: copyText, getDeepFind: getDeepFind
   };

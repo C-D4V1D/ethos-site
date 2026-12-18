@@ -1041,11 +1041,14 @@ class Component extends DCLogic {
     if (/^in force/i.test(_pol('R04').Status || '')) _polSteps.push({ k: '−0.5 Strict PUE ceiling', v: 'Mandatory PUE ≤ 1.25 (R04) is stricter than the 1.30 benchmark, raising cooling design hurdle.' });
     if (/^in force/i.test(_pol('R02').Status || '') || /^in force/i.test(_pol('R03').Status || '')) _polSteps.push({ k: '−0.5 Hourly green matching', v: '≥80% renewable additionality & same-hour matching (R02/R03) adds PPA/BESS complexity.' });
 
-    const _fitPs = _ucP.concat(_coP).filter(p => num(p['Ethos fit (1-5)']) != null);
+    const _plP = _liveP.filter(p => /^in planning/i.test(p.Stage || ''));
+    const _fitPs = _coP.concat(_plP).filter(p => num(p['Ethos fit (1-5)']) != null);
     const _fitW = _fitPs.reduce((a, p) => a + (num(p['Headline MW']) || 0), 0);
     const _fitAvg = _fitW ? (_fitPs.reduce((a, p) => a + (num(p['Ethos fit (1-5)']) || 0) * (num(p['Headline MW']) || 0), 0) / _fitW) : 0;
     const _openCo = _coP.filter(p => !String(p['M&E designer'] || '').trim() && !String(p['Construction start date'] || '').trim()).sort((a, b) => (num(b['Headline MW']) || 0) - (num(a['Headline MW']) || 0));
+    const _openPl = _plP.filter(p => !String(p['M&E designer'] || '').trim()).sort((a, b) => (num(b['Headline MW']) || 0) - (num(a['Headline MW']) || 0));
     const _openNames = _openCo.slice(0, 4).map(p => p.Project.replace(/\s*\([^)]*\)/g, '') + ' (' + fmt(num(p['Headline MW'])) + ' MW)').join(', ');
+    const _openPlNames = _openPl.slice(0, 4).map(p => p.Project.replace(/\s*\([^)]*\)/g, '') + ' (' + fmt(num(p['Headline MW'])) + ' MW)').join(', ');
     const _fitBonus = _openCo.length >= 3 ? 0.5 : 0.0;
 
     const RUBRICS = {
@@ -1083,13 +1086,13 @@ class Component extends DCLogic {
         scale: 'Starts at neutral 3.0. Enablers (+0.5 each): dedicated DC decree in force, approved national grid plan, clear transition deadlines. Hurdles (−0.5 each): PUE limit below 1.30, mandatory hourly renewable matching.'
       },
       'Ethos fit': {
-        formula: fmt(_fitAvg, 1) + ' MW-weighted fit' + (_fitBonus ? ' + 0.5 open-design bonus' : '') + ' = ' + fmt(Math.min(5, _fitAvg + _fitBonus), 1) + ' / 5',
+        formula: fmt(_fitAvg, 1) + ' MW-weighted pre-construction fit' + (_fitBonus ? ' + 0.5 open-committed bonus' : '') + ' = ' + fmt(Math.min(5, _fitAvg + _fitBonus), 1) + ' / 5',
         steps: [
-          { k: 'MW-weighted live fit (' + fmt(_fitAvg, 1) + ' / 5)', v: 'Weighted by Headline MW across ' + _fitPs.length + ' under-construction & committed projects (' + fmt(_fitW) + ' MW) so large campuses carry proportional weight.' },
-          { k: 'Open-design bonus (' + (_fitBonus ? '+0.5' : '+0.0') + ')', v: _openCo.length + ' committed projects (threshold ≥ 3) have no public M&E designer and have not started construction: ' + (_openNames || 'see Tab 3') + '.' },
-          { k: 'Why this matters', v: 'Balances overall project fit (many UC sites already have Quark/Arup/KREAN appointed = 2/5) with immediate open pursuit headroom.' }
+          { k: 'Addressable design window (' + fmt(_fitAvg, 1) + ' / 5)', v: 'MW-weighted average across ' + _fitPs.length + ' Committed & In-planning projects (' + fmt(_fitW) + ' MW) — the pre-construction RIBA 0–4 stages where M&E design teams are actually appointed.' },
+          { k: 'Open committed bonus (' + (_fitBonus ? '+0.5' : '+0.0') + ')', v: _openCo.length + ' permitted/committed sites (threshold ≥ 3) still have no public M&E designer: ' + (_openNames || 'see Tab 3') + '.' },
+          { k: 'In-planning feeder (' + _openPl.length + ' open sites)', v: 'Early-entry targets ahead of detailed design: ' + (_openPlNames || 'see Tab 3') + '. Under-construction sites (where M&E design is typically already appointed) are excluded so past wins by rivals do not penalise open opportunity.' }
         ],
-        scale: 'Project Ethos fit (1–5): 5 = large committed/planning build with open M&E design · 4 = mid-size/earlier open design · 3 = under construction with no designer named (late window) · 2 = M&E designer already appointed · 1 = stalled/withdrawn. Country score = MW-weighted average + 0.5 if ≥ 3 committed sites have open M&E (cap 5.0).'
+        scale: 'Project Ethos fit (1–5): 5 = large committed/planning build with open M&E design · 4 = mid-size/earlier open design · 3 = under construction with no designer named (late window) · 2 = M&E designer already appointed · 1 = stalled/withdrawn. Country score = MW-weighted average of Committed + In planning, + 0.5 if ≥ 3 committed sites have open M&E (cap 5.0).'
       }
     };
 

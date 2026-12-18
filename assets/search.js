@@ -207,13 +207,24 @@
       d.code = cc(d.country);
       add(d, [F('Title', t.Title, 12), F('ID', t['Tender ID'], 6, 1), F('Buyer', t.Buyer, 8), F('Scope', t.Scope, 5), F('Notes', t.Notes, 3)]);
     });
+    /* Opportunity text holds live tokens such as {ES-025.M&E designer} or {ES-019.IT MW|MW0}: fill them from the register */
+    var tokById = {};
+    ['rec-projects', 'rec-figures', 'rec-policyrules'].forEach(function (pfx) { rowsOf(ch, pfx).forEach(function (r) { var id = r.ID || r['Figure ID'] || r['Rule ID']; if (id) tokById[id] = r; }); });
+    var tok = function (str) {
+      return String(str || '').replace(/\{([^{}|.]+)\.([^{}|]+)(?:\|([^{}]+))?\}/g, function (m, id, f, fm) {
+        var r = tokById[id.trim()], v = r ? String(r[f.trim()] == null ? '' : r[f.trim()]).trim() : '';
+        if (!v) return 'not published';
+        if (fm && fm.trim() === 'MW0') { var n = parseFloat(v.replace(/,/g, '')); if (!isNaN(n)) return Math.round(n).toLocaleString('en-GB') + ' MW'; }
+        return v;
+      });
+    };
     rowsOf(ch, 'rec-opportunities').forEach(function (o) {
       if (!o['Title on page']) return;
       var cleanTitle = String(o['Title on page']).replace(/\{[^{}]+\}/g, '').replace(/\s+·\s*$/, '').trim();
       var d = { type: 'project', kind: 'Opportunity', title: cleanTitle, country: o.Country || '', tab: 13, url: U('opportunities.html', H({ find: o['Project ID'] || cleanTitle })),
         meta: [o['Opportunity ID'], o['Project ID'], o['Rank on overview'] ? 'Overview #' + o['Rank on overview'] : ''].filter(Boolean), val: '', badge: { t: 'Pursuit', c: 'ok' }, pri: 0.96 };
       d.code = cc(d.country);
-      add(d, [F('Opportunity', cleanTitle, 12), F('ID', o['Opportunity ID'], 6, 1), F('Project', o['Project ID'], 6, 1), F('Why now', o['Why now'], 5), F('Next step', o['Next step'], 3)]);
+      add(d, [F('Opportunity', cleanTitle, 12), F('ID', o['Opportunity ID'], 6, 1), F('Project', o['Project ID'], 6, 1), F('Why now', tok(o['Why now']), 5), F('Next step', tok(o['Next step']), 3)]);
     });
     /* news */
     rowsOf(ch, 'news-').forEach(function (n) {

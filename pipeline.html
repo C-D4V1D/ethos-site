@@ -174,7 +174,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <th class="th-sort {{ sCls.mw }}" onClick="{{ sortBy.mw }}" style="padding:10px 8px;font-weight:600;text-align:right;white-space:nowrap">MW<span class="sa">{{ sArr.mw }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Size in megawatts. The tag says what it measures: IT is power for servers, Grid is the size of the grid connection, Fac is total site power, ? means the company did not say.</span></details></th>
 <th class="th-sort {{ sCls.on }}" onClick="{{ sortBy.on }}" style="padding:10px 8px;font-weight:600">Online<span class="sa">{{ sArr.on }}</span></th>
 <th style="padding:10px 8px;font-weight:600;white-space:nowrap">M&amp;E designer<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The engineering firm designing the mechanical and electrical systems. Unknown on a project that is not yet being built usually means the job is still open.</span></details></th>
-<th class="th-sort {{ sCls.fit }}" onClick="{{ sortBy.fit }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<span class="sa">{{ sArr.fit }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How worth chasing this project is for Ethos's M&amp;E work, from 1 to 5. NotebookLM scores it from the project facts. The reason is on the project card. A named designer is not an automatic 2.</span></details></th>
+<th class="th-sort {{ sCls.fit }}" onClick="{{ sortBy.fit }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Ethos fit<span class="sa">{{ sArr.fit }}</span><details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">How worth chasing this project is for Ethos's M&amp;E work, from 1 to 5, based on stage, scale, and whether an M&amp;E designer is already named. Open the project card for the rationale.</span></details></th>
 <th class="th-sort {{ sCls.conf }}" onClick="{{ sortBy.conf }}" style="padding:10px 8px;font-weight:600;white-space:nowrap">Certainty &amp; source<span class="sa">{{ sArr.conf }}</span><details class="tw r"><summary class="ti" aria-label="How is confidence decided?">i</summary><span class="tb" role="tooltip">How sure we are that this row is right. <strong>High</strong>: we opened an official or company document, it is recent, and at least one independent source agrees, with no conflict. <strong>Medium</strong>: a good source, but only one, a bit dated, or with a small conflict we can explain. <strong>Low</strong>: thin, indirect or conflicting evidence, or only trackers and directories. Open the project to see why.</span></details></th>
 <th class="th-sort {{ sCls.chk }}" onClick="{{ sortBy.chk }}" style="padding:10px 8px;font-weight:600">Checked<span class="sa">{{ sArr.chk }}</span></th>
 </tr></thead>
@@ -205,7 +205,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ false }}">
 <section class="card" aria-label="Timeline">
-<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><div><div class="lbl">Timeline · works start to online<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Each bar runs from the start of building work to the year the project says it will open. A faint bar marks an earlier promised date, so you can see how far a project has slipped.</span></details><span class="upd"><span class="ud"></span>{{ ganttUpd }}</span></div><h2 class="sec">When each project gets built</h2></div><sc-if value="{{ ganttIll }}" hint-placeholder-val="{{ true }}"><span class="chip ill">Faded bars: start date estimated</span></sc-if></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><div><div class="lbl">Timeline · works start to online<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Each bar runs from the start of building work to the year the project says it will open. A faint bar marks an earlier promised date, so you can see how far a project has slipped.</span></details><span class="upd"><span class="ud"></span>{{ ganttUpd }}</span></div><h2 class="sec">When each project gets built</h2></div><sc-if value="{{ ganttIll }}" hint-placeholder-val="{{ true }}"><span class="chip" style="border-color:#B2DDFF;background:#EFF8FF;color:#175CD3;font-weight:600">Faded bars: estimated start window</span></sc-if></div>
 <div style="display:grid;grid-template-columns:220px minmax(0,1fr);margin-top:14px;font-size:12px">
 <div></div>
 <div class="mono" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));color:#626266;border-bottom:1px solid #030303;padding-bottom:4px"><span>{{ ax0 }}</span><span>{{ ax1 }}</span><span>{{ ax2 }}</span><span>{{ ax3 }}</span><span>{{ ax4 }}</span><span>{{ ax5 }}</span><span>{{ ax6 }}</span><span>{{ ax7 }}</span></div>
@@ -321,7 +321,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dl style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:13px">
 <sc-for list="{{ c.team }}" as="t" hint-placeholder-count="5"><dt style="color:#626266">{{ t.r }}</dt><dd style="margin:0;color:{{ t.col }};font-weight:{{ t.fw }}">{{ t.v }}</dd></sc-for>
 </dl>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12px;color:#7A2E0E">{{ c.teamNote }}</span><button class="btn" style="background:#030303;color:#FFFFFF;border-color:#030303">Add to opportunities</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:12px;color:#7A2E0E">{{ c.teamNote }}</span><sc-if value="{{ c.hasOpp }}" hint-placeholder-val="{{ false }}"><a class="btn" href="opportunities.html" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">View opportunity (Tab 13) →</a></sc-if><sc-if value="{{ c.noOpp }}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{ c.oppAddUrl }}" target="_blank" rel="noopener" style="background:#030303;color:#FFFFFF;border-color:#030303;text-decoration:none;display:inline-flex;align-items:center">Add to opportunities ↗</a></sc-if></div>
 </div>
 
 <div>
@@ -331,6 +331,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <dt style="color:#626266">Relationship</dt><dd style="margin:0">{{ c.rel }}</dd>
 <dt style="color:#626266">Next action</dt><dd style="margin:0">{{ c.next }}</dd>
 </dl>
+<sc-if value="{{ c.hasAngle }}" hint-placeholder-val="{{ false }}">
+<p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #EDEDED;font-size:13.5px;line-height:1.55;color:#030303"><span class="lbl" style="display:block;margin-bottom:4px;color:#175CD3">Commercial angle</span>{{ c.angle }}</p>
+</sc-if>
 <sc-if value="{{ c.hasFitWhy }}" hint-placeholder-val="{{ true }}">
 <p style="margin:12px 0 0;padding-top:10px;border-top:1px solid #EDEDED;font-size:13.5px;line-height:1.55;color:#3A3A3F"><span class="lbl" style="display:block;margin-bottom:4px">Why this score</span>{{ c.fitWhy }}</p>
 </sc-if>
@@ -356,7 +359,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 
 <footer style="font-size:12px;color:#626266;display:flex;gap:16px;flex-wrap:wrap">
-<span>Click any row to open its project card.</span><span>Dashed chip = illustrative placeholder.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }} · {{ nrows }} rows</span>
+<span>Click any row to open its project card.</span><span style="flex:1"></span><span class="mono">Register snapshot {{ regDate }} · {{ nrows }} rows</span>
 </footer>
 </div>
 <sc-if value="{{ cmpOpen }}" hint-placeholder-val="{{ false }}">
@@ -776,10 +779,22 @@ class Component extends DCLogic {
   t3Frac(v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m && +m[1] >= 2000 ? +m[1] + (+m[2] - 1) / 12 + (+m[3] - 1) / 365 : null; }
   t3Meta() {
     const R = this.reg(), today = String(R.asof || '').slice(0, 10);
-    const cad = this.num(this.setting('page.cadence.T1', '7')) || 7, since = this.addDays(today, -cad);
+    const cad = this.num(this.setting('page.cadence.T1', '7')) || 7, since = this.addDays(today, -cad), since30 = this.addDays(today, -30);
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Expected online (year), New record')).split(/\s*,\s*/);
-    const ch = {}; (R.changes || []).filter(c => c.Tab === 'Projects' && (c.Date || '') > since).forEach(c => { const k = c['Item ID']; if (c.Field === 'New record') ch[k] = 'new'; else if (CORE.indexOf(c.Field) >= 0 && ch[k] !== 'new') ch[k] = 'chg'; });
-    return { today, ch };
+    const ch = {}, new30 = {};
+    (R.changes || []).filter(c => c.Tab === 'Projects').forEach(c => {
+      const k = c['Item ID'], d = String(c.Date || '').slice(0, 10);
+      if (d >= since30 && c.Field === 'New record') new30[k] = 1;
+      if (d > since) {
+        if (c.Field === 'New record') ch[k] = 'new';
+        else if (CORE.indexOf(c.Field) >= 0 && ch[k] !== 'new') ch[k] = 'chg';
+      }
+    });
+    this.recs('projects').forEach(p => {
+      const ad = String(p['Announced date'] || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ad) && ad >= since30) new30[p.ID] = 1;
+    });
+    return { today, ch, new30 };
   }
   pipeRows() {
     const M = this.t3Meta(), P = this.recs('projects'), num = x => this.num(x);
@@ -796,7 +811,8 @@ class Component extends DCLogic {
     const P = this.recs('projects'), byId = {}; P.forEach(p => { byId[p.ID] = p; });
     const slip = all.filter(a => { const p = byId[a.id] || {}, f = this.t3Year(p['First announced online year']), y = this.t3Year(p['Expected online (year)']); const sm = this.num(p['Slippage (months)']); return (f && y && y > f) || (sm != null && sm > 0); }).map(a => a.id);
     const watch = [...new Set(this.recs('opportunities').filter(o => /^open/i.test(o.Status || '')).map(o => o['Project ID']).filter(Boolean))];
-    return { slip, watch };
+    const new30 = Object.keys(this.t3Meta().new30 || {});
+    return { slip, watch, new30 };
   }
   t3Gantt(all, ST) {
     const P = this.recs('projects'), byId = {}; P.forEach(p => { byId[p.ID] = p; });
@@ -862,11 +878,13 @@ class Component extends DCLogic {
     const opp = this.recs('opportunities').find(o => o['Project ID'] === p.ID && /^open/i.test(o.Status || ''));
     const ill = x => x && /illustrative/i.test(x['Data status'] || '') ? ' (illustrative)' : '';
     const srcIds = [...new Set(Object.keys(EV).filter(k => k !== '_src').map(srcOf).concat(EV._src ? [String(EV._src).split(/[,; ]+/)[0]] : []).filter(Boolean))];
-    const meta = R.meta || {}, gid = (meta.gid || {}).Projects;
+    const meta = R.meta || {}, gid = (meta.gid || {}).Projects, oppGid = (meta.gid || {}).Opportunities;
+    const ptAngle = (R.pagetext || []).find(x => x['Text ID'] === 'T3-ANGLE-' + p.ID);
+    const angleTxt = ptAngle ? this.plain(ptAngle.Template || ptAngle['Current text'] || '') : '';
     const inv = this.recs('investments').find(r => String(r['Linked project IDs'] || '').indexOf(p.ID) >= 0);
     const send = g => () => { try { window.localStorage.setItem('mi_go', JSON.stringify(Object.assign({ t: Date.now() }, g))); } catch (x) {} };
     return { id: p.ID, n: p.Project, town: p['Town / municipality'] || p.Province || '', reg: p.Region || '—', stage: ST[a.s][0], sbg: ST[a.s][1], sfg: ST[a.s][2],
-      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—',
+      mw: mw != null ? Math.round(mw).toLocaleString('en-GB') : 'No MW', b: mw != null ? basis : '', on: y ? String(y) : '–', fit: fitTxt(a.fit), angle: angleTxt, hasAngle: !!angleTxt, fitWhy: String(p['Fit score reasons'] || '').trim(), hasFitWhy: !!String(p['Fit score reasons'] || '').trim(), conf: p.Confidence || '—', hasOpp: !!opp, noOpp: !opp, oppAddUrl: meta.sheet && oppGid != null ? meta.sheet + oppGid : (meta.sheet || 'opportunities.html'),
       chk: this.dayTxt(String(p['Last checked'] || '').slice(0, 10)), facts, team, teamNote, detail: miles.length >= 2 || power.length > 0, miles, power, hasPower: power.length > 0,
       slipTxt, hasSlip: !!slipTxt, hist, hasHist: hist.length > 0, note: p['Conflicts and notes'] || 'No conflicts recorded.',
       rel: acc ? (acc.Company + ' · ' + (acc['Relationship stage'] || acc.Status || 'account') + ill(acc)) : 'None recorded',
@@ -915,10 +933,10 @@ class Component extends DCLogic {
     const PBY = {}; this.recs('projects').forEach(r => { if (r.ID) PBY[r.ID] = r; });
     all.forEach((x, i) => { const r = PBY[x.id] || this.recs('projects')[i] || {}; x.chk = this.dayTxt(String(r['Last checked'] || '').slice(0, 10), false); x.cert = r._cert || (x.conf === 'High' ? 'Confirmed' : (x.conf === 'Low' ? 'Early signal' : 'Reported')); x.orig = r._orig || (x.cs ? 'Primary' : 'Secondary'); x.fc = r._fc || {}; x.mwCert = r._mw_cert || ''; x.onCert = x.fc['Expected online (year)'] || ''; x.early = x.cert === 'Early signal' || x.cert === 'Estimate'; x.mwEarly = x.early || x.mwCert === 'Estimate'; });
     const isOpen = p => (['cl','cr','pl','an'].indexOf(p.s) >= 0) && !p.me;
-    const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip;
+    const VW = this.t3Views(all), watch = [...new Set(VW.watch.concat(S.watchUser || []))].filter(id => (S.watchHide || []).indexOf(id) < 0), slip = VW.slip, new30 = VW.new30 || [];
     const normT = t => /^ai\s*\/\s*(high[- ]performance computing|hpc)$/i.test(String(t || '').trim()) ? 'AI / HPC' : String(t || '').trim();
     const isPrio = p => (p.fit || 0) >= 4 && isOpen(p) && !p.early && p.s !== 'st' && p.s !== 'op';
-    const V = [['all','All projects',all.length,p=>true],['priority','★ Ethos Priority',all.filter(isPrio).length,isPrio],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',all.filter(p=>p.flag==='chg'||p.flag==='new').length,p=>p.flag==='chg'||p.flag==='new'],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
+    const V = [['all','All projects',all.length,p=>true],['priority','★ Ethos Priority',all.filter(isPrio).length,isPrio],['open','Design team unknown',all.filter(isOpen).length,isOpen],['slip','Slippage watch',slip.length,p=>slip.indexOf(p.id)>=0],['new','New this month',new30.length,p=>new30.indexOf(p.id)>=0],['stalled','Stalled',all.filter(p=>p.s==='st').length,p=>p.s==='st'],['watch','My watchlist',watch.length,p=>watch.indexOf(p.id)>=0]];
     const cur = V.find(v => v[0]===S.view) || V[0];
     const views = V.map(v => { const on = v[0]===S.view; const pri = v[0]==='priority'; return { name:v[1], n:v[2], bg: on?(pri?'#1863DC':'#030303'):(pri?'#F4F7FE':'#FFFFFF'), fg: on?'#FFFFFF':(pri?'#0B3C8C':'#030303'), bd: on?(pri?'#1863DC':'#030303'):(pri?'#9DBBF0':'#D0D0D0'), pick: () => this.setState({ view:v[0], card:null }) }; });
     const M = [['table','Table'],['map','Map'],['timeline','Timeline'],['board','Stage board']];

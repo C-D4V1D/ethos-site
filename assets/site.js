@@ -432,14 +432,24 @@
   /* 7. Top-bar global search shortcut hint + URL sync + Copy View Link helpers */
   function polishSearchHint() {
     var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    var hint = isMac ? '⌘ K' : 'Ctrl K';
     var inps = document.querySelectorAll('.eh-tools input[aria-label^="Search projects"]');
     for (var i = 0; i < inps.length; i++) {
       var lbl = inps[i].parentElement;
       if (!lbl || lbl.querySelector('.eh-kbd')) continue;
+      var existing = Array.from(lbl.querySelectorAll('span')).find(function (s) {
+        return /^(Ctrl|⌘)\s*K$/i.test((s.textContent || '').trim());
+      });
+      if (existing) {
+        existing.classList.add('eh-kbd');
+        existing.setAttribute('aria-hidden', 'true');
+        existing.textContent = hint;
+        continue;
+      }
       var kbd = document.createElement('span');
       kbd.className = 'eh-kbd mono';
       kbd.setAttribute('aria-hidden', 'true');
-      kbd.textContent = isMac ? '⌘ K' : 'Ctrl K';
+      kbd.textContent = hint;
       lbl.appendChild(kbd);
     }
   }

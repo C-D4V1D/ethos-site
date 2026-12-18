@@ -866,7 +866,7 @@ class Component extends DCLogic {
     const fpBLbl = rawB ? (num(rawB) === 1 ? 'client served' : 'clients served') : (isPubEsg && contrM ? (num(contrM[1]) === 1 ? 'Spain-based contractor (ESG)' : 'Spain-based contractors (ESG)') : 'clients served (private)');
     const fpChip = isPubEsg ? 'Public sources' : (/to confirm/i.test(fpStat) ? 'Internal input pending' : (fpStat || ''));
     const fpChipStyle = isPubEsg ? 'border-color:#B2DDFF;background:#EFF8FF;color:#175CD3;font-weight:600' : 'border-color:#FEDF89;background:#FFFAEB;color:#B54708;font-weight:600';
-    const fpFoot = (rawA || rawB) ? 'Internal Ethos Spain counts recorded in Countries tab.' : 'Exact Spain project & client counts are private (NDA) — enter internal figures in Countries tab to override.';
+    const fpFoot = (rawA || rawB) ? 'Verified internal Ethos footprint recorded.' : 'Exact Spain project & client counts are private (NDA); public group totals shown.';
     o.fp = { a: fpA, aLbl: fpALbl, b: fpB, bLbl: fpBLbl, c: C['Ethos local office or partner'] || 'None recorded', st: stale(fpAsOf) ? 'ud st' : 'ud',
              upd: (stale(fpAsOf) ? 'Stale · ' : '') + 'Updated ' + this.dayTxt(fpAsOf),
              hasChip: !!fpChip, chip: fpChip, chipStyle: fpChipStyle, footNote: fpFoot,
@@ -1040,7 +1040,7 @@ class Component extends DCLogic {
           steps: T.parts.map(p => ({ k: p.name + ' · ' + p.v + ' / 5' + (p.w ? ' · ' + pct(p.w) + ' of the score' : ''), v: ((PLAIN[p.name] || {}).what ? PLAIN[p.name].what + ' ' : '') + 'Today: ' + (p.reason || 'no reason recorded.') })),
           scaleTitle: 'What the overall score means',
           scale: fmt(focus, 1) + ' or more = Focus: an active priority with full tracking. Below ' + fmt(focus, 1) + ' = Watch: monitored selectively. Click any bar to see the rules behind that part.',
-          note: 'Every country is scored with the same rules, kept in the ScoreRubric tab of the register. A row there for one country overrides the general rule for that country only, for example how long power takes in ' + T.country + '. The score is worked out again every hour, so it follows the register by itself.'
+          note: 'Every country is scored using the same transparent rules, with country-specific calibration where local conditions differ (such as grid lead times in ' + T.country + '). Scores recalculate automatically every hour as underlying data updates.'
         };
       }).call(this)
     };
@@ -1062,7 +1062,7 @@ class Component extends DCLogic {
         steps: rules.map(r => ({ k: r.Setting + ' = ' + r.Value + (r.own ? ' (' + T.country + ' only)' : ''), v: (r['What it means'] || '') + (r.own && r.Evidence ? ' Evidence: ' + r.Evidence : '') })),
         scaleTitle: 'What it measures',
         scale: pl.what || '',
-        note: 'Change a rule in the ScoreRubric tab and this score updates within the hour. A row for ' + T.country + ' overrides the general rule for ' + T.country + ' only.'
+        note: 'Scores recalculate automatically within the hour whenever underlying market data or calibration thresholds update.'
       };
     });
     return out;

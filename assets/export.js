@@ -61,7 +61,8 @@
   }
   function chipsOf(el) { return el ? [].slice.call(el.querySelectorAll('.chip')) : []; }
   function hasIll(el) { return chipsOf(el).some(function (c) { return MARK.test(c.textContent); }); }
-    function bigNums(el) { return [].filter.call(el.querySelectorAll('.num'), function (n) { return parseFloat(getComputedStyle(n).fontSize) >= 19 && !n.closest('table'); }).length; }
+  function dashed(e) { var st = getComputedStyle(e); return st.borderTopStyle === 'dashed' || st.borderBottomStyle === 'dashed' || st.borderLeftStyle === 'dashed'; }
+  function bigNums(el) { return [].filter.call(el.querySelectorAll('.num'), function (n) { return parseFloat(getComputedStyle(n).fontSize) >= 19 && !n.closest('table'); }).length; }
   /* a number is illustrative only when its own tile or card is marked: dashed border, or an "Illustrative" chip inside a container that holds just this number */
   function numIll(v, sec) {
     for (var e = v; e && e !== sec; e = e.parentElement) { if (e !== v && dashed(e)) return true; if (e !== v && hasIll(e) && bigNums(e) <= 1) return true; }

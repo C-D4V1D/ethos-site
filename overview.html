@@ -333,13 +333,13 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
 <section class="card" aria-label="Ethos footprint">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><span class="chip" style="border-color:#FEDF89;background:#FFFAEB;color:#B54708;font-weight:600">{{ fp.chip }}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><sc-if value="{{ fp.hasChip }}" hint-placeholder-val="{{ true }}"><span class="chip" style="{{ fp.chipStyle }}">{{ fp.chip }}</span></sc-if></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">
 <div><div class="num" style="font-size:26px;font-weight:700">{{ fp.a }}</div><div style="font-size:12px;color:#626266">{{ fp.aLbl }}</div></div>
 <div><div class="num" style="font-size:26px;font-weight:700">{{ fp.b }}</div><div style="font-size:12px;color:#626266">{{ fp.bLbl }}</div></div>
 <div><div style="font-size:15px;font-weight:600;margin-top:6px">{{ fp.c }}</div><div style="font-size:12px;color:#626266">local office or partner</div></div>
 </div>
-<div style="font-size:12px;color:#626266;margin-top:12px">Ethos: 19 EMEA countries delivered (<button class="srcl" onClick="{{ sr.S28 }}">company profile</button>). Spain figures await internal data.</div>
+<div style="font-size:12px;color:#626266;margin-top:12px">Ethos: 19 EMEA countries delivered (<button class="srcl" onClick="{{ fp.esgSrc }}">2025 ESG Report</button> · <button class="srcl" onClick="{{ fp.jgSrc }}">JG Ingenieros</button>). {{ fp.footNote }}</div>
 </section>
 
 <section class="card" aria-label="Data health">
@@ -842,11 +842,24 @@ class Component extends DCLogic {
     const illR = RK.map((k, i) => /illustrative/i.test(k['Data status'] || '') ? ORD[i + 1] : '').filter(Boolean);
     o.riskFoot = 'Grid square = likelihood × impact (darker = more severe)' + (illR.length ? ' · ' + illR.join(' and ') + ' risk illustrative' : '');
     o.riskUpd = 'Updated ' + this.dayTxt(maxDate(RK.map(k => k['Last reviewed'])));
-    // Ethos footprint
+    // Ethos footprint (uses internal counts when entered, else verified public ESG Report metrics)
     const fpAsOf = C['Ethos footprint as of'] || '';
-    const fpA = C['Ethos projects delivered'] || '—', fpB = C['Ethos clients served'] || '—';
-    o.fp = { a: fpA, aLbl: num(fpA) === 1 ? 'project delivered or live' : 'projects delivered or live', b: fpB, bLbl: num(fpB) === 1 ? 'client served' : 'clients served', c: C['Ethos local office or partner'] || '—', st: stale(fpAsOf) ? 'ud st' : 'ud',
-             upd: (stale(fpAsOf) ? 'Stale · ' : '') + 'Updated ' + this.dayTxt(fpAsOf), chip: /to confirm/i.test(C['Ethos footprint status'] || '') ? 'To confirm' : (C['Ethos footprint status'] || '') };
+    const fpStat = String(C['Ethos footprint status'] || '').trim();
+    const rawA = String(C['Ethos projects delivered'] || '').trim(), rawB = String(C['Ethos clients served'] || '').trim();
+    const isPubEsg = /public source|esg/i.test(fpStat);
+    const spendM = /(\d+(?:\.\d+)?%)\s*local spend/i.exec(fpStat);
+    const contrM = /(\d+)\s*contractor/i.exec(fpStat);
+    const fpA = rawA || (isPubEsg && spendM ? spendM[1] : 'Not public');
+    const fpALbl = rawA ? (num(rawA) === 1 ? 'project delivered or live' : 'projects delivered or live') : (isPubEsg && spendM ? '2025 local supplier spend (ESG)' : 'projects delivered (private)');
+    const fpB = rawB || (isPubEsg && contrM ? contrM[1] : 'Not public');
+    const fpBLbl = rawB ? (num(rawB) === 1 ? 'client served' : 'clients served') : (isPubEsg && contrM ? (num(contrM[1]) === 1 ? 'Spain-based contractor (ESG)' : 'Spain-based contractors (ESG)') : 'clients served (private)');
+    const fpChip = isPubEsg ? 'Public sources' : (/to confirm/i.test(fpStat) ? 'Internal input pending' : (fpStat || ''));
+    const fpChipStyle = isPubEsg ? 'border-color:#B2DDFF;background:#EFF8FF;color:#175CD3;font-weight:600' : 'border-color:#FEDF89;background:#FFFAEB;color:#B54708;font-weight:600';
+    const fpFoot = (rawA || rawB) ? 'Internal Ethos Spain counts recorded in Countries tab.' : 'Exact Spain project & client counts are private (NDA) — enter internal figures in Countries tab to override.';
+    o.fp = { a: fpA, aLbl: fpALbl, b: fpB, bLbl: fpBLbl, c: C['Ethos local office or partner'] || 'None recorded', st: stale(fpAsOf) ? 'ud st' : 'ud',
+             upd: (stale(fpAsOf) ? 'Stale · ' : '') + 'Updated ' + this.dayTxt(fpAsOf),
+             hasChip: !!fpChip, chip: fpChip, chipStyle: fpChipStyle, footNote: fpFoot,
+             esgSrc: this.srcClick('S755', 'S28'), jgSrc: this.srcClick('S756', 'S28') };
     // data health (live counts, targets from Settings)
     const FG = this.recs('figures'), t1 = FG.filter(f => srcTier(String(f['Source ID'] || '').split(/[ ,(]/)[0]) === 'T1').length;
     const checked = [].concat(P.map(r => r['Last checked']), FG.map(r => r['Last checked']), inv.map(r => r['Last checked']), this.recs('gridnodes').map(r => r['Date checked']));

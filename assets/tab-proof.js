@@ -124,7 +124,10 @@
   function sourceView(t) {
     var s = CTX && CTX.bySrc && CTX.bySrc[t.id];
     if (!s) return { kind: 'Source', title: t.id, sub: 'Source', body: '<p style="font-size:13px;color:#3A3A3F;margin-top:12px">' + esc(t.id) + ' is cited in the register but its details are not loaded here.</p>' + acts([{ label: 'Open in Tab 16 Sources', href: 'sources.html#id=' + encodeURIComponent(t.id) }]) };
-    var h = '<div style="margin-top:12px">' + [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(function (x) { return x[1]; }).map(function (x) { return row(x[0], x[1]); }).join('') + '</div>';
+    var lsTxt = https(s.URL) ? (s['Link status'] || 'Not yet checked') : 'No URL stored yet';
+    var lsCol = /^working/i.test(lsTxt) ? '#12B76A' : (/^(no url|broken|dead|404)/i.test(lsTxt) ? '#B42318' : '#D0D0D0');
+    var lsHtml = '<span style="display:inline-flex;align-items:center;gap:6px;justify-content:flex-end"><span class="ud" style="background:' + lsCol + ';margin:0"></span><span>' + esc(lsTxt) + '</span></span>';
+    var h = '<div style="margin-top:12px">' + [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', lsHtml, true], ['Language', s.Language]].filter(function (x) { return x[1]; }).map(function (x) { return row(x[0], x[1], !!x[2]); }).join('') + '</div>';
     function recLabel(id) {
       var tab = Object.keys(TABS).filter(function (k) { return rec(k, id); })[0];
       if (!tab) return id;

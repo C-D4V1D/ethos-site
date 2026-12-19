@@ -572,3 +572,4 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 #tp-wrap .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
 @media (max-width:1099px){#tp-wrap{top:0}}
 @media (max-width:640px){#tp-wrap{left:0;width:auto}#tp-wrap .ip{width:100%;border-left:0;padding-bottom:env(safe-area-inset-bottom)}#tp-wrap .ip .btn{min-height:44px;font-size:14px}}
+#tab-app table.dt td.num{white-space:nowrap}

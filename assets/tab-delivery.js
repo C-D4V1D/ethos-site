@@ -106,6 +106,20 @@
   /* ---------- calculations ---------- */
   function msBy(series) { return (CTX.marketseries || []).filter(inC).filter(function (r) { return r.Series === series; }); }
   function msVal(r) { return numIn(r.Value); }
+  /* a series row as {k, v, lo, hi, top, r}: a published range (Range low / Range high) is kept as a range;
+     v is the single value, or the midpoint of the range (used only to sort and to place bars) */
+  function msItem(r) {
+    var v = msVal(r), lo = numIn(r['Range low']), hi = numIn(r['Range high']), rg = v == null && lo != null && hi != null;
+    if (v == null && lo != null && hi == null) v = lo;
+    if (v == null && hi != null && lo == null) v = hi;
+    return { k: r.Key, v: rg ? (lo + hi) / 2 : v, lo: rg ? lo : null, hi: rg ? hi : null, rg: rg, top: rg ? hi : v, r: r,
+      fld: rg ? 'Range low' : (msVal(r) == null && lo != null ? 'Range low' : msVal(r) == null && hi != null ? 'Range high' : 'Value') };
+  }
+  function msShow(x, f) { return x.rg ? f(x.lo) + '–' + f(x.hi) : f(x.v); }
+  function geoTag(r) {
+    var g = String(r.Geography || '').trim();
+    return g && g !== 'Country' ? ' <span class="t8-geo" data-tip-title="' + esc(g === 'Europe' ? 'European benchmark' : g + ' benchmark') + '" data-tip="No figure for this country alone is published; this is the ' + esc(g === 'Europe' ? 'European' : g.toLowerCase()) + ' figure for the same equipment size.">' + esc(g === 'Europe' ? 'Europe' : g) + '</span>' : '';
+  }
   function figsDelivery() { return (CTX.figures || []).filter(inC).filter(function (f) { return f.Topic === 'Delivery'; }); }
   function compute() {
     var o = {}, P = (CTX.projects || []).filter(inC);
@@ -133,14 +147,14 @@
     o.inflTotal = o.infl.filter(function (f) { return /total/i.test(f.Scope || ''); })[0] || null;
     o.labour = F.filter(function (f) { return !/^construction cost change/i.test(f.Figure || ''); });
     // 8.2 lead times
-    o.lead = msBy('Equipment lead time').map(function (r) { return { k: r.Key, v: msVal(r), r: r }; });
+    o.lead = msBy('Equipment lead time').map(msItem);
     o.leadN = o.lead.filter(function (x) { return x.v != null; }).length;
-    o.leadMax = o.lead.filter(function (x) { return x.v != null; }).sort(function (a, b) { return b.v - a.v; })[0] || null;
+    o.leadMax = o.lead.filter(function (x) { return x.v != null; }).sort(function (a, b) { return b.top - a.top; })[0] || null;
     var trafo = o.lead.filter(function (x) { return /transformer/i.test(x.k) && x.v != null; })[0];
     o.trafo = trafo || null;
     o.orderEarly = [];
     if (trafo) {
-      var now = new Date(), horizon = new Date(now.getTime() + trafo.v * 7 * 864e5);
+      var now = new Date(), horizon = new Date(now.getTime() + trafo.top * 7 * 864e5);   // the longer end of a range: ordering early is the safe side
       o.orderEarly = P.filter(function (p) {
         if (isOp(p) || isOut(p) || isBuilding(p)) return false;
         var d = /^(\d{4}-\d{2}(?:-\d{2})?)/.exec(String(p['Construction start date'] || ''));
@@ -149,7 +163,7 @@
       }).sort(function (a, b) { return (mwOf(b) || 0) - (mwOf(a) || 0); });
     }
     // 8.3 salaries
-    o.sal = msBy('Engineer salary, gross per year').map(function (r) { return { k: r.Key, v: msVal(r), r: r }; });
+    o.sal = msBy('Engineer salary, gross per year').map(msItem);
     o.salN = o.sal.filter(function (x) { return x.v != null; }).length;
     // 8.4 firms matched to project role text
     var FR = (CTX.firms || []).filter(inC).filter(notIll).filter(function (f) { return f['Firm ID'] && f.Name; });
@@ -189,7 +203,7 @@
     switch (a) {
       case 'Build cost': return M.costBasis.length ? { v: '€' + fnum(M.costMed) + ' m', s: 'median per MW · ' + M.costBasis.length + ' projects', k: 'cost', n: M.cost.length } : null;
       case 'Cost inflation': return M.inflTotal && has(M.inflTotal.Value) ? { v: fnum(numIn(M.inflTotal.Value)) + '%', s: 'over 12 months', k: 'infl', n: M.infl.filter(function (f) { return has(f.Value); }).length } : null;
-      case 'Equipment lead times': return M.leadMax ? { v: fnum(M.leadMax.v, 0) + ' weeks', s: 'longest: ' + M.leadMax.k, k: 'lead', n: M.leadN } : null;
+      case 'Equipment lead times': return M.leadMax ? { v: fnum(M.leadMax.top, 0) + ' weeks', s: 'longest: ' + M.leadMax.k, k: 'lead', n: M.leadN } : null;
       case 'Skilled labour': var n = M.labour.filter(function (f) { return has(f.Value); }).length; return n ? { v: n + ' facts', s: 'labour evidence recorded', k: 'labour', n: n } : null;
       case 'Contractors': return M.contractors.length ? { v: String(M.contractors.length), s: 'contractors on recorded projects', k: 'contr', n: M.contractors.length } : null;
       case 'Codes and standards': return M.codes.length ? { v: String(M.codes.length), s: M.codes.length === 1 ? 'rule recorded' : 'rules recorded', k: 'codes', n: M.codes.length } : null;
@@ -229,7 +243,7 @@
     h += kpi({ acc: 'warn-accent', label: 'Construction cost inflation', key: it != null ? 'infl' : '', val: it != null ? (it > 0 ? '+' : '') + fnum(it) + '%' : '—', sec: 'sec-8-1', link: '8.1',
       tip: 'Change in the national construction cost index over the last 12 months, from the official statistics office. Materials and labour are shown separately in 8.1.',
       sub: it != null ? 'last 12 months' + (M.inflTotal['As of'] ? ' · to ' + esc(M.inflTotal['As of']) : '') : 'Being researched', chip: it != null ? '<span class="t8-kpisrc">' + srcOf('Figures', M.inflTotal['Figure ID'], M.inflTotal) + '</span>' : '' });
-    h += kpi({ acc: 'warn-accent', label: 'Longest equipment lead time', key: M.leadMax ? 'lead' : '', val: M.leadMax ? fnum(M.leadMax.v, 0) : '—', unit: M.leadMax ? 'weeks' : '', sec: 'sec-8-2', link: '8.2', right: true,
+    h += kpi({ acc: 'warn-accent', label: 'Longest equipment lead time', key: M.leadMax ? 'lead' : '', val: M.leadMax ? fnum(M.leadMax.top, 0) : '—', unit: M.leadMax ? 'weeks' : '', sec: 'sec-8-2', link: '8.2', right: true,
       tip: 'Longest order-to-delivery time among the long-lead M&E items tracked (transformers, generators, switchgear, switchboards, UPS, chillers). Equipment ordered late is the most common cause of programme delay.',
       sub: M.leadMax ? esc(M.leadMax.k) + ' · ' + M.leadN + ' of ' + M.lead.length + ' items recorded' : 'Being researched for ' + M.lead.length + ' items' });
     h += kpi({ acc: 'ok-accent', label: 'Contractors with data-centre work', key: M.contractors.length ? 'contr' : '', val: M.contractors.length ? String(M.contractors.length) : '—', sec: 'sec-8-4', link: '8.4', right: true,
@@ -313,21 +327,22 @@
 
   /* ---------- 8.2 lead times ---------- */
   function secLead() {
-    var have = M.lead.filter(function (x) { return x.v != null; }), mx = Math.max.apply(null, have.map(function (x) { return x.v; }).concat([1]));
+    var have = M.lead.filter(function (x) { return x.v != null; }), mx = Math.max.apply(null, have.map(function (x) { return x.top; }).concat([1]));
+    var wk = function (n) { return fnum(n, 0); };
     var body;
     if (have.length) {
       body = '<div class="t8-bars">' + M.lead.slice().sort(function (a, b) { return (b.v || -1) - (a.v || -1); }).map(function (x) {
-        var w = x.v == null ? 0 : Math.max(2, x.v / mx * 100);
-        return '<div class="t8-br" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'being researched' : fnum(x.v, 0) + ' weeks') + '" data-tip="' + esc((x.r['As of'] ? 'As of ' + x.r['As of'] + '. ' : '') + (x.r.Notes || '')) + '"><span class="t8-bl">' + esc(x.k) + '</span><span class="t8-bt">' + (x.v == null ? '<em>being researched</em>' : '<i style="width:' + w.toFixed(1) + '%"></i>') + '</span><span class="t8-bv">' + (x.v == null ? '—' : valBtn(fnum(x.v, 0) + ' wk', 'MarketSeries', x.r['Series ID'])) + '</span><span class="t8-bs">' + (x.v == null ? '' : srcOf('MarketSeries', x.r['Series ID'], x.r)) + '</span></div>';
+        var w = x.v == null ? 0 : Math.max(2, (x.rg ? x.lo : x.v) / mx * 100), w2 = x.rg ? Math.max(0, (x.hi - x.lo) / mx * 100) : 0;
+        return '<div class="t8-br" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'being researched' : msShow(x, wk) + ' weeks' + (x.rg ? ' (published range)' : '')) + '" data-tip="' + esc((x.r['As of'] ? 'As of ' + x.r['As of'] + '. ' : '') + (x.r.Notes || '')) + '"><span class="t8-bl">' + esc(x.k) + geoTag(x.r) + '</span><span class="t8-bt">' + (x.v == null ? '<em>being researched</em>' : '<i style="width:' + w.toFixed(1) + '%"></i>' + (w2 ? '<i class="t8-rg" style="width:' + w2.toFixed(1) + '%"></i>' : '')) + '</span><span class="t8-bv">' + (x.v == null ? '—' : valBtn(msShow(x, wk) + ' wk', 'MarketSeries', x.r['Series ID'], x.fld)) + '</span><span class="t8-bs">' + (x.v == null ? '' : srcOf('MarketSeries', x.r['Series ID'], x.r)) + '</span></div>';
       }).join('') + '</div>';
     } else body = pending('Order-to-delivery times for ' + M.lead.map(function (x) { return x.k.replace(/^[A-Z][a-z]/, function (c) { return c.toLowerCase(); }); }).join(', ') + '.', nextRunTxt());
     var oe;
     if (!M.trafo) oe = '<p class="t7-mute" style="font-size:13px;margin:6px 0 0">The order-early list appears once a transformer lead time is recorded.</p>';
-    else if (!M.orderEarly.length) oe = '<p style="font-size:13px;margin:6px 0 0">No pipeline project is due to start within the ' + fnum(M.trafo.v, 0) + '-week transformer lead time.</p>';
-    else oe = '<p style="font-size:13px;margin:6px 0 8px">' + clk('<b>' + M.orderEarly.length + ' pipeline projects</b>', 'early', 'Projects that should already have transformers on order') + ' start within the ' + fnum(M.trafo.v, 0) + '-week transformer lead time, or have no start date but expect to be online by ' + (new Date().getFullYear() + 2) + '. Their long-lead equipment should already be ordered, which fixes much of the electrical design early.</p>' +
+    else if (!M.orderEarly.length) oe = '<p style="font-size:13px;margin:6px 0 0">No pipeline project is due to start within the ' + fnum(M.trafo.top, 0) + '-week transformer lead time.</p>';
+    else oe = '<p style="font-size:13px;margin:6px 0 8px">' + clk('<b>' + M.orderEarly.length + ' pipeline projects</b>', 'early', 'Projects that should already have transformers on order') + ' start within the ' + fnum(M.trafo.top, 0) + '-week transformer lead time, or have no start date but expect to be online by ' + (new Date().getFullYear() + 2) + '. Their long-lead equipment should already be ordered, which fixes much of the electrical design early.</p>' +
       mo('these projects', tbl([['Project'], ['Developer'], ['Stage'], ['Construction start'], ['Online'], ['MW']], M.orderEarly.map(function (p) { return '<tr><td>' + projA(p) + '</td><td>' + esc(p.Developer || '—') + '</td><td>' + esc(p.Stage || '—') + '</td><td>' + esc(T.fmtDate(p['Construction start date']) || '—') + '</td><td>' + esc(p['Expected online (year)'] || '—') + '</td><td class="num">' + (mwOf(p) == null ? '—' : T.fmtMw(mwOf(p))) + '</td></tr>'; })));
     return sect({ id: 'sec-8-2', label: '8.2 Equipment lead times', tip: 'How long the long-lead mechanical and electrical items take from order to delivery. Long lead times push design freeze and procurement earlier.',
-      title: M.leadMax ? esc(M.leadMax.k) + ' take' + (/s$/i.test(M.leadMax.k) ? '' : 's') + ' up to ' + fnum(M.leadMax.v, 0) + ' weeks' : 'Long-lead equipment', lead: esc('Weeks from order to delivery for the items that most often set the programme.'),
+      title: M.leadMax ? esc(M.leadMax.k) + ' take' + (/s$/i.test(M.leadMax.k) ? '' : 's') + ' up to ' + fnum(M.leadMax.top, 0) + ' weeks' : 'Long-lead equipment', lead: esc('Weeks from order to delivery for the items that most often set the programme.'),
       body: body + '<div class="t8-gap"></div>' + sub('Order early', 'Pipeline projects that have not started building and whose construction start falls inside the transformer lead time, or which have no start date but expect to be online within two years. Calculated from Tab 3.') + oe,
       src: '<span>Sources: ' + (srcList(M.lead.filter(function (x) { return x.v != null; }).map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; })) || 'lead times are being researched') + ' · project dates from <a href="pipeline.html">Tab 3</a></span>' });
   }
@@ -341,7 +356,7 @@
         '<div class="t8-fs">' + (f['As of'] ? esc(f['As of']) : '') + (v && sidOf('Figures', f['Figure ID'], f) ? (f['As of'] ? ' · ' : '') + srcOf('Figures', f['Figure ID'], f) : '') + '</div></div>';
     }).join('');
     var sal = M.sal.length ? tbl([['Role'], ['Gross salary per year', 'Typical gross annual pay in the country, before employer social charges.', true], ['As of'], ['Source']], M.sal.map(function (x) {
-      return '<tr><td>' + esc(x.k) + '</td><td class="num" data-sv="' + (x.v == null ? '' : x.v) + '"><b>' + (x.v == null ? '<span class="t7-mute" style="font-weight:400">being researched</span>' : valBtn(feur(x.v), 'MarketSeries', x.r['Series ID'])) + '</b></td><td>' + esc(x.r['As of'] || '—') + '</td><td>' + (x.v == null ? '—' : (srcOf('MarketSeries', x.r['Series ID'], x.r) || '—')) + '</td></tr>';
+      return '<tr><td>' + esc(x.k) + '</td><td class="num" data-sv="' + (x.v == null ? '' : x.v) + '"><b>' + (x.v == null ? '<span class="t7-mute" style="font-weight:400">being researched</span>' : valBtn(msShow(x, feur), 'MarketSeries', x.r['Series ID'], x.fld)) + '</b>' + (x.rg ? '<div class="t7-mute" style="font-size:11px;font-weight:400">published range</div>' : '') + '</td><td>' + esc(x.r['As of'] || '—') + '</td><td>' + (x.v == null ? '—' : (srcOf('MarketSeries', x.r['Series ID'], x.r) || '—')) + '</td></tr>';
     })) : '';
     return sect({ id: 'sec-8-3', label: '8.3 Skilled labour and salaries', tip: 'Whether electricians and engineers are easy to find, what labour costs against the EU, and what local engineers earn, for staffing a local team.',
       title: lab.length ? 'Labour market evidence' : 'Skilled labour and salaries', lead: esc('Labour cost and vacancy figures come from official statistics; salaries are typical gross annual pay by role.'),
@@ -460,9 +475,9 @@
       rows: M.infl.map(function (f) { return vRow(f.Scope, has(f.Value) ? f.Value + '%' : 'Being researched', 'Figures', f['Figure ID'], 'Value'); })
         .concat(M.cci.filter(function (x) { return x.v != null; }).map(function (x) { return vRow('Cost index ' + x.k, fnum(x.v), 'MarketSeries', x.r['Series ID'], 'Value'); })), rowsLabel: 'Register values' });
     if (k === 'lead') return P({ kind: 'calc', label: 'Proof', title: 'Equipment lead times', formula: 'Weeks from order to delivery for the long-lead items of a data centre. Click a line for its source.',
-      rows: M.lead.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : fnum(x.v, 0) + ' weeks', 'MarketSeries', x.r['Series ID'], 'Value'); }), rowsLabel: 'Register values' });
+      rows: M.lead.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : msShow(x, function (n) { return fnum(n, 0); }) + ' weeks', 'MarketSeries', x.r['Series ID'], x.fld); }), rowsLabel: 'Register values' });
     if (k === 'labour') return P({ kind: 'calc', label: 'Proof', title: 'Skilled labour evidence', rows: M.labour.map(function (f) { return vRow(f.Figure + (f.Scope && f.Scope !== 'Country' ? ' · ' + f.Scope : ''), has(f.Value) ? f.Value + (f.Unit === 'Yes/No' ? '' : ' ' + (f.Unit || '')) : 'Being researched', 'Figures', f['Figure ID'], 'Value'); }), rowsLabel: 'Register values' });
-    if (k === 'sal') return P({ kind: 'calc', label: 'Proof', title: 'Engineer salaries, gross per year', rows: M.sal.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : feur(x.v), 'MarketSeries', x.r['Series ID'], 'Value'); }), rowsLabel: 'Register values' });
+    if (k === 'sal') return P({ kind: 'calc', label: 'Proof', title: 'Engineer salaries, gross per year', rows: M.sal.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : msShow(x, feur), 'MarketSeries', x.r['Series ID'], x.fld); }), rowsLabel: 'Register values' });
     if (k === 'contr') return P({ kind: 'calc', label: 'Calculation', title: M.contractors.length + ' contractors on recorded projects', value: String(M.contractors.length), valueLabel: 'Contractors',
       formula: 'Firms named in the contractor fields of the projects in Tab 3, matched by name and other names so one firm counts once.',
       rows: M.contractors.map(function (f) { return { label: f.Name, value: f._projects.length + (f._projects.length === 1 ? ' project' : ' projects') + (f._mw ? ' · ' + T.fmtMw(f._mw) : ''), go: firmTarget(f['Firm ID']) }; }), rowsLabel: 'Firms', actions: [pg3] });
@@ -542,8 +557,8 @@
         .concat(M.cost.map(function (x) { return ['8.1 Cost per MW', x.p.ID, x.p.Project, x.v.toFixed(2), '€ m per MW', x.pub ? 'Published budget' : 'Estimated budget', '', ''];}))
         .concat(M.cci.map(function (x) { return ['8.1 Cost index', x.r['Series ID'], x.k, x.v == null ? '' : x.v, x.r.Unit || '', x.r['Data status'] || '', x.r['As of'] || '', x.r['Source ID'] || '']; }))
         .concat(M.figs.map(function (f) { return ['8.1/8.3 Figures', f['Figure ID'], f.Figure + (f.Scope ? ' · ' + f.Scope : ''), f.Value || '', f.Unit || '', '', f['As of'] || '', f['Source ID'] || '']; }))
-        .concat(M.lead.map(function (x) { return ['8.2 Lead time', x.r['Series ID'], x.k, x.v == null ? '' : x.v, 'weeks', x.r['Data status'] || '', x.r['As of'] || '', x.r['Source ID'] || '']; }))
-        .concat(M.sal.map(function (x) { return ['8.3 Salary', x.r['Series ID'], x.k, x.v == null ? '' : x.v, '€ per year', x.r['Data status'] || '', x.r['As of'] || '', x.r['Source ID'] || '']; }))
+        .concat(M.lead.map(function (x) { return ['8.2 Lead time', x.r['Series ID'], x.k, x.v == null ? '' : x.rg ? x.lo + '-' + x.hi : x.v, 'weeks', x.r['Data status'] || '', x.r['As of'] || '', x.r['Source ID'] || '']; }))
+        .concat(M.sal.map(function (x) { return ['8.3 Salary', x.r['Series ID'], x.k, x.v == null ? '' : x.rg ? x.lo + '-' + x.hi : x.v, '€ per year', x.r['Data status'] || '', x.r['As of'] || '', x.r['Source ID'] || '']; }))
         .concat(M.codes.concat(M.docs).map(function (r) { return ['8.5/8.6 Rules', r['Rule ID'], r.Rule, r.Value || '', '', r.Status || '', r['Deadline / date'] || '', r['Source ID'] || '']; })));
   }
   function csvFirms() {

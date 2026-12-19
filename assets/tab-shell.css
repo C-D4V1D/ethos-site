@@ -585,3 +585,8 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 .t8-clk:hover{color:#1863DC;text-decoration-color:#1863DC}
 .t8-srcline{font-size:12.5px;color:#626266;margin-top:10px;line-height:1.5}
 .t8-kpisrc{font-size:12.5px;color:#626266}
+
+/* Tab 8: published ranges and benchmark scope (2026-12-19) */
+.t8-bt i{float:left}
+.t8-bt i.t8-rg{background:repeating-linear-gradient(135deg,#F79009 0 3px,#FCD9A8 3px 6px);border-radius:0 2px 2px 0}
+.t8-geo{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid #D0D5DD;border-radius:3px;font-size:10px;line-height:15px;color:#475467;font-family:'Space Mono',monospace;vertical-align:1px;cursor:help}

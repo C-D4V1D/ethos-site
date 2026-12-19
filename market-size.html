@@ -683,7 +683,7 @@ class Component extends DCLogic {
     o.regionNote = 'Bubble = pipeline MW (headline basis), positions approximate' + (topR ? ' · ' + topR + ' also has ' + plural(byR[topR].length, (devs ? devs + ' site' : 'site')) + ' with no MW published' : '') + (noReg ? ' · ' + plural(noReg, 'project') + ' with no region recorded' : '');
     // what changed: core fields, since the last update
     const CORE = String(this.setting('overview.change.fields', 'Stage, Headline MW, IT MW, Value, Amount (€ m), Deadline / date, New record')).split(/\s*,\s*/);
-    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 6', 'overview.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
+    const TABS = { Projects: ['Tab 3', 'pipeline.html', 'projects', 'Project'], Figures: ['Tab 2', 'market-size.html', 'figures', 'Figure'], PolicyRules: ['Tab 6', 'policy.html', 'policyrules', 'Rule'], Investments: ['Tab 5', 'investment.html', 'investments', 'Title'] };
     const ch = (R.changes || []).filter(c => TABS[c.Tab] && CORE.indexOf(c.Field) >= 0 && (c.Date || '') > lastUpd).sort((a, b) => a.Date < b.Date ? 1 : -1);
     const srcByUrl = {}; Object.values(R.src || {}).forEach(s => { if (s.URL) srcByUrl[s.URL] = s; });
     o.chCounts = { all: ch.length, proj: ch.filter(c => c.Tab === 'Projects').length, fig: ch.filter(c => c.Tab === 'Figures').length, pol: ch.filter(c => c.Tab === 'PolicyRules').length };

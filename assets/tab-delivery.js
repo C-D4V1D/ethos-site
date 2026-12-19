@@ -101,7 +101,7 @@
   function urlLink(u) { return /^https?:/.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">Source ↗</a>' : ''; }
   function projA(p) { return '<a href="pipeline.html?card=' + encodeURIComponent(p.ID) + '">' + esc(p.Project || p.ID) + '</a> <span class="mono t7-mute" style="font-size:11px">' + esc(p.ID) + '</span>'; }
   function ratingChip(r) { var c = RATING[r] || RATING['Not yet assessed']; return '<span class="t8-rate" style="background:' + c.bg + ';color:' + c.fg + ';border:1px ' + c.bs + ' ' + c.bd + '">' + esc(c.s) + '</span>'; }
-  function nextRunTxt() { return 'Research bots work through these rows hourly; values appear here after review.'; }
+  function nextRunTxt() { return 'Each value appears here once it has been sourced and checked against its source.'; }
 
   /* ---------- calculations ---------- */
   function msBy(series) { return (CTX.marketseries || []).filter(inC).filter(function (r) { return r.Series === series; }); }

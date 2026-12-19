@@ -551,7 +551,7 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 .t8-mc{border:1px solid #E2E2E2;border-radius:6px;padding:12px 14px}
 .t8-mh{display:flex;justify-content:space-between;gap:8px;align-items:center}
 @media (max-width:1099px){.t7-nav,.t8-nav{top:56px}}
-@media (max-width:760px){.t8-ah{display:none}.t8-ar{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.t8-aw,.t8-ak{grid-column:1 / -1}.t8-ag{display:none}.t8-br{grid-template-columns:135px minmax(0,1fr) 58px}.t8-bs{display:none}.t8-mg{grid-template-columns:1fr}.t8-cols{height:130px;gap:4px;overflow-x:auto;padding-bottom:2px}.t8-col b,.t8-col span{font-size:9px}}
+@media (max-width:760px){.t8-ah{display:none}.t8-ar{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.t8-aw,.t8-ak{grid-column:1 / -1}.t8-ag{display:none}.t8-br{grid-template-columns:135px minmax(0,1fr) 58px}.t8-bs{display:none}.t8-mg{grid-template-columns:1fr}.t8-cols{height:150px;gap:6px;overflow-x:auto;padding-bottom:4px}#dc-root main .t8-cols .t8-col{min-width:46px;width:46px}.t8-col b,.t8-col span{font-size:10px}}
 @media (max-width:640px){.t8-nav{position:static}}
 @media print{.t8-nav,#t8-banner{display:none!important}.t8-sec,.t8-board{break-inside:avoid}}
 .t8-dot.over{background:#B54708;box-shadow:0 0 0 1px #B54708}

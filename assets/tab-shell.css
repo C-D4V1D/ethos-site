@@ -578,3 +578,10 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 #tp-wrap table.dt td,#tp-wrap table.dt th{padding:8px 10px;vertical-align:top}
 #tp-wrap table.dt td:first-child{min-width:140px}
 #tp-wrap .tp-html p{font-size:13px;line-height:1.55;color:#3A3A3F;margin:0 0 10px}
+/* Tab 8 sources and values: same look as Tab 4 (.srcl / .clk) */
+.t8-srcl{border:0;background:none;padding:0;margin:0;color:#1863DC;font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.t8-srcl:hover{color:#0B3C8C;text-decoration-style:solid}
+.t8-clk{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted #B8B8BC;text-decoration-thickness:1px;text-underline-offset:3px}
+.t8-clk:hover{color:#1863DC;text-decoration-color:#1863DC}
+.t8-srcline{font-size:12.5px;color:#626266;margin-top:10px;line-height:1.5}
+.t8-kpisrc{font-size:12.5px;color:#626266}

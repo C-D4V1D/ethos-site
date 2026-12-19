@@ -62,7 +62,42 @@
   function txt(s) { return T.resolveTokens(String(s == null ? '' : s).replace(/\{calc:[^{}]*\}/g, '—'), CTX); }
   function pt(id) { var t = T.getPageText(id, CTX, ''); return t && !/\{|—/.test(t) ? t : ''; }
   var CALC = '<span class="chip brand">Calculated from register</span>';
-  function srcChip(sid) { return sid ? '<button type="button" class="chip lnk" data-src="' + esc(sid) + '">' + esc(sid) + ' ↗</button>' : ''; }
+  var PUB_SHORT = { 'Boletín Oficial del Estado': 'BOE', 'Boletín Oficial del Estado (SEPE)': 'BOE (SEPE)', 'Boletín Oficial de la Comunidad de Madrid': 'BOCM', 'Red Eléctrica (REE)': 'REE', 'Red Eléctrica': 'REE', 'Instituto Nacional de Estadística': 'INE' };
+  var DOM_NAMES = [[/(^|\.)boe\.es$/, 'BOE'], [/(^|\.)bocm\.es$/, 'BOCM'], [/(^|\.)bde\.es$/, 'Banco de España'], [/(^|\.)ine\.es$/, 'INE'], [/mineco\.gob\.es$/, 'Ministerio de Economía'], [/transportes\.gob\.es$|fomento\.gob\.es$/, 'Ministerio de Transportes'], [/^ec\.europa\.eu$/, 'Eurostat'], [/europa\.eu$/, 'European Commission'], [/(^|\.)ree\.es$/, 'REE'], [/linesight\.com$|infogram\.com$/, 'Linesight']];
+  function srcRec(sid) { return sid && CTX && CTX.bySrc ? CTX.bySrc[String(sid).split(/[,; ]+/)[0]] : null; }
+  function pubLabel(sid) {
+    var x = srcRec(sid); if (!x) return '';
+    var p = String(x.Publisher || '').trim(); if (PUB_SHORT[p]) return PUB_SHORT[p];
+    if (/^BOE\b/.test(p)) return 'BOE'; if (/^BOCM\b/.test(p)) return 'BOCM';
+    var dom = p && /\.[a-z]{2,}$/i.test(p) ? p : (function () { try { return new URL(x.URL).hostname; } catch (e) { return ''; } })();
+    if (!p || dom === p) { dom = String(dom).replace(/^www\./, ''); for (var i = 0; i < DOM_NAMES.length; i++) if (DOM_NAMES[i][0].test(dom)) return DOM_NAMES[i][1]; return dom || String(x.Title || '').slice(0, 30); }
+    return p.length > 28 ? p.slice(0, 26) + '…' : p;
+  }
+  /* source link: publisher name, dotted underline, opens the source in the Proof panel (same look as Tab 4) */
+  function srcChip(sid) {
+    var x = srcRec(sid); if (!x) return '';
+    var id = String(sid).split(/[,; ]+/)[0];
+    return '<button type="button" class="t8-srcl" data-src="' + esc(id) + '" data-tip-title="' + esc(x.Title || id) + '" data-tip="' + esc([x.Publisher, x.Tier, x['Date published'] ? 'published ' + x['Date published'] : ''].filter(Boolean).join(' · ')) + '" data-tip-action="Click for the source and the values it backs">' + esc(pubLabel(id)) + '</button>' + (x.Tier ? '<span class="t7-mute"> · ' + esc(x.Tier) + '</span>' : '');
+  }
+  /* source of one value: the checked evidence first, then the record's own Source ID */
+  function sidOf(tab, id, rec, field) {
+    var e = CTX && CTX.byEv && CTX.byEv[tab + '|' + id], f = e && e[field || 'Value'];
+    return (Array.isArray(f) && f[2]) || (e && e._src) || (rec && rec['Source ID']) || '';
+  }
+  function srcOf(tab, id, rec, field) { return srcChip(sidOf(tab, id, rec, field)); }
+  function srcList(items) {
+    var seen = {}, out = [];
+    var by = {}, order = [];
+    items.forEach(function (it) { var sid = sidOf(it[0], it[1], it[2], it[3]); sid = String(sid || '').split(/[,; ]+/)[0]; if (sid && !seen[sid] && srcRec(sid)) { seen[sid] = 1; var l = pubLabel(sid); if (!by[l]) { by[l] = []; order.push(l); } by[l].push(sid); } });
+    order.forEach(function (l) {
+      var ids = by[l];
+      if (ids.length === 1) out.push(srcChip(ids[0]).replace(/<span class="t7-mute"> · T\d<\/span>$/, ''));
+      else out.push('<button type="button" class="t8-srcl" data-srcs="' + esc(ids.join(',')) + '" data-tip-title="' + esc(l) + '" data-tip="' + esc(ids.map(function (i) { return (srcRec(i) || {}).Title || i; }).join(' · ')) + '" data-tip-action="Click for the ' + ids.length + ' sources">' + esc(l) + ' (' + ids.length + ')</button>');
+    });
+    return out.join(' · ');
+  }
+  /* clickable value: dotted underline, opens its proof (quote, source, review) */
+  function valBtn(html, tab, id, field) { return '<button type="button" class="t8-clk" data-val="' + esc(tab + '|' + id + '|' + (field || 'Value')) + '" data-tip-title="Proof" data-tip-action="Click for the source and the exact words checked">' + html + '</button>'; }
   function urlLink(u) { return /^https?:/.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">Source ↗</a>' : ''; }
   function projA(p) { return '<a href="pipeline.html?card=' + encodeURIComponent(p.ID) + '">' + esc(p.Project || p.ID) + '</a> <span class="mono t7-mute" style="font-size:11px">' + esc(p.ID) + '</span>'; }
   function ratingChip(r) { var c = RATING[r] || RATING['Not yet assessed']; return '<span class="t8-rate" style="background:' + c.bg + ';color:' + c.fg + ';border:1px ' + c.bs + ' ' + c.bd + '">' + esc(c.s) + '</span>'; }
@@ -193,7 +228,7 @@
     var it = M.inflTotal && has(M.inflTotal.Value) ? numIn(M.inflTotal.Value) : null;
     h += kpi({ acc: 'warn-accent', label: 'Construction cost inflation', key: it != null ? 'infl' : '', val: it != null ? (it > 0 ? '+' : '') + fnum(it) + '%' : '—', sec: 'sec-8-1', link: '8.1',
       tip: 'Change in the national construction cost index over the last 12 months, from the official statistics office. Materials and labour are shown separately in 8.1.',
-      sub: it != null ? 'last 12 months' + (M.inflTotal['As of'] ? ' · to ' + esc(M.inflTotal['As of']) : '') : 'Being researched', chip: it != null ? srcChip(M.inflTotal['Source ID']) : '' });
+      sub: it != null ? 'last 12 months' + (M.inflTotal['As of'] ? ' · to ' + esc(M.inflTotal['As of']) : '') : 'Being researched', chip: it != null ? '<span class="t8-kpisrc">' + srcOf('Figures', M.inflTotal['Figure ID'], M.inflTotal) + '</span>' : '' });
     h += kpi({ acc: 'warn-accent', label: 'Longest equipment lead time', key: M.leadMax ? 'lead' : '', val: M.leadMax ? fnum(M.leadMax.v, 0) : '—', unit: M.leadMax ? 'weeks' : '', sec: 'sec-8-2', link: '8.2', right: true,
       tip: 'Longest order-to-delivery time among the long-lead M&E items tracked (transformers, generators, switchgear, switchboards, UPS, chillers). Equipment ordered late is the most common cause of programme delay.',
       sub: M.leadMax ? esc(M.leadMax.k) + ' · ' + M.leadN + ' of ' + M.lead.length + ' items recorded' : 'Being researched for ' + M.lead.length + ' items' });
@@ -219,7 +254,7 @@
     var lead = M.assessed ? M.assessed + ' of 8 areas are rated against the European average; the rest are still being assessed.' : 'Each area is rated against the European average once its evidence has been reviewed. Until then the key figure comes straight from the register.';
     return sect({ id: 'sec-8-0', label: 'Tab 8 · Delivery areas', tip: 'One row per delivery area. The rating compares this country with the European average and is written from the evidence in the sections below. Click a row for the full record.', title: 'Eight things that decide how hard it is to deliver here', lead: esc(lead),
       body: '<div class="t8-board" role="list"><div class="t8-ah"><span>Area</span><span>Rating ' + tip('Easier, similar or harder than the European average, or not yet assessed. Written by the research team from the linked evidence and reviewed before it shows.') + '</span><span>Finding</span><span>Key figure</span><span></span></div>' + rows + '</div>',
-      src: '<span>Ratings and findings: DeliveryFactors (reviewed). Key figures: calculated from the register.</span>' });
+      src: '<span>Ratings and findings: a reviewed assessment of the evidence on this tab. Key figures: calculated from the register.</span>' });
   }
 
   /* ---------- 8.1 cost ---------- */
@@ -241,12 +276,12 @@
     var med = '<span class="t8-medl" style="left:' + X(M.costMed) + '"><em>median €' + fnum(M.costMed) + ' m</em></span>';
     var ticks = [0, mx / 2, mx].map(function (t) { return '<span style="left:' + X(t) + '">€' + fnum(t, 0) + (t === mx ? ' m per MW IT' : '') + '</span>'; }).join('');
     return '<div class="t8-strip" style="height:' + h + 'px" role="group" aria-label="' + esc('Cost per MW for ' + L.length + ' projects, median €' + fnum(M.costMed) + ' m' + (M.eu ? ', European range €' + fnum(M.eu.lo) + '–' + fnum(M.eu.hi) + ' m' : '')) + '">' + band + a02 + med + dots + '</div><div class="t8-tk">' + ticks + '</div>' +
-      '<div class="t8-legend"><span><i class="t8-lg"></i>Published budget</span><span><i class="t8-lg est"></i>Estimated budget</span>' + (M.eu ? '<span><i class="t8-lb"></i>European range' + (M.eu.sid ? ' ' + srcChip(M.eu.sid) : '') + '</span>' : '') + (M.a02 ? '<span><i class="t8-lr"></i>Register assumption A02</span>' : '') + '</div>';
+      '<div class="t8-legend"><span><i class="t8-lg"></i>Published budget</span><span><i class="t8-lg est"></i>Estimated budget</span>' + (M.eu ? '<span><i class="t8-lb"></i>European range' + (M.eu.rows[0] ? ' · ' + srcOf('MarketSeries', M.eu.rows[0]['Series ID'], M.eu.rows[0]) : '') + '</span>' : '') + (M.a02 ? '<span><i class="t8-lr"></i>Register assumption A02</span>' : '') + '</div>';
   }
   function costTable() {
     return tbl([['Project'], ['Developer'], ['Budget (€ m)', 'Total capital cost the project states or the register estimates, in € million.'], ['IT MW', 'MW of IT load the project states; early-signal MW is left out.'], ['€ m per MW IT'], ['Budget basis', 'Published = the company or an authority states the figure. Estimated = calculated by the register from other facts.', true]],
       M.cost.slice().sort(function (a, b) { return b.v - a.v; }).map(function (x) {
-        return '<tr><td>' + projA(x.p) + '</td><td>' + esc(x.p.Developer || '—') + '</td><td class="num">' + fnum(x.capex, 0) + '</td><td class="num">' + fnum(x.mw, 0) + '</td><td class="num"><b>' + fnum(x.v) + '</b></td><td>' + (x.pub ? '<span class="chip srcd">Published</span>' : '<span class="chip" style="border-style:dashed">Estimated</span>') + '</td></tr>';
+        return '<tr><td>' + projA(x.p) + '</td><td>' + esc(x.p.Developer || '—') + '</td><td class="num" data-sv="' + x.capex + '">' + valBtn(fnum(x.capex, 0), 'Projects', x.p.ID, 'Capex (€ m)') + '</td><td class="num" data-sv="' + x.mw + '">' + valBtn(fnum(x.mw, 0), 'Projects', x.p.ID, 'IT MW') + '</td><td class="num"><b>' + fnum(x.v) + '</b></td><td>' + (x.pub ? '<span class="chip srcd">Published</span>' : '<span class="chip" style="border-style:dashed">Estimated</span>') + '</td></tr>';
       }));
   }
   function cciBlock() {
@@ -258,10 +293,12 @@
       var lo = mn - (mx - mn || 1) * 0.6;
       h += '<div class="t8-cols" role="group" aria-label="' + esc('Construction cost index by quarter: ' + vals.map(function (x) { return x.k + ' ' + fnum(x.v); }).join('; ')) + '">' + M.cci.map(function (x) {
         var hh = x.v == null ? 0 : Math.max(4, Math.round((x.v - lo) / (mx - lo) * 110));
-        return '<div class="t8-col" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'not recorded yet' : 'index ' + fnum(x.v)) + '" data-tip="' + esc(x.r.Notes || '') + '"><span>' + (x.v == null ? '' : fnum(x.v)) + '</span><i style="height:' + hh + 'px"></i><b>' + esc(String(x.k).replace(/^20(\d\d) /, '’$1 ')) + '</b></div>';
+        return '<div class="t8-col" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'not recorded yet' : 'index ' + fnum(x.v)) + '" data-tip="' + esc(x.r.Notes || '') + '"><span>' + (x.v == null ? '' : valBtn(fnum(x.v), 'MarketSeries', x.r['Series ID'])) + '</span><i style="height:' + hh + 'px"></i><b>' + esc(String(x.k).replace(/^20(\d\d) /, '’$1 ')) + '</b></div>';
       }).join('') + '</div>';
     } else h += pending('Quarterly index values for the last two years.', nextRunTxt());
-    if (infl.length) h += '<div class="t8-chips">' + infl.map(function (f) { var v = numIn(f.Value); return '<span class="t8-fc">' + esc(f.Scope || f.Figure) + ' <b>' + (v > 0 ? '+' : '') + fnum(v) + '%</b>' + (f['As of'] ? ' <span class="t7-mute">to ' + esc(f['As of']) + '</span>' : '') + ' ' + srcChip(f['Source ID']) + '</span>'; }).join('') + '</div>';
+    if (infl.length) h += '<div class="t8-chips">' + infl.map(function (f) { var v = numIn(f.Value); return '<span class="t8-fc">' + esc(f.Scope || f.Figure) + ' <b>' + valBtn((v > 0 ? '+' : '') + fnum(v) + '%', 'Figures', f['Figure ID']) + '</b>' + (f['As of'] ? ' <span class="t7-mute">to ' + esc(f['As of']) + '</span>' : '') + '</span>'; }).join('') + '</div>';
+    var cs = srcList(M.cci.filter(function (x) { return x.v != null; }).map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; }).concat(infl.map(function (f) { return ['Figures', f['Figure ID'], f]; })));
+    if (cs) h += '<div class="t8-srcline">Source: ' + cs + ' (construction cost index, base 2021 = 100). The 12-month changes compare Q3 with Q3 and are calculated from the index.</div>';
     return h;
   }
   function secCost() {
@@ -271,7 +308,7 @@
       title: M.costBasis.length ? 'A median €' + fnum(M.costMed) + ' m per MW' + (pos ? ', ' + pos + ' the European range' : '') : 'Cost to build', chips: CALC,
       lead: esc('Each dot is one project: its budget divided by its MW of IT load. Filled dots use a published budget, hollow dots an estimate. The shaded band is the European range' + (M.a02 ? ' and the dashed line the register’s planning assumption (A02), used for fee estimates on Tabs 1, 2 and 5' : '') + '.' + (M.costNoIt ? ' ' + M.costNoIt + ' projects state only grid or facility MW and are left out.' : '')),
       body: body + '<div class="t8-gap"></div>' + cciBlock(),
-      src: '<span>Sources: ' + M.cost.length + ' project records; European range from MarketSeries' + (M.eu && M.eu.sid ? ' (' + esc(M.eu.sid) + ')' : '') + '; cost index from official statistics.</span>' });
+      src: '<span>Sources: budgets and IT MW of ' + M.cost.length + ' projects in <a href="pipeline.html">Tab 3</a>, each with its own source' + (M.eu && M.eu.rows[0] ? ' · European range: ' + srcOf('MarketSeries', M.eu.rows[0]['Series ID'], M.eu.rows[0]) : '') + (srcList(M.cci.map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; })) ? ' · Cost index: ' + srcList(M.cci.map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; })) : '') + '</span>' });
   }
 
   /* ---------- 8.2 lead times ---------- */
@@ -281,7 +318,7 @@
     if (have.length) {
       body = '<div class="t8-bars">' + M.lead.slice().sort(function (a, b) { return (b.v || -1) - (a.v || -1); }).map(function (x) {
         var w = x.v == null ? 0 : Math.max(2, x.v / mx * 100);
-        return '<div class="t8-br" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'being researched' : fnum(x.v, 0) + ' weeks') + '" data-tip="' + esc((x.r['As of'] ? 'As of ' + x.r['As of'] + '. ' : '') + (x.r.Notes || '')) + '"><span class="t8-bl">' + esc(x.k) + '</span><span class="t8-bt">' + (x.v == null ? '<em>being researched</em>' : '<i style="width:' + w.toFixed(1) + '%"></i>') + '</span><span class="t8-bv">' + (x.v == null ? '—' : fnum(x.v, 0) + ' wk') + '</span><span class="t8-bs">' + srcChip(x.r['Source ID']) + '</span></div>';
+        return '<div class="t8-br" data-tip-title="' + esc(x.k) + '" data-tip-meta="' + (x.v == null ? 'being researched' : fnum(x.v, 0) + ' weeks') + '" data-tip="' + esc((x.r['As of'] ? 'As of ' + x.r['As of'] + '. ' : '') + (x.r.Notes || '')) + '"><span class="t8-bl">' + esc(x.k) + '</span><span class="t8-bt">' + (x.v == null ? '<em>being researched</em>' : '<i style="width:' + w.toFixed(1) + '%"></i>') + '</span><span class="t8-bv">' + (x.v == null ? '—' : valBtn(fnum(x.v, 0) + ' wk', 'MarketSeries', x.r['Series ID'])) + '</span><span class="t8-bs">' + (x.v == null ? '' : srcOf('MarketSeries', x.r['Series ID'], x.r)) + '</span></div>';
       }).join('') + '</div>';
     } else body = pending('Order-to-delivery times for ' + M.lead.map(function (x) { return x.k.replace(/^[A-Z][a-z]/, function (c) { return c.toLowerCase(); }); }).join(', ') + '.', nextRunTxt());
     var oe;
@@ -292,7 +329,7 @@
     return sect({ id: 'sec-8-2', label: '8.2 Equipment lead times', tip: 'How long the long-lead mechanical and electrical items take from order to delivery. Long lead times push design freeze and procurement earlier.',
       title: M.leadMax ? esc(M.leadMax.k) + ' take' + (/s$/i.test(M.leadMax.k) ? '' : 's') + ' up to ' + fnum(M.leadMax.v, 0) + ' weeks' : 'Long-lead equipment', lead: esc('Weeks from order to delivery for the items that most often set the programme.'),
       body: body + '<div class="t8-gap"></div>' + sub('Order early', 'Pipeline projects that have not started building and whose construction start falls inside the transformer lead time, or which have no start date but expect to be online within two years. Calculated from Tab 3.') + oe,
-      src: '<span>Sources: MarketSeries “Equipment lead time” (each value with its own source and date); project dates from Tab 3.</span>' });
+      src: '<span>Sources: ' + (srcList(M.lead.filter(function (x) { return x.v != null; }).map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; })) || 'lead times are being researched') + ' · project dates from <a href="pipeline.html">Tab 3</a></span>' });
   }
 
   /* ---------- 8.3 labour and salaries ---------- */
@@ -300,16 +337,16 @@
     var lab = M.labour.filter(function (f) { return has(f.Value); });
     var cards = M.labour.map(function (f) {
       var v = has(f.Value) ? String(f.Value).trim() : '', u = f.Unit && !/yes\/no/i.test(f.Unit) ? ' ' + f.Unit : '';
-      return '<div class="t8-fact"><div class="lbl">' + esc(f.Figure) + (f.Scope && f.Scope !== 'Country' ? ' · ' + esc(f.Scope) : '') + '</div><div class="t8-fv">' + (v ? esc(v + u) : '<span class="t7-mute" style="font-size:13px;font-weight:400">Being researched</span>') + '</div>' +
-        '<div class="t8-fs">' + (f['As of'] ? 'As of ' + esc(f['As of']) + ' ' : '') + srcChip(f['Source ID']) + ' <span class="mono t7-mute" style="font-size:10.5px">' + esc(f['Figure ID']) + '</span></div></div>';
+      return '<div class="t8-fact"><div class="lbl">' + esc(f.Figure) + (f.Scope && f.Scope !== 'Country' ? ' · ' + esc(f.Scope) : '') + '</div><div class="t8-fv">' + (v ? valBtn(esc(v + u), 'Figures', f['Figure ID']) : '<span class="t7-mute" style="font-size:13px;font-weight:400">Being researched</span>') + '</div>' +
+        '<div class="t8-fs">' + (f['As of'] ? esc(f['As of']) : '') + (v && sidOf('Figures', f['Figure ID'], f) ? (f['As of'] ? ' · ' : '') + srcOf('Figures', f['Figure ID'], f) : '') + '</div></div>';
     }).join('');
     var sal = M.sal.length ? tbl([['Role'], ['Gross salary per year', 'Typical gross annual pay in the country, before employer social charges.', true], ['As of'], ['Source']], M.sal.map(function (x) {
-      return '<tr><td>' + esc(x.k) + '</td><td class="num"><b>' + (x.v == null ? '<span class="t7-mute" style="font-weight:400">being researched</span>' : feur(x.v)) + '</b></td><td>' + esc(x.r['As of'] || '—') + '</td><td>' + (srcChip(x.r['Source ID']) || '—') + '</td></tr>';
+      return '<tr><td>' + esc(x.k) + '</td><td class="num" data-sv="' + (x.v == null ? '' : x.v) + '"><b>' + (x.v == null ? '<span class="t7-mute" style="font-weight:400">being researched</span>' : valBtn(feur(x.v), 'MarketSeries', x.r['Series ID'])) + '</b></td><td>' + esc(x.r['As of'] || '—') + '</td><td>' + (x.v == null ? '—' : (srcOf('MarketSeries', x.r['Series ID'], x.r) || '—')) + '</td></tr>';
     })) : '';
     return sect({ id: 'sec-8-3', label: '8.3 Skilled labour and salaries', tip: 'Whether electricians and engineers are easy to find, what labour costs against the EU, and what local engineers earn, for staffing a local team.',
       title: lab.length ? 'Labour market evidence' : 'Skilled labour and salaries', lead: esc('Labour cost and vacancy figures come from official statistics; salaries are typical gross annual pay by role.'),
       body: (cards ? '<div class="t8-facts">' + cards + '</div>' : '') + '<div class="t8-gap"></div>' + sub('Engineer salaries', 'Typical gross annual salary by role. Used to price a local team; employer social charges come on top.') + (M.salN ? sal : pending('Typical gross salaries for ' + M.sal.length + ' roles.', nextRunTxt()) + mo('the roles being researched', sal)),
-      src: '<span>Sources: Figures (Topic Delivery) and MarketSeries “Engineer salary”, each with its own source.</span>' });
+      src: '<span>Sources: ' + (srcList(M.labour.filter(function (f) { return has(f.Value); }).map(function (f) { return ['Figures', f['Figure ID'], f]; }).concat(M.sal.filter(function (x) { return x.v != null; }).map(function (x) { return ['MarketSeries', x.r['Series ID'], x.r]; }))) || 'being researched') + '</span>' });
   }
 
   /* ---------- 8.4 firms ---------- */
@@ -327,13 +364,13 @@
       title: M.contractors.length ? M.contractors.length + ' contractors have built or are building data centres here' : 'Who builds here', chips: CALC,
       lead: esc('A main contractor is named on ' + M.withContractor + ' of ' + M.N + ' projects. Firms are matched by name and their other names, so one firm counts once.'),
       body: body + '<div class="pg-acts" style="margin-top:10px"><button type="button" class="sbtn" id="btn-csv-firms">Download firms CSV</button></div>',
-      src: '<span>Sources: Firms list (' + M.firms.length + ' firms) and project contractor fields (Tab 3).</span>' });
+      src: '<span>Sources: contractor and design-team fields of the projects in <a href="pipeline.html">Tab 3</a>, each with its own source; firm names checked against the firms’ own websites.</span>' });
   }
 
   /* ---------- 8.5 / 8.6 rules ---------- */
   function ruleTable(list) {
     return tbl([['Rule'], ['Reference', 'Law, decree or standard number.'], ['Applies to'], ['What it changes in the design', '', true], ['Source', '', true]], list.map(function (r) {
-      return '<tr><td><a href="policy.html#find=' + encodeURIComponent(r['Rule ID']) + '"><b>' + esc(r.Rule) + '</b></a> <span class="mono t7-mute" style="font-size:10.5px">' + esc(r['Rule ID']) + '</span></td><td>' + esc(r.Article || '—') + '</td><td>' + esc(r['Applies to'] || '—') + '</td><td style="min-width:220px">' + esc(txt(r['Design impact']) || '—') + '</td><td>' + (srcChip(r['Source ID']) || '—') + '</td></tr>';
+      return '<tr><td><a href="policy.html#find=' + encodeURIComponent(r['Rule ID']) + '"><b>' + esc(r.Rule) + '</b></a></td><td>' + valBtn(esc(r.Article || '—'), 'PolicyRules', r['Rule ID'], 'Article') + '</td><td>' + esc(r['Applies to'] || '—') + '</td><td style="min-width:220px">' + esc(txt(r['Design impact']) || '—') + '</td><td>' + (srcOf('PolicyRules', r['Rule ID'], r, 'Rule') || '—') + '</td></tr>';
     }));
   }
   function secCodes() {
@@ -341,14 +378,14 @@
       title: M.codes.length ? M.codes.length + (M.codes.length === 1 ? ' rule changes' : ' rules change') + ' the design' : 'Design codes and standards',
       lead: esc('Electrical, mechanical, building and fire codes a design here must meet.'),
       body: M.codes.length ? ruleTable(M.codes) + (M.codes.length < 3 ? pending('More national codes (electrical, thermal installations, building) are being added.', '') : '') : pending('National electrical, mechanical, building and fire codes.', nextRunTxt()),
-      src: '<span>Sources: PolicyRules (categories ' + CODE_CATS.join(', ') + '); full status and dates in <a href="policy.html">Tab 6</a>.</span>' });
+      src: '<span>Sources: ' + (srcList(M.codes.map(function (r) { return ['PolicyRules', r['Rule ID'], r, 'Rule']; })) || 'being researched') + ' · full status and dates in <a href="policy.html">Tab 6</a></span>' });
   }
   function secDocs() {
     var lang = M.languages ? '<div class="t8-facts"><div class="t8-fact"><div class="lbl">Official languages</div><div class="t8-fv" style="font-size:18px">' + esc(M.languages) + '</div><div class="t8-fs">From the country record. Permit applications and drawings are submitted in an official language.</div></div></div>' : '';
     return sect({ id: 'sec-8-6', label: '8.6 Language and documents', tip: 'The language permits and drawings must be in, regional languages, and whether designs need a locally registered engineer to sign or stamp them.',
       title: 'Language and sign-off for permits and drawings', lead: esc('What a foreign design team needs before its drawings can be submitted.'),
       body: lang + (M.docs.length ? ruleTable(M.docs) : pending('Rules on permit language, regional languages and local engineer sign-off of drawings.', nextRunTxt())),
-      src: '<span>Sources: country record; PolicyRules (Professional practice & documents).</span>' });
+      src: '<span>Sources: ' + (srcList(M.docs.map(function (r) { return ['PolicyRules', r['Rule ID'], r, 'Rule']; })) || 'being researched') + ' · official languages from the country profile</span>' });
   }
 
   /* ---------- 8.7 implications ---------- */
@@ -362,7 +399,7 @@
     return sect({ id: 'sec-8-7', label: '8.7 What it means', tip: 'What the delivery environment changes for mechanical and electrical design, and for how Ethos bids, staffs and partners here. Written from the evidence above and reviewed before it shows.',
       title: 'What it means for M&E design and for Ethos', lead: '',
       body: top + (cards ? '<div class="t8-mg">' + cards + '</div>' : (top ? '' : pending('Implications are written from the evidence once each area has findings.', ''))),
-      src: '<span>Written from DeliveryFactors and the evidence on this tab; reviewed before publishing.</span>' });
+      src: '<span>Written from the evidence on this tab; reviewed before publishing.</span>' });
   }
   function readCard() {
     return '<details class="card t7-read" id="sec-read"><summary><b>How to read this tab</b></summary><div class="t7-rb">' +
@@ -521,7 +558,7 @@
       '<div class="pg-hd t7-hd t8-hd"><div><div class="lbl">Tab 8 · Delivery environment · ' + esc(COUNTRY) + ' ' + upd() + '</div>' +
       '<h1 class="t7-h1">' + esc(headline()) + '</h1>' + (proofLine() ? '<p class="t7-sub1">' + proofLine() + '</p>' : '') + '</div>' +
       '<div class="pg-acts-col"><div class="pg-acts"><button type="button" class="sbtn" id="btn-copy">Copy view link</button><button type="button" class="sbtn" id="btn-csv">Download CSV</button><button type="button" class="sbtn pri" id="btn-suggest">+ Suggest evidence</button></div><button type="button" class="pg-help" id="btn-help">How to read this page</button></div></div>' +
-      '<div id="t8-banner"></div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans();
+      '<div id="t8-banner">' + (CHG && CHG.length ? bannerHtml() : '') + '</div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans();
     spy(); enableSort(root);
   }
   function spy() {}
@@ -531,6 +568,8 @@
     root.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null; if (!t) return; var b;
       if ((b = t.closest('[data-proof]'))) { e.preventDefault(); e.stopPropagation(); openProof(b.getAttribute('data-proof')); return; }
+      if ((b = t.closest('[data-val]'))) { e.preventDefault(); e.stopPropagation(); var v = b.getAttribute('data-val').split('|'); P({ kind: 'value', tab: v[0], id: v[1], field: v[2] }); return; }
+      if ((b = t.closest('[data-srcs]'))) { e.stopPropagation(); var ids = b.getAttribute('data-srcs').split(','); P({ kind: 'calc', label: 'Sources', title: pubLabel(ids[0]) + ': ' + ids.length + ' sources', sub: 'Click a source for its details and the values it backs', rows: ids.map(function (i) { var x = srcRec(i) || {}; return { label: x.Title || i, value: [x.Tier, x['Date published']].filter(Boolean).join(' · '), go: { kind: 'source', id: i } }; }), rowsLabel: 'Sources' }); return; }
       if ((b = t.closest('[data-src]'))) { e.stopPropagation(); P({ kind: 'source', id: b.getAttribute('data-src') }); return; }
       if ((b = t.closest('[data-open-firm]'))) { openFirm(b.getAttribute('data-open-firm')); return; }
       if (t.closest('[data-stop]')) { e.stopPropagation(); var a = t.closest('a'); if (a && a.getAttribute('href').charAt(0) === '#') { e.preventDefault(); goSec(a.getAttribute('href').slice(1)); } return; }
@@ -591,6 +630,7 @@
     if (ctx.countries && ctx.countries[0] && ctx.countries[0].Country) COUNTRY = ctx.countries[0].Country;
     M = compute();
     render(); bind(); loadChanges();
+    var _y; Promise.all([T.ensureEvidence(CTX), T.ensureSources(CTX).catch(function () {})]).then(function () { _y = window.scrollY; render(); window.scrollTo(0, _y); });
     var deep = T.getDeepFind();
     if (/^DLV-/i.test(deep)) { var r = (ctx.deliveryfactors || []).filter(function (x) { return x['Factor ID'] === deep.toUpperCase(); })[0]; if (r) openArea(r.Area); }
     else if (/^FRM-/i.test(deep)) { goSec('sec-8-4'); openFirm(deep.toUpperCase()); }

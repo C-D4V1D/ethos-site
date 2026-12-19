@@ -25,9 +25,9 @@
     TrendItems: ['trenditems', 'Item ID', 'Name', 'trends.html#find=', 'Open in Tab 7 Trends →']
   };
   var TONE = { Q: '#12B76A', E: '#7A5AF8', R: '#1863DC', L: '#1863DC', S: '#8A8A90', N: '#F79009' };
-  var STATUS = { Q: 'Quote checked: the source states this value', E: 'Derived estimate: reasoned from verified facts (no published figure)', R: 'Approved in Review, quote not yet stored', L: 'Source given, quote not yet checked', S: 'Only the record’s general source', N: 'No source yet' };
+  var STATUS = { Q: 'Quote checked: the source states this value', E: 'Derived: calculated from verified figures (the source does not print this exact number)', R: 'Approved in Review, quote not yet stored', L: 'Source given, quote not yet checked', S: 'Only the record’s general source', N: 'No source yet' };
   var NOTE = { Q: 'The quote below was checked against the source page before the value was approved.', E: 'No published source prints this exact figure. It was derived from verified record facts and checked before publishing.', R: 'Approved, but the exact words were not stored. The research bot re-checks it to add a quote.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; the bot will confirm it with a quote.', N: 'No source or quote is stored for this value yet. It is queued for the research bots; treat it as unverified until it turns green.' };
-  var CERT = { Confirmed: ['#ECFDF3', '#067647', '#A6F4C5', 'solid', '#12B76A'], Reported: ['#EFF8FF', '#175CD3', '#B2DDFF', 'solid', '#1863DC'], 'Early signal': ['#FFFAEB', '#B54708', '#FEDF89', 'solid', '#F79009'], Estimate: ['#F4F3FF', '#5925DC', '#BDB4FE', 'dashed', '#7A5AF8'], Illustrative: ['#F4F4F5', '#52525B', '#D4D4D8', 'dashed', '#8A8A90'] };
+  var CERT = { Calculated: ['#F4F3FF', '#5925DC', '#BDB4FE', 'solid', '#7A5AF8'], Confirmed: ['#ECFDF3', '#067647', '#A6F4C5', 'solid', '#12B76A'], Reported: ['#EFF8FF', '#175CD3', '#B2DDFF', 'solid', '#1863DC'], 'Early signal': ['#FFFAEB', '#B54708', '#FEDF89', 'solid', '#F79009'], Estimate: ['#F4F3FF', '#5925DC', '#BDB4FE', 'dashed', '#7A5AF8'], Illustrative: ['#F4F4F5', '#52525B', '#D4D4D8', 'dashed', '#8A8A90'] };
 
   var wrap, panel, stack = [], CTX = null, onKey = false;
   function https(u) { u = String(u || '').trim(); return /^https?:\/\//.test(u) ? u : ''; }
@@ -39,7 +39,7 @@
     if (!cert) return ''; var c = CERT[cert] || ['#F4F4F5', '#3A3A3F', '#D0D0D4', 'solid', '#8A8A90'];
     return '<div class="ib-wrap" style="margin-top:10px"><span class="ib-cert" style="background:' + c[0] + ';color:' + c[1] + ';border-color:' + c[2] + ';border-style:' + c[3] + '"><i style="background:' + c[4] + '"></i>' + esc(cert) + '</span>' + (orig ? '<span class="ib-orig">' + esc(orig) + '</span>' : '') + '</div>';
   }
-  function row(k, v, raw) { return '<div class="row"><span style="color:#626266">' + esc(k) + '</span><span style="text-align:right">' + (raw ? v : esc(v)) + '</span></div>'; }
+  function row(k, v, raw) { return '<div class="row"><span style="color:#626266;flex:0 0 34%;min-width:0">' + esc(k) + '</span><span style="text-align:right;flex:1 1 auto;min-width:0">' + (raw ? v : esc(v)) + '</span></div>'; }
   var GO = [];
   function goBtn(t, label, style) { GO.push(t); return '<button type="button" class="lnk" data-tp-go="' + (GO.length - 1) + '"' + (style ? ' style="' + style + '"' : '') + '>' + label + '</button>'; }
   function acts(list) {
@@ -56,7 +56,7 @@
     var sid = (Array.isArray(e) && e[2]) || (c === 'S' ? all._src : '') || r['Source ID'] || '';
     var s = sid ? src(String(sid).split(/[,; ]+/)[0]) : null;
     if (c === 'N' && s) c = 'S';
-    var cert = c === 'E' ? 'Estimate' : ((Array.isArray(e) && e[10]) || (c === 'Q' ? 'Confirmed' : (c === 'N' ? '' : 'Reported')));
+    var cert = c === 'E' ? (s ? 'Calculated' : 'Estimate') : ((Array.isArray(e) && e[10]) || (c === 'Q' ? 'Confirmed' : (c === 'N' ? '' : 'Reported')));
     var orig = c === 'E' ? 'Derived' : ((Array.isArray(e) && e[11]) || (s && CTX.bySrc[s.id] && CTX.bySrc[s.id].Origin) || '');
     var val = t.shown != null ? String(t.shown) : (String(r[t.field] == null ? '' : r[t.field]).trim() || 'Being researched');
     var h = '<div style="margin-top:14px;padding:12px;border:1px solid #E2E2E2;border-radius:6px;background:#FAFAFA"><div class="lbl">' + esc(t.field) + '</div>' +
@@ -145,13 +145,22 @@
     return { kind: t.label || 'Calculation', title: t.title, sub: t.sub || 'Calculated from the register', body: h + acts(t.actions) };
   }
 
+  /* generic details (all EthosTab.openModal calls on tab-shell pages now open in this panel) */
+  function htmlView(o) {
+    var h = '';
+    if (o.badgesHtml) h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' + o.badgesHtml + '</div>';
+    if (o.bodyHtml) h += '<div class="tp-html" style="margin-top:12px">' + o.bodyHtml + '</div>';
+    if (o.kv && o.kv.length) h += '<div style="margin-top:12px">' + o.kv.filter(function (x) { return x[1] !== '' && x[1] != null; }).map(function (x) { return row(x[0], x[2] ? x[1] : String(x[1]), !!x[2]); }).join('') + '</div>';
+    if (o.quote) h += '<div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>' + esc(o.quote) + '</blockquote>';
+    return { kind: o.label, title: o.title, sub: o.sub, body: h + acts(o.actions) };
+  }
   function ensurePanel() {
     if (wrap) return;
     wrap = document.createElement('div'); wrap.id = 'tp-wrap'; wrap.setAttribute('hidden', '');
     wrap.innerHTML = '<div class="ip" role="dialog" aria-label="Proof and record panel"></div>';
     document.body.appendChild(wrap); panel = wrap.firstChild;
     panel.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-tp-go]'); if (b) { var g = GO[+b.getAttribute('data-tp-go')]; if (!g) return; e.preventDefault(); if (g.kind === '_fn') { g.fn(e); return; } stack.push(g); draw(); return; }
+      var b = e.target.closest('[data-tp-go]'); if (b) { var g = GO[+b.getAttribute('data-tp-go')]; if (!g) return; e.preventDefault(); if (g.kind === '_fn') { g.fn(e, b); return; } stack.push(g); draw(); return; }
       if (e.target.closest('[data-tp-x]')) { close(); return; }
       if (e.target.closest('[data-tp-back]')) { stack.pop(); draw(); }
     });
@@ -159,22 +168,30 @@
   }
   function draw() {
     var t = stack[stack.length - 1]; if (!t) return close(); GO = [];
-    var v = t.kind === 'value' ? valueView(t) : t.kind === 'record' ? recordView(t) : t.kind === 'source' ? sourceView(t) : calcView(t);
+    var v = t.kind === 'value' ? valueView(t) : t.kind === 'record' ? recordView(t) : t.kind === 'source' ? sourceView(t) : t.kind === 'html' ? htmlView(t) : calcView(t);
     panel.innerHTML = '<div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #E2E2E2">' +
       (stack.length > 1 ? '<button type="button" class="btn" data-tp-back aria-label="Back">← Back</button>' : '') +
       '<span class="lbl" style="flex:1">' + esc(v.kind) + '</span><button type="button" class="btn" data-tp-x aria-label="Close panel">✕</button></div>' +
       '<div class="tp-bd" style="overflow-y:auto;overflow-x:hidden;flex:1;padding:16px;min-width:0;overflow-wrap:anywhere">' +
       '<div style="font-size:19px;font-weight:700;line-height:1.25">' + esc(v.title || '') + '</div><div class="mono" style="font-size:11px;color:#626266;margin-top:4px">' + esc(v.sub || '') + '</div>' +
-      v.body + '<div class="mono" style="font-size:11px;color:#8A8A90;margin-top:18px">' + esc('Register as of ' + (CTX && CTX.asof ? T.fmtDate(String(CTX.asof).slice(0, 10)) : '—')) + '</div></div>';
+      v.body + (CTX && CTX.asof ? '<div class="mono" style="font-size:11px;color:#8A8A90;margin-top:18px">' + esc('Register as of ' + T.fmtDate(String(CTX.asof).slice(0, 10))) + '</div>' : '') + '</div>';
     wrap.removeAttribute('hidden'); var bd = panel.querySelector('.tp-bd'); if (bd) bd.scrollTop = 0;
     var x = panel.querySelector('[data-tp-x]'); if (x && document.activeElement && !panel.contains(document.activeElement)) x.focus({ preventScroll: true });
   }
   function close() { if (wrap) wrap.setAttribute('hidden', ''); stack = []; }
   function openProof(target, ctx) {
-    CTX = ctx || CTX; ensurePanel(); if (T.closeModal) T.closeModal();
+    CTX = ctx || CTX; ensurePanel(); if (origClose) origClose();
     stack = [target]; draw();
     var need = []; if (CTX && !CTX._evLoaded && T.ensureEvidence) need.push(T.ensureEvidence(CTX)); if (CTX && !CTX._srcLoaded && T.ensureSources) need.push(T.ensureSources(CTX).catch(function () {}));
     if (need.length) Promise.all(need).then(function () { if (!wrap.hasAttribute('hidden')) draw(); });
   }
+  var origClose = T.closeModal;
   T.openProof = openProof; T.closeProof = close;
+  T.openModal = function (opts) {
+    opts = opts || {}; var k = String(opts.kicker || '').split(' · ');
+    openProof({ kind: 'html', label: k[0] || 'Details', sub: k.slice(1).join(' · '), title: opts.title || '', badgesHtml: opts.badgesHtml, bodyHtml: opts.bodyHtml, kv: opts.kv, quote: opts.quote,
+      actions: (opts.actions || []).map(function (a) { return a.href ? { label: a.label, href: a.href, ext: a.ext } : { label: a.label, onClick: a.onClick || function () {} }; }) });
+  };
+  T.openSourceModal = function (sid, ctx) { openProof({ kind: 'source', id: sid }, ctx); };
+  T.closeModal = function () { if (origClose) origClose(); close(); };
 })();

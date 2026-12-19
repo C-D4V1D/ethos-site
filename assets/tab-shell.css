@@ -573,3 +573,8 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 @media (max-width:1099px){#tp-wrap{top:0}}
 @media (max-width:640px){#tp-wrap{left:0;width:auto}#tp-wrap .ip{width:100%;border-left:0;padding-bottom:env(safe-area-inset-bottom)}#tp-wrap .ip .btn{min-height:44px;font-size:14px}}
 #tab-app table.dt td.num{white-space:nowrap}
+#tp-wrap .tbl-wrap{overflow-x:auto;margin:0;-webkit-overflow-scrolling:touch}
+#tp-wrap table.dt{font-size:12.5px;min-width:100%}
+#tp-wrap table.dt td,#tp-wrap table.dt th{padding:8px 10px;vertical-align:top}
+#tp-wrap table.dt td:first-child{min-width:140px}
+#tp-wrap .tp-html p{font-size:13px;line-height:1.55;color:#3A3A3F;margin:0 0 10px}

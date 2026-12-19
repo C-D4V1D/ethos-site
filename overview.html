@@ -57,8 +57,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
 <script defer src="/assets/mobile.js?v=20261218x"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261216p">
-<script defer src="/assets/site.js?v=20261218a"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
+<script defer src="/assets/site.js?v=20261219a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
 <script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
@@ -143,7 +143,9 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </sc-if>
 </section>
 
-<div style="display:flex;flex-wrap:wrap;gap:16px">
+<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s12">1.2 Headline &amp; score</a><a class="chip" href="#s13">1.3 Stage &amp; KPIs</a><a class="chip" href="#s15">Map &amp; 1.5 Changes</a><a class="chip" href="#s16">1.6–1.7 Opps &amp; risks</a><a class="chip" href="#s18">1.8–1.10 Health &amp; dates</a></nav>
+
+<div id="s12" style="display:flex;flex-wrap:wrap;gap:16px">
 <section class="card" aria-label="Headline" style="flex:2 1 460px;min-width:0">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.2 Headline · analyst view<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Our analyst's reading of the numbers in three lines. It is an opinion based on the data below, not a figure, and it is rewritten at every update.</span></details></span><span class="chip">Written {{ hlDate }} · judgement, not data</span></div>
 <ol style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px">
@@ -170,7 +172,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 </div>
 
-<section class="card" aria-label="Capacity by stage">
+<section id="s13" class="card" aria-label="Capacity by stage">
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <span class="lbl">1.3 Capacity by stage · MW<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">MW (megawatts) measures how much electricity a data centre is built to use. It is the standard way to say how big a data centre is: 1 MW is roughly the continuous power demand of a few thousand homes.</span></details><span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></span>
 <span style="flex:1"></span>
@@ -243,7 +245,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </section>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
+<div id="s15" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
 <section class="card" aria-label="Where the pipeline is">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl">Where the pipeline is · MW by region<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Active pipeline capacity (under construction, committed and early stage) grouped by region. Hover any bubble or row for a plain-English summary; click to inspect its projects or jump straight to the filtered Pipeline.</span></details><span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></span><a href="market-size.html#s25" style="font-size:12px">Tab 2.5 map →</a></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px">
@@ -299,7 +301,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
+<div id="s16" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
 <section class="card" aria-label="Top opportunities">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.6 Top opportunities<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Projects where Ethos has the best chance of winning design work soon, ranked by size, timing and fit, each with the next step and who owns it.</span></details><span class="upd"><span class="ud"></span>{{ oppUpd }}</span></span><sc-if value="{{ oppIll }}" hint-placeholder-val="{{ true }}"><span class="chip" style="border-style:dashed">Owners and dates illustrative</span></sc-if></div>
 <ol style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
@@ -331,7 +333,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </section>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<div id="s18" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
 <section class="card" aria-label="Ethos footprint">
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">1.8 Ethos footprint<span class="upd"><span class="{{ fp.st }}"></span>{{ fp.upd }}</span></span><sc-if value="{{ fp.hasChip }}" hint-placeholder-val="{{ true }}"><span class="chip" style="{{ fp.chipStyle }}">{{ fp.chip }}</span></sc-if></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">

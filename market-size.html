@@ -58,8 +58,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
 <script defer src="/assets/mobile.js?v=20261218x"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261216p">
-<script defer src="/assets/site.js?v=20261218a"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
+<script defer src="/assets/site.js?v=20261219a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
 <script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
@@ -132,11 +132,11 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </div>
 </section>
 
-<nav aria-label="Sections and filters" style="background:#FFFFFF;border:1px solid #030303;border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;gap:6px;flex-wrap:wrap">
-<a class="chip" href="#s21" style="background:#030303;color:#FFFFFF;border-color:#030303">2.1 Stage</a>
-<a class="chip" href="#s21b">2.1b Online by year</a><a class="chip" href="#s22">2.2 Power basis</a><a class="chip" href="#s23">2.3 Type</a><a class="chip" href="#s24">2.4 Size</a><a class="chip" href="#s25">2.5 Location</a><a class="chip" href="#s26">2.6 Capex</a><a class="chip" href="#s27">2.7 Pricing</a><a class="chip" href="#s28">2.8 Growth</a><a class="chip" href="#s29">2.9 Addressable</a><a class="chip" href="#sx">Cross-check</a>
-</div>
+<nav class="sec-nav" aria-label="Sections">
+<a class="chip on" href="#s21">2.1 Stage</a><a class="chip" href="#s21b">2.1b Online by year</a><a class="chip" href="#s22">2.2 Power basis</a><a class="chip" href="#s23">2.3 Type</a><a class="chip" href="#s24">2.4 Size</a><a class="chip" href="#s25">2.5 Location</a><a class="chip" href="#s26">2.6 Capex</a><a class="chip" href="#s27">2.7 Pricing</a><a class="chip" href="#s28">2.8 Growth</a><a class="chip" href="#s29">2.9 Addressable</a><a class="chip" href="#sx">Cross-check</a>
+</nav>
+
+<div aria-label="Filters" style="background:#FFFFFF;border:1px solid #E2E2E2;border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:10px">
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
 <span class="lbl">Filters</span>
 <div role="group" aria-label="Power basis" style="display:flex;border:1px solid #D0D0D0;border-radius:4px;overflow:hidden">
@@ -156,7 +156,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 <button type="button" class="flt-reset" onClick="{{ resetMs }}" style="margin-left:auto">Reset all</button>
 </div>
 </sc-if>
-</nav>
+</div>
 
 <section id="s21" class="card" aria-label="Capacity by stage">
 <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><div><div class="lbl">2.1 Capacity by stage<span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div><h2 class="sec">Where every MW sits today</h2></div><span class="mono" style="font-size:12px;color:#626266">{{ basisName }} · grey outline = {{ prevTxt }}</span></div>

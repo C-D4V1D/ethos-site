@@ -152,8 +152,10 @@
         '<div class="kpi-foot"><a href="investment.html">See investment register (Tab 5) →</a></div></div>' +
       '</div>';
 
+    h += '<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s101">10.1 Developer leaderboard</a><a class="chip" href="#s102">10.2 Priority accounts</a></nav>';
+
     /* Section 7.1 Developer Pipeline Leaderboard */
-    h += '<div class="sec"><div class="sec-hd"><h2>10.1 Spain developer pipeline leaderboard</h2><p>Click any developer row to open their full Spain dossier, Tab 5 committed investment, M&amp;E status, and linked opportunities</p></div>' +
+    h += '<div class="sec" id="s101"><div class="sec-hd"><h2>10.1 Spain developer pipeline leaderboard</h2><p>Click any developer row to open their full Spain dossier, Tab 5 committed investment, M&amp;E status, and linked opportunities</p></div>' +
       '<div class="toolbar">' +
       '<input type="search" class="tb-in" id="f-q" placeholder="Search developer, company type, HQ, region, or M&E designer..." value="' + esc(state.q) + '">' +
       '<button type="button" class="fchip' + (state.filter === 'all' ? ' on' : '') + '" data-flt="all">All developers (' + DEVS.length + ')</button>' +
@@ -200,7 +202,7 @@
     h += '</div>';
 
     /* Section 7.2 Profiled Accounts Register */
-    h += '<div class="sec"><div class="sec-hd"><div><h2>10.2 Profiled priority accounts register</h2><p>100% Sourced company profiles from the Accounts register with type, HQ, and live Tab 5 investment links (internal CRM relationship stages await Ethos BD input)</p></div>' +
+    h += '<div class="sec" id="s102"><div class="sec-hd"><div><h2>10.2 Profiled priority accounts register</h2><p>100% Sourced company profiles from the Accounts register with type, HQ, and live Tab 5 investment links (internal CRM relationship stages await Ethos BD input)</p></div>' +
       (illAccs.length > 0 ? '<label class="tb-chk"><input type="checkbox" id="chk-ill"' + (state.showIll ? ' checked' : '') + '> Show ' + illAccs.length + ' mockup placeholders (Illustrative)</label>' : '') + '</div>' +
       '<div class="cards-2">' + shownAccs.map(function (a) {
         var isIll = String(a['Data status'] || '').toLowerCase() !== 'sourced';

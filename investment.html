@@ -54,7 +54,10 @@ input[type=range]{width:100%;accent-color:#030303}
 .i5-nav .lbl{margin-right:6px}
 .i5-nav a{color:#030303;font-size:13px;padding:5px 9px;border-radius:4px;text-decoration:none;white-space:nowrap}
 .i5-nav a:hover{background:#EDEDED;text-decoration:none}
+.i5-nav a.on{background:#030303;color:#FFFFFF}
+.i5-nav a.on:hover{background:#030303;color:#FFFFFF}
 .i5-nav a b{font-family:'Space Mono',monospace;font-size:11px;font-weight:400;color:#626266;margin-right:5px}
+.i5-nav a.on b{color:#C8C8CE}
 .i5-ban{background:#F5F8FF;border:1px solid #C9D9F6;border-radius:6px;padding:0;font-size:13px}
 .i5-ban>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .i5-ban>summary::-webkit-details-marker{display:none}
@@ -134,8 +137,8 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
 <script defer src="/assets/mobile.js?v=20261218x"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261216p">
-<script defer src="/assets/site.js?v=20261218a"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
+<script defer src="/assets/site.js?v=20261219a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
 <script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
@@ -235,7 +238,7 @@ a{color:#1863DC;text-decoration:none}a:hover{color:#0B3C8C;text-decoration:under
 </details>
 </sc-if>
 
-<nav class="i5-nav" aria-label="Sections of this tab"><span class="lbl">On this tab</span><a href="#inv-register"><b>5.1</b>Register</a><a href="#inv-summaries"><b>5.2</b>Summaries</a><a href="#inv-region"><b>·</b>By region</a><a href="#inv-gap"><b>·</b>Delivery gap</a><a href="#inv-ma"><b>·</b>M&amp;A</a><a href="#inv-climate"><b>5.3</b>Investment climate</a><a href="#inv-ethos"><b>→</b>For Ethos</a></nav>
+<nav class="i5-nav" aria-label="Sections of this tab"><span class="lbl">On this tab</span><a class="on" href="#inv-register"><b>5.1</b>Register</a><a href="#inv-summaries"><b>5.2</b>Summaries</a><a href="#inv-region"><b>·</b>By region</a><a href="#inv-gap"><b>·</b>Delivery gap</a><a href="#inv-ma"><b>·</b>M&amp;A</a><a href="#inv-climate"><b>5.3</b>Investment climate</a><a href="#inv-ethos"><b>→</b>For Ethos</a></nav>
 
 <section aria-label="5.1 Investment register" class="card i5-sec" id="inv-register" style="padding:0">
 <div style="padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">

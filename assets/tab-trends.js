@@ -799,18 +799,8 @@
     root.innerHTML = h;
     spy();
   }
-  /* Highlight the section chip that is on screen */
-  function spy() {
-    if (!('IntersectionObserver' in window)) return;
-    var chips = {}; [].forEach.call(document.querySelectorAll('.t7-nav a'), function (a) { chips[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        Object.keys(chips).forEach(function (k) { chips[k].classList.toggle('on', k === e.target.id); });
-      });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    Object.keys(chips).forEach(function (k) { var el = document.getElementById(k); if (el) io.observe(el); });
-  }
+  /* Highlighting handled by unified scroll-position spy in site.js */
+  function spy() {}
 
   /* ---------- proof drawers (records behind each number) ---------- */
   function srcCell(p) {
@@ -960,7 +950,7 @@
         return;
       }
       if (t.closest('#btn-suggest') && T.openFeedbackModal) { T.openFeedbackModal({ title: 'Suggest a market trend or digital-infrastructure signal', sub: 'Share a new cloud region, AI cluster, subsea cable, IXP, or technical trend for verification.', placeholder: 'Trend area, company/programme name, location, date, and source context...' }); return; }
-      if ((b = t.closest('a[href^="#sec-"]'))) {
+      if ((b = t.closest('a[href^="#sec-"]')) && !b.closest('.t7-nav, .t8-nav')) {
         e.preventDefault();
         var id = b.getAttribute('href').slice(1), el = document.getElementById(id);
         if (id === 'sec-read' && el) el.open = true;

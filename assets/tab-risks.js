@@ -154,10 +154,12 @@
         '<div style="padding:8px 10px;background:#FFF8F0;border-radius:5px;border:1px solid #F6E0C2"><div class="lbl" style="font-size:10.5px">Water &amp; Cooling</div><div style="font-size:12.5px;margin-top:2px">RD 1032/2026 WUE cap + Ebro scrutiny favour closed-loop cooling.</div></div>' +
       '</div></div>';
 
-    h += '<div class="sec"><div class="hm-wrap">' + hmHtml + summaryBox + '</div></div>';
+    h += '<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s91">9.1 Risk matrix</a><a class="chip" href="#s92">9.2 Risk register</a></nav>';
+
+    h += '<div class="sec" id="s91"><div class="hm-wrap">' + hmHtml + summaryBox + '</div></div>';
 
     /* 12.2 Filterable Risk Register */
-    h += '<div class="sec"><div class="sec-hd"><h2>9.2 Spain risk register</h2><p>Every risk links to affected Spain projects, policy rules, escalation status, and Ethos mitigation / watch signals</p></div>' +
+    h += '<div class="sec" id="s92"><div class="sec-hd"><h2>9.2 Spain risk register</h2><p>Every risk links to affected Spain projects, policy rules, escalation status, and Ethos mitigation / watch signals</p></div>' +
       '<div class="toolbar">' +
       '<input type="search" class="tb-in" id="f-q" placeholder="Search risks, categories, mitigations, projects (e.g. ES-018, water, SRAP, AWS)..." value="' + esc(state.q) + '">' +
       '<button type="button" class="fchip' + (state.status === 'all' ? ' on' : '') + '" data-ds="all">All (' + risks.length + ')</button>' +

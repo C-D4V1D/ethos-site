@@ -125,8 +125,10 @@
       ((state.q || state.stage !== 'all' || state.focus !== 'all' || state.bidOnly || state.showClosed) ? '<button type="button" class="sbtn" id="btn-reset">Reset all</button>' : '') +
       '<span class="tb-cnt">' + filteredTenders.length + ' tenders · ' + filteredOpps.length + ' pursuits</span></div>';
 
+    h += '<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s131">13.1 Open tenders</a><a class="chip" href="#s132">13.2 Priority pursuits</a></nav>';
+
     /* Section 13.1 Open Public Tenders */
-    h += '<div class="sec"><div class="sec-hd"><h2>13.1 Open public tenders (Spain)</h2><p>Sorted by soonest bid deadline — includes portal, base contract value (ex VAT), and Ethos bid / no-bid screening</p></div>';
+    h += '<div class="sec" id="s131"><div class="sec-hd"><h2>13.1 Open public tenders (Spain)</h2><p>Sorted by soonest bid deadline — includes portal, base contract value (ex VAT), and Ethos bid / no-bid screening</p></div>';
     if (!filteredTenders.length) {
       h += '<div class="empty">No open public tenders match that filter.</div>';
     } else {
@@ -161,7 +163,7 @@
     h += '</div>';
 
     /* Section 13.2 Priority Project Opportunities */
-    h += '<div class="sec"><div class="sec-hd"><h2>13.2 Priority project pursuits</h2><p>100% Sourced project facts &amp; timing linked to Tab 3 (assign internal Owner &amp; Due dates inside Ethos BD)</p></div>';
+    h += '<div class="sec" id="s132"><div class="sec-hd"><h2>13.2 Priority project pursuits</h2><p>100% Sourced project facts &amp; timing linked to Tab 3 (assign internal Owner &amp; Due dates inside Ethos BD)</p></div>';
     if (!filteredOpps.length) {
       h += '<div class="empty">No project pursuits match those filters.</div>';
     } else {

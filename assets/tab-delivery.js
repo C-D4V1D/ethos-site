@@ -474,12 +474,7 @@
       '<div id="t8-banner"></div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans();
     spy();
   }
-  function spy() {
-    if (!('IntersectionObserver' in window)) return;
-    var chips = {}; [].forEach.call(document.querySelectorAll('.t8-nav a'), function (a) { chips[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; Object.keys(chips).forEach(function (k) { chips[k].classList.toggle('on', k === e.target.id); }); }); }, { rootMargin: '-35% 0px -60% 0px' });
-    Object.keys(chips).forEach(function (k) { var el = document.getElementById(k); if (el) io.observe(el); });
-  }
+  function spy() {}
   function bind() {
     var root = document.getElementById('tab-app');
     root.addEventListener('keydown', function (e) { var t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('data-open-area')) { e.preventDefault(); openArea(t.getAttribute('data-open-area')); } });
@@ -537,7 +532,7 @@
         return;
       }
       if (t.closest('#btn-suggest') && T.openFeedbackModal) { T.openFeedbackModal({ title: 'Suggest delivery evidence', sub: 'Share a source on build costs, equipment lead times, skilled labour, contractors, codes or permit rules for verification.', placeholder: 'What it shows, figure and unit, date, and where it is published...' }); return; }
-      if ((b = t.closest('a[href^="#sec-"]'))) { e.preventDefault(); var id = b.getAttribute('href').slice(1), el = document.getElementById(id); if (id === 'sec-read' && el) el.open = true; goSec(id); }
+      if ((b = t.closest('a[href^="#sec-"]')) && !b.closest('.t7-nav, .t8-nav')) { e.preventDefault(); var id = b.getAttribute('href').slice(1), el = document.getElementById(id); if (id === 'sec-read' && el) el.open = true; goSec(id); }
     });
   }
 

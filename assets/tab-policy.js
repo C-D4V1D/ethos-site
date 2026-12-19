@@ -252,8 +252,11 @@
         '<div class="kpi-foot"><a href="' + esc(legalHref) + '">View linked risk (Tab 9) →</a></div></div>' +
       '</div>';
 
+    /* Sticky sub-section bar */
+    h += '<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s60">M&amp;E impact</a><a class="chip" href="#s61">6.1 Compliance timeline</a><a class="chip" href="#s62">6.2 Policy register</a></nav>';
+
     /* M&E Design Impact Spotlight */
-    h += '<div class="spot"><h3>What ' + esc(ctry) + '\'s policy &amp; planning rules mean for Ethos M&amp;E design</h3>' +
+    h += '<div class="spot" id="s60"><h3>What ' + esc(ctry) + '\'s policy &amp; planning rules mean for Ethos M&amp;E design</h3>' +
       '<p>' + esc(summaryText) + '</p>' +
       '<div class="cards-4" style="margin-top:12px">' +
       spotCards.map(function (sc) {
@@ -266,7 +269,7 @@
       '</div></div>';
 
     /* 6.1 Chronological Policy Timeline (dynamic: includes ALL deadlines incl. R07!) */
-    h += '<div class="sec"><div class="sec-hd"><h2>6.1 Statutory &amp; compliance timeline' +
+    h += '<div class="sec" id="s61"><div class="sec-hd"><h2>6.1 Statutory &amp; compliance timeline' +
       T.infoTip('Chronological view of recent statutory enactments and every upcoming compliance deadline. Click any milestone card to inspect its engineering impact, verified quote and primary legal text.') +
       '</h2><p>Click any milestone to inspect its design impact, Ethos opportunity and primary legal text</p></div>' +
       '<div class="tl-grid">' + tlItems.map(function (r) {

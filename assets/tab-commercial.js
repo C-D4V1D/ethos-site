@@ -122,8 +122,10 @@
       '<button type="button" class="sbtn pri" id="btn-csv">Download CSV</button>' +
       '</div></div>';
 
+    h += '<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s151">15.1 Scorecard</a><a class="chip" href="#s152">15.2 Action board</a><a class="chip" href="#s153">15.3 Sector plan</a><a class="chip" href="#s154">15.4 Cross-sell</a><a class="chip" href="#s155">15.5 Events &amp; media</a><a class="chip" href="#s156">15.6 Signals</a></nav>';
+
     /* 15.1 Country Attractiveness Scorecard */
-    h += '<div class="sec"><div class="sec-hd"><h2>15.1 Spain attractiveness scorecard</h2><p>Weighted total of ' + latestParts.length + ' parts, worked out every hour from the register (' + esc(T.fmtDate(latestDate)) + '). ' + focusLine.toFixed(1) + ' or more marks a Focus market. The rules are in the ScoreRubric tab of the register.</p></div>' +
+    h += '<div class="sec" id="s151"><div class="sec-hd"><h2>15.1 Spain attractiveness scorecard</h2><p>Weighted total of ' + latestParts.length + ' parts, worked out every hour from the register (' + esc(T.fmtDate(latestDate)) + '). ' + focusLine.toFixed(1) + ' or more marks a Focus market. The rules are in the ScoreRubric tab of the register.</p></div>' +
       '<div class="cards-2" style="align-items:stretch">' +
       '<div class="card" style="display:flex;flex-direction:column;gap:12px">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">' +
@@ -150,7 +152,7 @@
       '</div></div></div>';
 
     /* 15.2 Priority Commercial Action Board */
-    h += '<div class="sec"><div class="sec-hd"><h2>15.2 Commercial action board — who to call &amp; what to bid</h2><p>Live synthesis of open M&amp;E pursuits, imminent public tenders, and engineering hooks</p></div>' +
+    h += '<div class="sec" id="s152"><div class="sec-hd"><h2>15.2 Commercial action board — who to call &amp; what to bid</h2><p>Live synthesis of open M&amp;E pursuits, imminent public tenders, and engineering hooks</p></div>' +
       '<div class="cards-2">' +
       '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="lbl">Top 5 project pursuits</div><a href="opportunities.html" style="font-size:12.5px">All ' + CTX.opps.length + ' in Tab 13 →</a></div>' +
         topOpps.map(function (o, idx) {
@@ -181,7 +183,7 @@
           '</div></div></div></div></div>';
 
     /* 15.3 Sector & Campaign Plan (backed by PageText T15-SECTOR-DC, T15-SECTOR-ENERGY, T15-CAMPAIGN-PLAN) */
-    h += '<div class="sec"><div class="sec-hd"><h2>15.3 Sector &amp; campaign plan</h2><p>Go-to-market positioning for Spain across data centres, energy/grid infrastructure, and quarterly BD outreach</p></div>' +
+    h += '<div class="sec" id="s153"><div class="sec-hd"><h2>15.3 Sector &amp; campaign plan</h2><p>Go-to-market positioning for Spain across data centres, energy/grid infrastructure, and quarterly BD outreach</p></div>' +
       '<div class="cards-3">' +
       '<div class="tcard"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Sector 1 · Data centres</span><span class="chip brand">Core focus</span></div>' +
         '<h3>Hyperscale &amp; AI campuses</h3><p>' + esc(sectorDc) + '</p>' +
@@ -195,7 +197,7 @@
       '</div></div>';
 
     /* 15.4 Ethos Group Cross-Sell Angle (backed by PageText T15-GROUP-ANGLE) */
-    h += '<div class="sec"><div class="sec-hd"><h2>15.4 Ethos Group cross-sell angle</h2><p>How the wider Ethos Group disciplines bundle together on complex Spanish hyperscale and energy projects</p></div>' +
+    h += '<div class="sec" id="s154"><div class="sec-hd"><h2>15.4 Ethos Group cross-sell angle</h2><p>How the wider Ethos Group disciplines bundle together on complex Spanish hyperscale and energy projects</p></div>' +
       '<div class="spot" style="margin-bottom:0"><h3>One integrated group team for Spain</h3>' +
       '<p>' + esc(groupAngle) + '</p>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px">' +
@@ -210,7 +212,7 @@
     var evCnt = emAll.filter(function (e) { return e.Kind === 'Event'; }).length;
     var asCnt = emAll.filter(function (e) { return e.Kind === 'Association'; }).length;
     var tmCnt = emAll.filter(function (e) { return e.Kind === 'Trade media'; }).length;
-    h += '<div class="sec"><div class="sec-hd"><h2>15.5 Spain events, associations &amp; trade media</h2><p>Verified Spain industry calendar, trade bodies and specialist press — checked quarterly (90-day cadence)</p></div>' +
+    h += '<div class="sec" id="s155"><div class="sec-hd"><h2>15.5 Spain events, associations &amp; trade media</h2><p>Verified Spain industry calendar, trade bodies and specialist press — checked quarterly (90-day cadence)</p></div>' +
       '<div class="toolbar">' +
       '<button type="button" class="fchip' + (state.emKind === 'all' ? ' on' : '') + '" data-em="all">All (' + emAll.length + ')</button>' +
       '<button type="button" class="fchip brand' + (state.emKind === 'Event' ? ' on' : '') + '" data-em="Event">Events (' + evCnt + ')</button>' +
@@ -237,7 +239,7 @@
     h += '</div>';
 
     /* 15.6 Live Spain & EMEA Market Signals (from register.json news-*) */
-    h += '<div class="sec"><div class="sec-hd"><div><h2>15.6 Live EMEA &amp; Spain market signals</h2><p>Fed automatically from the daily EMEA News pipeline — click any signal for Quick Read or Teams copy</p></div>' +
+    h += '<div class="sec" id="s156"><div class="sec-hd"><div><h2>15.6 Live EMEA &amp; Spain market signals</h2><p>Fed automatically from the daily EMEA News pipeline — click any signal for Quick Read or Teams copy</p></div>' +
       '<a href="/news.html" class="sbtn">Full EMEA News archive →</a></div>' +
       '<div class="toolbar">' +
       '<input type="search" class="tb-in" id="f-q" placeholder="Filter market signals (e.g. Spain, AWS, grid, AI, liquid cooling)..." value="' + esc(state.q) + '">' +

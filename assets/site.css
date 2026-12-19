@@ -351,3 +351,20 @@ a.nav.nav-soon .nav-tag{font:9.5px 'Space Mono',monospace;border:1px solid #E2E2
 }
 .copy-btn:hover{border-color:#030303;background:#F7F7F8}
 .copy-btn.ok{border-color:#12B76A;background:#ECFDF3;color:#067647}
+
+/* 6. Universal sticky sub-section jump bar with live scroll-spy (matches Tab 8 design) */
+.sec-nav{
+  position:sticky;top:64px;z-index:30;
+  background:#FFFFFF;border:1px solid #030303;border-radius:6px;
+  padding:10px 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+  box-sizing:border-box;
+  box-shadow:0 4px 14px rgba(0,0,0,.07);
+}
+.pg-main .sec-nav{margin:0 0 18px}
+.sec-nav a.chip{color:#030303;text-decoration:none;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.sec-nav a.chip:hover{border-color:#030303;text-decoration:none}
+.sec-nav a.chip.on{background:#030303 !important;color:#FFFFFF !important;border-color:#030303 !important}
+@media (max-width:1099px){.sec-nav{top:56px}}
+@media (max-width:640px){.sec-nav{position:static}}
+@media print{.sec-nav{display:none !important}}
+

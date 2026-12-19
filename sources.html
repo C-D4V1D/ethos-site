@@ -38,8 +38,8 @@ input[type=range]{width:100%;accent-color:#030303}
 </style>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261216p" id="m-css" media="(max-width:1099px)">
 <script defer src="/assets/mobile.js?v=20261218x"></script>
-<link rel="stylesheet" href="/assets/site.css?v=20261216p">
-<script defer src="/assets/site.js?v=20261218a"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261219a">
+<script defer src="/assets/site.js?v=20261219a"></script>
 <link rel="stylesheet" href="/assets/search.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/search.css?v=20261216p"></noscript>
 <script defer src="/assets/search.js?v=20261218x"></script>
 <link rel="stylesheet" href="/assets/tools.css?v=20261216p" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/tools.css?v=20261216p"></noscript>
@@ -98,6 +98,8 @@ input[type=range]{width:100%;accent-color:#030303}
 <div class="card" style="padding:16px"><div class="lbl">Waiting for review<details class="tw r"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Changes the research bots have proposed but a person has not yet approved. Nothing a bot finds reaches the page until it is approved.</span></details></div>
 <div class="num" style="font-size:30px;font-weight:700;margin-top:6px">{{ revN }}</div><div style="font-size:12px;color:#3A3A3F;margin-top:8px">{{ revSub }} · <a href="#review">see below</a></div></div>
 </section>
+
+<nav class="sec-nav" aria-label="Sections"><a class="chip on" href="#s161">16.1 Sources</a><a class="chip" href="#s162">16.2 Assumptions</a><a class="chip" href="#s163">16.3 Gaps</a><a class="chip" href="#review">16.4 Review queue</a><a class="chip" href="#s165">16.5 Change log</a><a class="chip" href="#s166">16.6 How we check</a></nav>
 
 <section id="s161" aria-label="16.1 Source register" class="card">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
@@ -173,7 +175,7 @@ input[type=range]{width:100%;accent-color:#030303}
 <div class="foot"><span>Register: Sheet tab <strong>Sources</strong></span><span>Archived copies (Wayback) to be added by the weekly link check</span><span style="flex:1"></span><span class="mono">{{ span }}</span></div>
 </section>
 
-<section aria-label="16.2 Assumptions" class="card">
+<section id="s162" aria-label="16.2 Assumptions" class="card">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
 <h2 class="sec">16.2 Assumptions<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Numbers we chose rather than found, such as the PUE used to turn total site power into IT power. Each one is listed with why, where it is used and who agreed it, so a reader can change it and see what moves.</span></details></h2>
 <span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
@@ -189,7 +191,7 @@ input[type=range]{width:100%;accent-color:#030303}
 </section>
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px">
-<section aria-label="16.3 Gaps" class="card">
+<section id="s163" aria-label="16.3 Gaps" class="card">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
 <h2 class="sec">16.3 Gaps<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">What we could not find, and everything already tried. The next search starts from the suggested step instead of repeating the same dead ends.</span></details></h2>
 <span class="upd"><span class="ud st"></span>Updated {{ regDate }}</span></div>
@@ -217,7 +219,7 @@ input[type=range]{width:100%;accent-color:#030303}
 </section>
 </div>
 
-<section aria-label="16.5 Change log" class="card">
+<section id="s165" aria-label="16.5 Change log" class="card">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
 <h2 class="sec">16.5 Change log<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">Every change made to the register: what it was, what it became, the source, and who made it. Use it to see why a number on another tab moved.</span></details></h2>
 <span class="upd"><span class="ud"></span>Updated {{ regDate }}</span></div>
@@ -232,7 +234,7 @@ input[type=range]{width:100%;accent-color:#030303}
 <div class="foot"><span>Newest first · structural changes to the register are logged too</span><span style="flex:1"></span><a href="https://docs.google.com/spreadsheets/d/1Zqm2J-cnW_YhOzv17M9NyRBxKJXGJtrqWYI1ZKPmP-U/edit" target="_blank" rel="noopener">Sheet tab Changelog ↗</a></div>
 </section>
 
-<section aria-label="16.6 How we check" class="card">
+<section id="s166" aria-label="16.6 How we check" class="card">
 <h2 class="sec">16.6 How we check<details class="tw"><summary class="ti" aria-label="What does this mean?">i</summary><span class="tb" role="tooltip">The rules every figure on the page follows. They are the same rules the research bots are given.</span></details></h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px;font-size:13px;line-height:1.5">
 <div><div class="lbl">Confidence</div><p style="margin:6px 0 0"><strong>High</strong>: an official or company document we opened, recent, with an independent source agreeing and no conflict. <strong>Medium</strong>: one good source, a bit dated, or a small explained conflict. <strong>Low</strong>: thin, indirect, conflicting, or trackers only.</p></div>

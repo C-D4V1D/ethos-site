@@ -73,7 +73,7 @@
       if (e[1]) h += row('Review row', e[1]);
       if (e[4]) h += row('Source date', e[4]);
       if (e[5] || e[6]) h += row('Verified', [/^(ai judge|ai reviewer|auto \(rule\)|researcher|gap filler)$/i.test(String(e[5] || '').trim()) ? 'Automated verification' : e[5], e[6]].filter(Boolean).join(' · '));
-      if (e[8]) h += row('Second source', e[8]);
+      if (e[8]) { var u2 = https(e[8]); h += row('Second source', u2 ? '<a class="lnk" href="' + esc(u2) + '" target="_blank" rel="noopener">' + esc(u2.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' ↗</a>' : esc(e[8]), true); }
       if (e[9]) h += row('Note', 'Value edited after approval: re-check pending');
     }
     if (r['As of']) h += row('As of', r['As of']);

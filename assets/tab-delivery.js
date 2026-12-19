@@ -109,7 +109,9 @@
   /* a series row as {k, v, lo, hi, top, r}: a published range (Range low / Range high) is kept as a range;
      v is the single value, or the midpoint of the range (used only to sort and to place bars) */
   function msItem(r) {
-    var v = msVal(r), lo = numIn(r['Range low']), hi = numIn(r['Range high']), rg = v == null && lo != null && hi != null;
+    // a published range wins over a single value (an older single value may be a midpoint someone worked out)
+    var v = msVal(r), lo = numIn(r['Range low']), hi = numIn(r['Range high']), rg = lo != null && hi != null;
+    if (rg) v = null;
     if (v == null && lo != null && hi == null) v = lo;
     if (v == null && hi != null && lo == null) v = hi;
     return { k: r.Key, v: rg ? (lo + hi) / 2 : v, lo: rg ? lo : null, hi: rg ? hi : null, rg: rg, top: rg ? hi : v, r: r,

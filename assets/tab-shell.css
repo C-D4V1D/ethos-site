@@ -556,3 +556,19 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 @media print{.t8-nav,#t8-banner{display:none!important}.t8-sec,.t8-board{break-inside:avoid}}
 .t8-dot.over{background:#B54708;box-shadow:0 0 0 1px #B54708}
 .t8-over{position:absolute;right:0;bottom:-34px;font-family:'Space Mono',monospace;font-size:10px;color:#B54708;white-space:nowrap}
+
+/* Proof panel on tab-shell pages (assets/tab-proof.js) - same look as the dc-lite inspector (energy.html .ip) */
+#tp-wrap{position:fixed;top:64px;right:0;bottom:0;width:440px;max-width:100vw;z-index:85}
+#tp-wrap[hidden]{display:none}
+#tp-wrap .ip{font-family:'Hanken Grotesk',-apple-system,Helvetica,Arial,sans-serif;color:#030303;background:#FFFFFF;border-left:1px solid #030303;box-shadow:-12px 0 32px rgba(0,0,0,.14);width:440px;max-width:100vw;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+#tp-wrap .ip .mono{font-family:'Space Mono',monospace}
+#tp-wrap .ip .lbl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#626266}
+#tp-wrap .ip .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #EDEDED;padding:7px 0;font-size:13px;align-items:flex-start}
+#tp-wrap .ip .lnk{border:0;background:none;padding:0;margin:0;color:#1863DC;font:inherit;text-align:left;cursor:pointer}
+#tp-wrap .ip .lnk:hover{color:#0B3C8C;text-decoration:underline}
+#tp-wrap .ip .btn{display:inline-flex;align-items:center;border:1px solid #D0D0D0;background:#FFFFFF;color:#030303;border-radius:4px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2;font-family:inherit}
+#tp-wrap .ip .btn:hover{border-color:#030303;text-decoration:none}
+#tp-wrap .ip .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;margin-top:5px}
+#tp-wrap .ip blockquote{margin:8px 0 0;padding:10px 12px;background:#F7F7F7;border-left:3px solid #030303;font-size:13px;line-height:1.5;white-space:pre-wrap}
+@media (max-width:1099px){#tp-wrap{top:0}}
+@media (max-width:640px){#tp-wrap{left:0;width:auto}#tp-wrap .ip{width:100%;border-left:0;padding-bottom:env(safe-area-inset-bottom)}#tp-wrap .ip .btn{min-height:44px;font-size:14px}}

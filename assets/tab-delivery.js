@@ -49,7 +49,7 @@
   function asofParts() { var m = /(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(CTX.asof || '')); return m ? { d: m[1], t: m[2] || '' } : { d: '', t: '' }; }
   function updTxt() { var a = asofParts(); return a.d ? T.fmtDate(a.d) + (a.t ? ' · ' + a.t + ' UTC' : '') : ''; }
   function upd() { return '<span class="upd"><span class="ud"></span>Updated ' + esc(updTxt()) + '</span>'; }
-  function th(label, t, right) { return '<th style="cursor:default">' + esc(label) + (t ? (right ? tipR(t) : tip(t)) : '') + '</th>'; }
+  function th(label, t, right) { return '<th>' + esc(label) + (t ? (right ? tipR(t) : tip(t)) : '') + '</th>'; }
   function tbl(heads, rows) { return '<div class="tbl-wrap"><table class="dt"><thead><tr>' + heads.map(function (h) { return th(h[0], h[1], h[2]); }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'; }
   function clk(html, key, title) { return '<button type="button" class="t7-clk" data-proof="' + key + '" data-tip-title="' + esc(title) + '" data-tip-action="Click for the records behind this number">' + html + '</button>'; }
   function mo(label, html) { return '<details class="t7-more"><summary><span class="s">Show ' + esc(label) + '</span><span class="h">Hide ' + esc(label) + '</span></summary><div class="t7-mb">' + html + '</div></details>'; }
@@ -213,7 +213,7 @@
       var key = ev ? '<span class="t8-kv">' + clk('<b>' + esc(ev.v) + '</b>', ev.k, x.area) + '</span><span class="t8-ks">' + esc(ev.s) + '</span>' : '<span class="t7-mute">Being researched</span>';
       return '<div class="t8-ar" role="button" tabindex="0" data-open-area="' + esc(x.area) + '"><div class="t8-an"><b>' + esc(x.area) + '</b>' + (r['Factor ID'] ? '<span class="mono t7-mute" style="font-size:10.5px">' + esc(r['Factor ID']) + '</span>' : '') + '</div>' +
         '<div class="t8-ac">' + ratingChip(r.Rating) + '</div>' +
-        '<div class="t8-aw">' + (what ? esc(what) : '<span class="t7-mute">' + (ev ? 'Evidence is in; the written finding follows review.' : 'Evidence is being researched.') + '</span>') + '</div>' +
+        '<div class="t8-aw">' + (what ? esc(what) : '<span class="t7-mute">' + (ev ? 'Key figure in; the written finding is being prepared.' : 'Evidence is being researched.') + '</span>') + '</div>' +
         '<div class="t8-ak">' + key + '</div><div class="t8-ag"><a href="#' + AREA_SEC[x.area] + '" class="chip lnk" data-stop="1">' + esc(AREA_SEC[x.area].replace('sec-8-', '8.')) + ' →</a></div></div>';
     }).join('');
     var lead = M.assessed ? M.assessed + ' of 8 areas are rated against the European average; the rest are still being assessed.' : 'Each area is rated against the European average once its evidence has been reviewed. Until then the key figure comes straight from the register.';
@@ -390,7 +390,7 @@
       var ids = tab8Ids(), end = new Date(a.d + 'T23:59:59Z'), start = new Date(end.getTime() - 14 * 864e5);
       CHG = rows.filter(function (x) { var dt = new Date(String(x.Date || '').slice(0, 10) + 'T12:00:00Z'); return dt >= start && dt <= end && ids[x.Tab + '|' + x['Item ID']] && !/^\(new record\)$/.test(String(x.Field || '')); })
         .sort(function (x, y) { return String(y.Date).localeCompare(String(x.Date)); });
-      var slot = document.getElementById('t8-banner'); if (slot) slot.innerHTML = bannerHtml();
+      CTX._changes = rows; var slot = document.getElementById('t8-banner'); if (slot) { slot.innerHTML = bannerHtml(); enableSort(slot); }
     }).catch(function () {});
   }
   function recName(tab, id) {
@@ -408,19 +408,38 @@
   }
 
   /* ---------- drawers ---------- */
-  function rowsKv(list) { return '<div class="tbl-wrap"><table class="dt"><tbody>' + list.join('') + '</tbody></table></div>'; }
+  function P(t) { if (t.kind === 'calc' && !t.sub) t.sub = t.label === 'Calculation' ? 'Calculated from the register' : 'From the register · click a line for its proof'; T.openProof(t, CTX); }
+  function vRow(label, value, tab, id, field) { return { label: label, value: value, go: { kind: 'value', tab: tab, id: id, field: field } }; }
   function openProof(k) {
-    if (k === 'cost') return T.openModal({ kicker: 'Calculated from register · 8.1', title: 'Build cost per MW: median €' + fnum(M.costMed) + ' m',
-      bodyHtml: '<p style="font-size:13.5px">Median of ' + M.costBasis.length + ' projects (' + (M.costBasis === M.costPub ? 'published budgets only' : 'published and estimated budgets, as fewer than three projects publish one') + '): budget ÷ MW of IT load.' + (M.costNoIt ? ' ' + M.costNoIt + ' projects with a budget but only grid or facility MW are left out.' : '') + '</p>' + costTable() });
-    if (k === 'eu' && M.eu) return T.openModal({ kicker: 'MarketSeries · Tab 2.6', title: 'European range €' + fnum(M.eu.lo) + '–' + fnum(M.eu.hi) + ' m per MW', kv: M.eu.rows.map(function (r) { return [r.Key, fnum(msVal(r)) + ' ' + (r.Unit || '')]; }), actions: M.eu.sid ? [{ label: 'Open source ' + M.eu.sid, onClick: function () { T.openSourceModal(M.eu.sid, CTX); } }] : [] });
-    if (k === 'infl') return T.openModal({ kicker: 'Figures · Delivery · 8.1', title: 'Construction cost change, 12 months', bodyHtml: rowsKv(M.infl.map(function (f) { return '<tr><td>' + esc(f.Scope) + '</td><td class="num"><b>' + esc(has(f.Value) ? f.Value + '%' : 'being researched') + '</b></td><td>' + esc(f['As of'] || '') + '</td><td>' + srcChip(f['Source ID']) + '</td></tr>'; })) });
-    if (k === 'lead') return T.openModal({ kicker: 'MarketSeries · 8.2', title: 'Equipment lead times', bodyHtml: rowsKv(M.lead.map(function (x) { return '<tr><td>' + esc(x.k) + '</td><td class="num"><b>' + (x.v == null ? 'being researched' : fnum(x.v, 0) + ' weeks') + '</b></td><td>' + esc(x.r['As of'] || '') + '</td><td>' + srcChip(x.r['Source ID']) + '</td></tr>'; })) });
-    if (k === 'labour') return T.openModal({ kicker: 'Figures · Delivery · 8.3', title: 'Skilled labour evidence', bodyHtml: rowsKv(M.labour.map(function (f) { return '<tr><td>' + esc(f.Figure + (f.Scope ? ' · ' + f.Scope : '')) + '</td><td><b>' + esc(has(f.Value) ? f.Value + ' ' + (f.Unit || '') : 'being researched') + '</b></td><td>' + srcChip(f['Source ID']) + '</td></tr>'; })) });
-    if (k === 'sal') return T.openModal({ kicker: 'MarketSeries · 8.3', title: 'Engineer salaries', bodyHtml: rowsKv(M.sal.map(function (x) { return '<tr><td>' + esc(x.k) + '</td><td class="num"><b>' + (x.v == null ? 'being researched' : feur(x.v)) + '</b></td><td>' + srcChip(x.r['Source ID']) + '</td></tr>'; })) });
-    if (k === 'contr') return T.openModal({ kicker: 'Calculated from register · 8.4', title: M.contractors.length + ' contractors on recorded projects', bodyHtml: tbl([['Firm'], ['Type'], ['Projects'], ['MW']], firmRows(M.contractors).map(function (r) { return r.replace(/<td>[^<]*<\/td><\/tr>$/, '</tr>'); })) });
-    if (k === 'codes') return T.openModal({ kicker: 'PolicyRules · 8.5', title: 'Codes and standards', bodyHtml: ruleTable(M.codes) });
-    if (k === 'docs') return T.openModal({ kicker: 'PolicyRules · 8.6', title: 'Language and documents', bodyHtml: (M.languages ? '<p style="font-size:13.5px">Official languages: <b>' + esc(M.languages) + '</b></p>' : '') + (M.docs.length ? ruleTable(M.docs) : '') });
-    if (k === 'early') return T.openModal({ kicker: 'Calculated from register · 8.2', title: M.orderEarly.length + ' projects should already have long-lead equipment on order', bodyHtml: tbl([['Project'], ['Stage'], ['Start'], ['Online']], M.orderEarly.map(function (p) { return '<tr><td>' + projA(p) + '</td><td>' + esc(p.Stage || '—') + '</td><td>' + esc(T.fmtDate(p['Construction start date']) || '—') + '</td><td>' + esc(p['Expected online (year)'] || '—') + '</td></tr>'; })) });
+    var pg3 = { label: 'Open Tab 3 Project pipeline', href: 'pipeline.html' };
+    if (k === 'cost') return P({ kind: 'calc', label: 'Calculation', title: 'Build cost per MW of IT load', value: '€' + fnum(M.costMed) + ' m per MW (median)', valueLabel: 'Median of ' + M.costBasis.length + ' projects',
+      formula: 'For each project: budget (€ m) ÷ MW of IT load, then the median. ' + (M.costBasis === M.costPub ? 'Only projects with a published budget are used.' : 'Fewer than three projects publish a budget, so estimated budgets are included and shown as estimates.') + ' Click a project for the proof of its budget.',
+      rowsLabel: 'Projects in the calculation (' + M.costBasis.length + ')', rows: M.costBasis.slice().sort(function (a, b) { return b.v - a.v; }).map(function (x) { return { label: x.p.ID + ' · ' + (x.p.Project || ''), value: '€' + fnum(x.v) + ' m/MW (€' + fnum(x.capex, 0) + ' m ÷ ' + fnum(x.mw, 0) + ' MW)', go: { kind: 'value', tab: 'Projects', id: x.p.ID, field: 'Capex (€ m)' } }; }),
+      excluded: (M.costNoIt ? M.costNoIt + ' projects with a budget but only grid or facility MW are left out, as the European range is per MW of IT load. ' : '') + 'Early-signal MW is never used.', actions: [pg3] });
+    if (k === 'eu' && M.eu) return P({ kind: 'calc', label: 'Proof', title: 'European range, € m per MW of IT load', value: '€' + fnum(M.eu.lo) + '–' + fnum(M.eu.hi) + ' m', valueLabel: 'Low – high',
+      rows: M.eu.rows.map(function (r) { return vRow(r.Key, fnum(msVal(r)) + ' ' + (r.Unit || ''), 'MarketSeries', r['Series ID'], 'Value'); }).concat(M.a02 ? [vRow('Planning assumption A02', fnum(M.a02.v) + ' € m per MW', 'Assumptions', 'A02', 'Value used')] : []), rowsLabel: 'Register values' });
+    if (k === 'infl') return P({ kind: 'calc', label: 'Proof', title: 'Construction cost change, 12 months', value: M.inflTotal && has(M.inflTotal.Value) ? '+' + M.inflTotal.Value + '% to ' + (M.inflTotal['As of'] || '') : '', valueLabel: 'Total',
+      formula: 'Change in the national construction cost index over four quarters. Click a line for its source and the exact words checked.',
+      rows: M.infl.map(function (f) { return vRow(f.Scope, has(f.Value) ? f.Value + '%' : 'Being researched', 'Figures', f['Figure ID'], 'Value'); })
+        .concat(M.cci.filter(function (x) { return x.v != null; }).map(function (x) { return vRow('Cost index ' + x.k, fnum(x.v), 'MarketSeries', x.r['Series ID'], 'Value'); })), rowsLabel: 'Register values' });
+    if (k === 'lead') return P({ kind: 'calc', label: 'Proof', title: 'Equipment lead times', formula: 'Weeks from order to delivery for the long-lead items of a data centre. Click a line for its source.',
+      rows: M.lead.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : fnum(x.v, 0) + ' weeks', 'MarketSeries', x.r['Series ID'], 'Value'); }), rowsLabel: 'Register values' });
+    if (k === 'labour') return P({ kind: 'calc', label: 'Proof', title: 'Skilled labour evidence', rows: M.labour.map(function (f) { return vRow(f.Figure + (f.Scope && f.Scope !== 'Country' ? ' · ' + f.Scope : ''), has(f.Value) ? f.Value + (f.Unit === 'Yes/No' ? '' : ' ' + (f.Unit || '')) : 'Being researched', 'Figures', f['Figure ID'], 'Value'); }), rowsLabel: 'Register values' });
+    if (k === 'sal') return P({ kind: 'calc', label: 'Proof', title: 'Engineer salaries, gross per year', rows: M.sal.map(function (x) { return vRow(x.k, x.v == null ? 'Being researched' : feur(x.v), 'MarketSeries', x.r['Series ID'], 'Value'); }), rowsLabel: 'Register values' });
+    if (k === 'contr') return P({ kind: 'calc', label: 'Calculation', title: M.contractors.length + ' contractors on recorded projects', value: String(M.contractors.length), valueLabel: 'Contractors',
+      formula: 'Firms named in the contractor fields of the projects in Tab 3, matched by name and other names so one firm counts once.',
+      rows: M.contractors.map(function (f) { return { label: f.Name, value: f._projects.length + (f._projects.length === 1 ? ' project' : ' projects') + (f._mw ? ' · ' + T.fmtMw(f._mw) : ''), go: firmTarget(f['Firm ID']) }; }), rowsLabel: 'Firms', actions: [pg3] });
+    if (k === 'codes') return P({ kind: 'calc', label: 'Proof', title: 'Codes and standards', rows: M.codes.map(function (r) { return { label: r['Rule ID'] + ' · ' + r.Rule, value: r.Article || '', go: { kind: 'record', tab: 'PolicyRules', id: r['Rule ID'] } }; }), rowsLabel: 'Rules', actions: [{ label: 'Open Tab 6 Policy and planning', href: 'policy.html' }] });
+    if (k === 'docs') return P({ kind: 'calc', label: 'Proof', title: 'Language and documents', value: M.languages || '', valueLabel: 'Official languages', rows: M.docs.map(function (r) { return { label: r['Rule ID'] + ' · ' + r.Rule, value: r.Article || '', go: { kind: 'record', tab: 'PolicyRules', id: r['Rule ID'] } }; }), rowsLabel: 'Rules' });
+    if (k === 'early') return P({ kind: 'calc', label: 'Calculation', title: M.orderEarly.length + ' projects should already have long-lead equipment on order', value: String(M.orderEarly.length), valueLabel: 'Projects',
+      formula: 'Projects whose expected online date falls inside the transformer lead time plus build time, so long-lead equipment should already be on order.',
+      rows: M.orderEarly.map(function (p) { return { label: p.ID + ' · ' + (p.Project || ''), value: (p.Stage || '—') + ' · online ' + (p['Expected online (year)'] || '—'), go: { kind: 'record', tab: 'Projects', id: p.ID } }; }), rowsLabel: 'Projects', actions: [pg3] });
+  }
+  function firmTarget(id) {
+    var f = M.firms.filter(function (x) { return x['Firm ID'] === id; })[0];
+    var rows = f ? f._projects.map(function (p) { return { label: p.ID + ' · ' + (p.Project || ''), value: (p.Stage || '') + (mwOf(p) ? ' · ' + T.fmtMw(mwOf(p)) : ''), go: { kind: 'record', tab: 'Projects', id: p.ID } }; }) : [];
+    if (f && f._roles.length) rows.unshift({ label: 'Roles seen', value: f._roles.join(', ') });
+    return { kind: 'record', tab: 'Firms', id: id, extra: { label: 'Projects that name this firm (' + (f ? f._projects.length : 0) + ')', rows: rows }, actions: [{ label: 'Open Tab 3 Project pipeline', href: 'pipeline.html' }] };
   }
   function linkedChips(s) {
     return String(s || '').split(/[,;\s]+/).filter(Boolean).map(function (id) {
@@ -431,20 +450,51 @@
   }
   function openArea(a) {
     var x = M.areas.filter(function (y) { return y.area === a; })[0]; if (!x) return;
-    var r = x.r || {}, ev = areaEvidence(a);
-    T.openModal({ kicker: 'Tab 8 · ' + (r['Factor ID'] || 'Delivery area'), title: a, badgesHtml: ratingChip(r.Rating) + (r['Data status'] ? ' <span class="chip">' + esc(r['Data status']) + '</span>' : '') + (r.Confidence ? ' <span class="chip">Confidence ' + esc(r.Confidence) + '</span>' : ''),
-      kv: [['Finding', has(r['What it means']) ? txt(r['What it means']) : 'Not written yet'], ['Key figure', has(r['Key figure']) ? txt(r['Key figure']) : (ev ? ev.v + ' ' + ev.s + ' (calculated)' : 'Being researched')],
-        ['M&E design', has(r['M&E design implication']) ? txt(r['M&E design implication']) : ''], ['For Ethos', has(r['Ethos implication']) ? txt(r['Ethos implication']) : ''],
-        ['Evidence', linkedChips(r['Linked IDs']), true], ['Notes', r.Notes || ''], ['Last reviewed', r['Last reviewed'] ? T.fmtDate(r['Last reviewed']) : '']],
-      actions: [{ label: 'Go to section ' + AREA_SEC[a].replace('sec-8-', '8.') + ' →', onClick: function () { T.closeModal(); goSec(AREA_SEC[a]); } }] });
+    var r = x.r || {}, ev = areaEvidence(a), rows = [];
+    if (ev) rows.push({ label: 'Key figure (calculated): ' + ev.v, value: ev.s });
+    String(r['Linked IDs'] || '').split(/[,;\s]+/).filter(Boolean).forEach(function (id) {
+      var tab = /^FRM-/.test(id) ? 'Firms' : /^R\d/.test(id) ? 'PolicyRules' : /^FIG-/.test(id) ? 'Figures' : /^SER-/.test(id) ? 'MarketSeries' : /^[A-Z]{2}-\d/.test(id) ? 'Projects' : /^RSK-/.test(id) ? 'Risks' : '';
+      if (tab) rows.push({ label: id + ' · ' + recName(tab, id), value: tab, go: tab === 'Firms' ? firmTarget(id) : { kind: 'record', tab: tab, id: id } });
+    });
+    var acts = [];
+    if (ev && ev.k) acts.push({ label: 'Records behind the key figure', onClick: function () { openProof(ev.k); } });
+    acts.push({ label: 'Go to section ' + AREA_SEC[a].replace('sec-8-', '8.') + ' →', onClick: function () { T.closeProof(); goSec(AREA_SEC[a]); } });
+    if (r['Factor ID']) return P({ kind: 'record', tab: 'DeliveryFactors', id: r['Factor ID'], extra: { label: 'Evidence for this area', rows: rows }, actions: acts });
+    P({ kind: 'calc', label: 'Delivery area', title: a, sub: 'Not yet rated', rows: rows, actions: acts });
   }
-  function openFirm(id) {
-    var f = M.firms.filter(function (x) { return x['Firm ID'] === id; })[0]; if (!f) return;
-    T.openModal({ kicker: 'Firms · ' + id, title: f.Name, badgesHtml: '<span class="chip">' + esc(f['Firm type'] || 'Type not stated') + '</span>' + (f.Confidence ? ' <span class="chip">Confidence ' + esc(f.Confidence) + '</span>' : ''),
-      kv: [['Other names', f.Aliases || ''], ['HQ country', f['HQ country'] || ''], ['Offices in ' + COUNTRY, f['Offices in country'] || ''], ['Website', /^https?:/.test(f.Website || '') ? '<a href="' + esc(f.Website) + '" target="_blank" rel="noopener">' + esc(f.Website) + ' ↗</a>' : '', true],
-        ['Roles seen', f._roles.join(', ')], ['Projects', f._projects.map(function (p) { return '<a class="chip lnk" href="pipeline.html?card=' + encodeURIComponent(p.ID) + '">' + esc(p.ID) + ' · ' + esc(p.Project || '') + '</a>'; }).join(' ') || '—', true],
-        ['MW on those projects', f._mw ? T.fmtMw(f._mw) : ''], ['Notes', f.Notes || '']],
-      actions: f['Source ID'] ? [{ label: 'Open source ' + f['Source ID'], onClick: function () { T.openSourceModal(f['Source ID'], CTX); } }] : [] });
+  function openFirm(id) { P(firmTarget(id)); }
+  /* sortable tables: every data table on the page sorts by any column (click the header; click again to reverse) */
+  function sortKey(td) {
+    var raw = td.getAttribute('data-sv'); var t = raw != null ? raw : td.textContent.replace(/\s+/g, ' ').trim();
+    if (!t || t === '—' || /^being researched|^not /i.test(t)) return { e: 1 };
+    var m = t.replace(/,/g, '').match(/^[^\d\-+]*([-+]?\d+(?:\.\d+)?)/);
+    if (m && /^[€$£+\-]?\s?\d/.test(t.replace(/^[^\d€$£+\-]*/, ''))) return { n: parseFloat(m[1]) };
+    return { s: t.toLowerCase() };
+  }
+  function enableSort(root) {
+    [].forEach.call(root.querySelectorAll('table.dt'), function (tb) {
+      var body = tb.tBodies[0]; if (!body || body.rows.length < 3 || tb.getAttribute('data-sorted')) return;
+      tb.setAttribute('data-sorted', '1');
+      [].forEach.call(tb.tHead ? tb.tHead.rows[0].cells : [], function (th, i) {
+        th.classList.add('th-sort'); th.style.cursor = 'pointer'; th.setAttribute('aria-sort', 'none'); th.setAttribute('tabindex', '0');
+        th.insertAdjacentHTML('beforeend', '<span class="sa" aria-hidden="true">↕</span>');
+        function go(ev) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest('details,summary,a,button')) return;
+          var dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+          [].forEach.call(th.parentNode.cells, function (c) { c.setAttribute('aria-sort', 'none'); c.classList.remove('act'); var s = c.querySelector('.sa'); if (s) s.textContent = '↕'; });
+          th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); th.classList.add('act'); th.querySelector('.sa').textContent = dir === 1 ? '↑' : '↓';
+          var rows = [].slice.call(body.rows);
+          rows.sort(function (x, y) {
+            var a = sortKey(x.cells[i] || x), b = sortKey(y.cells[i] || y);
+            if (a.e || b.e) return (a.e ? 1 : 0) - (b.e ? 1 : 0);
+            if (a.n != null && b.n != null) return (a.n - b.n) * dir;
+            return String(a.s != null ? a.s : a.n).localeCompare(String(b.s != null ? b.s : b.n)) * dir;
+          }).forEach(function (r) { body.appendChild(r); });
+        }
+        th.addEventListener('click', go);
+        th.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+      });
+    });
   }
   function goSec(id) { var el = document.getElementById(id); if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); try { history.replaceState(null, '', '#' + id); } catch (e) {} }
 
@@ -472,7 +522,7 @@
       '<h1 class="t7-h1">' + esc(headline()) + '</h1>' + (proofLine() ? '<p class="t7-sub1">' + proofLine() + '</p>' : '') + '</div>' +
       '<div class="pg-acts-col"><div class="pg-acts"><button type="button" class="sbtn" id="btn-copy">Copy view link</button><button type="button" class="sbtn" id="btn-csv">Download CSV</button><button type="button" class="sbtn pri" id="btn-suggest">+ Suggest evidence</button></div><button type="button" class="pg-help" id="btn-help">How to read this page</button></div></div>' +
       '<div id="t8-banner"></div>' + kpis() + nav() + board() + secCost() + secLead() + secLabour() + secFirms() + secCodes() + secDocs() + secMeans();
-    spy();
+    spy(); enableSort(root);
   }
   function spy() {}
   function bind() {
@@ -481,7 +531,7 @@
     root.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target : null; if (!t) return; var b;
       if ((b = t.closest('[data-proof]'))) { e.preventDefault(); e.stopPropagation(); openProof(b.getAttribute('data-proof')); return; }
-      if ((b = t.closest('[data-src]'))) { e.stopPropagation(); T.openSourceModal(b.getAttribute('data-src'), CTX); return; }
+      if ((b = t.closest('[data-src]'))) { e.stopPropagation(); P({ kind: 'source', id: b.getAttribute('data-src') }); return; }
       if ((b = t.closest('[data-open-firm]'))) { openFirm(b.getAttribute('data-open-firm')); return; }
       if (t.closest('[data-stop]')) { e.stopPropagation(); var a = t.closest('a'); if (a && a.getAttribute('href').charAt(0) === '#') { e.preventDefault(); goSec(a.getAttribute('href').slice(1)); } return; }
       if ((b = t.closest('[data-open-area]'))) { if (t.closest('a')) return; openArea(b.getAttribute('data-open-area')); return; }

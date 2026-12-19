@@ -496,7 +496,7 @@ table.dt.lb71 td.pro-cell .chip{white-space:normal;box-sizing:border-box;line-he
 .t8-pi{width:8px;height:8px;border-radius:50%;background:#7FA7EC;flex:none;margin-top:6px;box-shadow:0 0 0 3px #E3ECFB}
 .t8-rate{display:inline-block;font-family:'Space Mono',monospace;font-size:10.5px;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .t8-board{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid #EDEDED}
-.t8-ah,.t8-ar{display:grid;grid-template-columns:minmax(150px,1.1fr) 150px minmax(0,2.4fr) minmax(130px,1fr) 56px;gap:12px;align-items:center;padding:10px 4px}
+.t8-ah,.t8-ar{display:grid;grid-template-columns:minmax(150px,1fr) 150px minmax(0,1.7fr) minmax(170px,1.15fr) 56px;gap:16px;align-items:center;padding:10px 4px}
 .t8-ah{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#626266;border-bottom:1px solid #EDEDED}
 .t8-ar{border-bottom:1px solid #F0F0F0;cursor:pointer;font-size:13.5px}
 .t8-ar:hover{background:#F7F9FD}

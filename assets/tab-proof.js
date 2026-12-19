@@ -182,7 +182,7 @@
     panel.innerHTML = '<div style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #E2E2E2">' +
       (stack.length > 1 ? '<button type="button" class="btn" data-tp-back aria-label="Back">← Back</button>' : '') +
       '<span class="lbl" style="flex:1">' + esc(v.kind) + '</span><button type="button" class="btn" data-tp-x aria-label="Close panel">✕</button></div>' +
-      '<div class="tp-bd" style="overflow-y:auto;overflow-x:hidden;flex:1;padding:16px;min-width:0;overflow-wrap:anywhere">' +
+      '<div class="tp-bd" style="overflow-y:auto;overflow-x:hidden;flex:1;padding:16px;min-width:0;overflow-wrap:break-word;word-break:normal">' +
       '<div style="font-size:19px;font-weight:700;line-height:1.25">' + esc(v.title || '') + '</div><div class="mono" style="font-size:11px;color:#626266;margin-top:4px">' + esc(v.sub || '') + '</div>' +
       v.body + (CTX && CTX.asof ? '<div class="mono" style="font-size:11px;color:#8A8A90;margin-top:18px">' + esc('Register as of ' + T.fmtDate(String(CTX.asof).slice(0, 10))) + '</div>' : '') + '</div>';
     wrap.removeAttribute('hidden'); var bd = panel.querySelector('.tp-bd'); if (bd) bd.scrollTop = 0;

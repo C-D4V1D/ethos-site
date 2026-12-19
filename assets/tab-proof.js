@@ -25,8 +25,8 @@
     TrendItems: ['trenditems', 'Item ID', 'Name', 'trends.html#find=', 'Open in Tab 7 Trends →']
   };
   var TONE = { Q: '#12B76A', E: '#7A5AF8', R: '#1863DC', L: '#1863DC', S: '#8A8A90', N: '#F79009' };
-  var STATUS = { Q: 'Quote checked: the source states this value', E: 'Derived: calculated from verified figures (the source does not print this exact number)', R: 'Approved in Review, quote not yet stored', L: 'Source given, quote not yet checked', S: 'Only the record’s general source', N: 'No source yet' };
-  var NOTE = { Q: 'The quote below was checked against the source page before the value was approved.', E: 'No published source prints this exact figure. It was derived from verified record facts and checked before publishing.', R: 'Approved, but the exact words were not stored. The research bot re-checks it to add a quote.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; the bot will confirm it with a quote.', N: 'No source or quote is stored for this value yet. It is queued for the research bots; treat it as unverified until it turns green.' };
+  var STATUS = { Q: 'Quote checked: the source states this value', E: 'Calculated from verified figures (the source does not print this exact number)', R: 'Approved, quote not yet stored', L: 'Source given, quote not yet checked', S: 'Only the record’s general source', N: 'Being researched' };
+  var NOTE = { Q: 'The quote below was checked against the source page before the value was approved.', E: 'No published source prints this exact figure. It was calculated from verified register facts and checked before publishing.', R: 'Approved, but the exact words were not stored yet; queued for automated verification.', L: 'The source is linked but its exact words were not stored.', S: 'This record cites one source for the whole record. It may not state this exact value; queued for quote verification.', N: 'Source verification for this value is queued; treat as unconfirmed until verified.' };
   var CERT = { Calculated: ['#F4F3FF', '#5925DC', '#BDB4FE', 'solid', '#7A5AF8'], Confirmed: ['#ECFDF3', '#067647', '#A6F4C5', 'solid', '#12B76A'], Reported: ['#EFF8FF', '#175CD3', '#B2DDFF', 'solid', '#1863DC'], 'Early signal': ['#FFFAEB', '#B54708', '#FEDF89', 'solid', '#F79009'], Estimate: ['#F4F3FF', '#5925DC', '#BDB4FE', 'dashed', '#7A5AF8'], Illustrative: ['#F4F4F5', '#52525B', '#D4D4D8', 'dashed', '#8A8A90'] };
 
   var wrap, panel, stack = [], CTX = null, onKey = false;
@@ -65,8 +65,9 @@
       '<div style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;font-weight:600"><span class="dot" style="background:' + TONE[c] + '"></span><span>' + STATUS[c] + '</span></div>' +
       '<div style="font-size:12px;color:#3A3A3F;margin-top:4px;line-height:1.5">' + NOTE[c] + '</div>';
     var q = Array.isArray(e) ? String(e[3] || '').replace(/^\[Derived estimate\]\s*/i, '') : '';
+    if (c === 'E' && q) q = q.replace(/\s*\((?:S\d{2,4}|SER-[A-Z0-9-]+|FIG-[A-Z0-9-]+)(?:\s*,\s*(?:S\d{2,4}|SER-[A-Z0-9-]+|FIG-[A-Z0-9-]+))*\)/g, '').replace(/\b(?:SER|FIG)-[A-Z]{2}-[A-Z0-9-]+\b/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
     if (q) h += '<div class="lbl" style="margin-top:14px">' + (c === 'E' ? 'Derivation reasoning' : 'Exact words in the source') + '</div><blockquote>' + esc(q) + '</blockquote>';
-    if (s) h += '<div class="lbl" style="margin-top:14px">Source</div><div class="row" style="border-top:0">' + goBtn({ kind: 'source', id: s.id }, esc(s.id + ' · ' + s.title), 'font-weight:600') + '</div>' +
+    if (s) h += '<div class="lbl" style="margin-top:14px">Source</div><div class="row" style="border-top:0">' + goBtn({ kind: 'source', id: s.id }, esc(s.title || s.pub || 'Source document'), 'font-weight:600') + '</div>' +
       '<div style="font-size:12px;color:#3A3A3F">' + esc([s.pub, s.tier, 'published ' + s.date].filter(Boolean).join(' · ')) + '</div>';
     h += '<div style="margin-top:12px">';
     if (Array.isArray(e)) {
@@ -77,19 +78,19 @@
       if (e[9]) h += row('Note', 'Value edited after approval: re-check pending');
     }
     if (r['As of']) h += row('As of', r['As of']);
-    h += row('Register', t.tab + ' · ' + t.id) + '</div>';
+    h += row('Register tab', t.tab) + '</div>';
     var a = []; var pa = pageAct(t.tab, t.id); if (pa) a.push(pa);
     if (s && s.url) a.push({ label: 'Open source document ↗', href: s.url, ext: true });
     var u = Array.isArray(e) && https(e[7]); if (u && (!s || u !== s.url)) a.push({ label: 'Open the page quoted ↗', href: u, ext: true });
     a.push({ label: 'Whole record', go: { kind: 'record', tab: t.tab, id: t.id } });
-    return { kind: 'Proof', title: r[(TABS[t.tab] || [])[2]] || r.Key || t.id, sub: t.id + ' · ' + t.tab, body: h + acts(a) };
+    return { kind: 'Proof', title: r[(TABS[t.tab] || [])[2]] || r.Key || t.tab, sub: t.tab + (r.Key && r[(TABS[t.tab] || [])[2]] ? ' · ' + r.Key : ''), body: h + acts(a) };
   }
 
   function recordView(t) {
     var r = rec(t.tab, t.id);
     if (!r) return { kind: 'Record', title: t.id, sub: t.tab, body: '<p style="font-size:13px;color:#3A3A3F;margin-top:12px">This record is not in the loaded register.</p>' };
     var L = TABS[t.tab], all = ev(t.tab, t.id) || {}, q = 0, n = 0, rows = '';
-    Object.keys(r).filter(function (k) { return !/^_|^Country$/.test(k) && k !== L[1] && r[k] !== '' && r[k] != null; }).forEach(function (k) {
+    Object.keys(r).filter(function (k) { return !/^_|^Country$|^Source IDs?$/i.test(k) && k !== L[1] && r[k] !== '' && r[k] != null; }).forEach(function (k) {
       var proofCol = /source|url|evidence|notes$|^(last checked|last reviewed|added on|date checked|confidence|data status|rank on page)$/i.test(k);
       var c = proofCol ? 'S' : code(all[k]); if (c === 'N' && all._src && !proofCol) c = 'S';
       if (!proofCol) { n++; if (c === 'Q') q++; }
@@ -99,14 +100,14 @@
     });
     var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><span class="mono" style="font-size:11px;padding:3px 7px;border:1px solid #D0D0D0;border-radius:3px">' + q + ' of ' + n + ' values proven by an exact quote</span></div>' +
       '<div style="display:flex;gap:10px;margin-top:10px;font-size:11px;color:#626266;flex-wrap:wrap" class="mono">' +
-      [['#12B76A', 'quote checked'], ['#1863DC', 'source given'], ['#8A8A90', 'record’s general source'], ['#7A5AF8', 'derived estimate'], ['#F79009', 'no source yet']].map(function (x) { return '<span><span class="dot" style="background:' + x[0] + ';margin:0 4px 0 0"></span>' + x[1] + '</span>'; }).join('') + '</div>' +
+      [['#12B76A', 'quote checked'], ['#1863DC', 'source given'], ['#8A8A90', 'record’s general source'], ['#7A5AF8', 'calculated'], ['#F79009', 'being researched']].map(function (x) { return '<span><span class="dot" style="background:' + x[0] + ';margin:0 4px 0 0"></span>' + x[1] + '</span>'; }).join('') + '</div>' +
       '<div style="margin-top:10px">' + rows + '</div>';
     if (t.extra && t.extra.rows && t.extra.rows.length) h += '<div class="lbl" style="margin-top:16px">' + esc(t.extra.label) + '</div>' + t.extra.rows.map(extraRow).join('');
     var sids = {}; Object.keys(all).forEach(function (k) { var e = all[k]; if (Array.isArray(e) && e[2]) String(e[2]).split(/[,; ]+/).forEach(function (s) { if (s) sids[s] = 1; }); });
     if (all._src) String(all._src).split(/[,; ]+/).forEach(function (s) { if (s) sids[s] = 1; });
     (String(r['Source ID'] || r['Source IDs'] || '').match(/S\d{2,4}/g) || []).forEach(function (s) { sids[s] = 1; });
     var sl = Object.keys(sids);
-    if (sl.length) h += '<div class="lbl" style="margin-top:16px">Sources behind this record</div>' + sl.map(function (sid) { var x = src(sid); return '<div class="row">' + goBtn({ kind: 'source', id: sid }, esc(sid + ' · ' + (x ? x.title : 'not in Sources'))) + '<span class="mono" style="font-size:11px;color:#626266">' + esc(x ? x.tier : '') + '</span></div>'; }).join('');
+    if (sl.length) h += '<div class="lbl" style="margin-top:16px">Sources behind this record</div>' + sl.map(function (sid) { var x = src(sid); return '<div class="row">' + goBtn({ kind: 'source', id: sid }, esc(x ? (x.title || x.pub) : 'Source details')) + '<span class="mono" style="font-size:11px;color:#626266">' + esc(x ? x.tier : '') + '</span></div>'; }).join('');
     var hist = (CTX._changes || []).filter(function (c) { return c['Item ID'] === t.id; }).sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); }).slice(0, 8);
     if (hist.length) h += '<div class="lbl" style="margin-top:16px">Change history (newest first)</div>' + hist.map(function (c) {
       var nv = String(c['New value'] || '').trim(); if (nv.length > 140) nv = nv.slice(0, 137) + '…';
@@ -114,7 +115,7 @@
     }).join('');
     var a = (t.actions || []).slice(); var pa = pageAct(t.tab, t.id); if (pa && !a.length) a.push(pa);
     Object.keys(r).filter(function (k) { return /source url|^website$/i.test(k) && https(r[k]); }).forEach(function (k) { a.push({ label: (/website/i.test(k) ? 'Website' : 'Source document') + ' ↗', href: https(r[k]), ext: true }); });
-    return { kind: 'Record', title: r[L[2]] || t.id, sub: t.id + ' · ' + t.tab, body: h + acts(a) };
+    return { kind: 'Record', title: r[L[2]] || t.tab, sub: t.tab, body: h + acts(a) };
   }
   function extraRow(x) {
     return '<div class="row"><span style="color:#626266;flex:1 1 55%">' + (x.go ? goBtn(x.go, esc(x.label)) : esc(x.label)) + '</span><span style="text-align:right;font-weight:600">' + esc(x.value == null ? '' : x.value) + '</span></div>';
@@ -124,16 +125,25 @@
     var s = CTX && CTX.bySrc && CTX.bySrc[t.id];
     if (!s) return { kind: 'Source', title: t.id, sub: 'Source', body: '<p style="font-size:13px;color:#3A3A3F;margin-top:12px">' + esc(t.id) + ' is cited in the register but its details are not loaded here.</p>' + acts([{ label: 'Open in Tab 16 Sources', href: 'sources.html#id=' + encodeURIComponent(t.id) }]) };
     var h = '<div style="margin-top:12px">' + [['Publisher', s.Publisher], ['Origin', s.Origin], ['Type', s['Source type']], ['Tier', s.Tier], ['Published', s['Date published']], ['Accessed', s['Date accessed']], ['Link status', s['Link status']], ['Language', s.Language]].filter(function (x) { return x[1]; }).map(function (x) { return row(x[0], x[1]); }).join('') + '</div>';
-    if (s.quote && s.quote[0]) h += '<div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>' + esc(s.quote[0]) + '</blockquote>' + (s.quote[2] ? '<div class="mono" style="font-size:11px;color:#626266;margin-top:4px">For ' + esc(s.quote[2] + ' · ' + (s.quote[3] || '')) + '</div>' : '');
+    function recLabel(id) {
+      var tab = Object.keys(TABS).filter(function (k) { return rec(k, id); })[0];
+      if (!tab) return id;
+      var r0 = rec(tab, id) || {}, nm = r0[TABS[tab][2]] || '';
+      if (r0.Key && nm && nm.indexOf(r0.Key) < 0) nm = nm + ' — ' + r0.Key;
+      else if (r0.Scope && r0.Scope !== 'Country' && nm && nm.indexOf(r0.Scope) < 0) nm = nm + ' (' + r0.Scope + ')';
+      return nm || tab;
+    }
+    if (s.quote && s.quote[0]) h += '<div class="lbl" style="margin-top:14px">Exact words in the source</div><blockquote>' + esc(s.quote[0]) + '</blockquote>' + (s.quote[2] ? '<div class="mono" style="font-size:11px;color:#626266;margin-top:4px">For ' + esc(recLabel(s.quote[2]) + (s.quote[3] ? ' · ' + s.quote[3] : '')) + '</div>' : '');
     var cited = String(s['Cited by (auto)'] || '').split(';').map(function (x) { return x.trim(); }).filter(function (x) { return x && !/not cited/.test(x); });
     if (cited.length) h += '<div class="lbl" style="margin-top:16px">Values that cite this source (' + cited.length + ')</div>' + cited.slice(0, 25).map(function (x) {
       var m = x.split(' · '), id = m[0], f = m.slice(1).join(' · '), tab = Object.keys(TABS).filter(function (k) { return rec(k, id); })[0];
-      return '<div class="row">' + (tab ? goBtn({ kind: 'value', tab: tab, id: id, field: f }, esc(x)) : '<span>' + esc(x) + '</span>') + '</div>';
+      var lbl = tab ? (recLabel(id) + (f ? ' · ' + f : '')) : x.replace(/^(FIG|SER|DLV|FRM)-[A-Z0-9-]+\s*·\s*/i, '');
+      return '<div class="row">' + (tab ? goBtn({ kind: 'value', tab: tab, id: id, field: f }, esc(lbl)) : '<span>' + esc(lbl) + '</span>') + '</div>';
     }).join('');
     var a = []; if (https(s.URL)) a.push({ label: 'Open source document ↗', href: https(s.URL), ext: true });
     if (https(s['Archived URL'])) a.push({ label: 'Archived copy ↗', href: https(s['Archived URL']), ext: true });
     a.push({ label: 'Open in Tab 16 Sources', href: 'sources.html#id=' + encodeURIComponent(t.id) });
-    return { kind: 'Source', title: s.Title || t.id, sub: [t.id, s.Origin, s.Tier].filter(Boolean).join(' · '), body: h + acts(a) };
+    return { kind: 'Source', title: s.Title || s.Publisher || 'Source', sub: [s.Publisher, s.Origin, s.Tier].filter(Boolean).join(' · '), body: h + acts(a) };
   }
 
   function calcView(t) {

@@ -563,7 +563,7 @@
       if (!links.length) continue;
       var nr = nav.getBoundingClientRect();
       var navH = (nr.height > 0 && nr.height < 140) ? nr.height : 50;
-      var triggerY = hh + navH + 34;
+      var triggerY = hh + navH + 56;
 
       var pairs = [];
       for (var j = 0; j < links.length; j++) {
